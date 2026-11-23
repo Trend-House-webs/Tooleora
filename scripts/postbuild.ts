@@ -167,9 +167,21 @@ const categoryPages: PageMetadata[] = CATEGORIES.map((cat) => {
 });
 
 const toolPages: PageMetadata[] = TOOLS.map((tool) => {
-  const category = CATEGORIES.find((item) => item.id === tool.category);
-  const categorySlug = category?.slug || 'utility-tools';
-  const categoryName = category?.title || 'Daily Utilities';
+  const getCategoryDetails = () => {
+    switch (tool.category) {
+      case 'image':
+        return { name: 'Image Tools', href: '/category/image-tools' };
+      case 'pdf':
+        return { name: 'PDF Tools', href: '/category/pdf-tools' };
+      case 'student':
+        return { name: 'Student & Academic Tools', href: '/category/student-tools' };
+      case 'utility':
+        return { name: 'Daily & Text Utilities', href: '/category/utility-tools' };
+      default:
+        return { name: 'Student & Utility Tools', href: '/category/student-utility' };
+    }
+  };
+  const { name: categoryName, href: categoryHref } = getCategoryDetails();
 
   const schemas: any[] = [
     {
@@ -192,15 +204,16 @@ const toolPages: PageMetadata[] = TOOLS.map((tool) => {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-        { '@type': 'ListItem', position: 2, name: categoryName, item: `${SITE_URL}/category/${categorySlug}` },
-        { '@type': 'ListItem', position: 3, name: tool.name, item: `${SITE_URL}/tools/${tool.slug}` },
+        { '@type': 'ListItem', position: 2, name: 'All Tools Directory', item: `${SITE_URL}/tools` },
+        { '@type': 'ListItem', position: 3, name: categoryName, item: `${SITE_URL}${categoryHref}` },
+        { '@type': 'ListItem', position: 4, name: tool.name, item: `${SITE_URL}/tools/${tool.slug}` },
       ],
     },
   ];
 
   return {
     path: `tools/${tool.slug}`,
-    title: tool.metaTitle || `${tool.name} — Toolora`,
+    title: tool.metaTitle || `${tool.name} | Toolora`,
     description: tool.metaDescription || tool.description,
     priority: tool.isPopular || tool.isFeatured ? '0.8' : '0.75',
     changefreq: 'weekly',

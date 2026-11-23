@@ -240,17 +240,18 @@ export const TOOLS: ToolItem[] = [
   {
     id: 'image-compressor',
     name: 'Image Compressor',
+    h1: 'Image Compressor Online',
     slug: 'image-compressor',
     category: 'image',
     description: 'Compress JPG, PNG, WebP, and BMP images online to reduce file size while keeping original pixel dimensions unchanged.',
     detailedDescription: 'Compress JPG, PNG, WebP, and BMP files in your browser to reduce byte weight without changing pixel width or height. Adjust visual quality from 10% to 100% (or apply 8-bit adaptive palette quantization for transparent PNGs), compare the Compressed Preview against the Original View, and keep your original file automatically if an image is already optimized.',
-    metaTitle: 'Image Compressor — Compress JPG, PNG & WebP Online | Toolora',
+    metaTitle: 'Image Compressor Online — Compress JPG, PNG & WebP | Toolora',
     metaDescription: 'Compress JPG, PNG, WebP, and BMP images online without changing pixel dimensions. Adjust quality from 10% to 100% and compare previews in your browser.',
     icon: 'Minimize2',
     isFeatured: true,
     isPopular: true,
     badge: 'Popular',
-    usageGuide: 'Upload a JPG, PNG, WebP, or BMP image and set the Compression Level slider between 10% and 100% (in 5% steps, defaulting to 75%) or click Max Compression (50%), Balanced (75%), or High Clarity (90%). Unlike resizing, compression reduces byte size while keeping your exact pixel width and height intact—using lossy chroma encoding for JPEG/WebP and 8-bit UPNG adaptive palette quantization (or an optional Convert to WebP toggle) for transparent PNGs. Toggle between Compressed Preview and Original View to inspect sharpness, verify your exact KB/MB savings, and download the result. See our [How to Compress Images Online](/guides/how-to-compress-images-online) guide for format tips.',
+    usageGuide: 'Upload a JPG, PNG, WebP, or BMP image and set the Compression Level slider between 10% and 100% (in 5% steps, defaulting to 75%) or click Max Compression (50%), Balanced (75%), or High Clarity (90%). Unlike resizing, compression reduces byte size while keeping your exact pixel width and height intact—using lossy chroma encoding for JPEG/WebP and 8-bit UPNG adaptive palette quantization (or an optional Convert to WebP toggle) for transparent PNGs. Toggle between Compressed Preview and Original View to inspect sharpness, verify your exact KB/MB savings, and download the result. If you need a strict upload ceiling (such as 50 KB or 100 KB), use our [Photo Size Reducer](/tools/photo-size-reducer), or see our [How to Compress Images Online](/guides/how-to-compress-images-online) guide.',
     howToUse: [
       {
         step: 1,
@@ -291,6 +292,25 @@ export const TOOLS: ToolItem[] = [
         { label: 'Bytes Saved', value: '80.0%', subtext: '1.92 MB reduction' },
       ],
     },
+    methodologySection: {
+      heading: 'How Browser Image Compression Works',
+      intro: 'Image compression reduces file byte weight by optimizing color palettes and frequency data while preserving the original pixel width and height:',
+      items: [
+        {
+          title: 'JPEG & WebP Chroma Quantization (10%–100%)',
+          body: 'For JPG, WebP, and BMP uploads, the HTML5 Canvas encoder applies the selected 10%–100% quality factor (default 75%). Lower settings discard high-frequency visual detail to shrink file weight while keeping exact pixel dimensions.',
+        },
+        {
+          title: 'PNG 8-Bit Adaptive Palette Quantization (UPNG)',
+          body: 'Standard HTML5 Canvas PNG export is lossless and ignores quality sliders. To compress transparent PNGs without losing the alpha channel, this tool applies UPNG 8-bit color quantization (scaling from 16 to 256 colors based on your slider) or lets you toggle Convert to WebP.',
+        },
+        {
+          title: 'Automatic Size-Increase Protection',
+          body: 'If an uploaded image is already heavily compressed and re-encoding at a high slider setting would produce a larger byte size than the original file, the tool automatically retains the smaller original blob.',
+        },
+      ],
+      privacyNote: 'All image decoding and compression execute locally inside your browser tab via HTML5 Canvas and UPNG. Your photos are never uploaded to external servers.',
+    },
     relatedSlugs: ['photo-size-reducer', 'image-resizer', 'jpg-to-webp', 'png-to-webp', 'crop-image'],
   },
 
@@ -298,11 +318,12 @@ export const TOOLS: ToolItem[] = [
   {
     id: 'image-resizer',
     name: 'Image Resizer',
+    h1: 'Image Resizer Online',
     slug: 'image-resizer',
     category: 'image',
     description: 'Resize image dimensions in pixels (1 to 10,000 px) or scale by percentage while locking aspect ratio proportions.',
     detailedDescription: 'Change the pixel width and height of JPG, PNG, WebP, GIF, and BMP images in your browser. Enter custom pixel dimensions or use 25%, 50%, 75%, and 200% quick scale presets, keep Ratio Locked enabled to prevent distortion, and export as JPEG, PNG, or WebP.',
-    metaTitle: 'Image Resizer — Resize Image Dimensions & Aspect Ratio | Toolora',
+    metaTitle: 'Image Resizer Online — Resize Dimensions & Aspect Ratio | Toolora',
     metaDescription: 'Resize images online by exact pixel width and height or percentage scale (25%, 50%, 75%, 200%) with aspect ratio lock. Export as JPEG, PNG, or WebP.',
     icon: 'Scaling',
     isFeatured: true,
@@ -348,6 +369,21 @@ export const TOOLS: ToolItem[] = [
         { label: 'New Target Size', value: '2000 × 1500', subtext: '3,000,000 pixels' },
         { label: 'Target Formats', value: 'JPEG, PNG, WebP', subtext: '1 to 10,000 px range' },
       ],
+    },
+    methodologySection: {
+      heading: 'How Pixel Resizing & Aspect Ratio Locking Work',
+      intro: 'Resizing alters the physical pixel grid (width × height) of an image rather than just adjusting compression quality:',
+      items: [
+        {
+          title: 'Proportional Aspect Ratio Formula',
+          body: 'When Ratio Locked is active, changing Width automatically computes Height = Math.round(newWidth / (originalWidth / originalHeight)), and changing Height computes Width = Math.round(newHeight × (originalWidth / originalHeight)).',
+        },
+        {
+          title: 'Downscaling vs. Upscaling Limitations',
+          body: 'Downscaling (e.g., 50% or 75%) reduces total pixel count and file weight cleanly. Upscaling above 100% (e.g., 200%) interpolates existing pixels on an HTML5 Canvas and cannot generate new optical detail.',
+        },
+      ],
+      privacyNote: 'All pixel resampling happens locally in browser memory via HTML5 Canvas without server uploads.',
     },
     relatedSlugs: ['image-compressor', 'aspect-ratio-calculator', 'crop-image', 'social-media-resizer', 'passport-photo-resizer'],
   },
@@ -1031,12 +1067,13 @@ export const TOOLS: ToolItem[] = [
   {
     id: 'age-calculator',
     name: 'Age Calculator',
+    h1: 'Age Calculator by Date of Birth',
     slug: 'age-calculator',
     category: 'utility',
     description: 'Calculate exact chronological age in years, months, and days between a Date of Birth and any target date, with next birthday countdown, total days, weeks, hours, birth weekday, and zodiac sign.',
     detailedDescription: 'Calculate chronological age in completed years, calendar months, and days from a Date of Birth to today or any comparison date. Automatically accounts for 28-, 29-, 30-, and 31-day month lengths and leap years, and displays your birth day of the week, Western zodiac sign, days until your next birthday, and cumulative totals in days, weeks, and hours.',
-    metaTitle: 'Age Calculator — Calculate Exact Age in Years, Months & Days | Toolora',
-    metaDescription: 'Calculate exact age in years, months, and days from your date of birth to today or any date. View next birthday countdown, birth weekday, total days, weeks, and hours.',
+    metaTitle: 'Age Calculator by Date of Birth — Exact Years & Days | Toolora',
+    metaDescription: 'Calculate exact age in years, months, and days from your date of birth to today or any date. View next birthday countdown, birth weekday, total days, and hours.',
     icon: 'Calendar',
     isPopular: true,
     usageGuide: 'Select your **Date of Birth** and keep **Age as of Date (Today)** set to today—or pick any past or future comparison date—to calculate your exact **Chronological Age** in completed `years`, `months`, and `days`. When the target day of the month is earlier than your birth day, the calculator borrows the exact day count of the preceding calendar month (`new Date(year, month, 0).getDate()`), automatically respecting 28-, 30-, and 31-day months as well as 29-day Februaries in leap years (and alerting you with a **Future Date Selected** notice if the birth date is after the comparison date). Beneath the main breakdown, view the day of the week you were born (`Sunday`–`Saturday`), your Western **Zodiac** sign, and four milestone cards: **Next Birthday** (days remaining), **Total Days**, **Total Weeks**, and **Total Hours**. To count working business days or exclude holidays between two dates, use our [Date Difference Calculator](/tools/date-difference-calculator) or convert epoch times with our [Timestamp Converter](/tools/timestamp-converter).',
@@ -1080,6 +1117,21 @@ export const TOOLS: ToolItem[] = [
         { label: 'Total Hours', value: '235,344 Hours', subtext: 'totalDays × 24 hours' },
       ],
     },
+    methodologySection: {
+      heading: 'How Chronological Age & Month Borrowing Are Calculated',
+      intro: 'Unlike simple 365-day division, chronological age counts completed calendar years, months, and days across variable month lengths:',
+      items: [
+        {
+          title: 'Exact Month-Length Borrowing',
+          body: 'When the comparison day of the month is less than the birth day, the calculator borrows the exact day count of the month immediately preceding the comparison date (28, 29, 30, or 31 days via new Date(year, month, 0).getDate()).',
+        },
+        {
+          title: 'Total Days, Weeks & Hours',
+          body: 'Total Days measures exact elapsed 24-hour calendar days between the two dates (including all leap-year Feb 29 days). Total Weeks equals Math.floor(totalDays / 7), and Total Hours equals totalDays × 24.',
+        },
+      ],
+      privacyNote: 'Date of birth entries are evaluated exclusively in browser memory and are never stored or transmitted.',
+    },
     relatedSlugs: ['date-difference-calculator', 'timestamp-converter', 'study-timer'],
   },
 
@@ -1087,17 +1139,18 @@ export const TOOLS: ToolItem[] = [
   {
     id: 'gpa-calculator',
     name: 'GPA Calculator',
+    h1: 'College GPA Calculator (Semester & Cumulative)',
     slug: 'gpa-calculator',
     category: 'student',
     description: 'Calculate credit-weighted semester GPA and cumulative CGPA on Standard 4.0, Honors 4.33, and Weighted 5.0 grading scales.',
     detailedDescription: 'Calculate your semester GPA from course credit hours and letter grades (A+ through F) on the Standard 4.0 Scale, Honors 4.33 Scale, or 5.0 Scale (Weighted/High School), and optionally include prior completed credits and prior GPA to project your cumulative CGPA.',
-    metaTitle: 'GPA Calculator — Credit-Weighted Semester & College GPA | Toolora',
+    metaTitle: 'College GPA Calculator — Semester & Weighted GPA | Toolora',
     metaDescription: 'Calculate credit-weighted semester GPA and cumulative GPA on Standard 4.0, Honors 4.33, and 5.0 grading scales. Add courses, credit hours, and letter grades.',
     icon: 'GraduationCap',
     isFeatured: true,
     isPopular: true,
     badge: 'Academic',
-    usageGuide: 'Select one of the three supported Grading Scale Systems—Standard 4.0 Scale (`A+/A = 4.0`, `A- = 3.7`, `B+ = 3.3`, `B = 3.0`, `B- = 2.7`, `C+ = 2.3`, `C = 2.0`, `C- = 1.7`, `D+ = 1.3`, `D = 1.0`, `F = 0.0`), Honors 4.33 Scale (`A+ = 4.33`, `A = 4.0`, `A- = 3.67`, `B+ = 3.33`, etc.), or 5.0 Scale (Weighted/High School, where `A+/A = 5.0`). For each class in Current Semester Courses, enter the Course Title, Credits (`0.5` to `12` in `0.5` steps), and letter Grade to compute `Semester GPA = ∑(Course Credits × Grade Points) ÷ Total Credits`. You can also enter Prior Total Credits Completed and Prior Cumulative GPA to calculate your updated overall Cumulative CGPA, or use our multi-term [CGPA Calculator](/tools/cgpa-calculator). Note: grading policies and plus/minus grade points vary across universities, so always verify point assignments against your school registrar.',
+    usageGuide: 'Select one of the three supported Grading Scale Systems—Standard 4.0 Scale (`A+/A = 4.0`, `A- = 3.7`, `B+ = 3.3`, `B = 3.0`, `B- = 2.7`, `C+ = 2.3`, `C = 2.0`, `C- = 1.7`, `D+ = 1.3`, `D = 1.0`, `F = 0.0`), Honors 4.33 Scale (`A+ = 4.33`, `A = 4.0`, `A- = 3.67`, `B+ = 3.33`, etc.), or 5.0 Scale (Weighted/High School, where `A+/A = 5.0`). For each class in Current Semester Courses, enter the Course Title, Credits (`0.5` to `12` in `0.5` steps), and letter Grade to compute `Semester GPA = ∑(Course Credits × Grade Points) ÷ Total Credits`. You can also enter Prior Total Credits Completed and Prior Cumulative GPA to calculate your updated overall Cumulative CGPA, or use our multi-term [CGPA Calculator](/tools/cgpa-calculator) and course-level [Grade Calculator](/tools/grade-calculator). Note: grading policies and plus/minus grade points vary across universities, so always verify point assignments against your school registrar.',
     howToUse: [
       {
         step: 1,
@@ -1138,6 +1191,25 @@ export const TOOLS: ToolItem[] = [
         { label: 'Credit Weighting', value: '0.5 to 12 Credits', subtext: 'Saved in browser storage' },
       ],
     },
+    methodologySection: {
+      heading: 'Semester GPA vs. Cumulative CGPA & Grading Scale Rules',
+      intro: 'Understanding how course-level GPA differs from multi-semester CGPA and single-course weighted grades prevents transcript calculation errors:',
+      items: [
+        {
+          title: 'Course-Level Semester GPA Formula',
+          body: 'Semester GPA = ∑(Course Credit Hours × Letter Grade Points) ÷ ∑(Course Credit Hours). A 4-credit lab course carries twice the GPA weight of a 2-credit seminar.',
+        },
+        {
+          title: 'How GPA Calculator Differs from CGPA & Grade Calculators',
+          body: 'Use this GPA Calculator when entering individual classes and letter grades (A+ to F) for a term. If you already know your semester GPAs across multiple terms (or use a 10.0 grading scale), use the CGPA Calculator. To calculate your percentage inside a single course syllabus, use the Weighted Grade Calculator.',
+        },
+        {
+          title: 'Institution-Specific Grade Point Scales',
+          body: 'In the Standard 4.0 scale, A+ and A both equal 4.00, A- = 3.70, B+ = 3.30, B = 3.00, B- = 2.70, C+ = 2.30, C = 2.00, C- = 1.70, D+ = 1.30, D = 1.00, and F = 0.00. In the 4.33 scale, A+ = 4.33 and A- = 3.67. In the 5.0 scale, A+/A = 5.00 down to D = 2.00. Because universities set their own registrar tables, verify your institution\'s official syllabus.',
+        },
+      ],
+      privacyNote: 'Your course list is saved locally in your browser\'s localStorage (under toolora_gpa_courses) so your draft persists on refresh without transmitting data to any server.',
+    },
     relatedSlugs: ['cgpa-calculator', 'grade-calculator', 'marks-percentage-calculator', 'percentage-calculator'],
   },
 
@@ -1145,16 +1217,17 @@ export const TOOLS: ToolItem[] = [
   {
     id: 'word-counter',
     name: 'Word Counter',
+    h1: 'Word Counter Online',
     slug: 'word-counter',
     category: 'utility',
     description: 'Count words, characters (with and without spaces), sentences, paragraphs, reading time, and word frequency online.',
-    detailedDescription: 'Free online word counter and text statistics analyzer. Count whitespace-delimited words, total characters with and without spaces, sentences, and paragraphs in real time. Includes customizable reading (225 WPM default) and speaking (130 WPM default) speed sliders, an English Flesch Reading Ease estimate, word goal and character limit progress bars, top word frequency counts, and .txt import/export.',
-    metaTitle: 'Free Online Word Counter & Word Count Checker | Toolora',
+    detailedDescription: 'Free online word counter and character count checker. Count whitespace-delimited words, characters with and without spaces, sentences, and paragraphs in real time. Includes customizable reading (225 WPM) and speaking (130 WPM) sliders, Flesch Reading Ease scoring, word goal and character limit progress bars, top word frequency counts, and .txt import/export.',
+    metaTitle: 'Word Counter Online — Word & Character Count Checker | Toolora',
     metaDescription: 'Count words, characters with and without spaces, sentences, and paragraphs online. Track word goals, character limits, reading time, and word frequency.',
     icon: 'AlignLeft',
     isPopular: true,
     badge: 'Essential',
-    usageGuide: 'Type or paste your text into the editor—or click **Import .txt** (UTF-8 files up to 5 MB)—to count **Words**, **Characters** (total length including spaces and line breaks), **No Spaces** (visible non-whitespace characters only), **Sentences** (split on `.`, `!`, and `?`), **Paragraphs** (non-empty line blocks), and **Read Time** in real time. Word counting splits trimmed text on whitespace (`trimmed.split(/\\s+/).filter(Boolean)`), which treats standard contractions (`don\'t`) and hyphenated words (`peer-reviewed`) as a single word in space-delimited scripts (note that CJK scripts written without spaces between words are not segmented into individual lexical words). Use the three bottom drawers to set a **Target Word Goal** (`250w`–`2000w` presets) or **Character Limit** (`160 SMS`, `280 X/Twitter`, `500 Bio`, `1000 Meta`), adjust **Reading Speed** (`100–450` WPM, default `225` WPM) and **Speaking Speed** (`90–220` WPM, default `130` WPM), inspect the English **Flesch Reading Ease** score (calculated once your draft has `10+` words and at least `1` sentence), and filter **Word Frequency & Density** with optional stop-word exclusion. This tool measures counts and readability metrics only—it does not perform grammar checking, spell checking, plagiarism checking, or AI detection. For dedicated limit bars or sentence metrics, try our [Character Counter](/tools/character-counter), [Sentence Counter](/tools/sentence-counter), and [Reading Time Calculator](/tools/reading-time-calculator).',
+    usageGuide: 'Type or paste your text into the editor—or click **Import .txt** (UTF-8 files up to 5 MB)—to count **Words**, **Characters** (total length including spaces and line breaks), **No Spaces** (visible non-whitespace characters only), **Sentences** (split on `.`, `!`, and `?`), **Paragraphs** (non-empty line blocks), and **Read Time** in real time. Word counting splits trimmed text on whitespace (`trimmed.split(/\\s+/).filter(Boolean)`), which treats standard contractions (`don\'t`) and hyphenated words (`peer-reviewed`) as a single word in space-delimited scripts (note that CJK scripts written without spaces between words are not segmented into individual lexical words). Use the three bottom drawers to set a **Target Word Goal** (`250w`–`2000w` presets) or **Character Limit** (`160 SMS`, `280 X/Twitter`, `500 Bio`, `1000 Meta`), adjust **Reading Speed** (`100–450` WPM, default `225` WPM) and **Speaking Speed** (`90–220` WPM, default `130` WPM), inspect the English **Flesch Reading Ease** score (calculated once your draft has `10+` words and at least `1` sentence), and filter **Word Frequency & Density** with optional stop-word exclusion. This tool measures counts and readability metrics only—it does not perform grammar checking, spell checking, plagiarism checking, or AI detection. For dedicated limit bars or sentence metrics, try our [Character Counter](/tools/character-counter), [Sentence Counter](/tools/sentence-counter), [Reading Time Calculator](/tools/reading-time-calculator), and [Text Cleaner](/tools/text-cleaner).',
     howToUse: [
       {
         step: 1,
@@ -1197,6 +1270,39 @@ export const TOOLS: ToolItem[] = [
       svgPath: '/images/word-counter/how-word-counting-works.svg',
       svgAlt: 'Diagram illustrating how Toolora Word Counter tokenizes words, contractions, hyphenated compounds, characters, and sentences',
     },
+    methodologySection: {
+      heading: 'How Word, Character, Sentence & Readability Counting Works',
+      intro: 'Different word processors (Microsoft Word, Google Docs, character-limited social portals) can report slightly different counts on the same draft. Here is the exact counting logic used by this tool:',
+      items: [
+        {
+          title: 'Word Tokenization (Whitespace Splitting)',
+          body: 'Trimmed text is split on one or more contiguous whitespace characters (trimmed.split(/\\s+/).filter(Boolean)). Standard contractions ("don\'t", "it\'s"), hyphenated compounds ("well-known"), numbers ("2026"), and URLs without spaces count as 1 word each. Scripts written without spaces between words (such as Chinese, Japanese, or Thai) are counted by whitespace blocks rather than dictionary segmentation.',
+        },
+        {
+          title: 'Characters (With Spaces) vs. No Spaces & Unicode / Emojis',
+          body: 'Characters measures JavaScript UTF-16 code units (text.length), which counts every letter, digit, punctuation mark, space, tab, and line break. No Spaces strips all whitespace first (text.replace(/\\s+/g, "").length). Note that supplementary Unicode characters and multi-codepoint emojis (such as 👨‍👩‍👧‍👦 or 👍) consist of 2 or more UTF-16 code units; if you need exact UTF-8 byte lengths, use our Character Counter.',
+        },
+        {
+          title: 'Sentences, Paragraphs & Flesch Reading Ease',
+          body: 'Sentences are counted by splitting on terminal punctuation (. ! ?) and keeping segments with at least 2 characters. Paragraphs count non-empty line blocks separated by line breaks. Once a draft contains at least 10 words and 1 sentence, the tool calculates the English Flesch Reading Ease formula: 206.835 − 1.015 × (words ÷ sentences) − 84.6 × (estimatedSyllables ÷ words), clamped from 0 to 100.',
+        },
+        {
+          title: 'Supported File Import (.TXT Only) & Scope',
+          body: 'The Import .txt button reads plain UTF-8 text files (.txt) up to 5 MB directly via the browser FileReader API. For PDF or Word (.docx) documents, copy and paste your text into the editor. This utility does not perform grammar checking, spell checking, plagiarism scanning, or AI-writing detection.',
+        },
+      ],
+      privacyNote: 'Your text is analyzed 100% locally in your browser. If you toggle "Autosave in Browser" on, your draft is saved only to your local device\'s localStorage (toolora_word_counter_draft_v2) and is deleted immediately when you turn Autosave off or click Clear.',
+    },
+    faq: [
+      {
+        question: 'Why do hyphenated words and contractions count as one word?',
+        answer: 'Because the counter splits text on whitespace (spaces, tabs, and line breaks), any unbroken string of characters such as "state-of-the-art" or "wouldn\'t" is evaluated as a single word token, matching standard web form and academic word counters.',
+      },
+      {
+        question: 'When should I use Word Counter vs. Reading Time Calculator or Character Counter?',
+        answer: 'Use Word Counter for full essay and article drafting (word goals, word frequency, Flesch readability, and .txt import/export). Use Character Counter when auditing UTF-8 byte sizes and social/SEO character limits, or Reading Time Calculator for a focused side-by-side comparison of 225 WPM reading, 130 WPM speaking, 300 WPM skimming, and custom WPM durations.',
+      },
+    ],
     relatedSlugs: ['character-counter', 'sentence-counter', 'reading-time-calculator', 'text-cleaner', 'remove-duplicate-lines'],
   },
 
@@ -1373,12 +1479,13 @@ export const TOOLS: ToolItem[] = [
   {
     id: 'qr-code-generator',
     name: 'QR Code Generator',
+    h1: 'QR Code Generator (URL, Wi-Fi, Text, Email & Phone)',
     slug: 'qr-code-generator',
     category: 'utility',
     description: 'Generate static 400×400 px PNG QR codes for website URLs, plain text, Wi-Fi networks, email links, and phone numbers with custom colors.',
     detailedDescription: 'Create scannable static QR codes in your browser across five content types: Website URL, Plain Text, Wi-Fi Network (WPA/WPA2/WPA3, WEP, or None/Open), Email (mailto with subject), and Phone Number (tel). Customize foreground and background hex colors, and download or copy a 400×400 px PNG with Level H error correction.',
-    metaTitle: 'QR Code Generator — Create Static URL, Wi-Fi & Text PNG QR Codes | Toolora',
-    metaDescription: 'Generate static 400×400 PNG QR codes for website URLs, Wi-Fi networks, plain text, email, and phone numbers. Customize foreground/background colors in your browser.',
+    metaTitle: 'QR Code Generator — URL, Wi-Fi & Text | Toolora',
+    metaDescription: 'Create static QR codes for website URLs, Wi-Fi networks, text, email, and phone numbers. Customize foreground and background colors.',
     icon: 'QrCode',
     isFeatured: true,
     isPopular: true,
@@ -1423,6 +1530,21 @@ export const TOOLS: ToolItem[] = [
         { label: 'Image Output', value: '400 × 400 px PNG', subtext: 'Level H error correction, margin 2' },
         { label: 'Color Controls', value: 'FG & BG Hex Pickers', subtext: 'Default #000000 on #ffffff' },
       ],
+    },
+    methodologySection: {
+      heading: 'Static QR Code Encoding & Error Correction Specifications',
+      intro: 'Every QR code created by this tool is a self-contained static barcode rendered locally in your browser:',
+      items: [
+        {
+          title: 'Static Direct-Payload Encoding (Never Expires)',
+          body: 'Your URL, text, WIFI:T:WPA;S:...;; string, mailto: link, or tel: URI is encoded directly into the black-and-white QR matrix modules. Because no third-party redirect URL is used, the QR code works permanently offline and online, cannot expire, and does not collect scan tracking analytics.',
+        },
+        {
+          title: 'Level H (30%) Error Correction & Contrast Guidelines',
+          body: 'Each 400 × 400 px PNG is generated with errorCorrectionLevel: "H" (allowing up to 30% of code modules to be obscured while remaining readable) and a 2-module quiet zone margin. Always maintain high contrast (a dark foreground color on a light background color) so smartphone cameras can detect the finder patterns reliably.',
+        },
+      ],
+      privacyNote: 'Wi-Fi passwords, phone numbers, and URLs are encoded directly in your browser memory and are never sent to any external server.',
     },
     relatedSlugs: ['password-generator', 'url-encoder-decoder', 'image-compressor'],
   },

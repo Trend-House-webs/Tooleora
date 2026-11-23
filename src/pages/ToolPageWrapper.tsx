@@ -428,7 +428,7 @@ export function ToolPageWrapper({ tool }: ToolPageWrapperProps) {
         </div>
 
         <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
-          {tool.name}
+          {tool.h1 || tool.name}
         </h1>
 
         <p className="text-xs sm:text-sm text-slate-600 mt-2.5 leading-relaxed font-normal">
@@ -495,7 +495,7 @@ export function ToolPageWrapper({ tool }: ToolPageWrapperProps) {
       {tool.visualExample && (
         <section
           aria-labelledby="visual-example-heading"
-          className="mb-12 bg-white rounded-2xl border border-[#E5EAF2] p-6 sm:p-8 shadow-[0_2px_12px_rgba(15,23,42,0.03)]"
+          className="mb-10 bg-white rounded-2xl border border-[#E5EAF2] p-6 sm:p-8 shadow-[0_2px_12px_rgba(15,23,42,0.03)]"
         >
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-5">
             <div>
@@ -613,6 +613,75 @@ export function ToolPageWrapper({ tool }: ToolPageWrapperProps) {
               />
             </figure>
           )}
+        </section>
+      )}
+
+      {/* Concise Formula, Methodology, Limitations & Verified Processing Section */}
+      {tool.methodologySection && (
+        <section
+          aria-labelledby="methodology-heading"
+          className="mb-10 bg-white rounded-2xl border border-[#E5EAF2] p-6 sm:p-8 shadow-[0_2px_12px_rgba(15,23,42,0.03)]"
+        >
+          <div className="max-w-3xl mb-5">
+            <span className="text-2xs font-bold uppercase tracking-wider text-blue-600 block mb-1">
+              Methodology &amp; Technical Notes
+            </span>
+            <h2 id="methodology-heading" className="text-lg sm:text-xl font-bold text-slate-900">
+              {tool.methodologySection.heading}
+            </h2>
+            {tool.methodologySection.intro && (
+              <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                {renderFormattedText(tool.methodologySection.intro)}
+              </p>
+            )}
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {tool.methodologySection.items.map((item, idx) => (
+              <div
+                key={idx}
+                className="p-4 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-1.5"
+              >
+                <h3 className="text-xs sm:text-sm font-bold text-slate-900">
+                  {item.title}
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  {renderFormattedText(item.body)}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {tool.methodologySection.privacyNote && (
+            <div className="mt-5 pt-4 border-t border-slate-100 text-xs text-slate-600 leading-relaxed">
+              <strong className="text-slate-900 font-semibold">Processing &amp; Browser Storage: </strong>
+              <span>{renderFormattedText(tool.methodologySection.privacyNote)}</span>
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* Selective High-Value User Questions (Only rendered when specific tool defines non-redundant questions) */}
+      {tool.faq && tool.faq.length > 0 && (
+        <section
+          aria-labelledby="tool-faq-heading"
+          className="mb-12 bg-white rounded-2xl border border-[#E5EAF2] p-6 sm:p-8 shadow-[0_2px_12px_rgba(15,23,42,0.03)]"
+        >
+          <h2 id="tool-faq-heading" className="text-lg sm:text-xl font-bold text-slate-900 mb-4">
+            Common Questions About {tool.name}
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {tool.faq.map((q, idx) => (
+              <div key={idx} className="p-4 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-1.5">
+                <h3 className="text-xs sm:text-sm font-bold text-slate-900">
+                  {q.question}
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  {renderFormattedText(q.answer)}
+                </p>
+              </div>
+            ))}
+          </div>
         </section>
       )}
 

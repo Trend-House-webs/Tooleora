@@ -257,6 +257,7 @@ const descMap = new Map<string, string>();
 let titleDups = 0;
 let descDups = 0;
 let emptyOrMalformedMeta = 0;
+let over70CharTitles = 0;
 let ogTwitterSyncErrors = 0;
 
 for (const r of expectedRoutes) {
@@ -273,6 +274,9 @@ for (const r of expectedRoutes) {
 
   if (!title || title.trim().length < 10 || !desc || desc.trim().length < 50) {
     emptyOrMalformedMeta++;
+  }
+  if (title && title.replace(/&amp;/g, '&').length > 70) {
+    over70CharTitles++;
   }
 
   if (ogUrl !== expectedCanonical || ogTitle !== title || ogDesc !== desc || twTitle !== title || twDesc !== desc) {
@@ -294,6 +298,7 @@ for (const r of expectedRoutes) {
 assert('Metadata', 'Zero duplicate page titles across all 80 pages', titleDups === 0, `${titleDups} duplicates`);
 assert('Metadata', 'Zero duplicate meta descriptions across all 80 pages', descDups === 0, `${descDups} duplicates`);
 assert('Metadata', 'All 80 pages have non-empty, properly bounded title and meta description tags', emptyOrMalformedMeta === 0, `${emptyOrMalformedMeta} invalid`);
+assert('Metadata', 'Zero page titles exceed 70 characters across all 80 pages', over70CharTitles === 0, `${over70CharTitles} titles > 70 chars`);
 assert('Metadata', 'All 80 pages synchronize OpenGraph (og:url, og:title, og:description) and Twitter cards with page metadata', ogTwitterSyncErrors === 0, `${ogTwitterSyncErrors} out of sync`);
 
 // -------------------------------------------------------------

@@ -46,9 +46,22 @@ export interface ToolVisualExample {
   svgAlt?: string;
 }
 
+export interface ToolMethodologyItem {
+  title: string;
+  body: string;
+}
+
+export interface ToolMethodologySection {
+  heading: string;
+  intro?: string;
+  items: ToolMethodologyItem[];
+  privacyNote?: string;
+}
+
 export interface ToolItem {
   id: string;
   name: string;
+  h1?: string;
   slug: string;
   category: ToolCategory;
   description: string;
@@ -65,6 +78,7 @@ export interface ToolItem {
   technicalDetails?: TechnicalDetails;
   practicalExample?: PracticalExample;
   visualExample?: ToolVisualExample;
+  methodologySection?: ToolMethodologySection;
   metaTitle?: string;
   metaDescription?: string;
   usageGuide?: string;
