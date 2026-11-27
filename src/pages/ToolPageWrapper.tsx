@@ -132,7 +132,7 @@ export function ToolPageWrapper({ tool }: ToolPageWrapperProps) {
       case 'utility':
         return { name: 'Daily & Text Utilities', href: '/category/utility-tools' };
       default:
-        return { name: 'Student & Utility Tools', href: '/category/student-utility' };
+        return { name: 'Productivity Hub', href: '/category/student-utility' };
     }
   };
 
@@ -344,10 +344,10 @@ export function ToolPageWrapper({ tool }: ToolPageWrapperProps) {
   const relatedTools = [...explicitRelated, ...fallbackRelated].slice(0, 4);
   const relatedGuides = getGuidesForTool(tool.slug);
 
-  // Schema.org WebApplication specification
-  const webAppSchema = {
+  // Schema.org SoftwareApplication specification
+  const softwareAppSchema = {
     '@context': 'https://schema.org',
-    '@type': 'WebApplication',
+    '@type': 'SoftwareApplication',
     name: tool.name,
     url: `${SITE_URL}/tools/${tool.slug}`,
     description: tool.detailedDescription || tool.description,
@@ -357,8 +357,12 @@ export function ToolPageWrapper({ tool }: ToolPageWrapperProps) {
         : tool.category === 'student'
         ? 'EducationalApplication'
         : 'UtilitiesApplication',
-    operatingSystem: 'All',
-    browserRequirements: 'Requires JavaScript. Requires HTML5.',
+    operatingSystem: 'Web Browser',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
   };
 
   const breadcrumbSchema = {
@@ -374,18 +378,12 @@ export function ToolPageWrapper({ tool }: ToolPageWrapperProps) {
       {
         '@type': 'ListItem',
         position: 2,
-        name: 'All Tools Directory',
-        item: `${SITE_URL}/tools`,
-      },
-      {
-        '@type': 'ListItem',
-        position: 3,
         name: categoryName,
         item: `${SITE_URL}${categoryHref}`,
       },
       {
         '@type': 'ListItem',
-        position: 4,
+        position: 3,
         name: tool.name,
         item: `${SITE_URL}/tools/${tool.slug}`,
       },
@@ -399,14 +397,13 @@ export function ToolPageWrapper({ tool }: ToolPageWrapperProps) {
         title={tool.metaTitle || `${tool.name} | Tooleora`}
         description={tool.metaDescription || tool.description}
         canonicalPath={`/tools/${tool.slug}`}
-        schema={[webAppSchema, breadcrumbSchema]}
+        schema={[softwareAppSchema, breadcrumbSchema]}
       />
 
-      {/* Breadcrumb Navigation: Home -> All Tools -> Category -> Tool */}
+      {/* Breadcrumb Navigation: Home -> Category -> Tool */}
       <div className="mb-6">
         <Breadcrumbs
           items={[
-            { label: 'All Tools', href: '/tools' },
             { label: categoryName, href: categoryHref },
             { label: tool.name },
           ]}

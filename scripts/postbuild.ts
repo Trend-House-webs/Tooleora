@@ -178,7 +178,7 @@ const toolPages: PageMetadata[] = TOOLS.map((tool) => {
       case 'utility':
         return { name: 'Daily & Text Utilities', href: '/category/utility-tools' };
       default:
-        return { name: 'Student & Utility Tools', href: '/category/student-utility' };
+        return { name: 'Productivity Hub', href: '/category/student-utility' };
     }
   };
   const { name: categoryName, href: categoryHref } = getCategoryDetails();
@@ -186,7 +186,7 @@ const toolPages: PageMetadata[] = TOOLS.map((tool) => {
   const schemas: any[] = [
     {
       '@context': 'https://schema.org',
-      '@type': 'WebApplication',
+      '@type': 'SoftwareApplication',
       name: tool.name,
       url: `${SITE_URL}/tools/${tool.slug}`,
       description: tool.detailedDescription || tool.description,
@@ -196,17 +196,20 @@ const toolPages: PageMetadata[] = TOOLS.map((tool) => {
           : tool.category === 'student'
           ? 'EducationalApplication'
           : 'UtilitiesApplication',
-      operatingSystem: 'All',
-      browserRequirements: 'Requires JavaScript. Requires HTML5.',
+      operatingSystem: 'Web Browser',
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      },
     },
     {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-        { '@type': 'ListItem', position: 2, name: 'All Tools Directory', item: `${SITE_URL}/tools` },
-        { '@type': 'ListItem', position: 3, name: categoryName, item: `${SITE_URL}${categoryHref}` },
-        { '@type': 'ListItem', position: 4, name: tool.name, item: `${SITE_URL}/tools/${tool.slug}` },
+        { '@type': 'ListItem', position: 2, name: categoryName, item: `${SITE_URL}${categoryHref}` },
+        { '@type': 'ListItem', position: 3, name: tool.name, item: `${SITE_URL}/tools/${tool.slug}` },
       ],
     },
   ];
@@ -488,6 +491,9 @@ if (fs.existsSync(path.join(publicDir, 'ads.txt'))) {
 }
 if (fs.existsSync(path.join(publicDir, 'robots.txt'))) {
   fs.copyFileSync(path.join(publicDir, 'robots.txt'), path.join(distDir, 'robots.txt'));
+}
+if (fs.existsSync(path.join(publicDir, 'llms.txt'))) {
+  fs.copyFileSync(path.join(publicDir, 'llms.txt'), path.join(distDir, 'llms.txt'));
 }
 
 console.log(`Generated static routes: ${generatedCount} pages + 404.html in dist.`);

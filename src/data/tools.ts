@@ -189,12 +189,12 @@ export const CATEGORIES: CategoryInfo[] = [
   {
     id: 'student-utility',
     slug: 'student-utility',
-    title: 'Student & Utility Cross-Index',
+    title: 'Productivity Hub',
     description: 'Cross-category workspace pairing all 18 academic calculators and 16 text and developer utilities with instant tab filtering.',
     icon: 'GraduationCapIcon',
-    metaTitle: 'Student & Utility Cross-Index — 34 Calculators & Text Tools | Tooleora',
-    metaDescription: 'Browse all 34 Tooleora academic calculators and everyday text/developer utilities in one filterable cross-index for writing, coding, and coursework workflows.',
-    introParagraph: 'The Student & Utility Cross-Index brings together all 18 academic calculators and 16 everyday text and developer utilities into a single filterable workspace (34 tools total). While the dedicated Student Tools page focuses purely on coursework grades and math solvers and the Daily & Text Utilities page focuses on developer encoding and text processing, this cross-index is designed for multi-step workflows that span both domains—such as writing an academic paper (combining Word Counter, Sentence Counter, Reading Time Calculator, and Pomodoro Timer) or completing a computer science lab (combining Scientific Calculator, JSON Formatter, UUID Generator, and Timestamp Converter). Use the instant tabs above to filter between All Productivity (34), Academic Solvers (18), and Daily Utilities (16).',
+    metaTitle: 'Productivity Hub — 34 Calculators & Everyday Text Utilities | Tooleora',
+    metaDescription: 'Browse all 34 Tooleora academic calculators and everyday text/developer utilities in one filterable Productivity Hub for writing, coding, and coursework.',
+    introParagraph: 'The Productivity Hub brings together all 18 academic calculators and 16 everyday text and developer utilities into a single filterable workspace (34 tools total). While the dedicated Student Tools page focuses purely on coursework grades and math solvers and the Daily & Text Utilities page focuses on developer encoding and text processing, this hub is designed for multi-step workflows that span both domains—such as writing an academic paper (combining Word Counter, Sentence Counter, Reading Time Calculator, and Pomodoro Timer) or completing a computer science lab (combining Scientific Calculator, JSON Formatter, UUID Generator, and Timestamp Converter). Use the instant tabs above to filter between All Productivity (34), Academic Solvers (18), and Daily Utilities (16).',
     highlights: [
       'Unified 34-tool directory with instant tab switching between Academic Solvers (18) and Daily Utilities (16)',
       'Writing & Research Suite: Word Counter, Character Counter, Sentence Counter, Reading Time, and Text Cleaner',

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Search, Shield, Zap, Sparkles, UserX, ArrowRight, Image as ImageIcon, GraduationCap, FileText, Wrench, Layers, BookOpen, Clock, Lock, CheckCircle2 } from 'lucide-react';
-import { TOOLS, FEATURED_TOOLS, POPULAR_TOOLS, IMAGE_TOOLS, PDF_TOOLS, STUDENT_TOOLS, UTILITY_TOOLS } from '../data/tools';
+import { TOOLS, POPULAR_TOOLS, IMAGE_TOOLS, PDF_TOOLS, STUDENT_TOOLS, UTILITY_TOOLS } from '../data/tools';
 import { GUIDES } from '../data/guides';
 import { ToolCard } from '../components/common/ToolCard';
 import { SEO } from '../components/common/SEO';
@@ -16,6 +16,9 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
   const [selectedCategoryTab, setSelectedCategoryTab] = useState<'all' | 'image' | 'pdf' | 'student' | 'utility'>('all');
   const [heroSearch, setHeroSearch] = useState('');
   const { navigate } = useRouter();
+
+  const popularTools = POPULAR_TOOLS.slice(0, 8);
+  const popularToolIds = new Set(popularTools.map((t) => t.id));
 
   const handleHeroSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -38,7 +41,7 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
 
   const displayedCategoryTools =
     selectedCategoryTab === 'all'
-      ? TOOLS.slice(0, 12)
+      ? TOOLS.filter((t) => !popularToolIds.has(t.id)).slice(0, 12)
       : selectedCategoryTab === 'image'
       ? IMAGE_TOOLS
       : selectedCategoryTab === 'pdf'
@@ -268,7 +271,7 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
                     <Layers className="w-4 h-4" />
                   </div>
                   <div className="font-bold text-xs sm:text-sm text-slate-900 group-hover:text-blue-600 transition-colors">
-                    Cross-Index Hub
+                    Productivity Hub
                   </div>
                   <div className="text-2xs text-slate-600 mt-1 leading-snug font-normal">
                     Calculators & text utilities
@@ -284,7 +287,7 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
         </div>
       </section>
 
-      {/* 2. Popular Utilities (Immediate First Screen Value) */}
+      {/* 2. Popular Utilities (Single Unified Top Tools Section) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-end justify-between mb-6 pb-2 border-b border-[#E5EAF2]">
           <div>
@@ -295,7 +298,7 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
               Popular Tools
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 mt-0.5 font-normal">
-              Instant browser utilities ready to use right now with zero setup.
+              High-frequency image, PDF, and academic utilities ready to use right now with zero setup.
             </p>
           </div>
 
@@ -309,41 +312,18 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
-          {POPULAR_TOOLS.slice(0, 8).map((tool) => (
+          {popularTools.map((tool) => (
             <ToolCard key={tool.id} tool={tool} variant="compact" />
           ))}
         </div>
       </section>
 
-      {/* AdSense Unit (Between Popular and Featured Tools) */}
+      {/* AdSense Unit (Between Popular Tools and Explore by Category) */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <AdSenseBanner className="my-0" />
       </div>
 
-      {/* 3. Featured Tools Section */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 pb-2 border-b border-[#E5EAF2] gap-3">
-          <div>
-            <div className="text-2xs sm:text-xs font-bold text-blue-600 uppercase tracking-wider mb-1">
-              Curated Utilities
-            </div>
-            <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900 tracking-tight">
-              Featured Tools
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600 mt-0.5 font-normal">
-              High-frequency image, PDF, and academic utilities designed for efficiency.
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {FEATURED_TOOLS.slice(0, 6).map((tool) => (
-            <ToolCard key={tool.id} tool={tool} />
-          ))}
-        </div>
-      </section>
-
-      {/* 4. Categorized Catalog */}
+      {/* 3. Categorized Catalog */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 pb-2 border-b border-[#E5EAF2] gap-4">
           <div>

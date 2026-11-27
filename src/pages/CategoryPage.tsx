@@ -451,7 +451,7 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
             >
               <div className="flex items-center gap-2.5 text-slate-900 font-bold text-sm group-hover:text-blue-600">
                 <Layers className="w-4 h-4 text-blue-600" />
-                <span>Student & Utility Hub</span>
+                <span>Productivity Hub</span>
               </div>
               <p className="text-xs text-slate-600 mt-1.5 line-clamp-2 font-normal">
                 Unified workspace combining academic solvers and daily productivity tools.
