@@ -26,7 +26,7 @@ function assert(suite: string, name: string, condition: boolean, details?: strin
   });
 }
 
-console.log('Starting Comprehensive Regression Test Suite for Toolora...\n');
+console.log('Starting Comprehensive Regression Test Suite for Tooleora...\n');
 
 // -------------------------------------------------------------
 // Suite 1: Production Build Output Inspection

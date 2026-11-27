@@ -12,7 +12,7 @@ export function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
           {/* Brand & Value Proposition */}
           <div className="space-y-4">
-            <Link to="/" className="inline-block" aria-label="Toolora Homepage">
+            <Link to="/" className="inline-block" aria-label="Tooleora Homepage">
               <TooloraLogo size="md" showTagline />
             </Link>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
@@ -121,7 +121,7 @@ export function Footer() {
             <ul className="space-y-2.5 text-xs sm:text-sm text-slate-600">
               <li>
                 <Link to="/about" className="hover:text-blue-600 transition-colors">
-                  About Toolora
+                  About Tooleora
                 </Link>
               </li>
               <li>
@@ -150,7 +150,7 @@ export function Footer() {
 
         {/* Bottom bar */}
         <div className="mt-12 pt-8 border-t border-[#F1F5F9] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p>© {currentYear} Toolora. Everyday tools, made simple. All rights reserved.</p>
+          <p>© {currentYear} Tooleora. Everyday tools, made simple. All rights reserved.</p>
           <div className="flex items-center gap-4 text-slate-500">
             <span>Runs locally in your modern web browser</span>
           </div>

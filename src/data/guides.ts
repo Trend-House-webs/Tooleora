@@ -75,7 +75,7 @@ export const GUIDES: GuideItem[] = [
   {
     slug: 'how-to-compress-images-online',
     title: 'How to Compress Images Online Without Losing Noticeable Quality',
-    metaTitle: 'How to Compress Images Online Without Losing Quality | Toolora Guide',
+    metaTitle: 'How to Compress Images Online Without Losing Quality | Tooleora Guide',
     metaDescription: 'Learn how image compression works, lossy vs. lossless trade-offs, and how to compress JPG, PNG, WebP, and BMP images in your browser without quality loss.',
     categorySlug: 'image-tools',
     categoryName: 'Image Tools',
@@ -136,7 +136,7 @@ export const GUIDES: GuideItem[] = [
       'Distinguish general compression (quality slider in Image Compressor) from target-size workflows (iterative kilobyte ceilings in Photo Size Reducer).',
       'Format matters: use JPG for continuous-tone photos, PNG for graphics with alpha transparency, WebP for high-efficiency modern web publishing, and BMP for legacy bitmap conversions.',
       'PNG compression at quality under 100% uses adaptive palette quantization (subtle color reduction) to achieve dramatic byte savings while preserving crisp transparency; set quality to 100% for purely lossless DEFLATE encoding.',
-      'Toolora performs compression client-side in your browser canvas without server file uploads.',
+      'Tooleora performs compression client-side in your browser canvas without server file uploads.',
     ],
     sections: [
       {
@@ -169,11 +169,11 @@ export const GUIDES: GuideItem[] = [
           },
           {
             subheading: 'Adaptive Palette Quantization (<100% PNG Quality)',
-            body: 'In Toolora\'s [Image Compressor](/tools/image-compressor), setting PNG quality below 100% runs UPNG 8-bit palette quantization (up to 256 indexed colors) while keeping transparent edges sharp, cutting PNG size by 40%–70%.',
+            body: 'In Tooleora\'s [Image Compressor](/tools/image-compressor), setting PNG quality below 100% runs UPNG 8-bit palette quantization (up to 256 indexed colors) while keeping transparent edges sharp, cutting PNG size by 40%–70%.',
           },
         ],
         table: {
-          caption: 'Toolora Image Compression Approaches: Quality Slider vs. Target KB Cap',
+          caption: 'Tooleora Image Compression Approaches: Quality Slider vs. Target KB Cap',
           headers: ['Tool / Workflow', 'Primary Goal', 'Compression Control', 'Supported Formats', 'Ideal Use Case'],
           rows: [
             ['[Image Compressor](/tools/image-compressor)', 'Visual quality optimization', 'Interactive Quality Slider (10% to 100%)', 'JPG, PNG, WebP, BMP', 'Web publishing, portfolio galleries, blog photos'],
@@ -184,7 +184,7 @@ export const GUIDES: GuideItem[] = [
         callout: {
           type: 'info',
           title: 'The 75% to 85% Quality Balance',
-          message: 'Setting lossy compression to 75%–85% in the Image Compressor generally cuts file weight substantially while maintaining clean edges and faithful color reproduction. If an uploaded image is already heavily compressed, Toolora detects this automatically and preserves the original to prevent unnecessary re-compression bloat.',
+          message: 'Setting lossy compression to 75%–85% in the Image Compressor generally cuts file weight substantially while maintaining clean edges and faithful color reproduction. If an uploaded image is already heavily compressed, Tooleora detects this automatically and preserves the original to prevent unnecessary re-compression bloat.',
         },
       },
       {
@@ -208,15 +208,15 @@ export const GUIDES: GuideItem[] = [
           },
           {
             subheading: 'BMP Legacy Raster Bitmaps',
-            body: 'Stores uncompressed raw pixel arrays that are often 10× larger than needed. Converting with [BMP to JPG](/tools/bmp-to-jpg) or compressing in Toolora typically cuts file size by 85%–95%.',
+            body: 'Stores uncompressed raw pixel arrays that are often 10× larger than needed. Converting with [BMP to JPG](/tools/bmp-to-jpg) or compressing in Tooleora typically cuts file size by 85%–95%.',
           },
         ],
       },
       {
         id: 'step-by-step-guide',
-        heading: 'Step-by-Step: How to Compress an Image with Toolora',
+        heading: 'Step-by-Step: How to Compress an Image with Tooleora',
         paragraphs: [
-          'Toolora provides two distinct compression workflows depending on your objective: visual tuning or meeting a hard file-size cap.',
+          'Tooleora provides two distinct compression workflows depending on your objective: visual tuning or meeting a hard file-size cap.',
         ],
         steps: [
           {
@@ -271,7 +271,7 @@ export const GUIDES: GuideItem[] = [
   {
     slug: 'jpg-vs-png-vs-webp',
     title: 'JPG vs PNG vs WebP: Which Image Format Should You Use?',
-    metaTitle: 'JPG vs PNG vs WebP: Image Format Comparison Guide | Toolora',
+    metaTitle: 'JPG vs PNG vs WebP: Image Format Comparison Guide | Tooleora',
     metaDescription: 'Understand the differences between JPG, PNG, and WebP formats. Learn when to use transparency, lossy compression, and how to convert formats in your browser.',
     categorySlug: 'image-tools',
     categoryName: 'Image Tools',
@@ -351,7 +351,7 @@ export const GUIDES: GuideItem[] = [
       'JPG is best for natural photographs with continuous gradients where small file sizes are paramount and transparency is not needed.',
       'PNG is the standard for crisp logos, icons, user interface screenshots, and graphics requiring transparent backgrounds.',
       'WebP offers the best of both worlds with superior compression ratios, alpha transparency, and near-universal modern browser support.',
-      'You can convert between all three formats client-side in Toolora without uploading private assets to cloud servers.',
+      'You can convert between all three formats client-side in Tooleora without uploading private assets to cloud servers.',
     ],
     sections: [
       {
@@ -361,7 +361,7 @@ export const GUIDES: GuideItem[] = [
           'Direct Answer: Which image format should you use? Use JPG (JPEG) for continuous-tone photography, portraits, and scenery where small file sizes and universal compatibility across all devices and software are required without transparency. Use PNG for logos, icons, screenshots, and graphics requiring transparent backgrounds or crisp line text. Use WebP for modern websites and web applications to achieve 25% to 35% smaller file sizes than JPG and up to 60% to 80% smaller sizes than PNG at equivalent visual quality, with support for both lossy and lossless modes and alpha transparency.',
           'Selecting the right image format is one of the most effective ways to balance visual presentation against web speed and storage capacity. Every digital format was engineered with specific technical trade-offs.',
           'Using the wrong format can result in bloated file sizes, muddy text, or black boxes where transparent backgrounds ought to be. Understanding their distinct strengths allows you to choose with confidence.',
-          'If you have existing files that need format changes, Toolora provides dedicated browser converters including [JPG to WebP](/tools/jpg-to-webp), [PNG to JPG](/tools/png-to-jpg), [WebP to PNG](/tools/webp-to-png), [JPG to PNG](/tools/jpg-to-png), and [PNG to WebP](/tools/png-to-webp). All conversions execute client-side with zero server uploads.',
+          'If you have existing files that need format changes, Tooleora provides dedicated browser converters including [JPG to WebP](/tools/jpg-to-webp), [PNG to JPG](/tools/png-to-jpg), [WebP to PNG](/tools/webp-to-png), [JPG to PNG](/tools/jpg-to-png), and [PNG to WebP](/tools/png-to-webp). All conversions execute client-side with zero server uploads.',
         ],
         keyPoints: [
           'JPG (JPEG): Lossy discrete cosine transform compression, 24-bit RGB color (16.7 million colors), no alpha transparency support, universal hardware and software compatibility.',
@@ -393,7 +393,7 @@ export const GUIDES: GuideItem[] = [
             ['Browser Compatibility', 'Universal (100% of all devices and browsers)', 'Universal (100% of all devices and browsers)', 'All modern browsers (Chrome, Safari, Firefox, Edge)'],
             ['Desktop Editor Support', 'Universal across all graphics and viewer apps', 'Universal across all graphics and document apps', 'Modern editors; older software may require PNG conversion'],
             ['Core Trade-Off', 'Lacks transparency; halo artifacts on sharp text', 'Oversized file sizes for real-world photos', 'Requires conversion for legacy offline desktop tools'],
-            ['Recommended Toolora Tool', '[PNG to JPG](/tools/png-to-jpg) or [WebP to JPG](/tools/webp-to-jpg)', '[JPG to PNG](/tools/jpg-to-png) or [WebP to PNG](/tools/webp-to-png)', '[JPG to WebP](/tools/jpg-to-webp) or [PNG to WebP](/tools/png-to-webp)'],
+            ['Recommended Tooleora Tool', '[PNG to JPG](/tools/png-to-jpg) or [WebP to JPG](/tools/webp-to-jpg)', '[JPG to PNG](/tools/jpg-to-png) or [WebP to PNG](/tools/webp-to-png)', '[JPG to WebP](/tools/jpg-to-webp) or [PNG to WebP](/tools/png-to-webp)'],
           ],
         },
         callout: {
@@ -482,7 +482,7 @@ export const GUIDES: GuideItem[] = [
   {
     slug: 'how-to-resize-an-image-without-losing-quality',
     title: 'How to Resize an Image Without Losing Quality',
-    metaTitle: 'How to Resize an Image Without Losing Quality | Toolora Guide',
+    metaTitle: 'How to Resize an Image Without Losing Quality | Tooleora Guide',
     metaDescription: 'Learn how image dimensions, aspect ratio and downsampling affect quality, with practical steps for resizing without blur or distortion.',
     categorySlug: 'image-tools',
     categoryName: 'Image Tools',
@@ -594,9 +594,9 @@ export const GUIDES: GuideItem[] = [
       },
       {
         id: 'step-by-step-resizing',
-        heading: 'Step-by-Step: How to Resize an Image in Toolora',
+        heading: 'Step-by-Step: How to Resize an Image in Tooleora',
         paragraphs: [
-          'Toolora uses high-quality HTML5 Canvas bicubic resampling inside your browser, producing clean edges without transmitting your files across the internet.',
+          'Tooleora uses high-quality HTML5 Canvas bicubic resampling inside your browser, producing clean edges without transmitting your files across the internet.',
         ],
         steps: [
           {
@@ -652,7 +652,7 @@ export const GUIDES: GuideItem[] = [
   {
     slug: 'how-to-convert-images-to-pdf',
     title: 'How to Convert Images to PDF on Any Device',
-    metaTitle: 'How to Convert Images to PDF in Your Browser | Toolora Guide',
+    metaTitle: 'How to Convert Images to PDF in Your Browser | Tooleora Guide',
     metaDescription: 'Step-by-step guide to converting JPG, PNG, and WebP images into clean PDF documents. Learn page sizing, margins, and how to combine files client-side.',
     categorySlug: 'pdf-tools',
     categoryName: 'PDF Tools',
@@ -724,7 +724,7 @@ export const GUIDES: GuideItem[] = [
       'PDF is the global standard for multi-page document submissions because layout geometry is locked across all devices and printers.',
       'Converting photos of receipts, school assignments, or forms into PDF ensures the recipient sees exactly what you intended.',
       'Use Image to PDF for multi-image portfolios, JPG to PDF for camera photos, or PNG to PDF for screenshots.',
-      'Toolora compiles PDF files client-side in browser memory without server file uploads.',
+      'Tooleora compiles PDF files client-side in browser memory without server file uploads.',
     ],
     sections: [
       {
@@ -746,7 +746,7 @@ export const GUIDES: GuideItem[] = [
           },
         ],
         table: {
-          caption: 'Toolora PDF Conversion Options: Comparing Focused Tools & Settings',
+          caption: 'Tooleora PDF Conversion Options: Comparing Focused Tools & Settings',
           headers: ['Tool Name', 'Primary Input Focus', 'Key Settings & Controls', 'Supported Formats', 'Recommended Context'],
           rows: [
             ['[Image to PDF](/tools/image-to-pdf)', 'Multi-image packets & scanned papers', 'A4 / US Letter / Fit sizing, Portrait/Landscape, Margins (0–20 mm), Page Reordering', 'JPG, PNG, WebP', 'Academic assignments, visa document packets, multi-receipt expenses'],
@@ -766,7 +766,7 @@ export const GUIDES: GuideItem[] = [
         heading: 'Document Privacy: Why Client-Side Processing Matters',
         paragraphs: [
           'Images frequently converted to PDF include sensitive personal materials: scanned passports, driver licenses, university transcripts, medical bills, and tax forms.',
-          'Many online PDF utilities upload your files to third-party cloud servers where they may sit in temporary directories or be indexed by logging services. Toolora operates completely client-side in your browser. With our [Image to PDF](/tools/image-to-pdf) tool, the PDF file is assembled directly in your device’s local memory using JavaScript and Web APIs. Your confidential files are not uploaded to Toolora servers.',
+          'Many online PDF utilities upload your files to third-party cloud servers where they may sit in temporary directories or be indexed by logging services. Tooleora operates completely client-side in your browser. With our [Image to PDF](/tools/image-to-pdf) tool, the PDF file is assembled directly in your device’s local memory using JavaScript and Web APIs. Your confidential files are not uploaded to Tooleora servers.',
         ],
         callout: {
           type: 'tip',
@@ -776,9 +776,9 @@ export const GUIDES: GuideItem[] = [
       },
       {
         id: 'step-by-step-guide',
-        heading: 'Step-by-Step: Converting Images to PDF in Toolora',
+        heading: 'Step-by-Step: Converting Images to PDF in Tooleora',
         paragraphs: [
-          'Converting single or multiple images to a clean, standardized PDF takes just a few steps in Toolora:',
+          'Converting single or multiple images to a clean, standardized PDF takes just a few steps in Tooleora:',
         ],
         steps: [
           {
@@ -825,7 +825,7 @@ export const GUIDES: GuideItem[] = [
         id: 'post-conversion-workflows',
         heading: 'Organizing and Refining Your Converted Documents',
         paragraphs: [
-          'Once your images are packaged into PDF format, you can refine your document further using Toolora’s companion PDF utilities:',
+          'Once your images are packaged into PDF format, you can refine your document further using Tooleora’s companion PDF utilities:',
         ],
         keyPoints: [
           '[Merge PDF](/tools/merge-pdf): Combine multiple separate documents or generated PDFs into one cohesive file.',

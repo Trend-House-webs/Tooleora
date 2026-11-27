@@ -6,7 +6,7 @@ import { SITE_URL } from '../../../config/site';
 export function QrCodeGenerator() {
   const [qrType, setQrType] = useState<'url' | 'text' | 'wifi' | 'email' | 'phone'>('url');
   const [urlVal, setUrlVal] = useState<string>(SITE_URL);
-  const [textVal, setTextVal] = useState<string>('Hello from Toolora!');
+  const [textVal, setTextVal] = useState<string>('Hello from Tooleora!');
   const [wifiSsid, setWifiSsid] = useState<string>('MyHomeWiFi');
   const [wifiPass, setWifiPass] = useState<string>('SuperSecret123');
   const [wifiType, setWifiType] = useState<string>('WPA');

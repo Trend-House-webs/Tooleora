@@ -151,10 +151,10 @@ export function DateDifferenceEducationalContent() {
               <span>Excluding Custom Public Holidays</span>
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Because statutory holidays differ by country, state, and company policy, Toolora does not automatically guess your local holidays. Instead, expand the <em>Custom Public Holidays & Off-Days</em> panel to add your specific jurisdiction dates.
+              Because statutory holidays differ by country, state, and company policy, Tooleora does not automatically guess your local holidays. Instead, expand the <em>Custom Public Holidays & Off-Days</em> panel to add your specific jurisdiction dates.
             </p>
             <div className="p-3 bg-white rounded-lg border border-slate-200 text-xs text-slate-700 leading-relaxed">
-              <strong>Double-Deduction Prevention:</strong> If a custom holiday falls on a Saturday or Sunday, Toolora audits it as <em>Already Off</em> so that weekend off-days are never deducted twice from your net business-day total.
+              <strong>Double-Deduction Prevention:</strong> If a custom holiday falls on a Saturday or Sunday, Tooleora audits it as <em>Already Off</em> so that weekend off-days are never deducted twice from your net business-day total.
             </div>
           </div>
 
@@ -199,7 +199,7 @@ export function DateDifferenceEducationalContent() {
             <span>Supported Date Formats</span>
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-            To accommodate international standards, Toolora synchronizes input date interpretation and output reporting across three prominent regional conventions:
+            To accommodate international standards, Tooleora synchronizes input date interpretation and output reporting across three prominent regional conventions:
           </p>
         </div>
 
@@ -607,7 +607,7 @@ export function DateDifferenceEducationalContent() {
               Are public holidays automatically excluded?
             </h3>
             <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-              No. Statutory, government, and bank holidays vary significantly across countries, states, provinces, and individual corporate policies. Toolora does not make assumptions about your local jurisdiction. Instead, you can expand the <em>Custom Public Holidays & Off-Days</em> section and add your specific holiday dates. The calculator audits each holiday and deducts it from working days only if it falls on an active working weekday, preventing double-deduction on weekends.
+              No. Statutory, government, and bank holidays vary significantly across countries, states, provinces, and individual corporate policies. Tooleora does not make assumptions about your local jurisdiction. Instead, you can expand the <em>Custom Public Holidays & Off-Days</em> section and add your specific holiday dates. The calculator audits each holiday and deducts it from working days only if it falls on an active working weekday, preventing double-deduction on weekends.
             </p>
           </div>
 
@@ -627,7 +627,7 @@ export function DateDifferenceEducationalContent() {
               Does the calculator account for leap years?
             </h3>
             <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-              Yes. Toolora strictly follows Gregorian calendar rules. Leap years (such as 2024, 2028, and 2032) accurately include February 29th as a 29th day. For example, calculating the span between February 27, 2028 and March 2, 2028 evaluates exactly 5 calendar days inclusively (including Tuesday, February 29) rather than 4 days.
+              Yes. Tooleora strictly follows Gregorian calendar rules. Leap years (such as 2024, 2028, and 2032) accurately include February 29th as a 29th day. For example, calculating the span between February 27, 2028 and March 2, 2028 evaluates exactly 5 calendar days inclusively (including Tuesday, February 29) rather than 4 days.
             </p>
           </div>
 
@@ -657,7 +657,7 @@ export function DateDifferenceEducationalContent() {
               Can I calculate days between dates in Excel?
             </h3>
             <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-              Yes. In Microsoft Excel and Google Sheets, you can calculate calendar days by simple subtraction (<code>=B2 - A2</code> for exclusive, or <code>=B2 - A2 + 1</code> for inclusive). To calculate business days excluding weekends, use the formula <code>=NETWORKDAYS(A2, B2)</code> or <code>=NETWORKDAYS.INTL(A2, B2, 1, holiday_range)</code> to exclude custom holidays. Toolora gives you the same verified results instantly in your browser without writing spreadsheet formulas.
+              Yes. In Microsoft Excel and Google Sheets, you can calculate calendar days by simple subtraction (<code>=B2 - A2</code> for exclusive, or <code>=B2 - A2 + 1</code> for inclusive). To calculate business days excluding weekends, use the formula <code>=NETWORKDAYS(A2, B2)</code> or <code>=NETWORKDAYS.INTL(A2, B2, 1, holiday_range)</code> to exclude custom holidays. Tooleora gives you the same verified results instantly in your browser without writing spreadsheet formulas.
             </p>
           </div>
 

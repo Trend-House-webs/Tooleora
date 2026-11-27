@@ -29,17 +29,17 @@ export function AboutPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
       <SEO
-        title="About Toolora — Our Mission and Privacy-First Approach"
-        description="Learn about Toolora: a suite of fast, free, client-side utility tools for images, math, and everyday tasks with in-browser processing."
+        title="About Tooleora — Our Mission and Privacy-First Approach"
+        description="Learn about Tooleora: a suite of fast, free, client-side utility tools for images, math, and everyday tasks with in-browser processing."
         canonicalPath="/about"
-        schema={getStaticBreadcrumbSchema('About Toolora', '/about')}
+        schema={getStaticBreadcrumbSchema('About Tooleora', '/about')}
       />
 
-      <Breadcrumbs items={[{ label: 'About Toolora' }]} />
+      <Breadcrumbs items={[{ label: 'About Tooleora' }]} />
 
       <div className="space-y-4">
         <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-          About Toolora
+          About Tooleora
         </h1>
         <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
           Simple, fast, free online tools for everyday tasks. Built to prioritize in-browser client-side execution, eliminate paywalls, and keep your files in your browser.
@@ -54,7 +54,7 @@ export function AboutPage() {
             The web was conceived to empower people with accessible, friction-free utilities. Yet today, basic everyday digital tasks—such as resizing a photo, calculating a weighted semester grade, converting an image format, or merging PDF documents—are often locked behind mandatory account registrations, subscription paywalls, or remote upload queues.
           </p>
           <p>
-            <strong>Toolora</strong> was created to provide an open, straightforward alternative: a catalog of 63 browser-based utilities that anyone can use without creating an account, entering a password, or uploading personal files to remote processing servers.
+            <strong>Tooleora</strong> was created to provide an open, straightforward alternative: a catalog of 63 browser-based utilities that anyone can use without creating an account, entering a password, or uploading personal files to remote processing servers.
           </p>
         </section>
 
@@ -62,10 +62,10 @@ export function AboutPage() {
         <section className="p-6 sm:p-8 bg-white rounded-2xl border border-slate-200/90 shadow-xs space-y-4">
           <h2 className="text-xl font-bold text-slate-900">How It Works: In-Browser Client-Side Processing</h2>
           <p>
-            Unlike traditional online utility sites that transmit your files and documents to external cloud servers for processing, Toolora executes tool logic directly on your local device using standard web APIs—including the <strong>HTML5 Canvas API</strong>, <strong>Web Crypto API</strong>, <strong>pdf-lib</strong>, and the browser's native JavaScript engine.
+            Unlike traditional online utility sites that transmit your files and documents to external cloud servers for processing, Tooleora executes tool logic directly on your local device using standard web APIs—including the <strong>HTML5 Canvas API</strong>, <strong>Web Crypto API</strong>, <strong>pdf-lib</strong>, and the browser's native JavaScript engine.
           </p>
           <p>
-            When you compress an image, convert graphics between formats, or assemble a PDF document, your computer or mobile browser performs the computation locally in active memory. Your files are not uploaded to Toolora servers.
+            When you compress an image, convert graphics between formats, or assemble a PDF document, your computer or mobile browser performs the computation locally in active memory. Your files are not uploaded to Tooleora servers.
           </p>
           <div className="p-4 bg-slate-50 rounded-xl border border-slate-200/80 text-xs sm:text-sm text-slate-600 space-y-2">
             <p className="font-semibold text-slate-900">Accurate Technical Boundaries:</p>
@@ -94,10 +94,10 @@ export function AboutPage() {
           </div>
         </div>
 
-        {/* Toolora Online Tools Category Navigation Hub */}
+        {/* Tooleora Online Tools Category Navigation Hub */}
         <section className="p-6 sm:p-8 bg-white rounded-2xl border border-slate-200/90 shadow-xs space-y-6">
           <div>
-            <h2 className="text-xl font-bold text-slate-900">Explore Toolora Categories</h2>
+            <h2 className="text-xl font-bold text-slate-900">Explore Tooleora Categories</h2>
             <p className="text-xs sm:text-sm text-slate-600 mt-1">
               Browse our catalog of browser-based utilities across four specialized tool suites:
             </p>
@@ -190,14 +190,14 @@ export function AboutPage() {
         <section className="p-6 sm:p-8 bg-slate-50 rounded-2xl border border-slate-200/90 space-y-3">
           <h2 className="text-base sm:text-lg font-bold text-slate-900">Have Feedback or Tool Suggestions?</h2>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Toolora is continuously refined based on real everyday workflows. If there is a calculation, document manipulation, or file formatting task you would like to see added or improved, we welcome your feedback.
+            Tooleora is continuously refined based on real everyday workflows. If there is a calculation, document manipulation, or file formatting task you would like to see added or improved, we welcome your feedback.
           </p>
           <div className="pt-2">
             <Link
               to="/contact"
               className="inline-flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs sm:text-sm font-semibold transition-colors shadow-xs"
             >
-              <span>Contact Toolora & Submit Feedback</span>
+              <span>Contact Tooleora & Submit Feedback</span>
               <span aria-hidden="true">→</span>
             </Link>
           </div>
@@ -213,8 +213,8 @@ export function PrivacyPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
       <SEO
-        title="Privacy Policy — Toolora"
-        description="Read the Toolora Privacy Policy, including client-side tool processing, browser storage, hosting logs, web fonts, advertising, and feedback submissions."
+        title="Privacy Policy — Tooleora"
+        description="Read the Tooleora Privacy Policy, including client-side tool processing, browser storage, hosting logs, web fonts, advertising, and feedback submissions."
         canonicalPath="/privacy"
         schema={getStaticBreadcrumbSchema('Privacy Policy', '/privacy')}
       />
@@ -232,14 +232,14 @@ export function PrivacyPage() {
         <div className="p-4 bg-emerald-50 rounded-xl border border-emerald-200 flex items-start gap-3">
           <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
           <p className="text-emerald-950 text-xs sm:text-sm">
-            <strong>Client-Side Tool Processing:</strong> Toolora does not upload your photos, documents, or calculation inputs to remote servers. All tool operations run locally in your browser memory.
+            <strong>Client-Side Tool Processing:</strong> Tooleora does not upload your photos, documents, or calculation inputs to remote servers. All tool operations run locally in your browser memory.
           </p>
         </div>
 
         <div>
           <h2 className="text-base font-bold text-slate-900 mb-2">1. Tool File & Data Handling (Browser-Based Processing)</h2>
           <p>
-            When you use our utilities (such as Image Compressor, Merge PDF, GPA Calculator, or Word Counter), your files and text inputs are loaded directly into your local browser memory. Toolora operates no server-side file processing infrastructure; your files, photos, academic entries, and calculation inputs are not uploaded to our servers. All computational operations take place via native browser technologies including HTML5 Canvas, Web Crypto, and local JavaScript execution.
+            When you use our utilities (such as Image Compressor, Merge PDF, GPA Calculator, or Word Counter), your files and text inputs are loaded directly into your local browser memory. Tooleora operates no server-side file processing infrastructure; your files, photos, academic entries, and calculation inputs are not uploaded to our servers. All computational operations take place via native browser technologies including HTML5 Canvas, Web Crypto, and local JavaScript execution.
           </p>
         </div>
 
@@ -253,7 +253,7 @@ export function PrivacyPage() {
         <div>
           <h2 className="text-base font-bold text-slate-900 mb-2">3. Hosting & Web Server Logs</h2>
           <p>
-            Like virtually all websites, when you visit Toolora, our web hosting provider (such as Vercel) receives and records standard technical connection data. This may include your IP address, browser type, operating system, referring URL, and the date and time of page requests. This data is processed by the hosting provider to deliver web assets and protect against cyberattacks, automated abuse, and denial-of-service threats.
+            Like virtually all websites, when you visit Tooleora, our web hosting provider (such as Vercel) receives and records standard technical connection data. This may include your IP address, browser type, operating system, referring URL, and the date and time of page requests. This data is processed by the hosting provider to deliver web assets and protect against cyberattacks, automated abuse, and denial-of-service threats.
           </p>
         </div>
 
@@ -267,14 +267,14 @@ export function PrivacyPage() {
         <div>
           <h2 className="text-base font-bold text-slate-900 mb-2">5. Advertising & Cookies</h2>
           <p>
-            Toolora is technically configured for third-party advertising partners (such as Google AdSense). When advertising is active, third-party advertising partners and ad servers may use cookies, web beacons, or unique device identifiers to deliver relevant advertisements based on visits to this and other websites across the internet. Users may choose to manage or opt out of personalized advertising at any time by visiting Google Ads Settings (https://adssettings.google.com) or www.aboutads.info. For regional privacy compliance decisions (such as GDPR/EEA or CCPA/CPRA consent banners), users may configure their advertising preferences through standard browser privacy controls and ad-choice frameworks.
+            Tooleora is technically configured for third-party advertising partners (such as Google AdSense). When advertising is active, third-party advertising partners and ad servers may use cookies, web beacons, or unique device identifiers to deliver relevant advertisements based on visits to this and other websites across the internet. Users may choose to manage or opt out of personalized advertising at any time by visiting Google Ads Settings (https://adssettings.google.com) or www.aboutads.info. For regional privacy compliance decisions (such as GDPR/EEA or CCPA/CPRA consent banners), users may configure their advertising preferences through standard browser privacy controls and ad-choice frameworks.
           </p>
         </div>
 
         <div>
           <h2 className="text-base font-bold text-slate-900 mb-2">6. Communications & Feedback</h2>
           <p>
-            When you submit feedback or tool suggestions through our feedback form on our <Link to="/contact" className="text-blue-600 hover:underline font-semibold">Contact Page</Link>, your message, selected topic, and optional contact details are securely transmitted to our feedback system solely for reviewing suggestions, resolving technical bugs, and improving Toolora. No account is required and submissions are never sold or shared with advertisers.
+            When you submit feedback or tool suggestions through our feedback form on our <Link to="/contact" className="text-blue-600 hover:underline font-semibold">Contact Page</Link>, your message, selected topic, and optional contact details are securely transmitted to our feedback system solely for reviewing suggestions, resolving technical bugs, and improving Tooleora. No account is required and submissions are never sold or shared with advertisers.
           </p>
         </div>
 
@@ -295,8 +295,8 @@ export function TermsPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
       <SEO
-        title="Terms of Service — Toolora"
-        description="Toolora Terms of Service. Understand the terms, permissions, and conditions governing the free use of our client-side web tools."
+        title="Terms of Service — Tooleora"
+        description="Tooleora Terms of Service. Understand the terms, permissions, and conditions governing the free use of our client-side web tools."
         canonicalPath="/terms"
         schema={getStaticBreadcrumbSchema('Terms of Service', '/terms')}
       />
@@ -314,14 +314,14 @@ export function TermsPage() {
         <div>
           <h2 className="text-base font-bold text-slate-900 mb-2">1. Acceptance of Terms</h2>
           <p>
-            By accessing or using Toolora, you agree to comply with and be bound by these Terms of Service and general website terms of use. If you do not agree to these terms, you should discontinue using the website and its utilities.
+            By accessing or using Tooleora, you agree to comply with and be bound by these Terms of Service and general website terms of use. If you do not agree to these terms, you should discontinue using the website and its utilities.
           </p>
         </div>
 
         <div>
           <h2 className="text-base font-bold text-slate-900 mb-2">2. Free Use License & Permitted Usages</h2>
           <p>
-            Toolora grants you a free, non-exclusive, revocable license to utilize our browser-based tools for personal, educational, creative, and commercial projects without subscription fees. Under these Toolora usage terms, you are welcome to use our calculators, file converters, image editors, and text utilities for daily academic, professional, and personal productivity.
+            Tooleora grants you a free, non-exclusive, revocable license to utilize our browser-based tools for personal, educational, creative, and commercial projects without subscription fees. Under these Tooleora usage terms, you are welcome to use our calculators, file converters, image editors, and text utilities for daily academic, professional, and personal productivity.
           </p>
         </div>
 
@@ -335,14 +335,14 @@ export function TermsPage() {
         <div>
           <h2 className="text-base font-bold text-slate-900 mb-2">4. In-Browser Execution & Device Performance</h2>
           <p>
-            Toolora operates using client-side execution in your browser rather than remote server queues. Consequently, performance and memory handling depend directly on your device's available RAM, processor speed, operating system, and web browser capabilities. Extremely large photo files or multi-hundred-page PDFs may exceed local browser memory limits.
+            Tooleora operates using client-side execution in your browser rather than remote server queues. Consequently, performance and memory handling depend directly on your device's available RAM, processor speed, operating system, and web browser capabilities. Extremely large photo files or multi-hundred-page PDFs may exceed local browser memory limits.
           </p>
         </div>
 
         <div>
           <h2 className="text-base font-bold text-slate-900 mb-2">5. Availability, Disclaimer & "As Is" Provision</h2>
           <p>
-            While we strive for high reliability and continuous availability, all free online tools are provided on an "as is" and "as available" basis without warranties of any kind. Toolora does not provide formal academic certification, legal advice, or financial guarantees. For complete details on tool limitations and calculation verification, please review our official <Link to="/disclaimer" className="text-blue-600 hover:underline font-semibold">Tool Disclaimer</Link>.
+            While we strive for high reliability and continuous availability, all free online tools are provided on an "as is" and "as available" basis without warranties of any kind. Tooleora does not provide formal academic certification, legal advice, or financial guarantees. For complete details on tool limitations and calculation verification, please review our official <Link to="/disclaimer" className="text-blue-600 hover:underline font-semibold">Tool Disclaimer</Link>.
           </p>
         </div>
 
@@ -363,8 +363,8 @@ export function DisclaimerPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
       <SEO
-        title="Toolora Website Disclaimer & Tool Limitations"
-        description="Read the official Toolora website disclaimer covering tool limitations, calculation accuracy, in-browser processing, and terms of use for our browser utilities."
+        title="Tooleora Website Disclaimer & Tool Limitations"
+        description="Read the official Tooleora website disclaimer covering tool limitations, calculation accuracy, in-browser processing, and terms of use for our browser utilities."
         canonicalPath="/disclaimer"
         schema={getStaticBreadcrumbSchema('Disclaimer', '/disclaimer')}
       />
@@ -373,7 +373,7 @@ export function DisclaimerPage() {
 
       <div className="space-y-4">
         <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-          Toolora Website Disclaimer & Tool Limitations
+          Tooleora Website Disclaimer & Tool Limitations
         </h1>
         <p className="text-xs text-slate-400">Effective Date: October 2026</p>
       </div>
@@ -382,14 +382,14 @@ export function DisclaimerPage() {
         <div>
           <h2 className="text-base font-bold text-slate-900 mb-2">1. Educational & General Utility Only</h2>
           <p>
-            All tools, calculators, format converters, and text utilities provided on Toolora are offered strictly for general informational, educational, and convenience purposes. While our formulas and conversion routines are tested against standard mathematical and algorithmic conventions, Toolora does not provide formal legal, financial, architectural, or certified academic advice.
+            All tools, calculators, format converters, and text utilities provided on Tooleora are offered strictly for general informational, educational, and convenience purposes. While our formulas and conversion routines are tested against standard mathematical and algorithmic conventions, Tooleora does not provide formal legal, financial, architectural, or certified academic advice.
           </p>
         </div>
 
         <div>
           <h2 className="text-base font-bold text-slate-900 mb-2">2. Tool Limitations & In-Browser Processing Boundaries</h2>
           <p>
-            Toolora operates without server-side processing queues; operations run directly within your web browser using HTML5 Canvas, WebAssembly, and JavaScript APIs. Consequently, processing capacity, execution speed, and file handling depend directly upon your individual device hardware, available RAM, operating system, and browser version. Extremely large files or complex documents may exceed browser memory allocations.
+            Tooleora operates without server-side processing queues; operations run directly within your web browser using HTML5 Canvas, WebAssembly, and JavaScript APIs. Consequently, processing capacity, execution speed, and file handling depend directly upon your individual device hardware, available RAM, operating system, and browser version. Extremely large files or complex documents may exceed browser memory allocations.
           </p>
         </div>
 
@@ -403,14 +403,14 @@ export function DisclaimerPage() {
         <div>
           <h2 className="text-base font-bold text-slate-900 mb-2">4. Limitation of Liability & "As Is" Provision</h2>
           <p>
-            Toolora and its operators provide all utilities on an "as is" and "as available" basis without express or implied warranties of any kind. Under no circumstances shall Toolora be liable for direct, indirect, incidental, special, or consequential damages resulting from the use or inability to use our tools, including data loss or unintended file transformations.
+            Tooleora and its operators provide all utilities on an "as is" and "as available" basis without express or implied warranties of any kind. Under no circumstances shall Tooleora be liable for direct, indirect, incidental, special, or consequential damages resulting from the use or inability to use our tools, including data loss or unintended file transformations.
           </p>
         </div>
 
         <div className="pt-4 border-t border-slate-200">
           <h2 className="text-base font-bold text-slate-900 mb-2">5. Related Legal Information & Terms of Use</h2>
           <p className="mb-3">
-            Your use of Toolora is also subject to our general platform rules and privacy disclosures:
+            Your use of Tooleora is also subject to our general platform rules and privacy disclosures:
           </p>
           <ul className="space-y-1.5 text-xs sm:text-sm">
             <li>
@@ -440,7 +440,7 @@ export function ContactPage() {
   const [topic, setTopic] = useState('Tool Suggestion');
   const [message, setMessage] = useState('');
   const [website, setWebsite] = useState(''); // Honeypot
-  const [pageUrl, setPageUrl] = useState('https://toolorahub.vercel.app/contact');
+  const [pageUrl, setPageUrl] = useState('https://www.tooleora.online/contact');
 
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [fieldErrors, setFieldErrors] = useState<{
@@ -605,8 +605,8 @@ export function ContactPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
       <SEO
-        title="Contact & Feedback — Toolora"
-        description="Contact Toolora. Suggest new free tools, submit technical feedback, or share ideas with our team."
+        title="Contact & Feedback — Tooleora"
+        description="Contact Tooleora. Suggest new free tools, submit technical feedback, or share ideas with our team."
         canonicalPath="/contact"
         schema={getStaticBreadcrumbSchema('Contact & Feedback', '/contact')}
       />
@@ -641,7 +641,7 @@ export function ContactPage() {
               <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-600 space-y-1">
                 <p className="font-semibold text-slate-800">What happens next?</p>
                 <p className="leading-relaxed">
-                  We review every suggestion to refine existing tools, add edge-case support, and prioritize new features. Thank you for helping make Toolora better!
+                  We review every suggestion to refine existing tools, add edge-case support, and prioritize new features. Thank you for helping make Tooleora better!
                 </p>
               </div>
 
@@ -919,7 +919,7 @@ export function ContactPage() {
                 to="/about"
                 className="text-blue-600 hover:underline font-semibold flex items-center justify-between"
               >
-                <span>About Toolora & Mission</span>
+                <span>About Tooleora & Mission</span>
                 <span aria-hidden="true">→</span>
               </Link>
               <Link

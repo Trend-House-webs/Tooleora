@@ -1,5 +1,5 @@
 /**
- * Security and Regression Test Suite for Toolora
+ * Security and Regression Test Suite for Tooleora
  * 
  * Verifies:
  * 1. Safe Mathematical Expression Evaluator (no eval/Function, accurate results, division by zero)

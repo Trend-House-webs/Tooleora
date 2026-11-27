@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" width="960" height="280" fill="none" role="img" aria-labelledby="wc-workflow-title wc-workflow-desc">
-  <title id="wc-workflow-title">How Toolora Word Counter analyzes text and displays live word counts</title>
+  <title id="wc-workflow-title">How Tooleora Word Counter analyzes text and displays live word counts</title>
   <desc id="wc-workflow-desc">Four-step workflow showing how text input is trimmed and split on whitespace to produce live word, character, sentence, and paragraph counts alongside word goal tracking.</desc>
   <rect width="960" height="280" rx="20" fill="#F5F8FF" stroke="#DBEAFE" stroke-width="2" />
 
@@ -37,7 +37,7 @@
     <rect x="156" y="16" width="32" height="32" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
     <path d="M169 28l-4 4 4 4M175 28l4 4-4 4" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 
-    <text x="16" y="74" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1E293B">2. Toolora Analyzes</text>
+    <text x="16" y="74" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1E293B">2. Tooleora Analyzes</text>
     <text x="16" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#475569">Outer spaces are trimmed</text>
     <text x="16" y="113" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#475569">and tokens split at spaces,</text>
     <text x="16" y="130" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#475569">tabs, and line breaks.</text>

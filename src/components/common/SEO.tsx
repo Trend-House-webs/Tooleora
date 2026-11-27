@@ -64,7 +64,7 @@ export function SEO({
     }
 
     // 3. Open Graph Tags
-    setMeta('property', 'og:site_name', 'Toolora');
+    setMeta('property', 'og:site_name', 'Tooleora');
     setMeta('property', 'og:title', title);
     setMeta('property', 'og:description', description);
     setMeta('property', 'og:type', ogType);

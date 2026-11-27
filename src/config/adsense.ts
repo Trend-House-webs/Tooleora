@@ -1,5 +1,5 @@
 /**
- * Centralized Google AdSense Configuration for Toolora
+ * Centralized Google AdSense Configuration for Tooleora
  *
  * Provides a single source of truth for publisher credentials, ad slots,
  * and activation state. Reusable ad components read from this configuration

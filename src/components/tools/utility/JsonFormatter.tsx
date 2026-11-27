@@ -3,7 +3,7 @@ import { Copy, Check, Download, AlertCircle, CheckCircle2, Code2, Sparkles } fro
 import { downloadBlob } from '../../../utils/fileHelpers';
 
 const SAMPLE_JSON = `{
-  "platform": "Toolora",
+  "platform": "Tooleora",
   "tagline": "Everyday tools, made simple.",
   "features": [
     "Client-Side Execution",

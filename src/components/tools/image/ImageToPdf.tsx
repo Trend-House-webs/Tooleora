@@ -77,7 +77,7 @@ export function ImageToPdf() {
       });
 
       const url = URL.createObjectURL(pdfBlob);
-      downloadBlob(url, 'toolora-images.pdf');
+      downloadBlob(url, 'tooleora-images.pdf');
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     } catch (err: any) {
       console.error('PDF generation error', err);

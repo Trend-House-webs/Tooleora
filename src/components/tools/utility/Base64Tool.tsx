@@ -4,7 +4,7 @@ import { downloadBlob } from '../../../utils/fileHelpers';
 
 export function Base64Tool() {
   const [mode, setMode] = useState<'encode' | 'decode'>('encode');
-  const [inputVal, setInputVal] = useState<string>('Toolora — Everyday tools, made simple.');
+  const [inputVal, setInputVal] = useState<string>('Tooleora — Everyday tools, made simple.');
   const [outputVal, setOutputVal] = useState<string>('');
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState<boolean>(false);

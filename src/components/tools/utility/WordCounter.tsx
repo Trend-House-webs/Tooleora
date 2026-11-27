@@ -230,7 +230,7 @@ export function WordCounter() {
     if (!text.trim()) return;
     if (typeof window === 'undefined' || typeof document === 'undefined') return;
     const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
-    downloadBlob(blob, 'toolora-word-counter-draft.txt');
+    downloadBlob(blob, 'tooleora-word-counter-draft.txt');
   };
 
   // Primary Statistics

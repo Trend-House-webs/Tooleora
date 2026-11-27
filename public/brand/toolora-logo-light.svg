@@ -1,5 +1,5 @@
 <svg viewBox="0 0 400 90" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <!-- Master Toolora Brand Logo — Light Background Edition -->
+  <!-- Master Tooleora Brand Logo — Light Background Edition -->
   <!-- Standalone Geometric Icon -->
   <g transform="translate(16, 13) scale(1)">
     <!-- Top Cantilever (Royal Cobalt) -->
@@ -14,7 +14,7 @@
     />
   </g>
 
-  <!-- Typography: Wordmark "Toolora" -->
+  <!-- Typography: Wordmark "Tooleora" -->
   <text
     x="92"
     y="48"
@@ -23,7 +23,7 @@
     font-weight="800"
     letter-spacing="-0.035em"
     fill="#0F172A"
-  >Toolora</text>
+  >Tooleora</text>
 
   <!-- Typography: Tagline "Everyday tools, made simple." -->
   <text

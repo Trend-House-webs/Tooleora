@@ -34,8 +34,8 @@ interface PageMetadata {
 const staticPages: PageMetadata[] = [
   {
     path: 'tools',
-    title: 'Free Online Tools Directory — All 63 Browser Utilities | Toolora',
-    description: 'Browse the complete Toolora directory of 63 free online tools. Search and filter image editors, PDF utilities, student calculators, and developer tools.',
+    title: 'Free Online Tools Directory — All 63 Browser Utilities | Tooleora',
+    description: 'Browse the complete Tooleora directory of 63 free online tools. Search and filter image editors, PDF utilities, student calculators, and developer tools.',
     priority: '0.9',
     changefreq: 'daily',
     schema: {
@@ -49,8 +49,8 @@ const staticPages: PageMetadata[] = [
   },
   {
     path: 'about',
-    title: 'About Toolora — Our Mission and Privacy-First Approach',
-    description: 'Learn about Toolora: a suite of fast, free, client-side utility tools for images, math, and everyday tasks with in-browser processing.',
+    title: 'About Tooleora — Our Mission and Privacy-First Approach',
+    description: 'Learn about Tooleora: a suite of fast, free, client-side utility tools for images, math, and everyday tasks with in-browser processing.',
     priority: '0.6',
     changefreq: 'monthly',
     schema: {
@@ -58,14 +58,14 @@ const staticPages: PageMetadata[] = [
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-        { '@type': 'ListItem', position: 2, name: 'About Toolora', item: `${SITE_URL}/about` },
+        { '@type': 'ListItem', position: 2, name: 'About Tooleora', item: `${SITE_URL}/about` },
       ],
     },
   },
   {
     path: 'contact',
-    title: 'Contact & Feedback — Toolora',
-    description: 'Contact Toolora. Suggest new free tools, submit technical feedback, or share ideas with our team.',
+    title: 'Contact & Feedback — Tooleora',
+    description: 'Contact Tooleora. Suggest new free tools, submit technical feedback, or share ideas with our team.',
     priority: '0.5',
     changefreq: 'monthly',
     schema: {
@@ -79,8 +79,8 @@ const staticPages: PageMetadata[] = [
   },
   {
     path: 'privacy',
-    title: 'Privacy Policy — Toolora',
-    description: 'Read the Toolora Privacy Policy, including client-side tool processing, browser storage, hosting logs, web fonts, advertising, and feedback submissions.',
+    title: 'Privacy Policy — Tooleora',
+    description: 'Read the Tooleora Privacy Policy, including client-side tool processing, browser storage, hosting logs, web fonts, advertising, and feedback submissions.',
     priority: '0.4',
     changefreq: 'monthly',
     schema: {
@@ -94,8 +94,8 @@ const staticPages: PageMetadata[] = [
   },
   {
     path: 'terms',
-    title: 'Terms of Service — Toolora',
-    description: 'Toolora Terms of Service. Understand the terms, permissions, and conditions governing the free use of our client-side web tools.',
+    title: 'Terms of Service — Tooleora',
+    description: 'Tooleora Terms of Service. Understand the terms, permissions, and conditions governing the free use of our client-side web tools.',
     priority: '0.4',
     changefreq: 'monthly',
     schema: {
@@ -109,8 +109,8 @@ const staticPages: PageMetadata[] = [
   },
   {
     path: 'disclaimer',
-    title: 'Toolora Website Disclaimer & Tool Limitations',
-    description: 'Read the official Toolora website disclaimer covering tool limitations, calculation accuracy, in-browser processing, and terms of use for our browser utilities.',
+    title: 'Tooleora Website Disclaimer & Tool Limitations',
+    description: 'Read the official Tooleora website disclaimer covering tool limitations, calculation accuracy, in-browser processing, and terms of use for our browser utilities.',
     priority: '0.4',
     changefreq: 'monthly',
     schema: {
@@ -133,7 +133,7 @@ const categoryPages: PageMetadata[] = CATEGORIES.map((cat) => {
 
   return {
     path: `category/${cat.slug}`,
-    title: cat.metaTitle || `${cat.title} — Free Online Utilities | Toolora`,
+    title: cat.metaTitle || `${cat.title} — Free Online Utilities | Tooleora`,
     description: cat.metaDescription || cat.description,
     priority: '0.85',
     changefreq: 'weekly',
@@ -141,7 +141,7 @@ const categoryPages: PageMetadata[] = CATEGORIES.map((cat) => {
       {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
-        name: `${cat.title} — Toolora`,
+        name: `${cat.title} — Tooleora`,
         description: cat.description,
         url: `${SITE_URL}/category/${cat.slug}`,
         mainEntity: {
@@ -213,7 +213,7 @@ const toolPages: PageMetadata[] = TOOLS.map((tool) => {
 
   return {
     path: `tools/${tool.slug}`,
-    title: tool.metaTitle || `${tool.name} | Toolora`,
+    title: tool.metaTitle || `${tool.name} | Tooleora`,
     description: tool.metaDescription || tool.description,
     priority: tool.isPopular || tool.isFeatured ? '0.8' : '0.75',
     changefreq: 'weekly',
@@ -223,7 +223,7 @@ const toolPages: PageMetadata[] = TOOLS.map((tool) => {
 
 const guidesHubPage: PageMetadata = {
   path: 'guides',
-  title: 'Online Tool Guides — Free Browser Utility Tutorials | Toolora',
+  title: 'Online Tool Guides — Free Browser Utility Tutorials | Tooleora',
   description: 'Practical online tool guides and tutorials. Learn how to compress photos, choose between JPG, PNG, and WebP, resize images cleanly, and convert files to PDF in your browser.',
   priority: '0.85',
   changefreq: 'weekly',
@@ -231,7 +231,7 @@ const guidesHubPage: PageMetadata = {
     {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
-      name: 'Online Tool Guides — Free Browser Utility Tutorials | Toolora',
+      name: 'Online Tool Guides — Free Browser Utility Tutorials | Tooleora',
       description: 'Practical online tool guides and tutorials. Learn how to compress photos, choose between JPG, PNG, and WebP, resize images cleanly, and convert files to PDF in your browser.',
       url: `${SITE_URL}/guides`,
     },
@@ -265,7 +265,7 @@ const guidePages: PageMetadata[] = GUIDES.map((guide) => ({
       },
       publisher: {
         '@type': 'Organization',
-        name: 'Toolora',
+        name: 'Tooleora',
         url: `${SITE_URL}/`,
         logo: {
           '@type': 'ImageObject',
@@ -408,12 +408,12 @@ const homepageSchemas = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: 'Toolora',
+    name: 'Tooleora',
     url: `${SITE_URL}/`,
     description: 'Everyday tools, made simple. Fast, free tools for images, files, calculations and everyday tasks.',
     publisher: {
       '@type': 'Organization',
-      name: 'Toolora',
+      name: 'Tooleora',
       url: `${SITE_URL}/`,
       logo: `${SITE_URL}/brand/toolora-logo-dark.svg`,
     },
@@ -421,10 +421,10 @@ const homepageSchemas = [
   {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'Toolora',
+    name: 'Tooleora',
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}/brand/toolora-logo-dark.svg`,
-    description: 'Toolora provides fast, free tools for images, files, calculations and everyday tasks with client-side browser processing.',
+    description: 'Tooleora provides fast, free tools for images, files, calculations and everyday tasks with client-side browser processing.',
   },
 ];
 let homepageHtml = baseHtml;
@@ -443,8 +443,8 @@ fs.writeFileSync(path.join(distDir, 'index.html'), homepageHtml);
 // Generate 404.html
 const notFoundPage: PageMetadata = {
   path: '404',
-  title: 'Page Not Found — Toolora',
-  description: 'The requested tool or page could not be found on Toolora.',
+  title: 'Page Not Found — Tooleora',
+  description: 'The requested tool or page could not be found on Tooleora.',
   noindex: true,
 };
 let notFoundBody = '';

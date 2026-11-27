@@ -113,8 +113,8 @@ function AppContent() {
     return (
       <div className="max-w-2xl mx-auto px-4 py-24 text-center space-y-6">
         <SEO
-          title="Page Not Found — Toolora"
-          description="The tool or page you are looking for doesn't exist on Toolora."
+          title="Page Not Found — Tooleora"
+          description="The tool or page you are looking for doesn't exist on Tooleora."
           canonicalPath="/404"
           noindex={true}
         />

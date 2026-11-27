@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" fill="none" role="img" aria-labelledby="wc-metrics-title wc-metrics-desc">
   <title id="wc-metrics-title">Word Counter metrics showing words, characters, sentences, paragraphs and reading time</title>
-  <desc id="wc-metrics-desc">Eight illustrated metric cards explaining Words, Characters with spaces, Characters without spaces, Sentences, Paragraphs, Reading time, Speaking time, and Word frequency in Toolora Word Counter.</desc>
+  <desc id="wc-metrics-desc">Eight illustrated metric cards explaining Words, Characters with spaces, Characters without spaces, Sentences, Paragraphs, Reading time, Speaking time, and Word frequency in Tooleora Word Counter.</desc>
   <rect width="960" height="400" rx="20" fill="#F5F8FF" stroke="#DBEAFE" stroke-width="2" />
 
   <!-- Row 1, Card 1: Words -->

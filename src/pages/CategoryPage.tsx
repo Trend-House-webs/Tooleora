@@ -22,8 +22,8 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
     return (
       <div className="max-w-7xl mx-auto px-4 py-16 text-center">
         <SEO
-          title="Category Not Found — Toolora"
-          description="The category you requested does not exist on Toolora."
+          title="Category Not Found — Tooleora"
+          description="The category you requested does not exist on Tooleora."
           canonicalPath={`/category/${categorySlug}`}
           noindex={true}
         />
@@ -69,7 +69,7 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
   const collectionSchema = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: `${category.title} — Toolora`,
+    name: `${category.title} — Tooleora`,
     description: category.description,
     url: `${SITE_URL}/category/${category.slug}`,
     mainEntity: {
@@ -106,7 +106,7 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
       {/* SEO & Structured Data */}
       <SEO
-        title={category.metaTitle || `${category.title} — Free Online Utilities | Toolora`}
+        title={category.metaTitle || `${category.title} — Free Online Utilities | Tooleora`}
         description={category.metaDescription || category.description}
         canonicalPath={`/category/${category.slug}`}
         schema={[collectionSchema, breadcrumbSchema]}
@@ -381,7 +381,7 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
       {/* Contextual Category Cross-Links for Site Hierarchy */}
       <section className="bg-white rounded-3xl border border-[#E5EAF2] p-8 sm:p-10 shadow-[0_2px_12px_rgba(15,23,42,0.03)] space-y-5">
         <h2 className="text-base sm:text-lg font-extrabold text-slate-900 mb-1">
-          Explore Other Toolora Categories
+          Explore Other Tooleora Categories
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {category.id !== 'image' && (

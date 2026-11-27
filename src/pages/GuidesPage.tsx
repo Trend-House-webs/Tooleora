@@ -11,7 +11,7 @@ export function GuidesPage() {
   const collectionSchema = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: 'Online Tool Guides — Free Browser Utility Tutorials | Toolora',
+    name: 'Online Tool Guides — Free Browser Utility Tutorials | Tooleora',
     description:
       'Practical online tool guides and tutorials. Learn how to compress photos, choose between JPG, PNG, and WebP, resize images cleanly, and convert files to PDF in your browser.',
     url: `${SITE_URL}/guides`,
@@ -39,7 +39,7 @@ export function GuidesPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
       <SEO
-        title="Online Tool Guides — Free Browser Utility Tutorials | Toolora"
+        title="Online Tool Guides — Free Browser Utility Tutorials | Tooleora"
         description="Practical online tool guides and tutorials. Learn how to compress photos, choose between JPG, PNG, and WebP, resize images cleanly, and convert files to PDF in your browser."
         canonicalPath="/guides"
         schema={[collectionSchema, breadcrumbSchema]}
@@ -168,7 +168,7 @@ export function GuidesPage() {
             Looking for a specific utility?
           </h2>
           <p className="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed font-normal">
-            Every tool on Toolora is free, runs locally in your web browser, and requires no account or installation.
+            Every tool on Tooleora is free, runs locally in your web browser, and requires no account or installation.
           </p>
         </div>
 

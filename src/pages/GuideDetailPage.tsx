@@ -81,7 +81,7 @@ export function GuideDetailPage({ guide }: GuideDetailPageProps) {
     },
     publisher: {
       '@type': 'Organization',
-      name: 'Toolora',
+      name: 'Tooleora',
       url: `${SITE_URL}/`,
       logo: {
         '@type': 'ImageObject',
@@ -531,7 +531,7 @@ export function GuideDetailPage({ guide }: GuideDetailPageProps) {
           to="/"
           className="hover:text-slate-800 transition-colors"
         >
-          Toolora Homepage
+          Tooleora Homepage
         </Link>
       </div>
     </div>

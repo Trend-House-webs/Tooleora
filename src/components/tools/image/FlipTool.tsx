@@ -239,7 +239,7 @@ export function FlipTool() {
     try {
       const zipBlob = await zip.generateAsync({ type: 'blob' });
       const zipUrl = URL.createObjectURL(zipBlob);
-      downloadBlob(zipUrl, `toolora-flipped-images-${items.length}-files.zip`);
+      downloadBlob(zipUrl, `tooleora-flipped-images-${items.length}-files.zip`);
       setTimeout(() => URL.revokeObjectURL(zipUrl), 15000);
     } catch (zipErr: any) {
       console.error('ZIP generation error:', zipErr);

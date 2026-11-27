@@ -49,7 +49,7 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
             <Link
               to="/"
               className="flex items-center hover:opacity-90 transition-opacity"
-              aria-label="Toolora Homepage"
+              aria-label="Tooleora Homepage"
             >
               <TooloraLogo size="md" />
             </Link>
@@ -231,7 +231,7 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
                 className="flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600"
               >
                 <Info className="w-4 h-4 text-slate-400" />
-                About Toolora
+                About Tooleora
               </Link>
               <div className="flex items-center gap-3 px-3 py-2 text-xs text-slate-600 border-t border-slate-100 mt-2">
                 <Link to="/privacy" onClick={() => setMobileMenuOpen(false)} className="hover:text-blue-600">Privacy</Link>

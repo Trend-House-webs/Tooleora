@@ -50,12 +50,12 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
   const websiteSchema = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: 'Toolora',
+    name: 'Tooleora',
     url: `${SITE_URL}/`,
     description: 'Everyday tools, made simple. Fast, free tools for images, files, calculations and everyday tasks.',
     publisher: {
       '@type': 'Organization',
-      name: 'Toolora',
+      name: 'Tooleora',
       url: `${SITE_URL}/`,
       logo: `${SITE_URL}/brand/toolora-logo-dark.svg`,
     },
@@ -64,17 +64,17 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
   const organizationSchema = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'Toolora',
+    name: 'Tooleora',
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}/brand/toolora-logo-dark.svg`,
-    description: 'Toolora provides fast, free tools for images, files, calculations and everyday tasks with client-side browser processing.',
+    description: 'Tooleora provides fast, free tools for images, files, calculations and everyday tasks with client-side browser processing.',
   };
 
   return (
     <div className="space-y-16 sm:space-y-20 lg:space-y-24 pb-16">
       {/* Dynamic SEO Tags & Structured Data */}
       <SEO
-        title="Toolora — Free Online Tools for Images, PDFs & Calculators"
+        title="Tooleora — Free Online Tools for Images, PDFs & Calculators"
         description={SITE_DESCRIPTION}
         canonicalPath="/"
         schema={[websiteSchema, organizationSchema]}
@@ -457,7 +457,7 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
         <AdSenseBanner className="my-0" />
       </div>
 
-      {/* 5. Toolora Principles (Why Toolora?) */}
+      {/* 5. Tooleora Principles (Why Tooleora?) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-white rounded-3xl border border-[#E5EAF2] p-8 sm:p-12 shadow-[0_2px_12px_rgba(15,23,42,0.03)]">
           <div className="max-w-xl mb-10">
@@ -465,7 +465,7 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
               Core Architecture
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-              Why Toolora?
+              Why Tooleora?
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed font-normal">
               Everyday utility built without logins, subscriptions, paywalls, or server file uploads.

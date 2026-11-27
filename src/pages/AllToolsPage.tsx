@@ -52,8 +52,8 @@ export function AllToolsPage() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
       {/* SEO & Structured Data */}
       <SEO
-        title="Free Online Tools Directory — All 63 Browser Utilities | Toolora"
-        description="Browse the complete Toolora directory of 63 free online tools. Search and filter image editors, PDF utilities, student calculators, and developer tools."
+        title="Free Online Tools Directory — All 63 Browser Utilities | Tooleora"
+        description="Browse the complete Tooleora directory of 63 free online tools. Search and filter image editors, PDF utilities, student calculators, and developer tools."
         canonicalPath="/tools"
         schema={breadcrumbSchema}
       />
@@ -70,7 +70,7 @@ export function AllToolsPage() {
             Free Online Tools Directory ({TOOLS.length})
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed max-w-2xl font-normal">
-            Use the category tabs or keyword filter to quickly locate any utility in the Toolora catalog—spanning {imageCount} image editors, {pdfCount} PDF tools, {studentCount} student and math calculators, and {utilityCount} developer and text utilities.
+            Use the category tabs or keyword filter to quickly locate any utility in the Tooleora catalog—spanning {imageCount} image editors, {pdfCount} PDF tools, {studentCount} student and math calculators, and {utilityCount} developer and text utilities.
           </p>
         </div>
 
@@ -213,7 +213,7 @@ export function AllToolsPage() {
               <span>Step-by-Step Tutorials</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
-              Practical Guides for Toolora Workflows
+              Practical Guides for Tooleora Workflows
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 mt-1 font-normal">
               Learn how to get the cleanest compression, correct photo dimensions, and assemble documents.

@@ -30,9 +30,9 @@ export const WORKFLOW_KITS: WorkflowKit[] = [
     badge: 'Photo Submission Pipeline',
     tagline: 'Prepare digital images for job portals, exams, visa forms, and online applications.',
     description:
-      'Online application forms frequently enforce strict specifications for pixel dimensions, physical framing, maximum file size, and image file format. This four-step workflow guides you through preparing your photos using Toolora’s independent browser utilities. Because each tool operates client-side, download your processed file at each step before opening the next tool.',
+      'Online application forms frequently enforce strict specifications for pixel dimensions, physical framing, maximum file size, and image file format. This four-step workflow guides you through preparing your photos using Tooleora’s independent browser utilities. Because each tool operates client-side, download your processed file at each step before opening the next tool.',
     disclaimer:
-      'Official Photo Requirement Notice: Submission requirements, head-to-chin proportions, and background specifications vary significantly across countries, government agencies, and visa portals. Toolora provides standard cropping, resizing, and file-size utilities, but does not guarantee compliance with every official requirement. Always verify the current official photo guidelines published by your target institution or visa authority before submitting.',
+      'Official Photo Requirement Notice: Submission requirements, head-to-chin proportions, and background specifications vary significantly across countries, government agencies, and visa portals. Tooleora provides standard cropping, resizing, and file-size utilities, but does not guarantee compliance with every official requirement. Always verify the current official photo guidelines published by your target institution or visa authority before submitting.',
     applicableToolSlugs: [
       'image-resizer',
       'passport-photo-resizer',
@@ -169,7 +169,7 @@ export const WORKFLOW_KITS: WorkflowKit[] = [
     description:
       'College and high school students frequently need to distinguish between course-level grades, term-level semester GPA (SGPA), cumulative multi-term CGPA, and raw marks percentages. This four-step toolkit connects each phase of academic performance analysis so you know exactly where you stand and what exam scores you need.',
     disclaimer:
-      'Institutional Grading Policy Notice: University grading scales (4.0 vs 5.0 vs 10.0), honors thresholds, credit-hour weightings, and percentage conversion formulas differ across universities, state boards, and national accreditation agencies. Toolora provides standardized mathematical models; always verify results with your university registrar or academic advisor.',
+      'Institutional Grading Policy Notice: University grading scales (4.0 vs 5.0 vs 10.0), honors thresholds, credit-hour weightings, and percentage conversion formulas differ across universities, state boards, and national accreditation agencies. Tooleora provides standardized mathematical models; always verify results with your university registrar or academic advisor.',
     applicableToolSlugs: [
       'gpa-calculator',
       'cgpa-calculator',
@@ -187,7 +187,7 @@ export const WORKFLOW_KITS: WorkflowKit[] = [
         badge: 'Single Semester',
         description: 'Calculate your semester GPA (SGPA) from individual course letter grades and credit hours.',
         guidance:
-          'Enter your course letter grades (A, B+, etc.) and course credits for a single term. Toolora multiplies grade points by credits to compute quality points and calculates your term GPA.',
+          'Enter your course letter grades (A, B+, etc.) and course credits for a single term. Tooleora multiplies grade points by credits to compute quality points and calculates your term GPA.',
       },
       {
         stepNumber: 2,
@@ -233,9 +233,9 @@ export const WORKFLOW_KITS: WorkflowKit[] = [
     badge: 'Content Editorial Pipeline',
     tagline: 'Audit word limits, monitor character quotas, analyze sentence pacing, and calculate presentation speaking time.',
     description:
-      'Whether drafting university admissions essays, authoring SEO blog posts, pacing keynote speeches, or crafting social media copy, writers must balance length, readability, and delivery speed. This four-step workflow connects Toolora’s text analysis tools to help you polish copy from initial draft to final delivery.',
+      'Whether drafting university admissions essays, authoring SEO blog posts, pacing keynote speeches, or crafting social media copy, writers must balance length, readability, and delivery speed. This four-step workflow connects Tooleora’s text analysis tools to help you polish copy from initial draft to final delivery.',
     disclaimer:
-      'Editorial Privacy Notice: All text auditing and pacing estimations run directly in your local browser memory. Toolora does not store, transmit, or train artificial intelligence models on your private drafts, notes, or manuscripts.',
+      'Editorial Privacy Notice: All text auditing and pacing estimations run directly in your local browser memory. Tooleora does not store, transmit, or train artificial intelligence models on your private drafts, notes, or manuscripts.',
     applicableToolSlugs: [
       'word-counter',
       'character-counter',

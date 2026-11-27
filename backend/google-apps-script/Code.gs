@@ -1,8 +1,8 @@
 /**
  * ============================================================================
- * Toolora Feedback Backend — Google Apps Script Web App
+ * Tooleora Feedback Backend — Google Apps Script Web App
  * ============================================================================
- * Production backend script for processing Toolora feedback submissions
+ * Production backend script for processing Tooleora feedback submissions
  * and appending records to a private Google Sheet.
  *
  * Supported Request Handlers:
@@ -13,7 +13,7 @@
  * Architecture Highlights:
  * - Listens for standard HTML form POSTs via hidden iframe target.
  * - Requires no cross-origin fetch(), CORS headers, or custom headers.
- * - Dispatches a secure postMessage to https://toolorahub.vercel.app.
+ * - Dispatches a secure postMessage to https://www.tooleora.online.
  * - Protects against CSV/Formula Injection (CWE-1236).
  * - Ignores bot spam via honeypot field ("website").
  * - Concurrency protection with LockService.
@@ -24,8 +24,8 @@
 // Configuration constants
 var CONFIG = {
   SPREADSHEET_ID: '1OooXa3cnIQgRJuA8kHn1kGmgQuhxKQdUYUmtjD4RvDA',
-  SHEET_NAME: 'Toolora Feedback',
-  ALLOWED_ORIGIN: 'https://toolorahub.vercel.app',
+  SHEET_NAME: 'Tooleora Feedback',
+  ALLOWED_ORIGIN: 'https://www.tooleora.online',
   LOCK_TIMEOUT_MS: 15000,
   MESSAGE_TYPE: 'TOOLORA_FEEDBACK_RESULT',
   HEADERS: ['Timestamp', 'Name', 'Email', 'Topic', 'Message', 'Page']
@@ -45,7 +45,7 @@ function doGet(e) {
     '<head>\n' +
     '  <meta charset="utf-8">\n' +
     '  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n' +
-    '  <title>Toolora Feedback Service</title>\n' +
+    '  <title>Tooleora Feedback Service</title>\n' +
     '  <style>\n' +
     '    body {\n' +
     '      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;\n' +
@@ -103,7 +103,7 @@ function doGet(e) {
     '</head>\n' +
     '<body>\n' +
     '  <div class="card">\n' +
-    '    <h1>Toolora Feedback Service</h1>\n' +
+    '    <h1>Tooleora Feedback Service</h1>\n' +
     '    <div class="badge"><span class="dot"></span>Status: Online</div>\n' +
     '    <p>The feedback service is active and operational. Submissions are received via HTTP POST.</p>\n' +
     '  </div>\n' +
@@ -111,7 +111,7 @@ function doGet(e) {
     '</html>';
 
   var output = HtmlService.createHtmlOutput(html);
-  output.setTitle('Toolora Feedback Service — Status: Online');
+  output.setTitle('Tooleora Feedback Service — Status: Online');
   output.setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
   return output;
 }
@@ -337,7 +337,7 @@ function appendRowToSheet(rowValues) {
 
   var sheet;
   try {
-    // 1. Try configured name ("Toolora Feedback")
+    // 1. Try configured name ("Tooleora Feedback")
     sheet = spreadsheet.getSheetByName(CONFIG.SHEET_NAME);
     // 2. Try standard default ("Sheet1")
     if (!sheet) {
@@ -397,7 +397,7 @@ function createIframeResponse(success) {
     '<html>\n' +
     '<head>\n' +
     '  <meta charset="utf-8">\n' +
-    '  <title>Toolora Feedback Handler</title>\n' +
+    '  <title>Tooleora Feedback Handler</title>\n' +
     '</head>\n' +
     '<body>\n' +
     '  <script>\n' +

@@ -7,7 +7,7 @@ export function WatermarkTool() {
   const [file, setFile] = useState<File | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string>('');
-  const [watermarkText, setWatermarkText] = useState<string>('© Toolora');
+  const [watermarkText, setWatermarkText] = useState<string>('© Tooleora');
   const [fontSize, setFontSize] = useState<number>(36);
   const [opacity, setOpacity] = useState<number>(75);
   const [color, setColor] = useState<string>('#ffffff');

@@ -81,7 +81,7 @@ export function CgpaCalculator() {
 
   const copySummary = () => {
     const lines = [
-      `Toolora CGPA Report (${scale}.0 Scale)`,
+      `Tooleora CGPA Report (${scale}.0 Scale)`,
       `Cumulative CGPA: ${calculatedCgpa.toFixed(2)} / ${scale}.00`,
       `Total Credit Hours: ${totalCredits}`,
       `Estimated Percentage: ${percentageEquivalent.toFixed(1)}%`,

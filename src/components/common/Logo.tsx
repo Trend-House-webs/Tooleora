@@ -14,7 +14,7 @@ export interface IconProps {
 }
 
 /**
- * Toolora Precision Apex "T" Icon
+ * Tooleora Precision Apex "T" Icon
  * A luxury minimalist architectural geometric monogram representing the letter "T"
  * and modular precision tools.
  *
@@ -96,7 +96,7 @@ export function TooloraIcon({
 }
 
 /**
- * Toolora Master Brand Logo
+ * Tooleora Master Brand Logo
  * Combines the Precision Apex icon, custom geometric wordmark, and optional tagline.
  */
 export function TooloraLogo({
@@ -139,7 +139,7 @@ export function TooloraLogo({
           }`}
           style={{ fontFamily: "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" }}
         >
-          Toolora
+          Tooleora
         </span>
         {showTagline && (
           <span
