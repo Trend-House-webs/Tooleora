@@ -11,6 +11,8 @@ import {
   ExternalLink,
   ChevronRight,
   Sparkles,
+  UserCheck,
+  Calendar,
 } from 'lucide-react';
 import { GuideItem, GUIDES } from '../data/guides';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
@@ -75,9 +77,11 @@ export function GuideDetailPage({ guide }: GuideDetailPageProps) {
     headline: guide.title,
     description: guide.summary,
     url: `${SITE_URL}/guides/${guide.slug}`,
-    mainEntityOfPage: {
-      '@type': 'WebPage',
-      '@id': `${SITE_URL}/guides/${guide.slug}`,
+    dateModified: guide.dateModified || '2026-11-28',
+    author: {
+      '@type': 'Organization',
+      name: 'Tooleora Editorial Team',
+      url: `${SITE_URL}/about`,
     },
     publisher: {
       '@type': 'Organization',
@@ -87,6 +91,10 @@ export function GuideDetailPage({ guide }: GuideDetailPageProps) {
         '@type': 'ImageObject',
         url: `${SITE_URL}/brand/toolora-logo-dark.svg`,
       },
+    },
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': `${SITE_URL}/guides/${guide.slug}`,
     },
   };
 
@@ -161,6 +169,33 @@ export function GuideDetailPage({ guide }: GuideDetailPageProps) {
         <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
           {guide.title}
         </h1>
+
+        {/* E-E-A-T Author, Last Updated & Reading Time Metadata Bar */}
+        <div
+          className="mt-3.5 py-2.5 px-3.5 rounded-xl bg-slate-50 border border-[#E5EAF2] flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-600"
+          aria-label="Article metadata"
+        >
+          <span className="inline-flex items-center gap-1.5 font-medium text-slate-700">
+            <UserCheck className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+            <span>Author:</span>
+            <Link
+              to="/about"
+              className="font-bold text-blue-600 hover:text-blue-700 underline decoration-blue-300 hover:decoration-blue-600 transition-colors"
+            >
+              Tooleora Editorial Team
+            </Link>
+          </span>
+          <span aria-hidden="true" className="text-slate-300 hidden sm:inline">·</span>
+          <span className="inline-flex items-center gap-1.5 font-medium text-slate-600">
+            <Calendar className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+            <span>{`Last Updated: ${guide.lastUpdated || 'November 2026'}`}</span>
+          </span>
+          <span aria-hidden="true" className="text-slate-300 hidden sm:inline">·</span>
+          <span className="inline-flex items-center gap-1.5 font-medium text-slate-600">
+            <Clock className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+            <span>{guide.readTime}</span>
+          </span>
+        </div>
 
         <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
           {guide.summary}

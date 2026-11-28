@@ -61,6 +61,16 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.tooleora.online/guides/how-to-calculate-gpa-and-cgpa</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.tooleora.online/guides/json-formatting-and-base64-encoding-guide</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.tooleora.online/category/image-tools</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>

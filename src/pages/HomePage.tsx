@@ -509,7 +509,7 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
                 Practical Guides & Workflow Tutorials
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl leading-relaxed font-normal">
-                Step-by-step walk-throughs and format comparisons to help you optimize images, choose formats, resize cleanly, and assemble documents.
+                Step-by-step walk-throughs and technical comparisons to help you optimize images, assemble PDF documents, calculate semester GPA/CGPA, and format JSON or Base64 payloads.
               </p>
             </div>
             <Link
@@ -521,7 +521,7 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {GUIDES.map((g) => (
               <Link
                 key={g.slug}

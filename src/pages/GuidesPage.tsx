@@ -1,5 +1,5 @@
 import React from 'react';
-import { BookOpen, Clock, ArrowRight, ShieldCheck, Sparkles, Layers, Image as ImageIcon, FileText } from 'lucide-react';
+import { BookOpen, Clock, ArrowRight, ShieldCheck, Layers, Image as ImageIcon, FileText, GraduationCap, Wrench } from 'lucide-react';
 import { GUIDES } from '../data/guides';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { SEO } from '../components/common/SEO';
@@ -13,7 +13,7 @@ export function GuidesPage() {
     '@type': 'CollectionPage',
     name: 'Online Tool Guides — Free Browser Utility Tutorials | Tooleora',
     description:
-      'Practical online tool guides and tutorials. Learn how to compress photos, choose between JPG, PNG, and WebP, resize images cleanly, and convert files to PDF in your browser.',
+      'Practical online tool guides and tutorials. Learn how to compress photos, compare JPG/PNG/WebP, resize images, convert to PDF, calculate GPA/CGPA, and format JSON or Base64.',
     url: `${SITE_URL}/guides`,
   };
 
@@ -40,8 +40,9 @@ export function GuidesPage() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
       <SEO
         title="Online Tool Guides — Free Browser Utility Tutorials | Tooleora"
-        description="Practical online tool guides and tutorials. Learn how to compress photos, choose between JPG, PNG, and WebP, resize images cleanly, and convert files to PDF in your browser."
+        description="Practical online tool guides and tutorials. Learn how to compress photos, compare JPG/PNG/WebP, resize images, convert to PDF, calculate GPA/CGPA, and format JSON or Base64."
         canonicalPath="/guides"
+        ogType="website"
         schema={[collectionSchema, breadcrumbSchema]}
       />
 
@@ -63,7 +64,7 @@ export function GuidesPage() {
           Online Tool Guides & Tutorials
         </h1>
         <p className="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-          Step-by-step tutorials explaining the technical mechanics behind everyday file tasks: how lossy and palette-quantized compression reduce image weight, when to pick JPG, PNG, or WebP, how bicubic downsampling preserves sharpness when resizing, and how to package multi-page photos into standardized A4 or US Letter PDFs locally in your browser.
+          Step-by-step tutorials explaining the technical mechanics behind everyday digital tasks: how lossy and palette-quantized compression reduce image weight, when to pick JPG, PNG, or WebP, how bicubic downsampling preserves sharpness when resizing, how to package multi-page photos into standardized PDFs, how credit-weighted GPA and CGPA scales (4.0, 4.33, 5.0) work, and how to validate JSON or encode UTF-8 Base64 safely in your browser.
         </p>
 
         <div className="flex flex-wrap items-center gap-4 text-xs text-slate-600 mt-4 font-medium">
@@ -93,8 +94,12 @@ export function GuidesPage() {
                 >
                   {guide.categorySlug === 'image-tools' ? (
                     <ImageIcon className="w-3.5 h-3.5" />
-                  ) : (
+                  ) : guide.categorySlug === 'pdf-tools' ? (
                     <FileText className="w-3.5 h-3.5" />
+                  ) : guide.categorySlug === 'student-tools' ? (
+                    <GraduationCap className="w-3.5 h-3.5" />
+                  ) : (
+                    <Wrench className="w-3.5 h-3.5" />
                   )}
                   <span>{guide.categoryName}</span>
                 </Link>

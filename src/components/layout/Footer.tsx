@@ -105,6 +105,16 @@ export function Footer() {
                   Convert Images to PDF
                 </Link>
               </li>
+              <li>
+                <Link to="/guides/how-to-calculate-gpa-and-cgpa" className="hover:text-blue-600 transition-colors">
+                  Calculate GPA & CGPA
+                </Link>
+              </li>
+              <li>
+                <Link to="/guides/json-formatting-and-base64-encoding-guide" className="hover:text-blue-600 transition-colors">
+                  JSON & Base64 Guide
+                </Link>
+              </li>
               <li className="pt-1.5">
                 <Link to="/guides" className="text-blue-600 hover:text-blue-700 font-bold transition-colors flex items-center gap-1">
                   All Guides & Tutorials →

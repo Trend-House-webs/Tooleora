@@ -55,7 +55,7 @@ for (const r of expectedRoutes) {
     missingDistFiles++;
   }
 }
-assert('Build Output', 'All 80 canonical route HTML files exist in dist', missingDistFiles === 0, `${missingDistFiles} files missing`);
+assert('Build Output', 'All 82 canonical route HTML files exist in dist', missingDistFiles === 0, `${missingDistFiles} files missing`);
 assert('Build Output', '404.html exists in dist', fs.existsSync(path.join(distDir, '404.html')));
 assert('Build Output', 'sitemap.xml exists in dist and public', fs.existsSync(path.join(distDir, 'sitemap.xml')) && fs.existsSync('public/sitemap.xml'));
 assert('Build Output', 'robots.txt exists in dist and public', fs.existsSync(path.join(distDir, 'robots.txt')) && fs.existsSync('public/robots.txt'));
@@ -67,7 +67,7 @@ const sitemapContent = fs.readFileSync(path.join(distDir, 'sitemap.xml'), 'utf8'
 const publicSitemapContent = fs.readFileSync(path.join('public', 'sitemap.xml'), 'utf8');
 const sitemapUrls = Array.from(sitemapContent.matchAll(/<loc>(.*?)<\/loc>/g)).map((m) => m[1]);
 
-assert('Sitemap', 'Sitemap contains exactly 80 URLs', sitemapUrls.length === 80, `Found ${sitemapUrls.length}`);
+assert('Sitemap', 'Sitemap contains exactly 82 URLs', sitemapUrls.length === 82, `Found ${sitemapUrls.length}`);
 const uniqueUrls = new Set(sitemapUrls);
 assert('Sitemap', 'All sitemap URLs are unique', uniqueUrls.size === sitemapUrls.length, `Duplicates found`);
 assert('Sitemap', 'No fabricated lastmod dates present', !sitemapContent.includes('<lastmod>'));
@@ -86,7 +86,7 @@ const missingFromSitemap = Array.from(expectedSitemapSet).filter((u) => !uniqueU
 const unexpectedInSitemap = sitemapUrls.filter((u) => !expectedSitemapSet.has(u));
 assert(
   'Sitemap',
-  'Sitemap URLs match 1:1 with all 80 expected canonical routes (and exclude 404)',
+  'Sitemap URLs match 1:1 with all 82 expected canonical routes (and exclude 404)',
   missingFromSitemap.length === 0 && unexpectedInSitemap.length === 0 && !uniqueUrls.has(`${SITE_URL}/404`),
   `Missing: ${missingFromSitemap.length}, Unexpected: ${unexpectedInSitemap.length}`
 );
@@ -172,9 +172,9 @@ for (const r of expectedRoutes) {
     emptyBodyCount++;
   }
 }
-assert('SSR / Prerendering', 'All 80 routes have an H1 tag in static HTML', missingH1Count === 0);
-assert('SSR / Prerendering', 'All 80 routes have exactly one non-empty H1 heading', multipleOrEmptyH1Count === 0, `${multipleOrEmptyH1Count} routes failed`);
-assert('SSR / Prerendering', 'All 80 routes have prerendered DOM inside root container', emptyBodyCount === 0);
+assert('SSR / Prerendering', 'All 82 routes have an H1 tag in static HTML', missingH1Count === 0);
+assert('SSR / Prerendering', 'All 82 routes have exactly one non-empty H1 heading', multipleOrEmptyH1Count === 0, `${multipleOrEmptyH1Count} routes failed`);
+assert('SSR / Prerendering', 'All 82 routes have prerendered DOM inside root container', emptyBodyCount === 0);
 
 // Check that no tool pages contain Suspense fallback or aborted server rendering
 let suspenseAbortCount = 0;
@@ -208,11 +208,16 @@ for (const tool of TOOLS) {
 }
 assert('SSR / Prerendering', 'All 63 tool pages render their dedicated interactive workspace in static HTML', unrenderedToolWorkspaces === 0, `${unrenderedToolWorkspaces} failed`);
 
-// Verify all 4 guide pages and all 4 category pages render their dedicated content
+// Verify all 6 guide pages (including E-E-A-T metadata bar) and all 5 category pages render their dedicated content
 let unrenderedGuidesOrCategories = 0;
 for (const guide of GUIDES) {
   const guideHtml = fs.readFileSync(path.join(distDir, 'guides', guide.slug, 'index.html'), 'utf8');
-  if (!guideHtml.includes('<article') || !guideHtml.includes('Key Takeaways')) {
+  if (
+    !guideHtml.includes('<article') ||
+    !guideHtml.includes('Key Takeaways') ||
+    !guideHtml.includes('Tooleora Editorial Team') ||
+    !guideHtml.includes('Last Updated: November 2026')
+  ) {
     unrenderedGuidesOrCategories++;
   }
 }
@@ -223,7 +228,7 @@ for (const cat of CATEGORIES) {
     unrenderedGuidesOrCategories++;
   }
 }
-assert('SSR / Prerendering', 'All 4 guide pages and 4 category pages prerender complete article and directory DOM', unrenderedGuidesOrCategories === 0);
+assert('SSR / Prerendering', 'All 6 guide pages (with E-E-A-T bar) and 5 category pages prerender complete article and directory DOM', unrenderedGuidesOrCategories === 0);
 
 // Verify representative tool workspaces contain actual interactive/structural DOM
 const representativeChecks = [
@@ -269,8 +274,11 @@ for (const r of expectedRoutes) {
   const ogUrl = (content.match(/<meta property="og:url" content="(.*?)"/) || [])[1];
   const ogTitle = (content.match(/<meta property="og:title" content="(.*?)"/) || [])[1];
   const ogDesc = (content.match(/<meta property="og:description" content="(.*?)"/) || [])[1];
+  const ogType = (content.match(/<meta property="og:type" content="(.*?)"/) || [])[1];
+  const twCard = (content.match(/<meta name="twitter:card" content="(.*?)"/) || [])[1];
   const twTitle = (content.match(/<meta name="twitter:title" content="(.*?)"/) || [])[1];
   const twDesc = (content.match(/<meta name="twitter:description" content="(.*?)"/) || [])[1];
+  const expectedOgType = r.startsWith('guides/') ? 'article' : 'website';
 
   if (!title || title.trim().length < 10 || !desc || desc.trim().length < 50) {
     emptyOrMalformedMeta++;
@@ -279,7 +287,15 @@ for (const r of expectedRoutes) {
     over70CharTitles++;
   }
 
-  if (ogUrl !== expectedCanonical || ogTitle !== title || ogDesc !== desc || twTitle !== title || twDesc !== desc) {
+  if (
+    ogUrl !== expectedCanonical ||
+    ogTitle !== title ||
+    ogDesc !== desc ||
+    ogType !== expectedOgType ||
+    twCard !== 'summary_large_image' ||
+    twTitle !== title ||
+    twDesc !== desc
+  ) {
     ogTwitterSyncErrors++;
   }
 
@@ -295,11 +311,11 @@ for (const r of expectedRoutes) {
     descMap.set(desc, r);
   }
 }
-assert('Metadata', 'Zero duplicate page titles across all 80 pages', titleDups === 0, `${titleDups} duplicates`);
-assert('Metadata', 'Zero duplicate meta descriptions across all 80 pages', descDups === 0, `${descDups} duplicates`);
-assert('Metadata', 'All 80 pages have non-empty, properly bounded title and meta description tags', emptyOrMalformedMeta === 0, `${emptyOrMalformedMeta} invalid`);
-assert('Metadata', 'Zero page titles exceed 70 characters across all 80 pages', over70CharTitles === 0, `${over70CharTitles} titles > 70 chars`);
-assert('Metadata', 'All 80 pages synchronize OpenGraph (og:url, og:title, og:description) and Twitter cards with page metadata', ogTwitterSyncErrors === 0, `${ogTwitterSyncErrors} out of sync`);
+assert('Metadata', 'Zero duplicate page titles across all 82 pages', titleDups === 0, `${titleDups} duplicates`);
+assert('Metadata', 'Zero duplicate meta descriptions across all 82 pages', descDups === 0, `${descDups} duplicates`);
+assert('Metadata', 'All 82 pages have non-empty, properly bounded title and meta description tags', emptyOrMalformedMeta === 0, `${emptyOrMalformedMeta} invalid`);
+assert('Metadata', 'Zero page titles exceed 70 characters across all 82 pages', over70CharTitles === 0, `${over70CharTitles} titles > 70 chars`);
+assert('Metadata', 'All 82 pages synchronize OpenGraph (og:url, og:title, og:description, og:type) and Twitter cards (summary_large_image) with page metadata', ogTwitterSyncErrors === 0, `${ogTwitterSyncErrors} out of sync`);
 
 // -------------------------------------------------------------
 // Suite 6: Structured Data (JSON-LD) Validation
@@ -328,6 +344,9 @@ for (const r of expectedRoutes) {
     const parsed = JSON.parse(schemaMatch[1]);
     if (!parsed['@context']) schemaErrors++;
     const types = extractSchemaTypes(parsed);
+    if (types.includes('HowTo') || types.includes('FAQPage')) {
+      routeTypeSchemaErrors++;
+    }
     if (r === '') {
       if (!types.includes('WebSite') || !types.includes('Organization')) routeTypeSchemaErrors++;
     } else if (r.startsWith('tools/')) {
@@ -335,7 +354,24 @@ for (const r of expectedRoutes) {
         routeTypeSchemaErrors++;
       }
     } else if (r.startsWith('guides/')) {
-      if (!types.includes('Article') || !types.includes('BreadcrumbList')) routeTypeSchemaErrors++;
+      if (!types.includes('Article') || !types.includes('BreadcrumbList')) {
+        routeTypeSchemaErrors++;
+      } else {
+        const graphItems = Array.isArray(parsed['@graph']) ? parsed['@graph'] : [parsed];
+        const articleNode = graphItems.find((item: any) => item['@type'] === 'Article');
+        if (
+          !articleNode ||
+          !articleNode.headline ||
+          !articleNode.author ||
+          articleNode.author.name !== 'Tooleora Editorial Team' ||
+          !articleNode.publisher ||
+          articleNode.publisher.name !== 'Tooleora' ||
+          !articleNode.dateModified ||
+          !articleNode.mainEntityOfPage
+        ) {
+          routeTypeSchemaErrors++;
+        }
+      }
     } else if (r.startsWith('category/')) {
       if (!types.includes('CollectionPage') || !types.includes('BreadcrumbList')) routeTypeSchemaErrors++;
     } else {
@@ -345,10 +381,10 @@ for (const r of expectedRoutes) {
     schemaErrors++;
   }
 }
-assert('Structured Data', 'All 80 canonical pages have valid Schema.org JSON-LD', schemaErrors === 0 && totalSchemas === 80);
+assert('Structured Data', 'All 82 canonical pages have valid Schema.org JSON-LD', schemaErrors === 0 && totalSchemas === 82);
 assert(
   'Structured Data',
-  'All 80 pages contain route-appropriate Schema.org types (WebSite/Organization, SoftwareApplication, Article, CollectionPage, BreadcrumbList)',
+  'All 82 pages contain route-appropriate Schema.org types (WebSite/Organization, SoftwareApplication, Article with E-E-A-T fields, CollectionPage, BreadcrumbList) and zero HowTo/FAQPage',
   routeTypeSchemaErrors === 0,
   `${routeTypeSchemaErrors} route schema mismatches`
 );

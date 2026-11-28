@@ -54,10 +54,12 @@ export interface GuideItem {
   title: string;
   metaTitle: string;
   metaDescription: string;
-  categorySlug: 'image-tools' | 'pdf-tools';
+  categorySlug: 'image-tools' | 'pdf-tools' | 'student-tools' | 'utility-tools' | 'student-utility';
   categoryName: string;
   categoryPath: string;
   readTime: string;
+  lastUpdated?: string;
+  dateModified?: string;
   summary: string;
   primaryTool: {
     slug: string;
@@ -837,6 +839,360 @@ export const GUIDES: GuideItem[] = [
       },
     ],
   },
+  {
+    slug: 'how-to-calculate-gpa-and-cgpa',
+    title: 'How to Calculate GPA and CGPA (4.0, 4.33 & 5.0 Scales Explained)',
+    metaTitle: 'How to Calculate GPA & CGPA (4.0, 4.33 & 5.0 Scales) | Tooleora',
+    metaDescription: 'Learn how to calculate semester GPA and cumulative CGPA across 4.0, 4.33, and 5.0 grading scales with credit-hour weighting formulas and worked examples.',
+    categorySlug: 'student-tools',
+    categoryName: 'Student Tools',
+    categoryPath: '/category/student-tools',
+    readTime: '5 min read',
+    lastUpdated: 'November 2026',
+    dateModified: '2026-11-28',
+    summary: 'A complete guide to calculating credit-weighted semester GPA and multi-term cumulative CGPA across Standard 4.0, Honors 4.33, Weighted 5.0, and 10.0 academic grading scales.',
+    primaryTool: {
+      slug: 'gpa-calculator',
+      name: 'GPA Calculator',
+      path: '/tools/gpa-calculator',
+      actionLabel: 'Open GPA Calculator',
+    },
+    featuredTools: [
+      {
+        slug: 'gpa-calculator',
+        name: 'GPA Calculator',
+        path: '/tools/gpa-calculator',
+        actionLabel: 'Open GPA Calculator',
+        context: 'Calculate credit-weighted semester GPA and cumulative GPA on 4.0, 4.33, and 5.0 grading scales.',
+      },
+      {
+        slug: 'cgpa-calculator',
+        name: 'CGPA Calculator',
+        path: '/tools/cgpa-calculator',
+        actionLabel: 'Open CGPA Calculator',
+        context: 'Aggregate multiple completed semesters (SGPA and credits) across 4.0, 5.0, or 10.0 scales.',
+      },
+      {
+        slug: 'grade-calculator',
+        name: 'Weighted Grade Calculator',
+        path: '/tools/grade-calculator',
+        actionLabel: 'Open Grade Calculator',
+        context: 'Compute your running course grade from syllabus weights and find your required final exam score.',
+      },
+    ],
+    relatedTools: [
+      {
+        slug: 'gpa-calculator',
+        name: 'College GPA Calculator',
+        path: '/tools/gpa-calculator',
+        context: 'Enter individual course letter grades (A+ through F) and credit hours to compute semester GPA.',
+      },
+      {
+        slug: 'cgpa-calculator',
+        name: 'Cumulative CGPA Calculator',
+        path: '/tools/cgpa-calculator',
+        context: 'Combine semester SGPAs and credit loads across multiple terms on 4.0, 5.0, or 10.0 scales.',
+      },
+      {
+        slug: 'grade-calculator',
+        name: 'Weighted Grade Calculator',
+        path: '/tools/grade-calculator',
+        context: 'Track homework, midterm, and final exam weights inside an individual class syllabus.',
+      },
+      {
+        slug: 'percentage-calculator',
+        name: 'Percentage Calculator',
+        path: '/tools/percentage-calculator',
+        context: 'Solve percentage share, percentage of a total, and percentage change across exam scores.',
+      },
+    ],
+    keyTakeaways: [
+      'Semester GPA weights each course letter grade by its credit hours: Semester GPA = ∑(Course Credits × Grade Points) ÷ Total Semester Credits.',
+      'Cumulative CGPA weights every completed semester by that term’s total credits rather than taking a simple unweighted average of semester GPAs.',
+      'Under the Standard 4.0 scale both A+ and A equal 4.00, whereas the Honors 4.33 scale awards 4.33 for A+ and the Weighted 5.0 scale awards up to 5.00 for AP/IB or honors coursework.',
+      'To track your percentage inside a single class before final grades are posted, pair the Weighted Grade Calculator and Percentage Calculator with the GPA Calculator.',
+    ],
+    sections: [
+      {
+        id: 'gpa-vs-cgpa-formulas',
+        heading: 'GPA vs. CGPA: Exact Credit-Weighted Formulas Explained',
+        paragraphs: [
+          'Direct Answer: How do you calculate GPA and CGPA? To calculate Semester GPA, multiply the numerical grade point value of each course letter grade (such as A = 4.0, B+ = 3.3, B = 3.0) by the number of credit hours for that course to get Quality Points, sum the Quality Points across all classes, and divide by your total credit hours for the term. To calculate Cumulative Grade Point Average (CGPA), divide your total Quality Points earned across all completed semesters by the total credit hours completed across your entire degree program.',
+          'The most frequent mistake students make when calculating transcripts by hand is taking a simple arithmetic average of their classes or semesters. In university grading systems, a 4-credit calculus or laboratory course carries twice the transcript weight of a 2-credit elective seminar. Similarly, an 18-credit semester affects your cumulative standing 50% more than a 12-credit summer term.',
+          'You can compute your single-term standing and project your updated cumulative average immediately in our [GPA Calculator](/tools/gpa-calculator), or aggregate multiple completed terms on a 4.0, 5.0, or 10.0 scale using our [CGPA Calculator](/tools/cgpa-calculator). If you are still in the middle of a semester and need to find your percentage inside a specific class syllabus, use the [Grade Calculator](/tools/grade-calculator) and [Percentage Calculator](/tools/percentage-calculator).',
+        ],
+        subsections: [
+          {
+            subheading: 'Semester GPA Formula (Single Term)',
+            body: 'Semester GPA = ∑(Course Credit Hours × Letter Grade Points) ÷ ∑(Semester Credit Hours). Compute this from individual class grades in the [GPA Calculator](/tools/gpa-calculator).',
+          },
+          {
+            subheading: 'Cumulative CGPA Formula (Multi-Term)',
+            body: 'Cumulative CGPA = ∑(Semester GPA × Semester Credit Hours) ÷ ∑(All Completed Credit Hours). Compute multi-term totals in the [CGPA Calculator](/tools/cgpa-calculator).',
+          },
+        ],
+        keyPoints: [
+          'Quality Points = Course Credit Hours × Numerical Grade Point Value (e.g., a 4-credit course with an A- at 3.70 yields 14.80 quality points).',
+          'Pass/Fail (P/NP), Audit (AU), and Withdrawn (W) courses typically do not count toward the GPA credit denominator.',
+          'To convert raw test marks or assignment points into a percentage before mapping to a letter grade, use the [Percentage Calculator](/tools/percentage-calculator) or [Marks Percentage Calculator](/tools/marks-percentage-calculator).',
+        ],
+      },
+      {
+        id: 'grading-scales-compared',
+        heading: 'Comparing the 4.0, 4.33, and 5.0 Grading Scales',
+        paragraphs: [
+          'Different universities, colleges, and secondary schools convert letter grades (A+ through F) into numerical grade points using distinct registrar tables. Before entering your courses into the [GPA Calculator](/tools/gpa-calculator), verify which of the three primary grading scales matches your institution’s academic catalog:',
+          '1. Standard 4.0 Scale (Most US Colleges & Universities): Caps maximum grade points at 4.00 for both A+ and A. Plus and minus modifiers adjust by 0.30 points (A- = 3.70, B+ = 3.30, B = 3.00, B- = 2.70, C+ = 2.30, C = 2.00, C- = 1.70, D+ = 1.30, D = 1.00, F = 0.00).',
+          '2. Honors 4.33 Scale (Canadian & Select US Institutions): Distinguishes exceptional A+ performance at 4.33 while keeping a standard A at 4.00, A- at 3.67, B+ at 3.33, B at 3.00, and B- at 2.67.',
+          '3. Weighted 5.0 Scale (High School Honors, AP & IB): Adds a +1.00 weighting offset for advanced coursework so an A+/A earns 5.00, A- earns 4.70, B+ earns 4.30, B earns 4.00, and C earns 3.00.',
+        ],
+        table: {
+          caption: 'Letter Grade to Numerical Grade Point Conversion Table (4.0 vs. 4.33 vs. 5.0 Scales)',
+          headers: ['Letter Grade', 'Typical Percentage Band', 'Standard 4.0 Scale', 'Honors 4.33 Scale', 'Weighted 5.0 Scale'],
+          rows: [
+            ['A+', '97% – 100%', '4.00', '4.33', '5.00'],
+            ['A', '93% – 96%', '4.00', '4.00', '5.00'],
+            ['A-', '90% – 92%', '3.70', '3.67', '4.70'],
+            ['B+', '87% – 89%', '3.30', '3.33', '4.30'],
+            ['B', '83% – 86%', '3.00', '3.00', '4.00'],
+            ['B-', '80% – 82%', '2.70', '2.67', '3.70'],
+            ['C+', '77% – 79%', '2.30', '2.33', '3.30'],
+            ['C', '73% – 76%', '2.00', '2.00', '3.00'],
+            ['C-', '70% – 72%', '1.70', '1.67', '2.70'],
+            ['D+', '67% – 69%', '1.30', '1.33', '2.30'],
+            ['D', '60% – 66%', '1.00', '1.00', '2.00'],
+            ['F', 'Below 60%', '0.00', '0.00', '0.00'],
+          ],
+        },
+        callout: {
+          type: 'info',
+          title: 'Using a 10.0 Grading Scale?',
+          message: 'If your university reports semester results on a 10.0 SGPA scale (common in engineering and international institutions), open our [CGPA Calculator](/tools/cgpa-calculator) and switch the scale selector to 10.0 to compute your credit-weighted CGPA and estimated percentage.',
+        },
+      },
+      {
+        id: 'worked-semester-example',
+        heading: 'Worked Example: Calculating Semester GPA and Projected CGPA',
+        paragraphs: [
+          'Let’s walk through a real 14-credit college semester on the Standard 4.0 Scale and then combine it with prior academic credits to find the new Cumulative CGPA:',
+          '• Course 1 — Calculus I (4 Credits, Grade A = 4.00): 4 × 4.00 = 16.00 Quality Points',
+          '• Course 2 — Computer Science 101 (3 Credits, Grade A- = 3.70): 3 × 3.70 = 11.10 Quality Points',
+          '• Course 3 — General Physics Lab (4 Credits, Grade B+ = 3.30): 4 × 3.30 = 13.20 Quality Points',
+          '• Course 4 — Academic Writing (3 Credits, Grade A = 4.00): 3 × 4.00 = 12.00 Quality Points',
+          'Adding the credits gives 4 + 3 + 4 + 3 = 14 total semester credits. Adding the Quality Points gives 16.00 + 11.10 + 13.20 + 12.00 = 52.30 total grade points. Dividing 52.30 ÷ 14 yields a **3.74 Semester GPA** (3.7357 rounded to 2 decimal places).',
+        ],
+        practicalScenario: {
+          title: 'Updating Cumulative CGPA After Completing a New Semester',
+          scenario: 'A student enters the semester above with 30 prior completed credit hours and a 3.50 prior cumulative GPA (which equals 30 × 3.50 = 105.00 prior quality points).',
+          solution: 'In the [GPA Calculator](/tools/gpa-calculator), enter the 4 current courses (14 credits, 52.30 quality points) and fill in Prior Total Credits Completed (30) and Prior Cumulative GPA (3.50), or enter each term separately in the [CGPA Calculator](/tools/cgpa-calculator).',
+          result: 'Total Quality Points = 105.00 + 52.30 = 157.30 across 30 + 14 = 44 total credits. Dividing 157.30 ÷ 44 produces an updated 3.58 Cumulative CGPA.',
+        },
+      },
+      {
+        id: 'step-by-step-academic-workflow',
+        heading: 'Step-by-Step: From Individual Class Percentages to Transcript CGPA',
+        paragraphs: [
+          'Follow this complete four-tool academic workflow to track your grades from the first quiz of the semester all the way to graduation honors:',
+        ],
+        steps: [
+          {
+            step: 1,
+            title: 'Convert Raw Exam Scores to Percentages',
+            description: 'Use the [Percentage Calculator](/tools/percentage-calculator) (X is what % of Y) to convert raw quiz or lab scores (such as 43 out of 50 points = 86%) into clean percentages.',
+          },
+          {
+            step: 2,
+            title: 'Calculate Syllabus Weighted Course Grades',
+            description: 'Enter your homework, midterm, and project weights into the [Grade Calculator](/tools/grade-calculator) to find your current class letter grade and the exact final exam score needed to hit your target.',
+          },
+          {
+            step: 3,
+            title: 'Compute Credit-Weighted Semester GPA',
+            description: 'Open the [GPA Calculator](/tools/gpa-calculator), choose the 4.0, 4.33, or 5.0 scale, and enter each course’s credit hours and final letter grade.',
+          },
+          {
+            step: 4,
+            title: 'Track Multi-Term Cumulative CGPA',
+            description: 'Enter each completed semester’s SGPA and credit total into the [CGPA Calculator](/tools/cgpa-calculator) to monitor your cumulative degree standing across all semesters.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'json-formatting-and-base64-encoding-guide',
+    title: 'Developer Guide: Formatting JSON & Encoding Base64 Safely in Your Browser',
+    metaTitle: 'Format JSON & Encode Base64 Safely in Browser | Tooleora Guide',
+    metaDescription: 'Developer guide to validating and formatting JSON, fixing syntax errors, and choosing between UTF-8 Base64 encoding and URL encoding locally in your browser.',
+    categorySlug: 'utility-tools',
+    categoryName: 'Daily & Text Utilities',
+    categoryPath: '/category/utility-tools',
+    readTime: '5 min read',
+    lastUpdated: 'November 2026',
+    dateModified: '2026-11-28',
+    summary: 'Learn how to validate and pretty-print JSON payloads, fix common RFC 8259 syntax errors, and choose between UTF-8 Base64 encoding and URL percent-encoding locally in your browser.',
+    primaryTool: {
+      slug: 'json-formatter',
+      name: 'JSON Formatter & Validator',
+      path: '/tools/json-formatter',
+      actionLabel: 'Open JSON Formatter',
+    },
+    featuredTools: [
+      {
+        slug: 'json-formatter',
+        name: 'JSON Formatter & Validator',
+        path: '/tools/json-formatter',
+        actionLabel: 'Open JSON Formatter',
+        context: 'Validate, beautify (2 or 4 spaces), or minify JSON payloads locally with instant syntax error reporting.',
+      },
+      {
+        slug: 'base64-encoder-decoder',
+        name: 'Base64 Encoder & Decoder',
+        path: '/tools/base64-encoder-decoder',
+        actionLabel: 'Open Base64 Tool',
+        context: 'Encode and decode UTF-8 text and JSON strings to RFC 4648 Base64 with multi-byte Unicode support.',
+      },
+      {
+        slug: 'url-encoder-decoder',
+        name: 'URL Encoder & Decoder',
+        path: '/tools/url-encoder-decoder',
+        actionLabel: 'Open URL Encoder',
+        context: 'Escape query string parameters via encodeURIComponent or full web addresses via encodeURI.',
+      },
+    ],
+    relatedTools: [
+      {
+        slug: 'json-formatter',
+        name: 'JSON Formatter & Validator',
+        path: '/tools/json-formatter',
+        context: 'Format nested API responses with 2-space or 4-space indentation or minify payloads for transport.',
+      },
+      {
+        slug: 'base64-encoder-decoder',
+        name: 'Base64 Encoder & Decoder',
+        path: '/tools/base64-encoder-decoder',
+        context: 'Convert UTF-8 strings and JSON objects to and from Base64 representation in browser memory.',
+      },
+      {
+        slug: 'url-encoder-decoder',
+        name: 'URL Encoder & Decoder',
+        path: '/tools/url-encoder-decoder',
+        context: 'Percent-encode reserved query delimiters (&, =, ?, /) so URLs and parameters parse cleanly.',
+      },
+      {
+        slug: 'uuid-generator',
+        name: 'UUID v4 Generator',
+        path: '/tools/uuid-generator',
+        context: 'Generate cryptographic RFC 4122 version 4 UUIDs in bulk for JSON test fixtures and database keys.',
+      },
+    ],
+    keyTakeaways: [
+      'Strict JSON (RFC 8259) requires double-quoted property names and strings, forbids trailing commas and comments, and rejects unescaped control characters.',
+      'Use 2-space or 4-space indentation in the JSON Formatter for human code reviews, and Minify / Compact mode to strip whitespace for production HTTP payloads or Base64 encoding.',
+      'Base64 (RFC 4648) encodes binary or arbitrary UTF-8 payloads into a 64-character ASCII alphabet for headers and data URIs, whereas URL encoding (RFC 3986) percent-escapes reserved URI delimiters (%20, %26, %3D) for query strings.',
+      'Neither Base64 nor URL encoding is encryption—both are public, reversible data transport formats that anyone can decode without a key.',
+      'Running developer formatters and encoders client-side in your browser prevents sensitive API payloads, configuration files, and tokens from being logged on third-party servers.',
+    ],
+    sections: [
+      {
+        id: 'common-json-syntax-errors',
+        heading: 'How to Validate JSON and Fix the 4 Most Common Syntax Errors',
+        paragraphs: [
+          'Direct Answer: How do you format and validate JSON safely? Paste your raw or minified payload into a client-side browser tool like Tooleora’s [JSON Formatter & Validator](/tools/json-formatter), which runs native `JSON.parse()` locally in your browser tab without sending data over the network. If the payload conforms to the [RFC 8259 JSON Standard](https://datatracker.ietf.org/doc/html/rfc8259), you can pretty-print it with 2-space or 4-space indentation or minify it into a single line; if parsing fails, the validator highlights the exact syntax error message so you can correct malformed tokens immediately.',
+          'Unlike JavaScript object literals in source code, strict JSON has an intentionally minimal grammar designed for cross-language interoperability. Nearly 90% of broken API payloads and configuration files fail validation due to one of four syntax mistakes:',
+        ],
+        subsections: [
+          {
+            subheading: '1. Trailing Commas After the Last Item',
+            body: 'JavaScript allows `{"id": 1, "active": true,}`, but strict `JSON.parse()` throws a syntax error whenever a comma precedes a closing `}` or `]`. Remove the trailing comma in the [JSON Formatter](/tools/json-formatter).',
+          },
+          {
+            subheading: '2. Single Quotes or Unquoted Property Keys',
+            body: 'Every JSON object key and string value must be wrapped in double quotes (`"key": "value"`). Single quotes (`\'key\'`) and bare identifiers (`{key: "value"}`) are invalid in JSON.',
+          },
+          {
+            subheading: '3. Unquoted Special Values (undefined, NaN, Comments)',
+            body: 'JSON supports only strings, finite numbers, booleans (`true`/`false`), `null`, arrays, and objects. Values like `undefined`, `NaN`, `Infinity`, and `//` or `/* */` comments are rejected by JSON parsers.',
+          },
+          {
+            subheading: '4. Unescaped Line Breaks or Quotes Inside Strings',
+            body: 'Literal newline characters or unescaped double quotes inside a string value break token parsing. Escape inner quotes as `\\"` and newlines as `\\n`.',
+          },
+        ],
+        keyPoints: [
+          'Need unique primary keys or request correlation IDs while building JSON test fixtures? Generate RFC 4122 v4 identifiers with the [UUID Generator](/tools/uuid-generator).',
+          'Before embedding a JSON object inside an HTTP header or query string, click **Minify / Compact** in the [JSON Formatter](/tools/json-formatter) to strip unnecessary indentation bytes.',
+        ],
+      },
+      {
+        id: 'base64-vs-url-encoding',
+        heading: 'When to Use Base64 Encoding vs. URL Percent-Encoding',
+        paragraphs: [
+          'Developers frequently need to transport structured text, JSON configurations, or special characters across channels that only accept restricted ASCII character sets—such as HTTP headers, query string parameters, or data URIs. Choosing between our [Base64 Encoder & Decoder](/tools/base64-encoder-decoder) and [URL Encoder & Decoder](/tools/url-encoder-decoder) depends on where the data will live:',
+          '• Base64 Encoding (RFC 4648) translates every 3 bytes (24 bits) of binary or UTF-8 byte data into 4 printable ASCII characters drawn from `A–Z`, `a–z`, `0–9`, `+`, `/`, and `=` padding. Because standard browser `btoa()` throws a `Character Out Of Range` error on multi-byte Unicode (such as accented letters, CJK scripts, or emojis), Tooleora’s [Base64 Encoder & Decoder](/tools/base64-encoder-decoder) converts strings into a UTF-8 byte stream via `TextEncoder` before encoding and reconstructs them via `TextDecoder` on decode.',
+          '• URL Percent-Encoding (RFC 3986) keeps standard alphanumeric characters readable while replacing spaces and reserved URI delimiters (`?`, `&`, `=`, `/`, `:`, `#`, `+`) with hexadecimal `%XX` triplets (such as `%20` for space and `%26` for `&`). In Tooleora’s [URL Encoder & Decoder](/tools/url-encoder-decoder), you can toggle between **encodeURIComponent** (which escapes `:`, `/`, `?`, `&`, and `=` so a value can be safely placed inside a single query parameter) and **Full URI (encodeURI)** (which preserves the structural URL scheme and path while escaping spaces and non-ASCII characters).',
+        ],
+        table: {
+          caption: 'Technical Comparison: Base64 Encoding vs. URL Percent-Encoding vs. JSON Minification',
+          headers: ['Dimension', 'Base64 Encoding (RFC 4648)', 'URL Percent-Encoding (RFC 3986)', 'JSON Minification (RFC 8259)'],
+          rows: [
+            ['Primary Purpose', 'Represent arbitrary bytes or UTF-8 payloads in safe 64-char ASCII', 'Escape reserved URI delimiters and spaces inside URLs and query strings', 'Strip whitespace and newlines from structured JSON objects'],
+            ['Human Readability', 'Opaque ASCII string (e.g. `eyJ1c2VyIjoi...`)', 'Mostly readable text with `%XX` escapes (e.g. `q=free%20tools`)', 'Directly readable compact key-value syntax'],
+            ['Payload Size Impact', 'Increases byte size by ~33% (4 chars per 3 bytes)', 'Increases size only for escaped special characters (3 chars per escaped byte)', 'Reduces byte size by 10%–35% by removing indentation'],
+            ['Important Caveat', 'Standard Base64 contains `+`, `/`, and `=` which must be URL-encoded if placed in a URL query', 'Use `encodeURIComponent` for query values; `encodeURI` does not escape `&` or `=`', 'Requires strict double quotes and zero trailing commas'],
+            ['Tooleora Browser Tool', '[Base64 Encoder & Decoder](/tools/base64-encoder-decoder)', '[URL Encoder & Decoder](/tools/url-encoder-decoder)', '[JSON Formatter & Validator](/tools/json-formatter)'],
+          ],
+        },
+        callout: {
+          type: 'tip',
+          title: 'Security Reminder: Encoding Is Not Encryption',
+          message: 'Base64 and URL percent-encoding are public data-representation formats designed for transport compatibility—not cryptographic security. Anyone can decode a Base64 string or `%XX` URL parameter in one click without a secret key. Never rely on Base64 to hide plaintext passwords or private secrets.',
+        },
+      },
+      {
+        id: 'worked-api-debugging-scenario',
+        heading: 'Worked Example: Inspecting and Re-Encoding a Base64 API Payload',
+        paragraphs: [
+          'A common full-stack debugging task is inspecting a Base64-encoded JSON state token or webhook payload, updating a request identifier, and encoding it safely for a redirect URL:',
+        ],
+        practicalScenario: {
+          title: 'Decoding, Updating, and URL-Safe Packaging of a JSON State Object',
+          scenario: 'You receive a Base64-encoded state parameter from a staging webhook (`eyJ0b29sIjoiSlNPTiIsIm1vZGUiOiJ2YWxpZGF0ZSJ9`) and need to verify its JSON structure, inject a fresh v4 UUID request ID, and pass it inside a URL query parameter.',
+          solution: '1) Paste the string into [Base64 Encoder & Decoder](/tools/base64-encoder-decoder) in Decode mode to reveal `{"tool":"JSON","mode":"validate"}`. 2) Copy the JSON into [JSON Formatter & Validator](/tools/json-formatter) to beautify it with 2-space indentation, add a new UUID from [UUID Generator](/tools/uuid-generator), and click Minify / Compact. 3) Encode the minified JSON back to Base64, then pass the result through [URL Encoder & Decoder](/tools/url-encoder-decoder) in `encodeURIComponent` mode so any trailing `=` padding is safely escaped as `%3D`.',
+          result: 'A validated, compact, and properly escaped query parameter ready for HTTP transport—processed 100% in local browser memory without exposing staging payloads to external web servers.',
+        },
+      },
+      {
+        id: 'step-by-step-developer-workflow',
+        heading: 'Step-by-Step: Safe In-Browser Data Formatting Workflow',
+        paragraphs: [
+          'Why does client-side execution matter for developers? Many online JSON beautifiers and Base64 decoders send your pasted input to a backend server for processing, creating a risk of leaking internal API schemas, customer records, or staging tokens into third-party server logs. On Tooleora, every utility runs locally inside your browser tab:',
+        ],
+        steps: [
+          {
+            step: 1,
+            title: 'Validate & Pretty-Print JSON Locally',
+            description: 'Paste raw API responses into [JSON Formatter & Validator](/tools/json-formatter) to check syntax via `JSON.parse()` and indent with 2 or 4 spaces.',
+          },
+          {
+            step: 2,
+            title: 'Generate Test Identifiers (UUID v4)',
+            description: 'Open [UUID Generator](/tools/uuid-generator) to create cryptographically random RFC 4122 version 4 UUIDs in uppercase, lowercase, or hyphen-free format.',
+          },
+          {
+            step: 3,
+            title: 'Minify & Encode to UTF-8 Base64',
+            description: 'Click Minify / Compact in the JSON Formatter, then paste the compact string into [Base64 Encoder & Decoder](/tools/base64-encoder-decoder) for UTF-8 safe Base64 conversion.',
+          },
+          {
+            step: 4,
+            title: 'Escape Query Parameters for HTTP URLs',
+            description: 'Run query values or Base64 strings through [URL Encoder & Decoder](/tools/url-encoder-decoder) using `encodeURIComponent` so `+`, `/`, `&`, and `=` never break URL parsing.',
+          },
+        ],
+      },
+    ],
+  },
 ];
 
 export function getGuideBySlug(slug: string): GuideItem | undefined {
@@ -844,6 +1200,14 @@ export function getGuideBySlug(slug: string): GuideItem | undefined {
 }
 
 export function getGuidesByCategory(categorySlug: string): GuideItem[] {
+  if (categorySlug === 'student-utility') {
+    return GUIDES.filter(
+      (g) =>
+        g.categorySlug === 'student-tools' ||
+        g.categorySlug === 'utility-tools' ||
+        g.categorySlug === 'student-utility'
+    );
+  }
   return GUIDES.filter((g) => g.categorySlug === categorySlug);
 }
 

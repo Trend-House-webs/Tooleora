@@ -25,6 +25,7 @@ interface PageMetadata {
   path: string;
   title: string;
   description: string;
+  ogType?: 'website' | 'article';
   noindex?: boolean;
   schema?: Record<string, any> | Array<Record<string, any>>;
   priority?: string;
@@ -227,7 +228,8 @@ const toolPages: PageMetadata[] = TOOLS.map((tool) => {
 const guidesHubPage: PageMetadata = {
   path: 'guides',
   title: 'Online Tool Guides — Free Browser Utility Tutorials | Tooleora',
-  description: 'Practical online tool guides and tutorials. Learn how to compress photos, choose between JPG, PNG, and WebP, resize images cleanly, and convert files to PDF in your browser.',
+  description: 'Practical online tool guides and tutorials. Learn how to compress photos, compare JPG/PNG/WebP, resize images, convert to PDF, calculate GPA/CGPA, and format JSON or Base64.',
+  ogType: 'website',
   priority: '0.85',
   changefreq: 'weekly',
   schema: [
@@ -235,7 +237,7 @@ const guidesHubPage: PageMetadata = {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
       name: 'Online Tool Guides — Free Browser Utility Tutorials | Tooleora',
-      description: 'Practical online tool guides and tutorials. Learn how to compress photos, choose between JPG, PNG, and WebP, resize images cleanly, and convert files to PDF in your browser.',
+      description: 'Practical online tool guides and tutorials. Learn how to compress photos, compare JPG/PNG/WebP, resize images, convert to PDF, calculate GPA/CGPA, and format JSON or Base64.',
       url: `${SITE_URL}/guides`,
     },
     {
@@ -253,6 +255,7 @@ const guidePages: PageMetadata[] = GUIDES.map((guide) => ({
   path: `guides/${guide.slug}`,
   title: guide.metaTitle,
   description: guide.metaDescription,
+  ogType: 'article',
   priority: '0.8',
   changefreq: 'monthly',
   schema: [
@@ -262,9 +265,11 @@ const guidePages: PageMetadata[] = GUIDES.map((guide) => ({
       headline: guide.title,
       description: guide.summary,
       url: `${SITE_URL}/guides/${guide.slug}`,
-      mainEntityOfPage: {
-        '@type': 'WebPage',
-        '@id': `${SITE_URL}/guides/${guide.slug}`,
+      dateModified: guide.dateModified || '2026-11-28',
+      author: {
+        '@type': 'Organization',
+        name: 'Tooleora Editorial Team',
+        url: `${SITE_URL}/about`,
       },
       publisher: {
         '@type': 'Organization',
@@ -274,6 +279,10 @@ const guidePages: PageMetadata[] = GUIDES.map((guide) => ({
           '@type': 'ImageObject',
           url: `${SITE_URL}/brand/toolora-logo-dark.svg`,
         },
+      },
+      mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': `${SITE_URL}/guides/${guide.slug}`,
       },
     },
     {
@@ -329,6 +338,12 @@ function customizeHtml(html: string, page: PageMetadata, bodyContent?: string): 
     `<link rel="canonical" href="${canonicalUrl}" />`
   );
 
+  // Replace og:type
+  updated = updated.replace(
+    /<meta property="og:type" content=".*?" \/>/,
+    `<meta property="og:type" content="${page.ogType || 'website'}" />`
+  );
+
   // Replace og:url
   updated = updated.replace(
     /<meta property="og:url" content=".*?" \/>/,
@@ -345,6 +360,12 @@ function customizeHtml(html: string, page: PageMetadata, bodyContent?: string): 
   updated = updated.replace(
     /<meta property="og:description" content=".*?" \/>/,
     `<meta property="og:description" content="${escapeHtml(page.description)}" />`
+  );
+
+  // Replace twitter:card
+  updated = updated.replace(
+    /<meta name="twitter:card" content=".*?" \/>/,
+    `<meta name="twitter:card" content="summary_large_image" />`
   );
 
   // Replace twitter:title

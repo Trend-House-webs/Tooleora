@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
-import { FAQItem } from '../../types';
-import { SITE_URL, getCanonicalUrl, DEFAULT_OG_IMAGE } from '../../config/site';
+import { getCanonicalUrl, DEFAULT_OG_IMAGE } from '../../config/site';
 
 export interface SEOProps {
   title: string;
@@ -10,7 +9,6 @@ export interface SEOProps {
   ogImage?: string;
   noindex?: boolean;
   schema?: Record<string, any> | Array<Record<string, any>>;
-  faqItems?: FAQItem[];
 }
 
 export function SEO({
@@ -21,7 +19,6 @@ export function SEO({
   ogImage,
   noindex = false,
   schema,
-  faqItems,
 }: SEOProps) {
   useEffect(() => {
     // 1. Document title
@@ -88,22 +85,6 @@ export function SEO({
       }
     }
 
-    // Add FAQPage schema if matching visible FAQ items exist
-    if (faqItems && faqItems.length > 0) {
-      schemas.push({
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: faqItems.map((item) => ({
-          '@type': 'Question',
-          name: item.question,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: item.answer,
-          },
-        })),
-      });
-    }
-
     // Upsert Schema script tag
     let scriptTag = document.getElementById('seo-structured-data') as HTMLScriptElement | null;
     if (!scriptTag) {
@@ -143,7 +124,7 @@ export function SEO({
         }
       }
     };
-  }, [title, description, canonicalPath, ogType, ogImage, noindex, schema, faqItems]);
+  }, [title, description, canonicalPath, ogType, ogImage, noindex, schema]);
 
   return null;
 }

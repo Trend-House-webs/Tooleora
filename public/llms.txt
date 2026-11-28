@@ -24,6 +24,8 @@
 - [JPG vs PNG vs WebP: Which Image Format Should You Use?](https://www.tooleora.online/guides/jpg-vs-png-vs-webp): Comparison of compression methods, transparency support, and ideal web or print use cases.
 - [How to Resize an Image Without Losing Quality](https://www.tooleora.online/guides/how-to-resize-an-image-without-losing-quality): Guide to pixel dimensions, aspect ratios, and target KB limits for portals and social platforms.
 - [How to Convert Images to PDF on Any Device](https://www.tooleora.online/guides/how-to-convert-images-to-pdf): How to combine JPG, PNG, and WebP images into multi-page PDF documents and manage page order in your browser.
+- [How to Calculate GPA and CGPA (4.0, 4.33 & 5.0 Scales Explained)](https://www.tooleora.online/guides/how-to-calculate-gpa-and-cgpa): Credit-weighted semester GPA and cumulative CGPA formulas, grading scale conversion table, and worked semester example.
+- [Developer Guide: Formatting JSON & Encoding Base64 Safely in Your Browser](https://www.tooleora.online/guides/json-formatting-and-base64-encoding-guide): Fixing common RFC 8259 JSON syntax errors and choosing between UTF-8 Base64 encoding and URL percent-encoding client-side.
 
 ## Popular Tools
 
@@ -34,8 +36,10 @@
 - [Image to PDF](https://www.tooleora.online/tools/image-to-pdf): Convert and merge JPG, PNG, and WebP images into a single downloadable PDF document.
 - [Word Counter](https://www.tooleora.online/tools/word-counter): Count words, characters, sentences, paragraphs, reading/speaking time, and social character limits in real time.
 - [Percentage Calculator](https://www.tooleora.online/tools/percentage-calculator): Solve percentage of a number, percentage share, and percentage change with step-by-step formulas.
-- [GPA Calculator](https://www.tooleora.online/tools/gpa-calculator): Calculate credit-weighted semester GPA on a 4.0, 4.3, or 5.0 scale with cumulative GPA projection.
+- [GPA Calculator](https://www.tooleora.online/tools/gpa-calculator): Calculate credit-weighted semester GPA on a 4.0, 4.33, or 5.0 scale with cumulative GPA projection.
+- [CGPA Calculator](https://www.tooleora.online/tools/cgpa-calculator): Aggregate multi-semester SGPAs and credit hours across 4.0, 5.0, and 10.0 grading scales.
 - [JSON Formatter & Validator](https://www.tooleora.online/tools/json-formatter): Beautify, minify, and validate JSON data with syntax error line reporting.
+- [Base64 Encoder & Decoder](https://www.tooleora.online/tools/base64-encoder-decoder): Encode and decode UTF-8 text and JSON strings to RFC 4648 Base64 locally in your browser.
 - [QR Code Generator](https://www.tooleora.online/tools/qr-code-generator): Generate customizable 400x400 PNG QR codes for URLs, Wi-Fi networks, emails, phone numbers, and text.
 
 ## Company & Trust Pages
