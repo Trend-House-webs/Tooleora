@@ -78,8 +78,8 @@ export function AdSenseBanner({
   }
 
   return (
-    <div
-      className={`my-8 sm:my-10 min-h-[124px] md:min-h-[274px] flex flex-col items-center justify-center overflow-hidden transition-all ${className}`}
+    <aside
+      className={`my-8 sm:my-10 min-h-[124px] md:min-h-[274px] flex flex-col items-center justify-center overflow-hidden ${className}`}
       aria-label={label}
       style={{ contain: 'layout paint' }}
     >
@@ -113,6 +113,6 @@ export function AdSenseBanner({
           />
         </div>
       </div>
-    </div>
+    </aside>
   );
 }
