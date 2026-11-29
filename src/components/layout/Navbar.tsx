@@ -69,11 +69,23 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
             </Link>
 
             {/* Categories Dropdown */}
-            <div className="relative" ref={dropdownRef}>
+            <div
+              className="relative"
+              ref={dropdownRef}
+              onPointerEnter={(e) => {
+                if (e.pointerType === 'mouse') {
+                  setCategoriesDropdownOpen(true);
+                }
+              }}
+              onPointerLeave={(e) => {
+                if (e.pointerType === 'mouse') {
+                  setCategoriesDropdownOpen(false);
+                }
+              }}
+            >
               <button
                 type="button"
-                onClick={() => setCategoriesDropdownOpen(!categoriesDropdownOpen)}
-                onMouseEnter={() => setCategoriesDropdownOpen(true)}
+                onClick={() => setCategoriesDropdownOpen((prev) => !prev)}
                 className={`px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
                   isCategoryActive
                     ? 'text-blue-600 font-semibold bg-blue-50/60'
@@ -87,10 +99,8 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
               </button>
 
               {categoriesDropdownOpen && (
-                <div
-                  onMouseLeave={() => setCategoriesDropdownOpen(false)}
-                  className="absolute left-0 mt-2 w-72 bg-white rounded-2xl border border-[#E5EAF2] shadow-xl p-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150"
-                >
+                <div className="absolute left-0 pt-2 w-72 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+                  <div className="bg-white rounded-2xl border border-[#E5EAF2] shadow-xl p-2">
                   <div className="px-3 py-1.5 text-2xs font-semibold text-slate-600 uppercase tracking-wider">
                     Browse Categories
                   </div>
@@ -126,6 +136,7 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
                         </Link>
                       );
                     })}
+                  </div>
                   </div>
                 </div>
               )}

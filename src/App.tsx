@@ -16,26 +16,17 @@ import { Link } from './context/RouterContext';
 import { ArrowLeft, Search } from 'lucide-react';
 import { SEO } from './components/common/SEO';
 
-function RedirectToHome() {
+function RedirectToPath({ to }: { to: string }) {
   const { navigate } = useRouter();
   useEffect(() => {
-    navigate('/');
-  }, [navigate]);
-
-  return null;
-}
-
-function RedirectToTools({ slug }: { slug: string }) {
-  const { navigate } = useRouter();
-  useEffect(() => {
-    navigate(`/tools/${slug}`);
-  }, [slug, navigate]);
+    navigate(to);
+  }, [to, navigate]);
 
   return null;
 }
 
 function AppContent() {
-  const { currentPath, navigate } = useRouter();
+  const { currentPath } = useRouter();
   const [searchModalOpen, setSearchModalOpen] = useState(false);
 
   // Global hotkey for Search modal (Cmd+K / Ctrl+K)
@@ -70,16 +61,16 @@ function AppContent() {
     if (path === '/terms') return <TermsPage />;
     if (path === '/disclaimer') return <DisclaimerPage />;
     if (path === '/contact') return <ContactPage />;
-    if (path === '/brand') return <RedirectToHome />;
+    if (path === '/brand') return <RedirectToPath to="/" />;
 
     // Guides routes: /guides or /guides/:slug
     if (path === '/guides') {
       return <GuidesPage />;
     }
     if (path.startsWith('/guides/')) {
-      let slug = path.replace('/guides/', '');
+      const slug = path.replace('/guides/', '');
       if (slug === 'how-to-compress-images-without-losing-quality') {
-        slug = 'how-to-compress-images-online';
+        return <RedirectToPath to="/guides/how-to-compress-images-online" />;
       }
       const guide = getGuideBySlug(slug);
       if (guide) {
@@ -106,7 +97,7 @@ function AppContent() {
     }
     if (path.startsWith('/tool/')) {
       const slug = path.replace('/tool/', '');
-      return <RedirectToTools slug={slug} />;
+      return <RedirectToPath to={`/tools/${slug}`} />;
     }
 
     // 404 Not Found fallback

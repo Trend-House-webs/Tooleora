@@ -60,7 +60,7 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
       '@type': 'Organization',
       name: 'Tooleora',
       url: `${SITE_URL}/`,
-      logo: `${SITE_URL}/brand/toolora-logo-dark.svg`,
+      logo: `${SITE_URL}/og-image.png`,
     },
   };
 
@@ -69,7 +69,7 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
     '@type': 'Organization',
     name: 'Tooleora',
     url: `${SITE_URL}/`,
-    logo: `${SITE_URL}/brand/toolora-logo-dark.svg`,
+    logo: `${SITE_URL}/og-image.png`,
     description: 'Tooleora provides fast, free tools for images, files, calculations and everyday tasks with client-side browser processing.',
   };
 

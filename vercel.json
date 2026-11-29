@@ -7,6 +7,16 @@
       "source": "/tool/:slug",
       "destination": "/tools/:slug",
       "permanent": true
+    },
+    {
+      "source": "/guides/how-to-compress-images-without-losing-quality",
+      "destination": "/guides/how-to-compress-images-online",
+      "permanent": true
+    },
+    {
+      "source": "/brand",
+      "destination": "/",
+      "permanent": true
     }
   ],
   "headers": [

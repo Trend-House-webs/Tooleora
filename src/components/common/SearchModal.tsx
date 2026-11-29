@@ -26,17 +26,11 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
     }
   }, [isOpen]);
 
-  // Handle keyboard navigation
+  // Handle Escape key to close modal (Cmd+K / Ctrl+K is handled globally in App.tsx)
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (!isOpen) {
-        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-          e.preventDefault();
-          onClose(); // This would toggle if handled higher, but we listen for opening globally
-        }
-        return;
-      }
+    if (!isOpen) return;
 
+    const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.preventDefault();
         onClose();

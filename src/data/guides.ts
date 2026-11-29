@@ -59,6 +59,7 @@ export interface GuideItem {
   categoryPath: string;
   readTime: string;
   lastUpdated?: string;
+  datePublished?: string;
   dateModified?: string;
   summary: string;
   primaryTool: {

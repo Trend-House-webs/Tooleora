@@ -76,7 +76,9 @@ export function GuideDetailPage({ guide }: GuideDetailPageProps) {
     '@type': 'Article',
     headline: guide.title,
     description: guide.summary,
+    image: `${SITE_URL}/og-image.png`,
     url: `${SITE_URL}/guides/${guide.slug}`,
+    datePublished: guide.datePublished || '2026-11-01',
     dateModified: guide.dateModified || '2026-11-28',
     author: {
       '@type': 'Organization',
@@ -89,7 +91,7 @@ export function GuideDetailPage({ guide }: GuideDetailPageProps) {
       url: `${SITE_URL}/`,
       logo: {
         '@type': 'ImageObject',
-        url: `${SITE_URL}/brand/toolora-logo-dark.svg`,
+        url: `${SITE_URL}/og-image.png`,
       },
     },
     mainEntityOfPage: {

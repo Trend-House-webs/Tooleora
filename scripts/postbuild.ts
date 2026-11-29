@@ -264,7 +264,9 @@ const guidePages: PageMetadata[] = GUIDES.map((guide) => ({
       '@type': 'Article',
       headline: guide.title,
       description: guide.summary,
+      image: `${SITE_URL}/og-image.png`,
       url: `${SITE_URL}/guides/${guide.slug}`,
+      datePublished: guide.datePublished || '2026-11-01',
       dateModified: guide.dateModified || '2026-11-28',
       author: {
         '@type': 'Organization',
@@ -277,7 +279,7 @@ const guidePages: PageMetadata[] = GUIDES.map((guide) => ({
         url: `${SITE_URL}/`,
         logo: {
           '@type': 'ImageObject',
-          url: `${SITE_URL}/brand/toolora-logo-dark.svg`,
+          url: `${SITE_URL}/og-image.png`,
         },
       },
       mainEntityOfPage: {
@@ -406,7 +408,11 @@ function customizeHtml(html: string, page: PageMetadata, bodyContent?: string): 
 }
 
 function escapeHtml(str: string): string {
-  return str.replace(/"/g, '&quot;');
+  return str
+    .replace(/&(?!amp;|lt;|gt;|quot;|#39;)/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
 }
 
 let generatedCount = 0;
@@ -439,7 +445,7 @@ const homepageSchemas = [
       '@type': 'Organization',
       name: 'Tooleora',
       url: `${SITE_URL}/`,
-      logo: `${SITE_URL}/brand/toolora-logo-dark.svg`,
+      logo: `${SITE_URL}/og-image.png`,
     },
   },
   {
@@ -447,7 +453,7 @@ const homepageSchemas = [
     '@type': 'Organization',
     name: 'Tooleora',
     url: `${SITE_URL}/`,
-    logo: `${SITE_URL}/brand/toolora-logo-dark.svg`,
+    logo: `${SITE_URL}/og-image.png`,
     description: 'Tooleora provides fast, free tools for images, files, calculations and everyday tasks with client-side browser processing.',
   },
 ];
