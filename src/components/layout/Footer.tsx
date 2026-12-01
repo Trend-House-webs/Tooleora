@@ -43,11 +43,11 @@ export function Footer() {
           {/* Tools Navigation */}
           <div>
             <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-4">
-              Tools Catalog
+              Tools Catalog (4 Core Suites)
             </h3>
             <ul className="space-y-2.5 text-xs sm:text-sm text-slate-600">
               <li>
-                <Link to="/tools" className="hover:text-blue-600 transition-colors">
+                <Link to="/tools" className="font-semibold text-slate-800 hover:text-blue-600 transition-colors">
                   All Tools Directory (63)
                 </Link>
               </li>
@@ -71,9 +71,12 @@ export function Footer() {
                   Daily Utilities (16)
                 </Link>
               </li>
-              <li>
-                <Link to="/category/student-utility" className="hover:text-blue-600 transition-colors">
-                  Productivity Hub (34)
+              <li className="pt-2.5 mt-2.5 border-t border-slate-100">
+                <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+                  Combined Workspace (Student + Utilities)
+                </span>
+                <Link to="/category/student-utility" className="hover:text-blue-600 transition-colors font-medium text-slate-700">
+                  Productivity Hub (18 + 16)
                 </Link>
               </li>
             </ul>

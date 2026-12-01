@@ -6,7 +6,7 @@ import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { ToolCard } from '../components/common/ToolCard';
 import { SEO } from '../components/common/SEO';
 import { AdSenseBanner } from '../components/common/AdSenseBanner';
-import { SITE_URL } from '../config/site';
+import { SITE_URL, getCategoryOgImage } from '../config/site';
 import { Link } from '../context/RouterContext';
 
 interface CategoryPageProps {
@@ -109,6 +109,7 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
         title={category.metaTitle || `${category.title} — Free Online Utilities | Tooleora`}
         description={category.metaDescription || category.description}
         canonicalPath={`/category/${category.slug}`}
+        ogImage={getCategoryOgImage(category.slug)}
         schema={[collectionSchema, breadcrumbSchema]}
       />
 

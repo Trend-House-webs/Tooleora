@@ -7,7 +7,7 @@ import { ToolCard } from '../components/common/ToolCard';
 import { SEO } from '../components/common/SEO';
 import { ArrowRight, BookOpen } from 'lucide-react';
 import { Link } from '../context/RouterContext';
-import { SITE_URL } from '../config/site';
+import { SITE_URL, getCategoryOgImage } from '../config/site';
 import { AdSenseBanner } from '../components/common/AdSenseBanner';
 
 // Tool workspace components
@@ -397,6 +397,7 @@ export function ToolPageWrapper({ tool }: ToolPageWrapperProps) {
         title={tool.metaTitle || `${tool.name} | Tooleora`}
         description={tool.metaDescription || tool.description}
         canonicalPath={`/tools/${tool.slug}`}
+        ogImage={getCategoryOgImage(tool.category)}
         schema={[softwareAppSchema, breadcrumbSchema]}
       />
 

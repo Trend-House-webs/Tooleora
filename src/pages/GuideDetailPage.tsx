@@ -18,7 +18,7 @@ import { GuideItem, GUIDES } from '../data/guides';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { SEO } from '../components/common/SEO';
 import { AdSenseBanner } from '../components/common/AdSenseBanner';
-import { SITE_URL } from '../config/site';
+import { SITE_URL, OG_IMAGES } from '../config/site';
 import { Link } from '../context/RouterContext';
 
 function renderFormattedText(text: string) {
@@ -76,13 +76,14 @@ export function GuideDetailPage({ guide }: GuideDetailPageProps) {
     '@type': 'Article',
     headline: guide.title,
     description: guide.summary,
-    image: `${SITE_URL}/og-image.png`,
+    image: OG_IMAGES.guides,
     url: `${SITE_URL}/guides/${guide.slug}`,
     datePublished: guide.datePublished || '2026-11-01',
     dateModified: guide.dateModified || '2026-11-28',
     author: {
-      '@type': 'Organization',
-      name: 'Tooleora Editorial Team',
+      '@type': 'Person',
+      name: 'Abdullah',
+      jobTitle: 'Founder & Developer',
       url: `${SITE_URL}/about`,
     },
     publisher: {
@@ -136,6 +137,7 @@ export function GuideDetailPage({ guide }: GuideDetailPageProps) {
         description={guide.metaDescription}
         canonicalPath={`/guides/${guide.slug}`}
         ogType="article"
+        ogImage={OG_IMAGES.guides}
         schema={[articleSchema, breadcrumbSchema]}
       />
 
@@ -179,12 +181,11 @@ export function GuideDetailPage({ guide }: GuideDetailPageProps) {
         >
           <span className="inline-flex items-center gap-1.5 font-medium text-slate-700">
             <UserCheck className="w-3.5 h-3.5 text-blue-600 shrink-0" />
-            <span>Author:</span>
             <Link
               to="/about"
               className="font-bold text-blue-600 hover:text-blue-700 underline decoration-blue-300 hover:decoration-blue-600 transition-colors"
             >
-              Tooleora Editorial Team
+              By Abdullah · Tooleora
             </Link>
           </span>
           <span aria-hidden="true" className="text-slate-300 hidden sm:inline">·</span>
@@ -456,6 +457,46 @@ export function GuideDetailPage({ guide }: GuideDetailPageProps) {
               </li>
             ))}
           </ul>
+        </section>
+
+        {/* Compact E-E-A-T Author Bio Box */}
+        <section
+          aria-label="About the author"
+          className="p-6 sm:p-7 rounded-3xl bg-white border border-[#E5EAF2] shadow-[0_2px_12px_rgba(15,23,42,0.03)] flex flex-col sm:flex-row sm:items-center justify-between gap-5"
+        >
+          <div className="flex items-start gap-4">
+            <div className="w-11 h-11 rounded-2xl bg-blue-600 text-white font-extrabold text-base flex items-center justify-center shrink-0 shadow-2xs">
+              A
+            </div>
+            <div className="space-y-1.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-sm sm:text-base font-extrabold text-slate-900">
+                  Abdullah
+                </span>
+                <span className="text-2xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200/60">
+                  Founder &amp; Developer of Tooleora
+                </span>
+              </div>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                Abdullah builds and maintains Tooleora’s catalog of 63 browser-based utilities and technical tutorials, focusing on client-side execution via HTML5 Canvas, Web Crypto, and local JavaScript so everyday file and calculation tasks run without server file uploads.
+              </p>
+            </div>
+          </div>
+          <div className="flex sm:flex-col items-center sm:items-end gap-2.5 shrink-0">
+            <Link
+              to="/about"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition-colors"
+            >
+              <span>About Tooleora</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+            <Link
+              to="/contact"
+              className="text-xs font-semibold text-blue-600 hover:text-blue-700 hover:underline"
+            >
+              Send Feedback →
+            </Link>
+          </div>
         </section>
 
         {/* Related Tools Internal Linking Cluster */}

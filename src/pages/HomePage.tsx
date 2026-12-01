@@ -175,7 +175,7 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
           {/* Choose a Tool Category Cards */}
           <div className="pt-8 max-w-5xl mx-auto text-left">
             <div className="text-2xs sm:text-xs font-bold text-slate-600 uppercase tracking-wider mb-3 text-center">
-              Choose a Tool Category
+              4 Core Tool Suites (63 Tools) + Combined Workspace
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
               <Link
@@ -264,21 +264,26 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
 
               <Link
                 to="/category/student-utility"
-                className="group p-4 rounded-2xl bg-white border border-[#E5EAF2] hover:border-blue-400 hover:shadow-[0_4px_16px_rgba(37,99,235,0.06)] hover:-translate-y-0.5 transition-all flex flex-col justify-between col-span-2 sm:col-span-1 cursor-pointer"
+                className="group p-4 rounded-2xl bg-slate-50/90 border border-dashed border-indigo-200 hover:bg-white hover:border-indigo-400 hover:shadow-[0_4px_16px_rgba(79,70,229,0.06)] hover:-translate-y-0.5 transition-all flex flex-col justify-between col-span-2 sm:col-span-1 cursor-pointer"
               >
                 <div>
-                  <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-2.5 group-hover:bg-blue-600 group-hover:text-white transition-colors">
-                    <Layers className="w-4 h-4" />
+                  <div className="flex items-center justify-between gap-1 mb-2.5">
+                    <div className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                      <Layers className="w-4 h-4" />
+                    </div>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded-md">
+                      Combined
+                    </span>
                   </div>
-                  <div className="font-bold text-xs sm:text-sm text-slate-900 group-hover:text-blue-600 transition-colors">
+                  <div className="font-bold text-xs sm:text-sm text-slate-900 group-hover:text-indigo-600 transition-colors">
                     Productivity Hub
                   </div>
                   <div className="text-2xs text-slate-600 mt-1 leading-snug font-normal">
-                    Calculators & text utilities
+                    Combined Workspace (Student + Utilities)
                   </div>
                 </div>
-                <div className="text-2xs font-semibold text-blue-600 mt-3 flex items-center gap-1">
-                  <span>34 Tools</span>
+                <div className="text-2xs font-semibold text-indigo-600 mt-3 flex items-center gap-1">
+                  <span>18 + 16 Tools</span>
                   <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
                 </div>
               </Link>

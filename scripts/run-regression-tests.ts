@@ -60,17 +60,33 @@ assert('Build Output', '404.html exists in dist', fs.existsSync(path.join(distDi
 assert('Build Output', 'sitemap.xml exists in dist and public', fs.existsSync(path.join(distDir, 'sitemap.xml')) && fs.existsSync('public/sitemap.xml'));
 assert('Build Output', 'robots.txt exists in dist and public', fs.existsSync(path.join(distDir, 'robots.txt')) && fs.existsSync('public/robots.txt'));
 
+const expectedPngAssets = [
+  'apple-touch-icon.png',
+  'favicon-48x48.png',
+  'og-image.png',
+  'og-image-tools.png',
+  'og-pdf-tools.png',
+  'og-student-tools.png',
+  'og-utility-tools.png',
+  'og-guides.png',
+];
+const allPngAssetsExist = expectedPngAssets.every(
+  (file) => fs.existsSync(path.join('public', file)) && fs.existsSync(path.join(distDir, file))
+);
+assert('Build Output', 'apple-touch-icon.png, favicon-48x48.png, and all 6 category OG PNG images exist in public/ and dist/', allPngAssetsExist);
+
 // -------------------------------------------------------------
 // Suite 2: Sitemap & Canonical Integrity
 // -------------------------------------------------------------
 const sitemapContent = fs.readFileSync(path.join(distDir, 'sitemap.xml'), 'utf8');
 const publicSitemapContent = fs.readFileSync(path.join('public', 'sitemap.xml'), 'utf8');
 const sitemapUrls = Array.from(sitemapContent.matchAll(/<loc>(.*?)<\/loc>/g)).map((m) => m[1]);
+const sitemapLastmods = Array.from(sitemapContent.matchAll(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/g)).map((m) => m[1]);
 
 assert('Sitemap', 'Sitemap contains exactly 82 URLs', sitemapUrls.length === 82, `Found ${sitemapUrls.length}`);
 const uniqueUrls = new Set(sitemapUrls);
 assert('Sitemap', 'All sitemap URLs are unique', uniqueUrls.size === sitemapUrls.length, `Duplicates found`);
-assert('Sitemap', 'No fabricated lastmod dates present', !sitemapContent.includes('<lastmod>'));
+assert('Sitemap', 'All 82 sitemap entries contain genuine YYYY-MM-DD lastmod dates', sitemapLastmods.length === 82);
 
 let invalidCanonicalSitemap = 0;
 for (const u of sitemapUrls) {
@@ -215,7 +231,8 @@ for (const guide of GUIDES) {
   if (
     !guideHtml.includes('<article') ||
     !guideHtml.includes('Key Takeaways') ||
-    !guideHtml.includes('Tooleora Editorial Team') ||
+    !guideHtml.includes('By Abdullah') ||
+    !guideHtml.includes('Founder &amp; Developer of Tooleora') ||
     !guideHtml.includes('Last Updated: November 2026')
   ) {
     unrenderedGuidesOrCategories++;
@@ -275,9 +292,11 @@ for (const r of expectedRoutes) {
   const ogTitle = (content.match(/<meta property="og:title" content="(.*?)"/) || [])[1];
   const ogDesc = (content.match(/<meta property="og:description" content="(.*?)"/) || [])[1];
   const ogType = (content.match(/<meta property="og:type" content="(.*?)"/) || [])[1];
+  const ogImage = (content.match(/<meta property="og:image" content="(.*?)"/) || [])[1];
   const twCard = (content.match(/<meta name="twitter:card" content="(.*?)"/) || [])[1];
   const twTitle = (content.match(/<meta name="twitter:title" content="(.*?)"/) || [])[1];
   const twDesc = (content.match(/<meta name="twitter:description" content="(.*?)"/) || [])[1];
+  const twImage = (content.match(/<meta name="twitter:image" content="(.*?)"/) || [])[1];
   const expectedOgType = r.startsWith('guides/') ? 'article' : 'website';
 
   if (!title || title.trim().length < 10 || !desc || desc.trim().length < 50) {
@@ -294,7 +313,9 @@ for (const r of expectedRoutes) {
     ogType !== expectedOgType ||
     twCard !== 'summary_large_image' ||
     twTitle !== title ||
-    twDesc !== desc
+    twDesc !== desc ||
+    !ogImage ||
+    ogImage !== twImage
   ) {
     ogTwitterSyncErrors++;
   }
@@ -315,7 +336,7 @@ assert('Metadata', 'Zero duplicate page titles across all 82 pages', titleDups =
 assert('Metadata', 'Zero duplicate meta descriptions across all 82 pages', descDups === 0, `${descDups} duplicates`);
 assert('Metadata', 'All 82 pages have non-empty, properly bounded title and meta description tags', emptyOrMalformedMeta === 0, `${emptyOrMalformedMeta} invalid`);
 assert('Metadata', 'Zero page titles exceed 70 characters across all 82 pages', over70CharTitles === 0, `${over70CharTitles} titles > 70 chars`);
-assert('Metadata', 'All 82 pages synchronize OpenGraph (og:url, og:title, og:description, og:type) and Twitter cards (summary_large_image) with page metadata', ogTwitterSyncErrors === 0, `${ogTwitterSyncErrors} out of sync`);
+assert('Metadata', 'All 82 pages synchronize OpenGraph (og:url, og:title, og:description, og:type, og:image) and Twitter cards (summary_large_image) with page metadata', ogTwitterSyncErrors === 0, `${ogTwitterSyncErrors} out of sync`);
 
 // -------------------------------------------------------------
 // Suite 6: Structured Data (JSON-LD) Validation
@@ -363,10 +384,14 @@ for (const r of expectedRoutes) {
           !articleNode ||
           !articleNode.headline ||
           !articleNode.author ||
-          articleNode.author.name !== 'Tooleora Editorial Team' ||
+          articleNode.author['@type'] !== 'Person' ||
+          articleNode.author.name !== 'Abdullah' ||
+          articleNode.author.jobTitle !== 'Founder & Developer' ||
           !articleNode.publisher ||
           articleNode.publisher.name !== 'Tooleora' ||
+          !articleNode.datePublished ||
           !articleNode.dateModified ||
+          !articleNode.image ||
           !articleNode.mainEntityOfPage
         ) {
           routeTypeSchemaErrors++;

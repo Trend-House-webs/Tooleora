@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { getCanonicalUrl, DEFAULT_OG_IMAGE } from '../../config/site';
+import { getCanonicalUrl, DEFAULT_OG_IMAGE, OG_IMAGES, getCategoryOgImage } from '../../config/site';
 
 export interface SEOProps {
   title: string;
@@ -9,6 +9,18 @@ export interface SEOProps {
   ogImage?: string;
   noindex?: boolean;
   schema?: Record<string, any> | Array<Record<string, any>>;
+}
+
+function resolveDefaultOgImage(canonicalPath: string): string {
+  const clean = canonicalPath.trim().replace(/^\/+|\/+$/g, '');
+  if (clean === 'guides' || clean.startsWith('guides/')) {
+    return OG_IMAGES.guides;
+  }
+  if (clean.startsWith('category/')) {
+    const slug = clean.replace('category/', '');
+    return getCategoryOgImage(slug);
+  }
+  return DEFAULT_OG_IMAGE;
 }
 
 export function SEO({
@@ -47,7 +59,7 @@ export function SEO({
     };
 
     const canonicalUrl = getCanonicalUrl(canonicalPath);
-    const socialImage = ogImage || DEFAULT_OG_IMAGE;
+    const socialImage = ogImage || resolveDefaultOgImage(canonicalPath);
 
     // 2. Primary Meta & Canonical Tags
     setMeta('name', 'description', description);
@@ -67,6 +79,8 @@ export function SEO({
     setMeta('property', 'og:type', ogType);
     setMeta('property', 'og:url', canonicalUrl);
     setMeta('property', 'og:image', socialImage);
+    setMeta('property', 'og:image:width', '1200');
+    setMeta('property', 'og:image:height', '630');
 
     // 4. Twitter Card Tags
     setMeta('name', 'twitter:card', 'summary_large_image');

@@ -11,6 +11,37 @@ export const SITE_DESCRIPTION =
 
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
 
+export const OG_IMAGES = {
+  default: `${SITE_URL}/og-image.png`,
+  image: `${SITE_URL}/og-image-tools.png`,
+  pdf: `${SITE_URL}/og-pdf-tools.png`,
+  student: `${SITE_URL}/og-student-tools.png`,
+  utility: `${SITE_URL}/og-utility-tools.png`,
+  guides: `${SITE_URL}/og-guides.png`,
+} as const;
+
+export function getCategoryOgImage(categoryOrSlug?: string): string {
+  switch (categoryOrSlug) {
+    case 'image':
+    case 'image-tools':
+      return OG_IMAGES.image;
+    case 'pdf':
+    case 'pdf-tools':
+      return OG_IMAGES.pdf;
+    case 'student':
+    case 'student-tools':
+      return OG_IMAGES.student;
+    case 'utility':
+    case 'utility-tools':
+    case 'student-utility':
+      return OG_IMAGES.utility;
+    case 'guides':
+      return OG_IMAGES.guides;
+    default:
+      return OG_IMAGES.default;
+  }
+}
+
 /**
  * Returns a normalized, single-source-of-truth canonical URL.
  * Trailing slash is preserved for the homepage root ('/'), and omitted for all subpages.
@@ -22,3 +53,4 @@ export function getCanonicalUrl(path: string = ''): string {
   }
   return `${SITE_URL}/${cleanPath}`;
 }
+

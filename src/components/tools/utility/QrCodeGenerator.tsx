@@ -44,24 +44,32 @@ export function QrCodeGenerator() {
       return;
     }
 
-    import('qrcode').then((QRCodeModule) => {
-      const QRCode = QRCodeModule.default || QRCodeModule;
-      QRCode.toDataURL(payload, {
-        width: 400,
-        margin: 2,
-        color: {
-          dark: fgColor,
-          light: bgColor,
-        },
-        errorCorrectionLevel: 'H',
-      })
-        .then((url) => {
-          setQrDataUrl(url);
-        })
-        .catch((err) => {
-          console.error('Failed to generate QR code:', err);
+    let active = true;
+    const generateQr = async () => {
+      try {
+        const QRCodeModule = await import('qrcode');
+        const QRCode = QRCodeModule.default || QRCodeModule;
+        const url = await QRCode.toDataURL(payload, {
+          width: 400,
+          margin: 2,
+          color: {
+            dark: fgColor,
+            light: bgColor,
+          },
+          errorCorrectionLevel: 'H',
         });
-    });
+        if (active) {
+          setQrDataUrl(url);
+        }
+      } catch (err) {
+        console.error('Failed to generate QR code:', err);
+      }
+    };
+
+    generateQr();
+    return () => {
+      active = false;
+    };
   }, [qrType, urlVal, textVal, wifiSsid, wifiPass, wifiType, emailTo, emailSubject, phoneVal, fgColor, bgColor]);
 
   const handleDownload = () => {

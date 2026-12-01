@@ -30,13 +30,20 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
     setCategoriesDropdownOpen(false);
   }, [currentPath]);
 
-  const categoryLinks = [
+  const coreCategoryLinks = [
     { label: 'Image Tools', href: '/category/image-tools', count: '22', icon: ImageIcon, desc: 'Compress, resize & convert photos' },
     { label: 'PDF Tools', href: '/category/pdf-tools', count: '7', icon: FileText, desc: 'Merge, split & convert to PDF' },
     { label: 'Student Tools', href: '/category/student-tools', count: '18', icon: GraduationCap, desc: 'GPA, grades & math solvers' },
     { label: 'Daily Utilities', href: '/category/utility-tools', count: '16', icon: Wrench, desc: 'UUIDs, timestamps, JSON & text' },
-    { label: 'Productivity Hub', href: '/category/student-utility', count: '34', icon: Layers, desc: 'Combined academic and daily tools' },
   ];
+
+  const productivityHubLink = {
+    label: 'Productivity Hub',
+    href: '/category/student-utility',
+    count: '34',
+    icon: Layers,
+    desc: 'Combined Workspace (Student + Utilities)',
+  };
 
   const isCategoryActive = currentPath.startsWith('/category');
 
@@ -99,44 +106,76 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
               </button>
 
               {categoriesDropdownOpen && (
-                <div className="absolute left-0 pt-2 w-72 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+                <div className="absolute left-0 pt-2 w-76 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
                   <div className="bg-white rounded-2xl border border-[#E5EAF2] shadow-xl p-2">
-                  <div className="px-3 py-1.5 text-2xs font-semibold text-slate-600 uppercase tracking-wider">
-                    Browse Categories
-                  </div>
-                  <div className="space-y-1">
-                    {categoryLinks.map((cat) => {
-                      const Icon = cat.icon;
-                      const isActive = currentPath === cat.href;
-                      return (
-                        <Link
-                          key={cat.href}
-                          to={cat.href}
-                          onClick={() => setCategoriesDropdownOpen(false)}
-                          className={`flex items-start gap-3 p-2.5 rounded-xl transition-all ${
-                            isActive
-                              ? 'bg-blue-50 text-blue-700'
-                              : 'hover:bg-slate-50 text-slate-700 hover:text-blue-600'
-                          }`}
-                        >
-                          <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 mt-0.5">
-                            <Icon className="w-4 h-4" />
-                          </div>
-                          <div className="min-w-0 flex-1">
-                            <div className="flex items-center justify-between">
-                              <span className="text-xs font-bold">{cat.label}</span>
-                              <span className="text-2xs font-medium text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded">
-                                {cat.count}
-                              </span>
+                    <div className="px-3 py-1.5 flex items-center justify-between text-2xs font-semibold text-slate-500 uppercase tracking-wider">
+                      <span>Core Tool Suites</span>
+                      <span className="text-slate-400 font-mono">63 Tools</span>
+                    </div>
+                    <div className="space-y-1">
+                      {coreCategoryLinks.map((cat) => {
+                        const Icon = cat.icon;
+                        const isActive = currentPath === cat.href;
+                        return (
+                          <Link
+                            key={cat.href}
+                            to={cat.href}
+                            onClick={() => setCategoriesDropdownOpen(false)}
+                            className={`flex items-start gap-3 p-2.5 rounded-xl transition-all ${
+                              isActive
+                                ? 'bg-blue-50 text-blue-700'
+                                : 'hover:bg-slate-50 text-slate-700 hover:text-blue-600'
+                            }`}
+                          >
+                            <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 mt-0.5">
+                              <Icon className="w-4 h-4" />
                             </div>
-                            <p className="text-2xs text-slate-500 line-clamp-1 mt-0.5">
-                              {cat.desc}
-                            </p>
+                            <div className="min-w-0 flex-1">
+                              <div className="flex items-center justify-between">
+                                <span className="text-xs font-bold">{cat.label}</span>
+                                <span className="text-2xs font-medium text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded">
+                                  {cat.count}
+                                </span>
+                              </div>
+                              <p className="text-2xs text-slate-500 line-clamp-1 mt-0.5">
+                                {cat.desc}
+                              </p>
+                            </div>
+                          </Link>
+                        );
+                      })}
+                    </div>
+
+                    {/* Visual Divider for Combined Cross-Category Workspace */}
+                    <div className="mt-2 pt-2 border-t border-[#E5EAF2]">
+                      <div className="px-3 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                        Combined Workspace (Student + Utilities)
+                      </div>
+                      <Link
+                        to={productivityHubLink.href}
+                        onClick={() => setCategoriesDropdownOpen(false)}
+                        className={`flex items-start gap-3 p-2.5 rounded-xl transition-all ${
+                          currentPath === productivityHubLink.href
+                            ? 'bg-blue-50 text-blue-700'
+                            : 'hover:bg-slate-50 text-slate-700 hover:text-blue-600'
+                        }`}
+                      >
+                        <div className="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0 mt-0.5">
+                          <Layers className="w-4 h-4" />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center justify-between">
+                            <span className="text-xs font-bold">{productivityHubLink.label}</span>
+                            <span className="text-2xs font-medium text-indigo-600 bg-indigo-50 px-1.5 py-0.5 rounded">
+                              18 + 16
+                            </span>
                           </div>
-                        </Link>
-                      );
-                    })}
-                  </div>
+                          <p className="text-2xs text-slate-500 line-clamp-1 mt-0.5">
+                            {productivityHubLink.desc}
+                          </p>
+                        </div>
+                      </Link>
+                    </div>
                   </div>
                 </div>
               )}
@@ -201,12 +240,13 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
                 className="flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-semibold text-slate-800 hover:bg-blue-50 hover:text-blue-600"
               >
                 <Wrench className="w-4 h-4 text-blue-600" />
-                All Tools Directory
+                All Tools Directory (63)
               </Link>
-              <div className="pt-2 pb-1 px-3 text-2xs font-bold text-slate-500 uppercase tracking-wider">
-                Categories
+              <div className="pt-2 pb-1 px-3 flex items-center justify-between text-2xs font-bold text-slate-500 uppercase tracking-wider">
+                <span>Core Tool Suites</span>
+                <span className="text-slate-400 font-mono">63 Tools</span>
               </div>
-              {categoryLinks.map((cat) => {
+              {coreCategoryLinks.map((cat) => {
                 const Icon = cat.icon;
                 return (
                   <Link
@@ -225,6 +265,26 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
                   </Link>
                 );
               })}
+
+              <div className="pt-2 mt-1 border-t border-slate-100">
+                <div className="pb-1 px-3 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                  Combined Workspace (Student + Utilities)
+                </div>
+                <Link
+                  to={productivityHubLink.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <Layers className="w-4 h-4 text-indigo-500" />
+                    <span>{productivityHubLink.label}</span>
+                  </div>
+                  <span className="text-2xs text-indigo-600 bg-indigo-50 px-1.5 py-0.5 rounded font-mono">
+                    18 + 16
+                  </span>
+                </Link>
+              </div>
+
               <div className="pt-2 pb-1 px-3 text-2xs font-bold text-slate-500 uppercase tracking-wider">
                 Resources
               </div>

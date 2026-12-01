@@ -19,17 +19,19 @@ import { renderToString } from 'react-dom/server';
 import App from '../src/App.tsx';
 import { TOOLS, CATEGORIES } from '../src/data/tools.ts';
 import { GUIDES } from '../src/data/guides.ts';
-import { SITE_URL } from '../src/config/site.ts';
+import { SITE_URL, OG_IMAGES, getCategoryOgImage } from '../src/config/site.ts';
 
 interface PageMetadata {
   path: string;
   title: string;
   description: string;
   ogType?: 'website' | 'article';
+  ogImage?: string;
   noindex?: boolean;
   schema?: Record<string, any> | Array<Record<string, any>>;
   priority?: string;
   changefreq?: 'daily' | 'weekly' | 'monthly';
+  lastmod?: string;
 }
 
 const staticPages: PageMetadata[] = [
@@ -37,6 +39,7 @@ const staticPages: PageMetadata[] = [
     path: 'tools',
     title: 'Free Online Tools Directory — All 63 Browser Utilities | Tooleora',
     description: 'Browse the complete Tooleora directory of 63 free online tools. Search and filter image editors, PDF utilities, student calculators, and developer tools.',
+    ogImage: OG_IMAGES.default,
     priority: '0.9',
     changefreq: 'daily',
     schema: {
@@ -52,6 +55,7 @@ const staticPages: PageMetadata[] = [
     path: 'about',
     title: 'About Tooleora — Our Mission and Privacy-First Approach',
     description: 'Learn about Tooleora: a suite of fast, free, client-side utility tools for images, math, and everyday tasks with in-browser processing.',
+    ogImage: OG_IMAGES.default,
     priority: '0.6',
     changefreq: 'monthly',
     schema: {
@@ -67,6 +71,7 @@ const staticPages: PageMetadata[] = [
     path: 'contact',
     title: 'Contact & Feedback — Tooleora',
     description: 'Contact Tooleora. Suggest new free tools, submit technical feedback, or share ideas with our team.',
+    ogImage: OG_IMAGES.default,
     priority: '0.5',
     changefreq: 'monthly',
     schema: {
@@ -82,6 +87,7 @@ const staticPages: PageMetadata[] = [
     path: 'privacy',
     title: 'Privacy Policy — Tooleora',
     description: 'Read the Tooleora Privacy Policy, including client-side tool processing, browser storage, hosting logs, web fonts, advertising, and feedback submissions.',
+    ogImage: OG_IMAGES.default,
     priority: '0.4',
     changefreq: 'monthly',
     schema: {
@@ -97,6 +103,7 @@ const staticPages: PageMetadata[] = [
     path: 'terms',
     title: 'Terms of Service — Tooleora',
     description: 'Tooleora Terms of Service. Understand the terms, permissions, and conditions governing the free use of our client-side web tools.',
+    ogImage: OG_IMAGES.default,
     priority: '0.4',
     changefreq: 'monthly',
     schema: {
@@ -112,6 +119,7 @@ const staticPages: PageMetadata[] = [
     path: 'disclaimer',
     title: 'Tooleora Website Disclaimer & Tool Limitations',
     description: 'Read the official Tooleora website disclaimer covering tool limitations, calculation accuracy, in-browser processing, and terms of use for our browser utilities.',
+    ogImage: OG_IMAGES.default,
     priority: '0.4',
     changefreq: 'monthly',
     schema: {
@@ -136,6 +144,7 @@ const categoryPages: PageMetadata[] = CATEGORIES.map((cat) => {
     path: `category/${cat.slug}`,
     title: cat.metaTitle || `${cat.title} — Free Online Utilities | Tooleora`,
     description: cat.metaDescription || cat.description,
+    ogImage: getCategoryOgImage(cat.slug),
     priority: '0.85',
     changefreq: 'weekly',
     schema: [
@@ -219,6 +228,7 @@ const toolPages: PageMetadata[] = TOOLS.map((tool) => {
     path: `tools/${tool.slug}`,
     title: tool.metaTitle || `${tool.name} | Tooleora`,
     description: tool.metaDescription || tool.description,
+    ogImage: getCategoryOgImage(tool.category),
     priority: tool.isPopular || tool.isFeatured ? '0.8' : '0.75',
     changefreq: 'weekly',
     schema: schemas,
@@ -230,6 +240,7 @@ const guidesHubPage: PageMetadata = {
   title: 'Online Tool Guides — Free Browser Utility Tutorials | Tooleora',
   description: 'Practical online tool guides and tutorials. Learn how to compress photos, compare JPG/PNG/WebP, resize images, convert to PDF, calculate GPA/CGPA, and format JSON or Base64.',
   ogType: 'website',
+  ogImage: OG_IMAGES.guides,
   priority: '0.85',
   changefreq: 'weekly',
   schema: [
@@ -256,21 +267,24 @@ const guidePages: PageMetadata[] = GUIDES.map((guide) => ({
   title: guide.metaTitle,
   description: guide.metaDescription,
   ogType: 'article',
+  ogImage: OG_IMAGES.guides,
   priority: '0.8',
   changefreq: 'monthly',
+  lastmod: guide.dateModified || '2026-11-28',
   schema: [
     {
       '@context': 'https://schema.org',
       '@type': 'Article',
       headline: guide.title,
       description: guide.summary,
-      image: `${SITE_URL}/og-image.png`,
+      image: OG_IMAGES.guides,
       url: `${SITE_URL}/guides/${guide.slug}`,
       datePublished: guide.datePublished || '2026-11-01',
       dateModified: guide.dateModified || '2026-11-28',
       author: {
-        '@type': 'Organization',
-        name: 'Tooleora Editorial Team',
+        '@type': 'Person',
+        name: 'Abdullah',
+        jobTitle: 'Founder & Developer',
         url: `${SITE_URL}/about`,
       },
       publisher: {
@@ -324,6 +338,7 @@ function serializeSchema(schema: Record<string, any> | Array<Record<string, any>
 function customizeHtml(html: string, page: PageMetadata, bodyContent?: string): string {
   let updated = html;
   const canonicalUrl = `${SITE_URL}/${page.path}`;
+  const ogImageUrl = page.ogImage || OG_IMAGES.default;
 
   // Replace Title
   updated = updated.replace(/<title>.*?<\/title>/, `<title>${escapeHtml(page.title)}</title>`);
@@ -364,6 +379,12 @@ function customizeHtml(html: string, page: PageMetadata, bodyContent?: string): 
     `<meta property="og:description" content="${escapeHtml(page.description)}" />`
   );
 
+  // Replace og:image
+  updated = updated.replace(
+    /<meta property="og:image" content=".*?" \/>/,
+    `<meta property="og:image" content="${ogImageUrl}" />`
+  );
+
   // Replace twitter:card
   updated = updated.replace(
     /<meta name="twitter:card" content=".*?" \/>/,
@@ -382,6 +403,12 @@ function customizeHtml(html: string, page: PageMetadata, bodyContent?: string): 
     `<meta name="twitter:description" content="${escapeHtml(page.description)}" />`
   );
 
+  // Replace twitter:image
+  updated = updated.replace(
+    /<meta name="twitter:image" content=".*?" \/>/,
+    `<meta name="twitter:image" content="${ogImageUrl}" />`
+  );
+
   // Inject JSON-LD Schema
   if (page.schema) {
     const jsonLd = serializeSchema(page.schema);
@@ -390,11 +417,21 @@ function customizeHtml(html: string, page: PageMetadata, bodyContent?: string): 
   }
 
   if (page.noindex) {
-    if (!updated.includes('name="robots"')) {
+    if (updated.includes('name="robots"')) {
+      updated = updated.replace(
+        /<meta name="robots" content=".*?" \/>/,
+        '<meta name="robots" content="noindex, nofollow" />'
+      );
+    } else {
       updated = updated.replace('</head>', '  <meta name="robots" content="noindex, nofollow" />\n  </head>');
     }
   } else {
-    if (!updated.includes('name="robots"')) {
+    if (updated.includes('name="robots"')) {
+      updated = updated.replace(
+        /<meta name="robots" content=".*?" \/>/,
+        '<meta name="robots" content="index, follow" />'
+      );
+    } else {
       updated = updated.replace('</head>', '  <meta name="robots" content="index, follow" />\n  </head>');
     }
   }
@@ -487,10 +524,11 @@ const notFoundHtml = customizeHtml(baseHtml, notFoundPage, notFoundBody);
 fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml);
 
 // Generate valid XML Sitemap directly from the registry
-const sitemapUrls: Array<{ loc: string; changefreq: string; priority: string }> = [
-  { loc: `${SITE_URL}/`, changefreq: 'daily', priority: '1.0' },
+const sitemapUrls: Array<{ loc: string; lastmod: string; changefreq: string; priority: string }> = [
+  { loc: `${SITE_URL}/`, lastmod: '2026-11-30', changefreq: 'daily', priority: '1.0' },
   ...allPages.map((p) => ({
     loc: `${SITE_URL}/${p.path}`,
+    lastmod: p.lastmod || '2026-11-30',
     changefreq: p.changefreq || 'weekly',
     priority: p.priority || '0.7',
   })),
@@ -502,6 +540,7 @@ ${sitemapUrls
   .map(
     (u) => `  <url>
     <loc>${u.loc}</loc>
+    <lastmod>${u.lastmod}</lastmod>
     <changefreq>${u.changefreq}</changefreq>
     <priority>${u.priority}</priority>
   </url>`

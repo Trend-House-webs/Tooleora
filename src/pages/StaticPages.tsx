@@ -94,12 +94,48 @@ export function AboutPage() {
           </div>
         </div>
 
+        {/* Built & Maintained By (Real Founder E-E-A-T Section) */}
+        <section className="p-6 sm:p-8 bg-white rounded-2xl border border-slate-200/90 shadow-xs space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+            <div className="flex items-center gap-3.5">
+              <div className="w-12 h-12 rounded-2xl bg-blue-600 text-white font-extrabold text-lg flex items-center justify-center shrink-0 shadow-2xs">
+                A
+              </div>
+              <div>
+                <span className="text-2xs font-bold uppercase tracking-wider text-blue-600 block">
+                  Built &amp; Maintained By
+                </span>
+                <h2 className="text-lg sm:text-xl font-bold text-slate-900">
+                  Abdullah — Founder &amp; Developer of Tooleora
+                </h2>
+              </div>
+            </div>
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-colors self-start sm:self-center shrink-0"
+            >
+              <span>Get in Touch</span>
+              <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+          <p>
+            Tooleora was founded and engineered by <strong>Abdullah</strong>, a web developer focused on building fast, accessible, privacy-first browser utilities. Frustrated by everyday utility sites that force users through account walls, artificial countdown timers, or remote server upload queues just to resize an image, merge a PDF, or verify a GPA calculation, Abdullah built Tooleora to run tool computations locally in the user's browser.
+          </p>
+          <p>
+            Every utility and technical guide on Tooleora is written, tested, and maintained with strict attention to algorithmic accuracy, clean keyboard-accessible user interfaces, and transparent client-side processing boundaries. Have a bug report, feature request, or new tool idea? Reach out directly via the{' '}
+            <Link to="/contact" className="text-blue-600 hover:underline font-semibold">
+              Contact &amp; Feedback page
+            </Link>
+            .
+          </p>
+        </section>
+
         {/* Tooleora Online Tools Category Navigation Hub */}
         <section className="p-6 sm:p-8 bg-white rounded-2xl border border-slate-200/90 shadow-xs space-y-6">
           <div>
-            <h2 className="text-xl font-bold text-slate-900">Explore Tooleora Categories</h2>
+            <h2 className="text-xl font-bold text-slate-900">Explore Tooleora Categories (4 Core Suites · 63 Tools)</h2>
             <p className="text-xs sm:text-sm text-slate-600 mt-1">
-              Browse our catalog of browser-based utilities across four specialized tool suites:
+              Our catalog is organized into 4 non-overlapping core suites totaling 63 browser-based utilities, plus a combined Productivity Hub workspace:
             </p>
           </div>
 
@@ -144,7 +180,7 @@ export function AboutPage() {
             >
               <div>
                 <h3 className="text-sm font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
-                  Student & Academic Tools (18)
+                  Student Tools (18)
                 </h3>
                 <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
                   Semester GPA and cumulative CGPA calculators, weighted course grade targets, percentages, fractions with steps, ratios, and study timers.
@@ -161,7 +197,7 @@ export function AboutPage() {
             >
               <div>
                 <h3 className="text-sm font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
-                  Daily & Text Utilities (16)
+                  Daily Utilities (16)
                 </h3>
                 <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
                   Word and character counters, text cleaners, JSON formatters, Base64 and URL encoders, RFC 4122 UUIDs, passwords, and unit converters.
@@ -169,6 +205,34 @@ export function AboutPage() {
               </div>
               <span className="text-xs font-semibold text-blue-600 mt-3 inline-flex items-center gap-1">
                 Browse Daily Utilities →
+              </span>
+            </Link>
+          </div>
+
+          {/* Combined Cross-Category Productivity Hub Explanation */}
+          <div className="pt-4 border-t border-slate-200/80">
+            <div className="text-2xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">
+              Combined Workspace (Student + Utilities)
+            </div>
+            <Link
+              to="/category/student-utility"
+              className="p-4 rounded-xl bg-blue-50/40 hover:bg-blue-50/80 border border-blue-200/80 hover:border-blue-300 transition-all group flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+            >
+              <div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <h3 className="text-sm font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
+                    Productivity Hub (34 Combined Tools)
+                  </h3>
+                  <span className="text-2xs font-semibold text-blue-700 bg-blue-100/80 px-2 py-0.5 rounded-md">
+                    18 Student + 16 Daily Utilities
+                  </span>
+                </div>
+                <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                  A unified cross-category workspace bringing all 18 Student Tools and 16 Daily Utilities together in one filterable view.
+                </p>
+              </div>
+              <span className="text-xs font-semibold text-blue-600 shrink-0 inline-flex items-center gap-1">
+                Open Productivity Hub →
               </span>
             </Link>
           </div>

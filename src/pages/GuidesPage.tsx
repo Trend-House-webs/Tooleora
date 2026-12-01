@@ -4,7 +4,7 @@ import { GUIDES } from '../data/guides';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { SEO } from '../components/common/SEO';
 import { AdSenseBanner } from '../components/common/AdSenseBanner';
-import { SITE_URL } from '../config/site';
+import { SITE_URL, OG_IMAGES } from '../config/site';
 import { Link } from '../context/RouterContext';
 
 export function GuidesPage() {
@@ -43,6 +43,7 @@ export function GuidesPage() {
         description="Practical online tool guides and tutorials. Learn how to compress photos, compare JPG/PNG/WebP, resize images, convert to PDF, calculate GPA/CGPA, and format JSON or Base64."
         canonicalPath="/guides"
         ogType="website"
+        ogImage={OG_IMAGES.guides}
         schema={[collectionSchema, breadcrumbSchema]}
       />
 
