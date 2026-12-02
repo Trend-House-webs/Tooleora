@@ -32,7 +32,9 @@ export function AdSenseBanner({
 }: AdSenseBannerProps) {
   const adRef = useRef<HTMLModElement>(null);
   const isPushedRef = useRef(false);
-  const [isAdFilled, setIsAdFilled] = React.useState(false);
+  const [adStatus, setAdStatus] = React.useState<'loading' | 'filled' | 'unfilled'>('loading');
+  const isAdFilled = adStatus === 'filled';
+  const isAdUnfilled = adStatus === 'unfilled';
   const adReady = isAdSenseReady();
 
   useEffect(() => {
@@ -45,9 +47,9 @@ export function AdSenseBanner({
     const checkAdStatus = () => {
       const status = insEl.getAttribute('data-ad-status');
       if (status === 'filled') {
-        setIsAdFilled(true);
+        setAdStatus('filled');
       } else if (status === 'unfilled') {
-        setIsAdFilled(false);
+        setAdStatus('unfilled');
       }
     };
 
@@ -79,8 +81,13 @@ export function AdSenseBanner({
 
   return (
     <aside
-      className={`my-8 sm:my-10 min-h-[124px] md:min-h-[274px] flex flex-col items-center justify-center overflow-hidden ${className}`}
+      className={
+        isAdUnfilled
+          ? 'min-h-0 my-0 h-0 overflow-hidden'
+          : `my-8 sm:my-10 min-h-[124px] md:min-h-[274px] flex flex-col items-center justify-center overflow-hidden ${className}`
+      }
       aria-label={label}
+      aria-hidden={isAdUnfilled ? true : undefined}
       style={{ contain: 'layout paint' }}
     >
       <div className="w-full max-w-5xl mx-auto">

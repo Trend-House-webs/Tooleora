@@ -176,6 +176,24 @@ const categoryPages: PageMetadata[] = CATEGORIES.map((cat) => {
   };
 });
 
+const getToolFeatureList = (tool: (typeof TOOLS)[number]): string[] => {
+  const derived: string[] = [
+    ...(tool.features || []),
+    ...(tool.howToUse ? tool.howToUse.map((s) => s.title) : []),
+    ...(tool.methodologySection ? tool.methodologySection.items.map((i) => i.title) : []),
+  ].filter(Boolean);
+  const unique = Array.from(new Set(derived));
+  if (unique.length >= 3) {
+    return unique.slice(0, 5);
+  }
+  return [
+    ...unique,
+    `Client-side ${tool.name} execution in your browser`,
+    'Zero server file uploads and no account required',
+    'Instant calculation and local download support',
+  ].slice(0, 5);
+};
+
 const toolPages: PageMetadata[] = TOOLS.map((tool) => {
   const getCategoryDetails = () => {
     switch (tool.category) {
@@ -196,7 +214,7 @@ const toolPages: PageMetadata[] = TOOLS.map((tool) => {
   const schemas: any[] = [
     {
       '@context': 'https://schema.org',
-      '@type': 'SoftwareApplication',
+      '@type': ['WebApplication', 'SoftwareApplication'],
       name: tool.name,
       url: `${SITE_URL}/tools/${tool.slug}`,
       description: tool.detailedDescription || tool.description,
@@ -207,6 +225,9 @@ const toolPages: PageMetadata[] = TOOLS.map((tool) => {
           ? 'EducationalApplication'
           : 'UtilitiesApplication',
       operatingSystem: 'Web Browser',
+      isAccessibleForFree: true,
+      browserRequirements: 'Requires JavaScript. Requires HTML5.',
+      featureList: getToolFeatureList(tool),
       offers: {
         '@type': 'Offer',
         price: '0',
@@ -483,6 +504,11 @@ const homepageSchemas = [
       name: 'Tooleora',
       url: `${SITE_URL}/`,
       logo: `${SITE_URL}/og-image.png`,
+    },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: `${SITE_URL}/tools?q={search_term_string}`,
+      'query-input': 'required name=search_term_string',
     },
   },
   {

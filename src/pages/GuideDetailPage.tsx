@@ -22,7 +22,7 @@ import { SITE_URL, OG_IMAGES } from '../config/site';
 import { Link } from '../context/RouterContext';
 
 function renderFormattedText(text: string) {
-  const regex = /\[([^\]]+)\]\(([^)]+)\)/g;
+  const regex = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*/g;
   const parts: (string | React.ReactNode)[] = [];
   let lastIndex = 0;
   let match: RegExpExecArray | null;
@@ -31,29 +31,37 @@ function renderFormattedText(text: string) {
     if (match.index > lastIndex) {
       parts.push(text.substring(lastIndex, match.index));
     }
-    const label = match[1];
-    const url = match[2];
-    if (url.startsWith('/')) {
+    if (match[1] !== undefined && match[2] !== undefined) {
+      const label = match[1].replace(/\*\*([^*]+)\*\*/g, '$1');
+      const url = match[2];
+      if (url.startsWith('/')) {
+        parts.push(
+          <Link
+            key={`${match.index}-${url}`}
+            to={url}
+            className="text-blue-600 hover:text-blue-700 underline font-semibold decoration-blue-300 hover:decoration-blue-600 transition-colors"
+          >
+            {label}
+          </Link>
+        );
+      } else {
+        parts.push(
+          <a
+            key={`${match.index}-${url}`}
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-blue-600 hover:text-blue-700 underline font-semibold decoration-blue-300 hover:decoration-blue-600 transition-colors"
+          >
+            {label}
+          </a>
+        );
+      }
+    } else if (match[3] !== undefined) {
       parts.push(
-        <Link
-          key={`${match.index}-${url}`}
-          to={url}
-          className="text-blue-600 hover:text-blue-700 underline font-semibold decoration-blue-300 hover:decoration-blue-600 transition-colors"
-        >
-          {label}
-        </Link>
-      );
-    } else {
-      parts.push(
-        <a
-          key={`${match.index}-${url}`}
-          href={url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-blue-600 hover:text-blue-700 underline font-semibold decoration-blue-300 hover:decoration-blue-600 transition-colors"
-        >
-          {label}
-        </a>
+        <strong key={`bold-${match.index}`} className="font-semibold">
+          {match[3]}
+        </strong>
       );
     }
     lastIndex = regex.lastIndex;
@@ -277,19 +285,22 @@ export function GuideDetailPage({ guide }: GuideDetailPageProps) {
             <div className="text-2xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">
               In This Guide
             </div>
-            <ol className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-xs">
-              {guide.sections.map((sec, idx) => (
-                <li key={sec.id}>
-                  <a
-                    href={`#${sec.id}`}
-                    className="text-slate-700 hover:text-blue-600 font-medium transition-colors inline-flex items-start gap-1.5 leading-snug"
-                  >
-                    <span className="font-mono text-2xs font-bold text-blue-600 mt-0.5 shrink-0">{idx + 1}.</span>
-                    <span>{sec.heading}</span>
-                  </a>
-                </li>
-              ))}
-            </ol>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-xs list-none p-0 m-0">
+              {guide.sections.map((sec, idx) => {
+                const cleanHeading = sec.heading.replace(/^\d+\.\s*/, '');
+                return (
+                  <li key={sec.id}>
+                    <a
+                      href={`#${sec.id}`}
+                      className="text-slate-700 hover:text-blue-600 font-medium transition-colors inline-flex items-start gap-1.5 leading-snug"
+                    >
+                      <span className="font-mono text-2xs font-bold text-blue-600 mt-0.5 shrink-0">{`${idx + 1}. `}</span>
+                      <span>{cleanHeading}</span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
           </nav>
         )}
       </header>
@@ -426,16 +437,16 @@ export function GuideDetailPage({ guide }: GuideDetailPageProps) {
                 </div>
                 <div className="space-y-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
                   <p>
-                    <strong className="text-white">Scenario: </strong>
-                    {section.practicalScenario.scenario}
+                    <strong className="text-white">Scenario:</strong>{' '}
+                    {renderFormattedText(section.practicalScenario.scenario)}
                   </p>
                   <p>
-                    <strong className="text-white">Solution: </strong>
+                    <strong className="text-white">Solution:</strong>{' '}
                     {renderFormattedText(section.practicalScenario.solution)}
                   </p>
                   <p className="p-3 rounded-lg bg-slate-800 text-emerald-300 border border-slate-700/80">
-                    <strong className="text-emerald-200">Outcome: </strong>
-                    {section.practicalScenario.result}
+                    <strong className="text-emerald-200">Outcome:</strong>{' '}
+                    {renderFormattedText(section.practicalScenario.result)}
                   </p>
                 </div>
               </div>
@@ -453,7 +464,7 @@ export function GuideDetailPage({ guide }: GuideDetailPageProps) {
             {guide.keyTakeaways.map((item, idx) => (
               <li key={idx} className="flex items-start gap-2.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 mt-2 shrink-0" />
-                <span>{item}</span>
+                <span>{renderFormattedText(item)}</span>
               </li>
             ))}
           </ul>

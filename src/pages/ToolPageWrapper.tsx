@@ -88,7 +88,7 @@ function WorkspaceSkeleton({ toolName }: { toolName: string }) {
 }
 
 function renderFormattedText(text: string) {
-  const regex = /\[([^\]]+)\]\(([^)]+)\)/g;
+  const regex = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*/g;
   const parts: (string | React.ReactNode)[] = [];
   let lastIndex = 0;
   let match: RegExpExecArray | null;
@@ -97,23 +97,49 @@ function renderFormattedText(text: string) {
     if (match.index > lastIndex) {
       parts.push(text.substring(lastIndex, match.index));
     }
-    const linkText = match[1];
-    const linkHref = match[2];
-    parts.push(
-      <Link
-        key={`${linkHref}-${match.index}`}
-        to={linkHref}
-        className="font-semibold text-blue-600 hover:text-blue-800 underline decoration-blue-300 underline-offset-2 transition-colors"
-      >
-        {linkText}
-      </Link>
-    );
+    if (match[1] !== undefined && match[2] !== undefined) {
+      const linkText = match[1].replace(/\*\*([^*]+)\*\*/g, '$1');
+      const linkHref = match[2];
+      parts.push(
+        <Link
+          key={`${linkHref}-${match.index}`}
+          to={linkHref}
+          className="font-semibold text-blue-600 hover:text-blue-800 underline decoration-blue-300 underline-offset-2 transition-colors"
+        >
+          {linkText}
+        </Link>
+      );
+    } else if (match[3] !== undefined) {
+      parts.push(
+        <strong key={`bold-${match.index}`} className="font-semibold text-slate-900">
+          {match[3]}
+        </strong>
+      );
+    }
     lastIndex = regex.lastIndex;
   }
   if (lastIndex < text.length) {
     parts.push(text.substring(lastIndex));
   }
   return parts.length > 0 ? parts : text;
+}
+
+function getToolFeatureList(tool: ToolItem): string[] {
+  const derived: string[] = [
+    ...(tool.features || []),
+    ...(tool.howToUse ? tool.howToUse.map((s) => s.title) : []),
+    ...(tool.methodologySection ? tool.methodologySection.items.map((i) => i.title) : []),
+  ].filter(Boolean);
+  const unique = Array.from(new Set(derived));
+  if (unique.length >= 3) {
+    return unique.slice(0, 5);
+  }
+  return [
+    ...unique,
+    `Client-side ${tool.name} execution in your browser`,
+    'Zero server file uploads and no account required',
+    'Instant calculation and local download support',
+  ].slice(0, 5);
 }
 
 interface ToolPageWrapperProps {
@@ -344,10 +370,10 @@ export function ToolPageWrapper({ tool }: ToolPageWrapperProps) {
   const relatedTools = [...explicitRelated, ...fallbackRelated].slice(0, 4);
   const relatedGuides = getGuidesForTool(tool.slug);
 
-  // Schema.org SoftwareApplication specification
+  // Schema.org WebApplication + SoftwareApplication specification
   const softwareAppSchema = {
     '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
+    '@type': ['WebApplication', 'SoftwareApplication'],
     name: tool.name,
     url: `${SITE_URL}/tools/${tool.slug}`,
     description: tool.detailedDescription || tool.description,
@@ -358,6 +384,9 @@ export function ToolPageWrapper({ tool }: ToolPageWrapperProps) {
         ? 'EducationalApplication'
         : 'UtilitiesApplication',
     operatingSystem: 'Web Browser',
+    isAccessibleForFree: true,
+    browserRequirements: 'Requires JavaScript. Requires HTML5.',
+    featureList: getToolFeatureList(tool),
     offers: {
       '@type': 'Offer',
       price: '0',

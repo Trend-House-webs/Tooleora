@@ -51,11 +51,14 @@ export function FaqAccordion({
                     }`}
                   />
                 </button>
-                {isOpen && (
-                  <div className="mt-3 pr-8 text-sm text-slate-600 leading-relaxed animate-in fade-in duration-150">
-                    {item.answer}
-                  </div>
-                )}
+                <div
+                  aria-hidden={!isOpen}
+                  className={`pr-8 text-sm text-slate-600 leading-relaxed ${
+                    isOpen ? 'mt-3 block animate-in fade-in duration-150' : 'hidden'
+                  }`}
+                >
+                  {item.answer}
+                </div>
               </div>
             );
           })}

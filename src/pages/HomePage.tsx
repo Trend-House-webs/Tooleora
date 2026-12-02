@@ -62,6 +62,11 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
       url: `${SITE_URL}/`,
       logo: `${SITE_URL}/og-image.png`,
     },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: `${SITE_URL}/tools?q={search_term_string}`,
+      'query-input': 'required name=search_term_string',
+    },
   };
 
   const organizationSchema = {

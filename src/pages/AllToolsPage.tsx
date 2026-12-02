@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Search, ArrowRight, BookOpen, Clock } from 'lucide-react';
 import { TOOLS, CATEGORIES } from '../data/tools';
 import { GUIDES } from '../data/guides';
@@ -11,7 +11,21 @@ import { Link } from '../context/RouterContext';
 
 export function AllToolsPage() {
   const [filter, setFilter] = useState<'all' | 'image' | 'pdf' | 'student' | 'utility'>('all');
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState<string>(() => {
+    if (typeof window !== 'undefined') {
+      return new URLSearchParams(window.location.search).get('q') || '';
+    }
+    return '';
+  });
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const qParam = new URLSearchParams(window.location.search).get('q');
+      if (qParam !== null) {
+        setSearch(qParam);
+      }
+    }
+  }, []);
 
   const imageCount = TOOLS.filter((t) => t.category === 'image').length;
   const pdfCount = TOOLS.filter((t) => t.category === 'pdf').length;

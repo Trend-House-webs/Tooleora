@@ -346,7 +346,12 @@ let totalSchemas = 0;
 
 function extractSchemaTypes(parsed: any): string[] {
   if (Array.isArray(parsed['@graph'])) {
-    return parsed['@graph'].map((item: any) => item['@type']);
+    return parsed['@graph'].flatMap((item: any) =>
+      Array.isArray(item['@type']) ? item['@type'] : [item['@type']]
+    );
+  }
+  if (Array.isArray(parsed['@type'])) {
+    return parsed['@type'];
   }
   return parsed['@type'] ? [parsed['@type']] : [];
 }
@@ -369,9 +374,33 @@ for (const r of expectedRoutes) {
       routeTypeSchemaErrors++;
     }
     if (r === '') {
-      if (!types.includes('WebSite') || !types.includes('Organization')) routeTypeSchemaErrors++;
+      const graphItems = Array.isArray(parsed['@graph']) ? parsed['@graph'] : [parsed];
+      const webSiteNode = graphItems.find((item: any) => item['@type'] === 'WebSite');
+      if (
+        !types.includes('WebSite') ||
+        !types.includes('Organization') ||
+        !webSiteNode?.potentialAction ||
+        webSiteNode.potentialAction['@type'] !== 'SearchAction'
+      ) {
+        routeTypeSchemaErrors++;
+      }
     } else if (r.startsWith('tools/')) {
-      if (!types.includes('SoftwareApplication') || !types.includes('BreadcrumbList')) {
+      const graphItems = Array.isArray(parsed['@graph']) ? parsed['@graph'] : [parsed];
+      const appNode = graphItems.find((item: any) =>
+        Array.isArray(item['@type'])
+          ? item['@type'].includes('SoftwareApplication') && item['@type'].includes('WebApplication')
+          : item['@type'] === 'SoftwareApplication'
+      );
+      if (
+        !types.includes('WebApplication') ||
+        !types.includes('SoftwareApplication') ||
+        !types.includes('BreadcrumbList') ||
+        !appNode ||
+        appNode.isAccessibleForFree !== true ||
+        !appNode.browserRequirements ||
+        !Array.isArray(appNode.featureList) ||
+        appNode.featureList.length < 3
+      ) {
         routeTypeSchemaErrors++;
       }
     } else if (r.startsWith('guides/')) {
