@@ -944,6 +944,22 @@ export function ContactPage() {
 
         {/* Sidebar / Helpful Guidance */}
         <div className="space-y-4">
+          <div className="p-6 bg-white rounded-2xl border border-slate-200/90 shadow-2xs space-y-2">
+            <h2 className="font-bold text-slate-900 text-sm flex items-center gap-2">
+              <Send className="w-4 h-4 text-blue-600" />
+              Direct Email Contact
+            </h2>
+            <p className="text-xs text-slate-600 leading-relaxed font-normal">
+              Prefer email? Reach Abdullah and the Tooleora team directly at:
+            </p>
+            <a
+              href="mailto:contact@tooleora.online"
+              className="inline-block text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 underline decoration-blue-300 hover:decoration-blue-600 break-all"
+            >
+              contact@tooleora.online
+            </a>
+          </div>
+
           <div className="p-6 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
             <h2 className="font-bold text-slate-900 text-sm flex items-center gap-2">
               <MessageSquare className="w-4 h-4 text-blue-600" />
