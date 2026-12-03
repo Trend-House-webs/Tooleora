@@ -12,11 +12,23 @@ if (!fs.existsSync(distDir)) {
   process.exit(1);
 }
 
-const baseHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+let baseHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+
+// Inline the built main CSS stylesheet into <head> to eliminate render-blocking CSS network requests
+const cssLinkRegex = /<link\s+[^>]*rel="stylesheet"[^>]*href="\/?(assets\/[^"]+\.css)"[^>]*>/i;
+const cssMatch = baseHtml.match(cssLinkRegex);
+if (cssMatch && cssMatch[1]) {
+  const cssFullPath = path.join(distDir, cssMatch[1]);
+  if (fs.existsSync(cssFullPath)) {
+    const cssContent = fs.readFileSync(cssFullPath, 'utf8');
+    baseHtml = baseHtml.replace(cssMatch[0], () => `<style id="inlined-main-css">${cssContent}</style>`);
+  }
+}
 
 import React from 'react';
 import { renderToString } from 'react-dom/server';
 import App from '../src/App.tsx';
+import { ToolPageWrapper } from '../src/pages/ToolPageWrapper.tsx';
 import { TOOLS, CATEGORIES } from '../src/data/tools.ts';
 import { GUIDES } from '../src/data/guides.ts';
 import { SITE_URL, OG_IMAGES, getCategoryOgImage } from '../src/config/site.ts';
@@ -481,7 +493,12 @@ for (const page of allPages) {
 
   let prerenderedBody = '';
   try {
-    prerenderedBody = renderToString(React.createElement(App as React.ComponentType<{ initialPath?: string }>, { initialPath: `/${page.path}` }));
+    prerenderedBody = renderToString(
+      React.createElement(App, {
+        initialPath: `/${page.path}`,
+        ToolPageComponent: ToolPageWrapper,
+      })
+    );
   } catch (err: any) {
     console.warn(`[Prerender Notice] Route /${page.path} fallback to client-side shell:`, err?.message);
   }

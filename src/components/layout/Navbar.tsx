@@ -108,9 +108,9 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
               {categoriesDropdownOpen && (
                 <div className="absolute left-0 pt-2 w-76 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
                   <div className="bg-white rounded-2xl border border-[#E5EAF2] shadow-xl p-2">
-                    <div className="px-3 py-1.5 flex items-center justify-between text-2xs font-semibold text-slate-500 uppercase tracking-wider">
+                    <div className="px-3 py-1.5 flex items-center justify-between text-2xs font-semibold text-slate-600 uppercase tracking-wider">
                       <span>Core Tool Suites</span>
-                      <span className="text-slate-400 font-mono">63 Tools</span>
+                      <span className="text-slate-600 font-mono">63 Tools</span>
                     </div>
                     <div className="space-y-1">
                       {coreCategoryLinks.map((cat) => {
@@ -148,7 +148,7 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
 
                     {/* Visual Divider for Combined Cross-Category Workspace */}
                     <div className="mt-2 pt-2 border-t border-[#E5EAF2]">
-                      <div className="px-3 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                      <div className="px-3 py-1 text-[10px] font-bold text-slate-600 uppercase tracking-wider">
                         Combined Workspace (Student + Utilities)
                       </div>
                       <Link
@@ -242,9 +242,9 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
                 <Wrench className="w-4 h-4 text-blue-600" />
                 All Tools Directory (63)
               </Link>
-              <div className="pt-2 pb-1 px-3 flex items-center justify-between text-2xs font-bold text-slate-500 uppercase tracking-wider">
+              <div className="pt-2 pb-1 px-3 flex items-center justify-between text-2xs font-bold text-slate-600 uppercase tracking-wider">
                 <span>Core Tool Suites</span>
-                <span className="text-slate-400 font-mono">63 Tools</span>
+                <span className="text-slate-600 font-mono">63 Tools</span>
               </div>
               {coreCategoryLinks.map((cat) => {
                 const Icon = cat.icon;
@@ -267,7 +267,7 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
               })}
 
               <div className="pt-2 mt-1 border-t border-slate-100">
-                <div className="pb-1 px-3 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                <div className="pb-1 px-3 text-[10px] font-bold text-slate-600 uppercase tracking-wider">
                   Combined Workspace (Student + Utilities)
                 </div>
                 <Link

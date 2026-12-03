@@ -72,7 +72,7 @@ export function Footer() {
                 </Link>
               </li>
               <li className="pt-2.5 mt-2.5 border-t border-slate-100">
-                <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+                <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-1">
                   Combined Workspace (Student + Utilities)
                 </span>
                 <Link to="/category/student-utility" className="hover:text-blue-600 transition-colors font-medium text-slate-700">
@@ -162,9 +162,9 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-12 pt-8 border-t border-[#F1F5F9] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="mt-12 pt-8 border-t border-[#F1F5F9] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600">
           <p>© {currentYear} Tooleora. Everyday tools, made simple. All rights reserved.</p>
-          <div className="flex items-center gap-4 text-slate-500">
+          <div className="flex items-center gap-4 text-slate-600">
             <span>Runs locally in your modern web browser</span>
           </div>
         </div>

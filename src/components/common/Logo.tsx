@@ -144,7 +144,7 @@ export function TooloraLogo({
         {showTagline && (
           <span
             className={`font-medium tracking-normal mt-0.5 leading-tight ${taglineSizes[size]} ${
-              variant === 'light' ? 'text-slate-400' : 'text-slate-500'
+              variant === 'light' ? 'text-slate-300' : 'text-slate-600'
             }`}
           >
             Everyday tools, made simple.

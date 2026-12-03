@@ -1,5 +1,23 @@
-import {createRoot} from 'react-dom/client';
-import App from './App.tsx';
+import { createRoot, hydrateRoot } from 'react-dom/client';
+import App, { ToolPageComponentType } from './App.tsx';
 import './index.css';
 
-createRoot(document.getElementById('root')!).render(<App />);
+async function bootstrap() {
+  const rootEl = document.getElementById('root')!;
+  const path = window.location.pathname.replace(/\/+$/, '') || '/';
+  let ToolPageComponent: ToolPageComponentType | undefined;
+
+  if (path.startsWith('/tools/')) {
+    const mod = await import('./pages/ToolPageWrapper');
+    ToolPageComponent = mod.ToolPageWrapper;
+  }
+
+  const appElement = <App initialPath={path} ToolPageComponent={ToolPageComponent} />;
+  if (rootEl.hasChildNodes()) {
+    hydrateRoot(rootEl, appElement);
+  } else {
+    createRoot(rootEl).render(appElement);
+  }
+}
+
+bootstrap();

@@ -6,15 +6,17 @@ import { SearchModal } from './components/common/SearchModal';
 import { HomePage } from './pages/HomePage';
 import { CategoryPage } from './pages/CategoryPage';
 import { AllToolsPage } from './pages/AllToolsPage';
-import { ToolPageWrapper } from './pages/ToolPageWrapper';
 import { AboutPage, PrivacyPage, TermsPage, DisclaimerPage, ContactPage } from './pages/StaticPages';
 import { GuidesPage } from './pages/GuidesPage';
 import { GuideDetailPage } from './pages/GuideDetailPage';
-import { getToolBySlug, getCategoryBySlug, TOOLS } from './data/tools';
+import { getToolBySlug, getCategoryBySlug } from './data/tools';
 import { getGuideBySlug } from './data/guides';
 import { Link } from './context/RouterContext';
 import { ArrowLeft, Search } from 'lucide-react';
 import { SEO } from './components/common/SEO';
+import type { ToolItem } from './types';
+
+export type ToolPageComponentType = React.ComponentType<{ tool: ToolItem }>;
 
 function RedirectToPath({ to }: { to: string }) {
   const { navigate } = useRouter();
@@ -25,9 +27,21 @@ function RedirectToPath({ to }: { to: string }) {
   return null;
 }
 
-function AppContent() {
+function AppContent({ ToolPageComponent }: { ToolPageComponent?: ToolPageComponentType }) {
   const { currentPath } = useRouter();
   const [searchModalOpen, setSearchModalOpen] = useState(false);
+  const [LoadedToolPage, setLoadedToolPage] = useState<ToolPageComponentType | null>(
+    () => ToolPageComponent || null
+  );
+
+  useEffect(() => {
+    const path = currentPath.split('?')[0].replace(/\/+$/, '') || '/';
+    if (path.startsWith('/tools/') && !LoadedToolPage && !ToolPageComponent) {
+      import('./pages/ToolPageWrapper').then((mod) => {
+        setLoadedToolPage(() => mod.ToolPageWrapper);
+      });
+    }
+  }, [currentPath, LoadedToolPage, ToolPageComponent]);
 
   // Global hotkey for Search modal (Cmd+K / Ctrl+K)
   useEffect(() => {
@@ -92,7 +106,18 @@ function AppContent() {
       const slug = path.replace('/tools/', '');
       const tool = getToolBySlug(slug);
       if (tool) {
-        return <ToolPageWrapper tool={tool} />;
+        const ActiveToolPage = ToolPageComponent || LoadedToolPage;
+        if (ActiveToolPage) {
+          return <ActiveToolPage tool={tool} />;
+        }
+        return (
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div className="w-full min-h-[300px] flex flex-col items-center justify-center p-8 bg-white rounded-2xl border border-slate-200/90 shadow-xs">
+              <div className="w-9 h-9 border-3 border-blue-600 border-t-transparent rounded-full animate-spin mb-3" />
+              <span className="text-sm font-semibold text-slate-800">Loading {tool.name}...</span>
+            </div>
+          </div>
+        );
       }
     }
     if (path.startsWith('/tool/')) {
@@ -158,12 +183,13 @@ function AppContent() {
 
 export interface AppProps {
   initialPath?: string;
+  ToolPageComponent?: ToolPageComponentType;
 }
 
-export default function App({ initialPath = '/' }: AppProps = {}) {
+export default function App({ initialPath = '/', ToolPageComponent }: AppProps) {
   return (
     <RouterProvider initialPath={initialPath}>
-      <AppContent />
+      <AppContent ToolPageComponent={ToolPageComponent} />
     </RouterProvider>
   );
 }

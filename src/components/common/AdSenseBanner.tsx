@@ -83,24 +83,20 @@ export function AdSenseBanner({
     <aside
       className={
         isAdUnfilled
-          ? 'min-h-0 my-0 h-0 overflow-hidden'
+          ? 'hidden'
           : `my-8 sm:my-10 min-h-[124px] md:min-h-[274px] flex flex-col items-center justify-center overflow-hidden ${className}`
       }
       aria-label={label}
-      aria-hidden={isAdUnfilled ? true : undefined}
       style={{ contain: 'layout paint' }}
     >
       <div className="w-full max-w-5xl mx-auto">
-        <div
-          className={`flex items-center justify-center gap-2 mb-1.5 select-none transition-opacity ${
-            isAdFilled ? 'opacity-100' : 'opacity-0'
-          }`}
-          aria-hidden={!isAdFilled}
-        >
-          <span className="text-[10px] font-semibold tracking-wider uppercase text-slate-500">
-            {label}
-          </span>
-        </div>
+        {isAdFilled && (
+          <div className="flex items-center justify-center gap-2 mb-1.5 select-none">
+            <span className="text-[10px] font-semibold tracking-wider uppercase text-slate-600">
+              {label}
+            </span>
+          </div>
+        )}
 
         <div
           className={`min-h-[100px] md:min-h-[250px] w-full flex items-center justify-center rounded-xl p-2 sm:p-3 overflow-hidden text-center transition-colors ${
