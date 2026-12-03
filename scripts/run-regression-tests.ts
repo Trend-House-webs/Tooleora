@@ -595,9 +595,25 @@ const cspMatches = vercelConfig.headers?.some(
 assert('AdSense Integration', 'Content Security Policy allows official Google AdSense origins and required directives', cspMatches === true);
 
 const adsTxtExists = fs.existsSync(path.join('public', 'ads.txt')) && fs.existsSync(path.join(distDir, 'ads.txt'));
-const adsTxtContent = adsTxtExists ? fs.readFileSync(path.join('public', 'ads.txt'), 'utf8') : '';
-const adsTxtValid = adsTxtContent.includes('pub-6848191601714172') && adsTxtContent.includes('google.com') && adsTxtContent.includes('DIRECT');
-assert('AdSense Integration', 'ads.txt exists in public and dist with valid publisher record', adsTxtExists && adsTxtValid);
+const adsTxtContent = adsTxtExists ? fs.readFileSync(path.join('public', 'ads.txt'), 'utf8').trim() : '';
+const distAdsTxtContent = adsTxtExists ? fs.readFileSync(path.join(distDir, 'ads.txt'), 'utf8').trim() : '';
+const expectedAdsTxtRecord = 'google.com, pub-6848191601714172, DIRECT, f08c47fec0942fa0';
+const adsTxtValid = adsTxtContent === expectedAdsTxtRecord && distAdsTxtContent === expectedAdsTxtRecord;
+const adsTxtHeaderRule = vercelConfig.headers?.find((h: any) => h.source === '/ads.txt');
+const hasAdsTxtContentType = adsTxtHeaderRule?.headers?.some(
+  (item: any) => item.key === 'Content-Type' && item.value === 'text/plain; charset=utf-8'
+);
+const hasAdsTxtCacheControl = adsTxtHeaderRule?.headers?.some(
+  (item: any) => item.key === 'Cache-Control' && item.value === 'public, max-age=3600'
+);
+const hasUnsafeRewrite = vercelConfig.rewrites?.some(
+  (rw: any) => rw.source === '/(.*)' || rw.source === '/:path*'
+);
+assert(
+  'AdSense Integration',
+  'ads.txt exists in public and dist with exact publisher record and hardened vercel.json headers',
+  adsTxtExists && adsTxtValid && Boolean(hasAdsTxtContentType) && Boolean(hasAdsTxtCacheControl) && !hasUnsafeRewrite
+);
 
 // -------------------------------------------------------------
 // Suite 11: Calculator & Utility Mathematical Integrity
