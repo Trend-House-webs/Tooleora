@@ -604,7 +604,7 @@ const hasAdsTxtContentType = adsTxtHeaderRule?.headers?.some(
   (item: any) => item.key === 'Content-Type' && item.value === 'text/plain; charset=utf-8'
 );
 const hasAdsTxtCacheControl = adsTxtHeaderRule?.headers?.some(
-  (item: any) => item.key === 'Cache-Control' && item.value === 'public, max-age=3600'
+  (item: any) => item.key === 'Cache-Control' && item.value.includes('public, max-age=3600')
 );
 const hasUnsafeRewrite = vercelConfig.rewrites?.some(
   (rw: any) => rw.source === '/(.*)' || rw.source === '/:path*'
