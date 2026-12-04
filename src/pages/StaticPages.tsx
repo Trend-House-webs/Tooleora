@@ -503,147 +503,17 @@ export function ContactPage() {
   const [email, setEmail] = useState('');
   const [topic, setTopic] = useState('Tool Suggestion');
   const [message, setMessage] = useState('');
-  const [honey, setHoney] = useState(''); // Honeypot (_honey)
+  const [submitted, setSubmitted] = useState(false);
 
-  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
-  const [fieldErrors, setFieldErrors] = useState<{
-    name?: string;
-    email?: string;
-    topic?: string;
-    message?: string;
-  }>({});
-  const [generalError, setGeneralError] = useState<string | null>(null);
-
-  const validate = (): boolean => {
-    const errors: { name?: string; email?: string; topic?: string; message?: string } = {};
-
-    if (name.trim().length > 100) {
-      errors.name = 'Name must be 100 characters or fewer.';
-    }
-
-    if (email.trim().length > 254) {
-      errors.email = 'Email address must be 254 characters or fewer.';
-    } else if (email.trim().length > 0 && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) {
-      errors.email = 'Please enter a valid email address (e.g. name@example.com) or leave it blank.';
-    }
-
-    if (!topic.trim()) {
-      errors.topic = 'Please select a feedback topic.';
-    } else if (topic.trim().length > 100) {
-      errors.topic = 'Topic must be 100 characters or fewer.';
-    }
-
-    if (!message.trim()) {
-      errors.message = 'Please enter your feedback message.';
-    } else if (message.trim().length < 5) {
-      errors.message = 'Please enter a slightly more detailed message (at least 5 characters).';
-    } else if (message.trim().length > 5000) {
-      errors.message = 'Message must be 5000 characters or fewer.';
-    }
-
-    setFieldErrors(errors);
-
-    if (Object.keys(errors).length > 0) {
-      setGeneralError('Please correct the highlighted fields before submitting.');
-      return false;
-    }
-
-    setGeneralError(null);
-    return true;
-  };
-
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (status === 'submitting') return;
-
-    // Ignore / abort if honeypot field is filled by bots
-    if (honey.trim().length > 0) {
-      return;
-    }
-
-    try {
-      const lastSent = sessionStorage.getItem('toolora_feedback_last_sent');
-      const now = Date.now();
-      if (lastSent && now - parseInt(lastSent, 10) < 10000) {
-        setGeneralError('Please wait a moment before sending another feedback message.');
-        return;
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('submitted') === 'true') {
+        setSubmitted(true);
+        window.history.replaceState({}, '', '/contact');
       }
-    } catch {
-      // Ignored if sessionStorage is disabled
     }
-
-    if (!validate()) {
-      return;
-    }
-
-    setStatus('submitting');
-    setGeneralError(null);
-
-    const trimmedName = name.trim();
-    const trimmedEmail = email.trim();
-    const trimmedTopic = topic.trim();
-    const trimmedMessage = message.trim();
-    const hasValidEmail =
-      trimmedEmail.length > 0 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmedEmail);
-
-    const payload: Record<string, string> = {
-      topic: trimmedTopic,
-      name: trimmedName || 'Anonymous',
-      email: hasValidEmail ? trimmedEmail : 'Not provided',
-      message: trimmedMessage,
-      _subject: `[Tooleora - ${trimmedTopic}] New Website Feedback`,
-      _template: 'table',
-      _captcha: 'false',
-    };
-
-    if (hasValidEmail) {
-      payload._replyto = trimmedEmail;
-    }
-
-    try {
-      const response = await fetch('https://formsubmit.co/ajax/contact@tooleora.online', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify(payload),
-      });
-
-      const data = await response.json().catch(() => ({}));
-
-      if (response.ok && (data.success === 'true' || data.success === true)) {
-        try {
-          sessionStorage.setItem('toolora_feedback_last_sent', String(Date.now()));
-        } catch {
-          // Ignored
-        }
-        setStatus('success');
-        setName('');
-        setEmail('');
-        setMessage('');
-        setHoney('');
-        setFieldErrors({});
-        setGeneralError(null);
-      } else {
-        setStatus('error');
-        setGeneralError(
-          "We couldn't deliver your message automatically right now. Please try again or email us directly at contact@tooleora.online."
-        );
-      }
-    } catch {
-      setStatus('error');
-      setGeneralError(
-        "We couldn't deliver your message automatically right now. Please try again or email us directly at contact@tooleora.online."
-      );
-    }
-  };
-
-  const resetForm = () => {
-    setStatus('idle');
-    setGeneralError(null);
-    setFieldErrors({});
-  };
+  }, []);
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
@@ -672,264 +542,161 @@ export function ContactPage() {
         </p>
       </div>
 
+      {submitted && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="flex items-start gap-3.5 p-5 bg-emerald-50 border border-emerald-200 rounded-2xl shadow-2xs"
+        >
+          <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+          <div className="space-y-1 text-emerald-950">
+            <h2 className="font-bold text-base text-emerald-900">
+              Message Sent to Tooleora
+            </h2>
+            <p className="text-xs sm:text-sm text-emerald-800 leading-relaxed">
+              Thank you! Your feedback has been sent to <strong>contact@tooleora.online</strong>.
+            </p>
+          </div>
+        </div>
+      )}
+
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         <div className="md:col-span-2 bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-xs">
-          {status === 'success' ? (
-            <div className="space-y-6" aria-live="polite">
-              <div className="flex items-start gap-3.5 p-5 bg-emerald-50 border border-emerald-200 rounded-2xl">
-                <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-                <div className="space-y-1 text-emerald-950">
-                  <h2 className="font-bold text-base text-emerald-900">
-                    Message Sent to Tooleora
-                  </h2>
-                  <p className="text-xs sm:text-sm text-emerald-800 leading-relaxed">
-                    Thank you! Your feedback has been sent to <strong>contact@tooleora.online</strong>.
-                  </p>
-                </div>
-              </div>
+          <form
+            action="https://formsubmit.co/contact@tooleora.online"
+            method="POST"
+            className="space-y-4.5"
+          >
+            {/* FormSubmit official hidden fields */}
+            <input
+              type="hidden"
+              name="_subject"
+              value={`[Tooleora - ${topic}] New Website Feedback`}
+            />
+            <input
+              type="hidden"
+              name="_next"
+              value="https://www.tooleora.online/contact?submitted=true"
+            />
+            <input
+              type="hidden"
+              name="_template"
+              value="table"
+            />
+            <input
+              type="text"
+              name="_honey"
+              tabIndex={-1}
+              autoComplete="off"
+              style={{ display: 'none' }}
+            />
 
-              <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-600 space-y-1">
-                <p className="font-semibold text-slate-800">What happens next?</p>
-                <p className="leading-relaxed">
-                  We review every suggestion sent to{' '}
-                  <a
-                    href="mailto:contact@tooleora.online"
-                    className="font-semibold text-blue-600 hover:underline"
-                  >
-                    contact@tooleora.online
-                  </a>{' '}
-                  to refine existing tools, add edge-case support, and prioritize new features. Thank you for helping make Tooleora better!
-                </p>
-              </div>
-
-              <button
-                type="button"
-                onClick={resetForm}
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs sm:text-sm font-semibold transition-colors shadow-xs cursor-pointer"
+            {/* Feedback Topic */}
+            <div>
+              <label
+                htmlFor="contact-topic"
+                className="block text-xs font-semibold text-slate-700 mb-1.5"
               >
-                <RotateCcw className="w-4 h-4" />
-                Send Another Message
-              </button>
+                Feedback Topic <span className="text-rose-500" aria-hidden="true">*</span>
+              </label>
+              <select
+                id="contact-topic"
+                name="topic"
+                value={topic}
+                onChange={(e) => setTopic(e.target.value)}
+                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:outline-hidden focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+              >
+                <option value="Tool Suggestion">Suggest a New Free Tool</option>
+                <option value="Bug Report">Bug Report / Technical Issue</option>
+                <option value="General Feedback">General Feedback</option>
+                <option value="Feature Improvement">Feature Improvement</option>
+                <option value="Other">Other Inquiry</option>
+              </select>
             </div>
-          ) : (
-            <form
-              onSubmit={handleSubmit}
-              className="space-y-4.5"
-              noValidate
-            >
-              {/* Hidden honeypot input for bot suppression */}
-              <input
-                type="text"
-                name="_honey"
-                tabIndex={-1}
-                autoComplete="off"
-                className="hidden"
-                aria-hidden="true"
-                value={honey}
-                onChange={(e) => setHoney(e.target.value)}
-              />
 
-              {/* General submission error banner */}
-              {generalError && (
-                <div
-                  role="alert"
-                  aria-live="assertive"
-                  className="p-3.5 bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm rounded-xl flex items-start gap-2.5"
-                >
-                  <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
-                  <div className="space-y-1">
-                    <p className="font-semibold">{generalError}</p>
-                    {status === 'error' && (
-                      <p className="text-xs text-rose-700">
-                        You can also email us directly at{' '}
-                        <a
-                          href="mailto:contact@tooleora.online"
-                          className="font-bold underline hover:text-rose-900"
-                        >
-                          contact@tooleora.online
-                        </a>
-                        .
-                      </p>
-                    )}
-                  </div>
-                </div>
-              )}
-
-              {/* Feedback Topic */}
-              <div>
-                <label
-                  htmlFor="contact-topic"
-                  className="block text-xs font-semibold text-slate-700 mb-1.5"
-                >
-                  Feedback Topic <span className="text-rose-500" aria-hidden="true">*</span>
-                </label>
-                <select
-                  id="contact-topic"
-                  name="topic"
-                  value={topic}
-                  onChange={(e) => {
-                    setTopic(e.target.value);
-                    if (fieldErrors.topic) {
-                      setFieldErrors((prev) => ({ ...prev, topic: undefined }));
-                    }
-                  }}
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:outline-hidden focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
-                >
-                  <option value="Tool Suggestion">Suggest a New Free Tool</option>
-                  <option value="Bug Report">Bug Report / Technical Issue</option>
-                  <option value="General Feedback">General Feedback</option>
-                  <option value="Feature Improvement">Feature Improvement</option>
-                  <option value="Other">Other Inquiry</option>
-                </select>
-                {fieldErrors.topic && (
-                  <p id="contact-topic-error" className="text-xs text-rose-600 mt-1" role="alert">
-                    {fieldErrors.topic}
-                  </p>
-                )}
-              </div>
-
-              {/* Name field (optional) */}
-              <div>
-                <label
-                  htmlFor="contact-name"
-                  className="block text-xs font-semibold text-slate-700 mb-1.5"
-                >
-                  Your Name <span className="text-slate-600 font-normal">(optional)</span>
-                </label>
-                <input
-                  id="contact-name"
-                  name="name"
-                  type="text"
-                  maxLength={100}
-                  aria-invalid={Boolean(fieldErrors.name)}
-                  aria-describedby={fieldErrors.name ? 'contact-name-error' : undefined}
-                  value={name}
-                  onChange={(e) => {
-                    setName(e.target.value);
-                    if (fieldErrors.name) {
-                      setFieldErrors((prev) => ({ ...prev, name: undefined }));
-                    }
-                  }}
-                  placeholder="e.g. Alex Johnson"
-                  className={`w-full px-3.5 py-2.5 bg-slate-50 border rounded-xl text-sm focus:bg-white focus:outline-hidden focus:ring-2 ${
-                    fieldErrors.name
-                      ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-500/20'
-                      : 'border-slate-300 focus:border-blue-500 focus:ring-blue-500/20'
-                  }`}
-                />
-                {fieldErrors.name && (
-                  <p id="contact-name-error" className="text-xs text-rose-600 mt-1" role="alert">
-                    {fieldErrors.name}
-                  </p>
-                )}
-              </div>
-
-              {/* Email field (optional) */}
-              <div>
-                <label
-                  htmlFor="contact-email"
-                  className="block text-xs font-semibold text-slate-700 mb-1.5"
-                >
-                  Your Email Address <span className="text-slate-600 font-normal">(optional — for follow-up only)</span>
-                </label>
-                <input
-                  id="contact-email"
-                  name="email"
-                  type="email"
-                  maxLength={254}
-                  aria-invalid={Boolean(fieldErrors.email)}
-                  aria-describedby={fieldErrors.email ? 'contact-email-error' : undefined}
-                  value={email}
-                  onChange={(e) => {
-                    setEmail(e.target.value);
-                    if (fieldErrors.email) {
-                      setFieldErrors((prev) => ({ ...prev, email: undefined }));
-                    }
-                  }}
-                  placeholder="alex@example.com"
-                  className={`w-full px-3.5 py-2.5 bg-slate-50 border rounded-xl text-sm focus:bg-white focus:outline-hidden focus:ring-2 ${
-                    fieldErrors.email
-                      ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-500/20'
-                      : 'border-slate-300 focus:border-blue-500 focus:ring-blue-500/20'
-                  }`}
-                />
-                {fieldErrors.email && (
-                  <p id="contact-email-error" className="text-xs text-rose-600 mt-1" role="alert">
-                    {fieldErrors.email}
-                  </p>
-                )}
-              </div>
-
-              {/* Feedback Message (required) */}
-              <div>
-                <label
-                  htmlFor="contact-message"
-                  className="block text-xs font-semibold text-slate-700 mb-1.5"
-                >
-                  Feedback or Tool Suggestion <span className="text-rose-500" aria-hidden="true">*</span>
-                </label>
-                <textarea
-                  id="contact-message"
-                  name="message"
-                  rows={5}
-                  required
-                  maxLength={5000}
-                  aria-required="true"
-                  aria-invalid={Boolean(fieldErrors.message)}
-                  aria-describedby={fieldErrors.message ? 'contact-message-error' : undefined}
-                  value={message}
-                  onChange={(e) => {
-                    setMessage(e.target.value);
-                    if (fieldErrors.message) {
-                      setFieldErrors((prev) => ({ ...prev, message: undefined }));
-                    }
-                  }}
-                  placeholder="Describe your suggestion or technical feedback..."
-                  className={`w-full px-3.5 py-2.5 bg-slate-50 border rounded-xl text-sm focus:bg-white focus:outline-hidden focus:ring-2 ${
-                    fieldErrors.message
-                      ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-500/20'
-                      : 'border-slate-300 focus:border-blue-500 focus:ring-blue-500/20'
-                  }`}
-                />
-                {fieldErrors.message && (
-                  <p id="contact-message-error" className="text-xs text-rose-600 mt-1" role="alert">
-                    {fieldErrors.message}
-                  </p>
-                )}
-              </div>
-
-              {/* Privacy and delivery notice */}
-              <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-600 leading-relaxed">
-                Feedback is delivered directly to{' '}
-                <a
-                  href="mailto:contact@tooleora.online"
-                  className="font-semibold text-blue-600 hover:underline"
-                >
-                  contact@tooleora.online
-                </a>
-                . No account is required.
-              </div>
-
-              {/* Action button */}
-              <button
-                type="submit"
-                disabled={status === 'submitting'}
-                className="w-full sm:w-auto px-6 py-3 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 disabled:cursor-not-allowed text-white text-sm font-semibold rounded-xl transition-colors cursor-pointer shadow-xs inline-flex items-center justify-center gap-2"
+            {/* Name field (optional) */}
+            <div>
+              <label
+                htmlFor="contact-name"
+                className="block text-xs font-semibold text-slate-700 mb-1.5"
               >
-                {status === 'submitting' ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Sending...</span>
-                  </>
-                ) : (
-                  <>
-                    <Send className="w-4 h-4" />
-                    <span>Submit Feedback</span>
-                  </>
-                )}
-              </button>
-            </form>
-          )}
+                Your Name <span className="text-slate-600 font-normal">(optional)</span>
+              </label>
+              <input
+                id="contact-name"
+                name="name"
+                type="text"
+                maxLength={100}
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="e.g. Alex Johnson"
+                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:outline-hidden focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+              />
+            </div>
+
+            {/* Email field (optional) */}
+            <div>
+              <label
+                htmlFor="contact-email"
+                className="block text-xs font-semibold text-slate-700 mb-1.5"
+              >
+                Your Email Address <span className="text-slate-600 font-normal">(optional — for follow-up only)</span>
+              </label>
+              <input
+                id="contact-email"
+                name="email"
+                type="email"
+                maxLength={254}
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="alex@example.com"
+                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:outline-hidden focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+              />
+            </div>
+
+            {/* Feedback Message (required) */}
+            <div>
+              <label
+                htmlFor="contact-message"
+                className="block text-xs font-semibold text-slate-700 mb-1.5"
+              >
+                Feedback or Tool Suggestion <span className="text-rose-500" aria-hidden="true">*</span>
+              </label>
+              <textarea
+                id="contact-message"
+                name="message"
+                rows={5}
+                required
+                maxLength={5000}
+                aria-required="true"
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                placeholder="Describe your suggestion or technical feedback..."
+                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:outline-hidden focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+              />
+            </div>
+
+            {/* Privacy and delivery notice */}
+            <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-600 leading-relaxed">
+              Feedback is delivered directly to{' '}
+              <a
+                href="mailto:contact@tooleora.online"
+                className="font-semibold text-blue-600 hover:underline"
+              >
+                contact@tooleora.online
+              </a>
+              . No account is required.
+            </div>
+
+            {/* Action button */}
+            <button
+              type="submit"
+              className="w-full sm:w-auto px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-xl transition-colors cursor-pointer shadow-xs inline-flex items-center justify-center gap-2"
+            >
+              <Send className="w-4 h-4" />
+              <span>Submit Feedback</span>
+            </button>
+          </form>
         </div>
 
         {/* Sidebar / Helpful Guidance */}
