@@ -503,8 +503,7 @@ export function ContactPage() {
   const [email, setEmail] = useState('');
   const [topic, setTopic] = useState('Tool Suggestion');
   const [message, setMessage] = useState('');
-  const [website, setWebsite] = useState(''); // Honeypot
-  const [pageUrl, setPageUrl] = useState('https://www.tooleora.online/contact');
+  const [honey, setHoney] = useState(''); // Honeypot (_honey)
 
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [fieldErrors, setFieldErrors] = useState<{
@@ -514,72 +513,6 @@ export function ContactPage() {
     message?: string;
   }>({});
   const [generalError, setGeneralError] = useState<string | null>(null);
-
-  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  // Initialize page URL safely
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      setPageUrl(window.location.href);
-    }
-  }, []);
-
-  // Listen for Apps Script postMessage notification from hidden iframe
-  useEffect(() => {
-    const handleMessage = (event: MessageEvent) => {
-      // Validate origin strictly: exactly https://script.google.com or https://*.script.googleusercontent.com
-      const origin = event.origin || '';
-      const isAppsScriptOrigin =
-        origin === 'https://script.google.com' ||
-        /^https:\/\/[a-z0-9-]+\.script\.googleusercontent\.com$/i.test(origin);
-
-      if (!isAppsScriptOrigin) return;
-
-      let data = event.data;
-      if (typeof data === 'string') {
-        try {
-          data = JSON.parse(data);
-        } catch {
-          // Not a JSON string
-        }
-      }
-
-      if (!data || typeof data !== 'object') return;
-
-      if (data.type === 'TOOLORA_FEEDBACK_RESULT') {
-        if (timeoutRef.current) {
-          clearTimeout(timeoutRef.current);
-          timeoutRef.current = null;
-        }
-
-        if (data.success === true || data.success === 'true') {
-          try {
-            sessionStorage.setItem('toolora_feedback_last_sent', String(Date.now()));
-          } catch {
-            // Ignored
-          }
-          setStatus('success');
-          setName('');
-          setEmail('');
-          setMessage('');
-          setWebsite('');
-          setFieldErrors({});
-          setGeneralError(null);
-        } else {
-          setStatus('error');
-          setGeneralError("Sorry, we couldn't send your feedback right now. Please try again.");
-        }
-      }
-    };
-
-    window.addEventListener('message', handleMessage);
-    return () => {
-      window.removeEventListener('message', handleMessage);
-      if (timeoutRef.current) {
-        clearTimeout(timeoutRef.current);
-      }
-    };
-  }, []);
 
   const validate = (): boolean => {
     const errors: { name?: string; email?: string; topic?: string; message?: string } = {};
@@ -619,9 +552,12 @@ export function ContactPage() {
     return true;
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    if (status === 'submitting') {
-      e.preventDefault();
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (status === 'submitting') return;
+
+    // Ignore / abort if honeypot field is filled by bots
+    if (honey.trim().length > 0) {
       return;
     }
 
@@ -629,7 +565,6 @@ export function ContactPage() {
       const lastSent = sessionStorage.getItem('toolora_feedback_last_sent');
       const now = Date.now();
       if (lastSent && now - parseInt(lastSent, 10) < 10000) {
-        e.preventDefault();
         setGeneralError('Please wait a moment before sending another feedback message.');
         return;
       }
@@ -638,26 +573,70 @@ export function ContactPage() {
     }
 
     if (!validate()) {
-      e.preventDefault();
       return;
     }
 
     setStatus('submitting');
     setGeneralError(null);
 
-    // Safety timeout: if iframe never responds, release submitting state and show helpful error
-    if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    timeoutRef.current = setTimeout(() => {
-      setStatus((current) => {
-        if (current === 'submitting') {
-          setGeneralError("Sorry, we couldn't send your feedback right now. Please try again.");
-          return 'error';
-        }
-        return current;
-      });
-    }, 20000);
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedTopic = topic.trim();
+    const trimmedMessage = message.trim();
+    const hasValidEmail =
+      trimmedEmail.length > 0 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmedEmail);
 
-    // Form submission naturally proceeds via target="toolora-feedback-frame"
+    const payload: Record<string, string> = {
+      topic: trimmedTopic,
+      name: trimmedName || 'Anonymous',
+      email: hasValidEmail ? trimmedEmail : 'Not provided',
+      message: trimmedMessage,
+      _subject: `[Tooleora - ${trimmedTopic}] New Website Feedback`,
+      _template: 'table',
+      _captcha: 'false',
+    };
+
+    if (hasValidEmail) {
+      payload._replyto = trimmedEmail;
+    }
+
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/contact@tooleora.online', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (response.ok && (data.success === 'true' || data.success === true)) {
+        try {
+          sessionStorage.setItem('toolora_feedback_last_sent', String(Date.now()));
+        } catch {
+          // Ignored
+        }
+        setStatus('success');
+        setName('');
+        setEmail('');
+        setMessage('');
+        setHoney('');
+        setFieldErrors({});
+        setGeneralError(null);
+      } else {
+        setStatus('error');
+        setGeneralError(
+          "We couldn't deliver your message automatically right now. Please try again or email us directly at contact@tooleora.online."
+        );
+      }
+    } catch {
+      setStatus('error');
+      setGeneralError(
+        "We couldn't deliver your message automatically right now. Please try again or email us directly at contact@tooleora.online."
+      );
+    }
   };
 
   const resetForm = () => {
@@ -682,7 +661,14 @@ export function ContactPage() {
           Contact & Feedback
         </h1>
         <p className="text-base text-slate-600 max-w-2xl leading-relaxed">
-          Have an idea for a new free tool or noticed something that could be improved? We welcome your thoughts and technical feedback.
+          Have an idea for a new free tool or noticed something that could be improved? Send your feedback below or email us directly at{' '}
+          <a
+            href="mailto:contact@tooleora.online"
+            className="font-semibold text-blue-600 hover:text-blue-700 underline decoration-blue-300"
+          >
+            contact@tooleora.online
+          </a>
+          .
         </p>
       </div>
 
@@ -694,10 +680,10 @@ export function ContactPage() {
                 <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
                 <div className="space-y-1 text-emerald-950">
                   <h2 className="font-bold text-base text-emerald-900">
-                    Feedback Received
+                    Message Sent to Tooleora
                   </h2>
                   <p className="text-xs sm:text-sm text-emerald-800 leading-relaxed">
-                    Thanks — your feedback has been received.
+                    Thank you! Your feedback has been sent to <strong>contact@tooleora.online</strong>.
                   </p>
                 </div>
               </div>
@@ -705,7 +691,14 @@ export function ContactPage() {
               <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-600 space-y-1">
                 <p className="font-semibold text-slate-800">What happens next?</p>
                 <p className="leading-relaxed">
-                  We review every suggestion to refine existing tools, add edge-case support, and prioritize new features. Thank you for helping make Tooleora better!
+                  We review every suggestion sent to{' '}
+                  <a
+                    href="mailto:contact@tooleora.online"
+                    className="font-semibold text-blue-600 hover:underline"
+                  >
+                    contact@tooleora.online
+                  </a>{' '}
+                  to refine existing tools, add edge-case support, and prioritize new features. Thank you for helping make Tooleora better!
                 </p>
               </div>
 
@@ -715,34 +708,26 @@ export function ContactPage() {
                 className="inline-flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs sm:text-sm font-semibold transition-colors shadow-xs cursor-pointer"
               >
                 <RotateCcw className="w-4 h-4" />
-                Send Another Note
+                Send Another Message
               </button>
             </div>
           ) : (
             <form
-              method="POST"
-              action="https://script.google.com/macros/s/AKfycbzP0xWxpQlsbSdkZH5liBI1-4IvdiAKYWTfkGDDFC2F1IxRR9_Yae425oqFCQzi6_Av/exec"
-              target="toolora-feedback-frame"
               onSubmit={handleSubmit}
               className="space-y-4.5"
               noValidate
             >
-              {/* Hidden honeypot field for bot suppression */}
-              <div className="hidden" aria-hidden="true" style={{ display: 'none' }}>
-                <label htmlFor="contact-website">Website</label>
-                <input
-                  id="contact-website"
-                  name="website"
-                  type="text"
-                  tabIndex={-1}
-                  autoComplete="off"
-                  value={website}
-                  onChange={(e) => setWebsite(e.target.value)}
-                />
-              </div>
-
-              {/* Hidden page URL context */}
-              <input type="hidden" name="page" value={pageUrl} />
+              {/* Hidden honeypot input for bot suppression */}
+              <input
+                type="text"
+                name="_honey"
+                tabIndex={-1}
+                autoComplete="off"
+                className="hidden"
+                aria-hidden="true"
+                value={honey}
+                onChange={(e) => setHoney(e.target.value)}
+              />
 
               {/* General submission error banner */}
               {generalError && (
@@ -752,10 +737,19 @@ export function ContactPage() {
                   className="p-3.5 bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm rounded-xl flex items-start gap-2.5"
                 >
                   <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
-                  <div className="space-y-0.5">
+                  <div className="space-y-1">
                     <p className="font-semibold">{generalError}</p>
                     {status === 'error' && (
-                      <p className="text-xs text-rose-600">Your message is preserved below so you can try submitting again.</p>
+                      <p className="text-xs text-rose-700">
+                        You can also email us directly at{' '}
+                        <a
+                          href="mailto:contact@tooleora.online"
+                          className="font-bold underline hover:text-rose-900"
+                        >
+                          contact@tooleora.online
+                        </a>
+                        .
+                      </p>
                     )}
                   </div>
                 </div>
@@ -800,7 +794,7 @@ export function ContactPage() {
                   htmlFor="contact-name"
                   className="block text-xs font-semibold text-slate-700 mb-1.5"
                 >
-                  Your Name <span className="text-slate-400 font-normal">(optional)</span>
+                  Your Name <span className="text-slate-600 font-normal">(optional)</span>
                 </label>
                 <input
                   id="contact-name"
@@ -836,7 +830,7 @@ export function ContactPage() {
                   htmlFor="contact-email"
                   className="block text-xs font-semibold text-slate-700 mb-1.5"
                 >
-                  Your Email Address <span className="text-slate-400 font-normal">(optional — for follow-up only)</span>
+                  Your Email Address <span className="text-slate-600 font-normal">(optional — for follow-up only)</span>
                 </label>
                 <input
                   id="contact-email"
@@ -906,7 +900,14 @@ export function ContactPage() {
 
               {/* Privacy and delivery notice */}
               <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-600 leading-relaxed">
-                Feedback is submitted securely to our feedback system. No account is required.
+                Feedback is delivered directly to{' '}
+                <a
+                  href="mailto:contact@tooleora.online"
+                  className="font-semibold text-blue-600 hover:underline"
+                >
+                  contact@tooleora.online
+                </a>
+                . No account is required.
               </div>
 
               {/* Action button */}
@@ -918,7 +919,7 @@ export function ContactPage() {
                 {status === 'submitting' ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Sending Feedback...</span>
+                    <span>Sending...</span>
                   </>
                 ) : (
                   <>
@@ -929,17 +930,6 @@ export function ContactPage() {
               </button>
             </form>
           )}
-
-          {/* Hidden iframe target for silent Apps Script form POST */}
-          <iframe
-            name="toolora-feedback-frame"
-            id="toolora-feedback-frame"
-            title="Feedback submission"
-            aria-hidden="true"
-            tabIndex={-1}
-            className="hidden"
-            style={{ display: 'none', width: 0, height: 0, border: 0 }}
-          />
         </div>
 
         {/* Sidebar / Helpful Guidance */}
