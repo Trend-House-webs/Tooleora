@@ -13,7 +13,7 @@ export function GuidesPage() {
     '@type': 'CollectionPage',
     name: 'Online Tool Guides — Free Browser Utility Tutorials | Tooleora',
     description:
-      'Practical online tool guides and tutorials. Learn how to compress photos, compare JPG/PNG/WebP, resize images, convert to PDF, calculate GPA/CGPA, and format JSON or Base64.',
+      'Explore step-by-step online tool guides: learn how to compress and resize images, compare JPG/PNG/WebP, convert photos to PDF, and calculate GPA or JSON.',
     url: `${SITE_URL}/guides`,
   };
 
@@ -40,7 +40,7 @@ export function GuidesPage() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
       <SEO
         title="Online Tool Guides — Free Browser Utility Tutorials | Tooleora"
-        description="Practical online tool guides and tutorials. Learn how to compress photos, compare JPG/PNG/WebP, resize images, convert to PDF, calculate GPA/CGPA, and format JSON or Base64."
+        description="Explore step-by-step online tool guides: learn how to compress and resize images, compare JPG/PNG/WebP, convert photos to PDF, and calculate GPA or JSON."
         canonicalPath="/guides"
         ogType="website"
         ogImage={OG_IMAGES.guides}

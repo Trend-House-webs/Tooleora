@@ -53,14 +53,12 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
   const websiteSchema = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    '@id': `${SITE_URL}/#website`,
     name: 'Tooleora',
     url: `${SITE_URL}/`,
     description: 'Everyday tools, made simple. Fast, free tools for images, files, calculations and everyday tasks.',
     publisher: {
-      '@type': 'Organization',
-      name: 'Tooleora',
-      url: `${SITE_URL}/`,
-      logo: `${SITE_URL}/og-image.png`,
+      '@id': `${SITE_URL}/#organization`,
     },
     potentialAction: {
       '@type': 'SearchAction',
@@ -72,10 +70,21 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
   const organizationSchema = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': `${SITE_URL}/#organization`,
     name: 'Tooleora',
     url: `${SITE_URL}/`,
-    logo: `${SITE_URL}/og-image.png`,
-    description: 'Tooleora provides fast, free tools for images, files, calculations and everyday tasks with client-side browser processing.',
+    logo: {
+      '@type': 'ImageObject',
+      '@id': `${SITE_URL}/#logo`,
+      url: `${SITE_URL}/apple-touch-icon.png`,
+      contentUrl: `${SITE_URL}/apple-touch-icon.png`,
+      width: 180,
+      height: 180,
+      caption: 'Tooleora',
+    },
+    image: `${SITE_URL}/og-image.png`,
+    description: 'Tooleora provides 63 fast, free client-side browser utilities for images, PDFs, academic calculations, and developer workflows.',
+    sameAs: [`${SITE_URL}/`, `${SITE_URL}/about`],
   };
 
   return (

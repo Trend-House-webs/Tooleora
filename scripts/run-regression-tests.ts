@@ -299,7 +299,8 @@ for (const r of expectedRoutes) {
   const twImage = (content.match(/<meta name="twitter:image" content="(.*?)"/) || [])[1];
   const expectedOgType = r.startsWith('guides/') ? 'article' : 'website';
 
-  if (!title || title.trim().length < 10 || !desc || desc.trim().length < 50) {
+  const decodedDesc = desc ? desc.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'") : '';
+  if (!title || title.trim().length < 10 || !decodedDesc || decodedDesc.length < 130 || decodedDesc.length > 155) {
     emptyOrMalformedMeta++;
   }
   if (title && title.replace(/&amp;/g, '&').length > 70) {
@@ -334,7 +335,7 @@ for (const r of expectedRoutes) {
 }
 assert('Metadata', 'Zero duplicate page titles across all 82 pages', titleDups === 0, `${titleDups} duplicates`);
 assert('Metadata', 'Zero duplicate meta descriptions across all 82 pages', descDups === 0, `${descDups} duplicates`);
-assert('Metadata', 'All 82 pages have non-empty, properly bounded title and meta description tags', emptyOrMalformedMeta === 0, `${emptyOrMalformedMeta} invalid`);
+assert('Metadata', 'All 82 pages have non-empty, properly bounded title and meta description tags (130–155 chars)', emptyOrMalformedMeta === 0, `${emptyOrMalformedMeta} invalid`);
 assert('Metadata', 'Zero page titles exceed 70 characters across all 82 pages', over70CharTitles === 0, `${over70CharTitles} titles > 70 chars`);
 assert('Metadata', 'All 82 pages synchronize OpenGraph (og:url, og:title, og:description, og:type, og:image) and Twitter cards (summary_large_image) with page metadata', ogTwitterSyncErrors === 0, `${ogTwitterSyncErrors} out of sync`);
 
@@ -376,11 +377,16 @@ for (const r of expectedRoutes) {
     if (r === '') {
       const graphItems = Array.isArray(parsed['@graph']) ? parsed['@graph'] : [parsed];
       const webSiteNode = graphItems.find((item: any) => item['@type'] === 'WebSite');
+      const orgNode = graphItems.find((item: any) => item['@type'] === 'Organization');
       if (
         !types.includes('WebSite') ||
         !types.includes('Organization') ||
         !webSiteNode?.potentialAction ||
-        webSiteNode.potentialAction['@type'] !== 'SearchAction'
+        webSiteNode.potentialAction['@type'] !== 'SearchAction' ||
+        !orgNode?.['@id'] ||
+        orgNode?.logo?.['@type'] !== 'ImageObject' ||
+        !orgNode?.description ||
+        !Array.isArray(orgNode?.sameAs)
       ) {
         routeTypeSchemaErrors++;
       }

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.tooleora.online/sitemap.xml
+Sitemap: https://tooleora.online/sitemap.xml

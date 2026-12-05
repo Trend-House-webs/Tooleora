@@ -360,7 +360,7 @@ export function TermsPage() {
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
       <SEO
         title="Terms of Service — Tooleora"
-        description="Tooleora Terms of Service. Understand the terms, permissions, and conditions governing the free use of our client-side web tools."
+        description="Read the Tooleora Terms of Service covering usage permissions, intellectual property, and conditions governing our 63 free client-side browser tools."
         canonicalPath="/terms"
         schema={getStaticBreadcrumbSchema('Terms of Service', '/terms')}
       />
@@ -428,7 +428,7 @@ export function DisclaimerPage() {
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
       <SEO
         title="Tooleora Website Disclaimer & Tool Limitations"
-        description="Read the official Tooleora website disclaimer covering tool limitations, calculation accuracy, in-browser processing, and terms of use for our browser utilities."
+        description="Read the official Tooleora disclaimer covering tool limitations, calculation accuracy, client-side browser processing, and general usage conditions."
         canonicalPath="/disclaimer"
         schema={getStaticBreadcrumbSchema('Disclaimer', '/disclaimer')}
       />
@@ -519,7 +519,7 @@ export function ContactPage() {
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
       <SEO
         title="Contact & Feedback — Tooleora"
-        description="Contact Tooleora. Suggest new free tools, submit technical feedback, or share ideas with our team."
+        description="Contact the Tooleora team to suggest new client-side browser utilities, report technical bugs, or share feedback on our 63 free online tools."
         canonicalPath="/contact"
         schema={getStaticBreadcrumbSchema('Contact & Feedback', '/contact')}
       />
@@ -576,7 +576,7 @@ export function ContactPage() {
             <input
               type="hidden"
               name="_next"
-              value="https://www.tooleora.online/contact?submitted=true"
+              value="https://tooleora.online/contact?submitted=true"
             />
             <input
               type="hidden"

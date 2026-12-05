@@ -275,7 +275,7 @@ export const GUIDES: GuideItem[] = [
     slug: 'jpg-vs-png-vs-webp',
     title: 'JPG vs PNG vs WebP: Which Image Format Should You Use?',
     metaTitle: 'JPG vs PNG vs WebP: Image Format Comparison Guide | Tooleora',
-    metaDescription: 'Understand the differences between JPG, PNG, and WebP formats. Learn when to use transparency, lossy compression, and how to convert formats in your browser.',
+    metaDescription: 'Compare JPG, PNG, and WebP image formats. Learn when to use alpha transparency, lossy compression, and how to convert image formats in your browser.',
     categorySlug: 'image-tools',
     categoryName: 'Image Tools',
     categoryPath: '/category/image-tools',
@@ -735,7 +735,7 @@ export const GUIDES: GuideItem[] = [
         heading: 'Why Convert Images to PDF Format?',
         paragraphs: [
           'Direct Answer: How to convert images to PDF cleanly? To convert images to a standardized PDF on any device without software installation, load your JPG, PNG, or WebP files into an in-browser PDF generator, choose page dimensions (such as standard A4, US Letter, or Fit to Image), set margins (0, 5, 10, or 20 mm), and export. In-browser processing packages your images into an ISO 32000-compliant document locally in memory without transmitting private documents to cloud servers.',
-          'While image formats like JPG and PNG are designed for visual display, PDF (Portable Document Format, standardized internationally under [ISO 32000](https://www.iso.org/standard/75822.html)) is designed for document preservation and universal interchange.',
+          'While image formats like JPG and PNG are designed for visual display, PDF (Portable Document Format, standardized internationally under [ISO 32000 / RFC 8118](https://datatracker.ietf.org/doc/html/rfc8118)) is designed for document preservation and universal interchange.',
           'When you send someone an image, their photo viewer might scale it unpredictably, rotate it according to differing orientation metadata, or split it onto multiple paper pages when printed. PDF locks down page boundaries, margins, and resolution so the document looks identical on every phone, tablet, computer, and printer.',
         ],
         subsections: [
@@ -1024,7 +1024,7 @@ export const GUIDES: GuideItem[] = [
     slug: 'json-formatting-and-base64-encoding-guide',
     title: 'Developer Guide: Formatting JSON & Encoding Base64 Safely in Your Browser',
     metaTitle: 'Format JSON & Encode Base64 Safely in Browser | Tooleora Guide',
-    metaDescription: 'Developer guide to validating and formatting JSON, fixing syntax errors, and choosing between UTF-8 Base64 encoding and URL encoding locally in your browser.',
+    metaDescription: 'Developer guide to validating and formatting JSON, fixing syntax errors, and choosing between UTF-8 Base64 and URL encoding locally in your browser.',
     categorySlug: 'utility-tools',
     categoryName: 'Daily & Text Utilities',
     categoryPath: '/category/utility-tools',

@@ -82,7 +82,7 @@ const staticPages: PageMetadata[] = [
   {
     path: 'contact',
     title: 'Contact & Feedback — Tooleora',
-    description: 'Contact Tooleora. Suggest new free tools, submit technical feedback, or share ideas with our team.',
+    description: 'Contact the Tooleora team to suggest new client-side browser utilities, report technical bugs, or share feedback on our 63 free online tools.',
     ogImage: OG_IMAGES.default,
     priority: '0.5',
     changefreq: 'monthly',
@@ -114,7 +114,7 @@ const staticPages: PageMetadata[] = [
   {
     path: 'terms',
     title: 'Terms of Service — Tooleora',
-    description: 'Tooleora Terms of Service. Understand the terms, permissions, and conditions governing the free use of our client-side web tools.',
+    description: 'Read the Tooleora Terms of Service covering usage permissions, intellectual property, and conditions governing our 63 free client-side browser tools.',
     ogImage: OG_IMAGES.default,
     priority: '0.4',
     changefreq: 'monthly',
@@ -130,7 +130,7 @@ const staticPages: PageMetadata[] = [
   {
     path: 'disclaimer',
     title: 'Tooleora Website Disclaimer & Tool Limitations',
-    description: 'Read the official Tooleora website disclaimer covering tool limitations, calculation accuracy, in-browser processing, and terms of use for our browser utilities.',
+    description: 'Read the official Tooleora disclaimer covering tool limitations, calculation accuracy, client-side browser processing, and general usage conditions.',
     ogImage: OG_IMAGES.default,
     priority: '0.4',
     changefreq: 'monthly',
@@ -271,7 +271,7 @@ const toolPages: PageMetadata[] = TOOLS.map((tool) => {
 const guidesHubPage: PageMetadata = {
   path: 'guides',
   title: 'Online Tool Guides — Free Browser Utility Tutorials | Tooleora',
-  description: 'Practical online tool guides and tutorials. Learn how to compress photos, compare JPG/PNG/WebP, resize images, convert to PDF, calculate GPA/CGPA, and format JSON or Base64.',
+  description: 'Explore step-by-step online tool guides: learn how to compress and resize images, compare JPG/PNG/WebP, convert photos to PDF, and calculate GPA or JSON.',
   ogType: 'website',
   ogImage: OG_IMAGES.guides,
   priority: '0.85',
@@ -281,7 +281,7 @@ const guidesHubPage: PageMetadata = {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
       name: 'Online Tool Guides — Free Browser Utility Tutorials | Tooleora',
-      description: 'Practical online tool guides and tutorials. Learn how to compress photos, compare JPG/PNG/WebP, resize images, convert to PDF, calculate GPA/CGPA, and format JSON or Base64.',
+      description: 'Explore step-by-step online tool guides: learn how to compress and resize images, compare JPG/PNG/WebP, convert photos to PDF, and calculate GPA or JSON.',
       url: `${SITE_URL}/guides`,
     },
     {
@@ -442,11 +442,18 @@ function customizeHtml(html: string, page: PageMetadata, bodyContent?: string): 
     `<meta name="twitter:image" content="${ogImageUrl}" />`
   );
 
-  // Inject JSON-LD Schema
+  // Inject or replace JSON-LD Schema
+  const existingSchemaRegex = /<script id="seo-structured-data" type="application\/ld\+json">[\s\S]*?<\/script>/;
   if (page.schema) {
     const jsonLd = serializeSchema(page.schema);
-    const scriptBlock = `  <script id="seo-structured-data" type="application/ld+json">\n${jsonLd}\n  </script>\n</head>`;
-    updated = updated.replace('</head>', scriptBlock);
+    const scriptTag = `<script id="seo-structured-data" type="application/ld+json">\n${jsonLd}\n    </script>`;
+    if (existingSchemaRegex.test(updated)) {
+      updated = updated.replace(existingSchemaRegex, () => scriptTag);
+    } else {
+      updated = updated.replace('</head>', `  ${scriptTag}\n</head>`);
+    }
+  } else if (existingSchemaRegex.test(updated)) {
+    updated = updated.replace(existingSchemaRegex, '');
   }
 
   if (page.noindex) {
@@ -513,14 +520,12 @@ const homepageSchemas = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    '@id': `${SITE_URL}/#website`,
     name: 'Tooleora',
     url: `${SITE_URL}/`,
     description: 'Everyday tools, made simple. Fast, free tools for images, files, calculations and everyday tasks.',
     publisher: {
-      '@type': 'Organization',
-      name: 'Tooleora',
-      url: `${SITE_URL}/`,
-      logo: `${SITE_URL}/og-image.png`,
+      '@id': `${SITE_URL}/#organization`,
     },
     potentialAction: {
       '@type': 'SearchAction',
@@ -531,15 +536,32 @@ const homepageSchemas = [
   {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': `${SITE_URL}/#organization`,
     name: 'Tooleora',
     url: `${SITE_URL}/`,
-    logo: `${SITE_URL}/og-image.png`,
-    description: 'Tooleora provides fast, free tools for images, files, calculations and everyday tasks with client-side browser processing.',
+    logo: {
+      '@type': 'ImageObject',
+      '@id': `${SITE_URL}/#logo`,
+      url: `${SITE_URL}/apple-touch-icon.png`,
+      contentUrl: `${SITE_URL}/apple-touch-icon.png`,
+      width: 180,
+      height: 180,
+      caption: 'Tooleora',
+    },
+    image: `${SITE_URL}/og-image.png`,
+    description: 'Tooleora provides 63 fast, free client-side browser utilities for images, PDFs, academic calculations, and developer workflows.',
+    sameAs: [`${SITE_URL}/`, `${SITE_URL}/about`],
   },
 ];
 let homepageHtml = baseHtml;
 const hpJsonLd = serializeSchema(homepageSchemas);
-homepageHtml = homepageHtml.replace('</head>', `  <script id="seo-structured-data" type="application/ld+json">\n${hpJsonLd}\n  </script>\n</head>`);
+const hpScriptTag = `<script id="seo-structured-data" type="application/ld+json">\n${hpJsonLd}\n    </script>`;
+const hpSchemaRegex = /<script id="seo-structured-data" type="application\/ld\+json">[\s\S]*?<\/script>/;
+if (hpSchemaRegex.test(homepageHtml)) {
+  homepageHtml = homepageHtml.replace(hpSchemaRegex, () => hpScriptTag);
+} else {
+  homepageHtml = homepageHtml.replace('</head>', `  ${hpScriptTag}\n</head>`);
+}
 try {
   const hpBody = renderToString(React.createElement(App as React.ComponentType<{ initialPath?: string }>, { initialPath: '/' }));
   if (hpBody) {
