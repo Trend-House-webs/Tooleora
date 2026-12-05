@@ -1,51 +1,51 @@
 # Tooleora
 
-> Tooleora (https://tooleora.online) is a free web platform offering 63 client-side browser tools across Image Tools, PDF Tools, Student & Academic Calculators, and Daily & Developer Utilities. Every tool runs 100% locally in the user's browser with zero account sign-up, zero subscriptions, and zero server file uploads.
+> Tooleora (https://www.tooleora.online) is a free web platform offering 63 client-side browser tools across Image Tools, PDF Tools, Student & Academic Calculators, and Daily & Developer Utilities. Every tool runs 100% locally in the user's browser with zero account sign-up, zero subscriptions, and zero server file uploads.
 
 ## Key Platform Facts
 
-- **Website**: https://tooleora.online/
-- **All Tools Directory**: https://tooleora.online/tools
+- **Website**: https://www.tooleora.online/
+- **All Tools Directory**: https://www.tooleora.online/tools
 - **Execution Architecture**: 100% client-side in-browser processing via HTML5 Canvas, Web Crypto API, FileReader, and local JavaScript engines (`pdf-lib`, `pdfjs-dist`). User files never leave their device.
 - **Pricing**: 100% free (`$0 USD`), no registration or login required.
 
 ## Tool Categories
 
-- [Image Tools (22 Tools)](https://tooleora.online/category/image-tools): Compress, resize, crop, rotate, flip, watermark, inspect EXIF/DPI metadata, and convert images across JPG, PNG, WebP, BMP, and PDF formats.
-- [PDF Tools (7 Tools)](https://tooleora.online/category/pdf-tools): Merge multiple PDFs, split or extract page ranges, rotate PDF pages, count pages, inspect PDF metadata, and convert JPG or PNG images to PDF.
-- [Student & Academic Tools (18 Tools)](https://tooleora.online/category/student-tools): Calculate semester GPA, cumulative CGPA, weighted course grades, marks percentage, fractions, ratios, averages, scientific expressions, date differences, reading time, and track focus sessions with Pomodoro and study timers.
-- [Daily & Text Utilities (16 Tools)](https://tooleora.online/category/utility-tools): Count words and characters with UTF-8 byte checks, convert text case, remove duplicate lines, clean text, format and validate JSON, encode/decode Base64 and URLs, generate Web Crypto passwords, RFC 4122 v4 UUIDs, random strings, and QR codes, and convert units, colors, timestamps, and chronological age.
-- [Productivity Hub (34 Tools)](https://tooleora.online/category/student-utility): Unified cross-category workspace combining all 18 academic calculators and 16 everyday text and developer utilities with instant tab filtering.
+- [Image Tools (22 Tools)](https://www.tooleora.online/category/image-tools): Compress, resize, crop, rotate, flip, watermark, inspect EXIF/DPI metadata, and convert images across JPG, PNG, WebP, BMP, and PDF formats.
+- [PDF Tools (7 Tools)](https://www.tooleora.online/category/pdf-tools): Merge multiple PDFs, split or extract page ranges, rotate PDF pages, count pages, inspect PDF metadata, and convert JPG or PNG images to PDF.
+- [Student & Academic Tools (18 Tools)](https://www.tooleora.online/category/student-tools): Calculate semester GPA, cumulative CGPA, weighted course grades, marks percentage, fractions, ratios, averages, scientific expressions, date differences, reading time, and track focus sessions with Pomodoro and study timers.
+- [Daily & Text Utilities (16 Tools)](https://www.tooleora.online/category/utility-tools): Count words and characters with UTF-8 byte checks, convert text case, remove duplicate lines, clean text, format and validate JSON, encode/decode Base64 and URLs, generate Web Crypto passwords, RFC 4122 v4 UUIDs, random strings, and QR codes, and convert units, colors, timestamps, and chronological age.
+- [Productivity Hub (34 Tools)](https://www.tooleora.online/category/student-utility): Unified cross-category workspace combining all 18 academic calculators and 16 everyday text and developer utilities with instant tab filtering.
 
 ## Practical Guides & Workflow Tutorials
 
-- [All Guides Hub](https://tooleora.online/guides): Step-by-step browser utility tutorials and format comparisons.
-- [How to Compress Images Online Without Losing Noticeable Quality](https://tooleora.online/guides/how-to-compress-images-online): Practical walkthrough for compressing JPG, PNG, and WebP photos while preserving visual clarity.
-- [JPG vs PNG vs WebP: Which Image Format Should You Use?](https://tooleora.online/guides/jpg-vs-png-vs-webp): Comparison of compression methods, transparency support, and ideal web or print use cases.
-- [How to Resize an Image Without Losing Quality](https://tooleora.online/guides/how-to-resize-an-image-without-losing-quality): Guide to pixel dimensions, aspect ratios, and target KB limits for portals and social platforms.
-- [How to Convert Images to PDF on Any Device](https://tooleora.online/guides/how-to-convert-images-to-pdf): How to combine JPG, PNG, and WebP images into multi-page PDF documents and manage page order in your browser.
-- [How to Calculate GPA and CGPA (4.0, 4.33 & 5.0 Scales Explained)](https://tooleora.online/guides/how-to-calculate-gpa-and-cgpa): Credit-weighted semester GPA and cumulative CGPA formulas, grading scale conversion table, and worked semester example.
-- [Developer Guide: Formatting JSON & Encoding Base64 Safely in Your Browser](https://tooleora.online/guides/json-formatting-and-base64-encoding-guide): Fixing common RFC 8259 JSON syntax errors and choosing between UTF-8 Base64 encoding and URL percent-encoding client-side.
+- [All Guides Hub](https://www.tooleora.online/guides): Step-by-step browser utility tutorials and format comparisons.
+- [How to Compress Images Online Without Losing Noticeable Quality](https://www.tooleora.online/guides/how-to-compress-images-online): Practical walkthrough for compressing JPG, PNG, and WebP photos while preserving visual clarity.
+- [JPG vs PNG vs WebP: Which Image Format Should You Use?](https://www.tooleora.online/guides/jpg-vs-png-vs-webp): Comparison of compression methods, transparency support, and ideal web or print use cases.
+- [How to Resize an Image Without Losing Quality](https://www.tooleora.online/guides/how-to-resize-an-image-without-losing-quality): Guide to pixel dimensions, aspect ratios, and target KB limits for portals and social platforms.
+- [How to Convert Images to PDF on Any Device](https://www.tooleora.online/guides/how-to-convert-images-to-pdf): How to combine JPG, PNG, and WebP images into multi-page PDF documents and manage page order in your browser.
+- [How to Calculate GPA and CGPA (4.0, 4.33 & 5.0 Scales Explained)](https://www.tooleora.online/guides/how-to-calculate-gpa-and-cgpa): Credit-weighted semester GPA and cumulative CGPA formulas, grading scale conversion table, and worked semester example.
+- [Developer Guide: Formatting JSON & Encoding Base64 Safely in Your Browser](https://www.tooleora.online/guides/json-formatting-and-base64-encoding-guide): Fixing common RFC 8259 JSON syntax errors and choosing between UTF-8 Base64 encoding and URL percent-encoding client-side.
 
 ## Popular Tools
 
-- [Image Compressor](https://tooleora.online/tools/image-compressor): Reduce JPG, PNG, and WebP file sizes in your browser with adjustable quality and dimension scaling.
-- [Image Resizer](https://tooleora.online/tools/image-resizer): Resize images to exact pixel widths and heights with aspect ratio lock and social presets.
-- [Merge PDF](https://tooleora.online/tools/merge-pdf): Combine multiple PDF documents into a single PDF file in your chosen order locally in your browser.
-- [Split PDF](https://tooleora.online/tools/split-pdf): Extract custom page ranges or split a PDF into individual page files client-side.
-- [Image to PDF](https://tooleora.online/tools/image-to-pdf): Convert and merge JPG, PNG, and WebP images into a single downloadable PDF document.
-- [Word Counter](https://tooleora.online/tools/word-counter): Count words, characters, sentences, paragraphs, reading/speaking time, and social character limits in real time.
-- [Percentage Calculator](https://tooleora.online/tools/percentage-calculator): Solve percentage of a number, percentage share, and percentage change with step-by-step formulas.
-- [GPA Calculator](https://tooleora.online/tools/gpa-calculator): Calculate credit-weighted semester GPA on a 4.0, 4.33, or 5.0 scale with cumulative GPA projection.
-- [CGPA Calculator](https://tooleora.online/tools/cgpa-calculator): Aggregate multi-semester SGPAs and credit hours across 4.0, 5.0, and 10.0 grading scales.
-- [JSON Formatter & Validator](https://tooleora.online/tools/json-formatter): Beautify, minify, and validate JSON data with syntax error line reporting.
-- [Base64 Encoder & Decoder](https://tooleora.online/tools/base64-encoder-decoder): Encode and decode UTF-8 text and JSON strings to RFC 4648 Base64 locally in your browser.
-- [QR Code Generator](https://tooleora.online/tools/qr-code-generator): Generate customizable 400x400 PNG QR codes for URLs, Wi-Fi networks, emails, phone numbers, and text.
+- [Image Compressor](https://www.tooleora.online/tools/image-compressor): Reduce JPG, PNG, and WebP file sizes in your browser with adjustable quality and dimension scaling.
+- [Image Resizer](https://www.tooleora.online/tools/image-resizer): Resize images to exact pixel widths and heights with aspect ratio lock and social presets.
+- [Merge PDF](https://www.tooleora.online/tools/merge-pdf): Combine multiple PDF documents into a single PDF file in your chosen order locally in your browser.
+- [Split PDF](https://www.tooleora.online/tools/split-pdf): Extract custom page ranges or split a PDF into individual page files client-side.
+- [Image to PDF](https://www.tooleora.online/tools/image-to-pdf): Convert and merge JPG, PNG, and WebP images into a single downloadable PDF document.
+- [Word Counter](https://www.tooleora.online/tools/word-counter): Count words, characters, sentences, paragraphs, reading/speaking time, and social character limits in real time.
+- [Percentage Calculator](https://www.tooleora.online/tools/percentage-calculator): Solve percentage of a number, percentage share, and percentage change with step-by-step formulas.
+- [GPA Calculator](https://www.tooleora.online/tools/gpa-calculator): Calculate credit-weighted semester GPA on a 4.0, 4.33, or 5.0 scale with cumulative GPA projection.
+- [CGPA Calculator](https://www.tooleora.online/tools/cgpa-calculator): Aggregate multi-semester SGPAs and credit hours across 4.0, 5.0, and 10.0 grading scales.
+- [JSON Formatter & Validator](https://www.tooleora.online/tools/json-formatter): Beautify, minify, and validate JSON data with syntax error line reporting.
+- [Base64 Encoder & Decoder](https://www.tooleora.online/tools/base64-encoder-decoder): Encode and decode UTF-8 text and JSON strings to RFC 4648 Base64 locally in your browser.
+- [QR Code Generator](https://www.tooleora.online/tools/qr-code-generator): Generate customizable 400x400 PNG QR codes for URLs, Wi-Fi networks, emails, phone numbers, and text.
 
 ## Company & Trust Pages
 
-- [About Tooleora](https://tooleora.online/about)
-- [Contact & Feedback](https://tooleora.online/contact)
-- [Privacy Policy](https://tooleora.online/privacy)
-- [Terms of Service](https://tooleora.online/terms)
-- [Disclaimer](https://tooleora.online/disclaimer)
+- [About Tooleora](https://www.tooleora.online/about)
+- [Contact & Feedback](https://www.tooleora.online/contact)
+- [Privacy Policy](https://www.tooleora.online/privacy)
+- [Terms of Service](https://www.tooleora.online/terms)
+- [Disclaimer](https://www.tooleora.online/disclaimer)

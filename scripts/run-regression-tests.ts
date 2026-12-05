@@ -385,8 +385,7 @@ for (const r of expectedRoutes) {
         webSiteNode.potentialAction['@type'] !== 'SearchAction' ||
         !orgNode?.['@id'] ||
         orgNode?.logo?.['@type'] !== 'ImageObject' ||
-        !orgNode?.description ||
-        !Array.isArray(orgNode?.sameAs)
+        !orgNode?.description
       ) {
         routeTypeSchemaErrors++;
       }

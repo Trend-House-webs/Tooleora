@@ -550,7 +550,6 @@ const homepageSchemas = [
     },
     image: `${SITE_URL}/og-image.png`,
     description: 'Tooleora provides 63 fast, free client-side browser utilities for images, PDFs, academic calculations, and developer workflows.',
-    sameAs: [`${SITE_URL}/`, `${SITE_URL}/about`],
   },
 ];
 let homepageHtml = baseHtml;

@@ -576,7 +576,7 @@ export function ContactPage() {
             <input
               type="hidden"
               name="_next"
-              value="https://tooleora.online/contact?submitted=true"
+              value="https://www.tooleora.online/contact?submitted=true"
             />
             <input
               type="hidden"

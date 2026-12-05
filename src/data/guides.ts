@@ -735,7 +735,7 @@ export const GUIDES: GuideItem[] = [
         heading: 'Why Convert Images to PDF Format?',
         paragraphs: [
           'Direct Answer: How to convert images to PDF cleanly? To convert images to a standardized PDF on any device without software installation, load your JPG, PNG, or WebP files into an in-browser PDF generator, choose page dimensions (such as standard A4, US Letter, or Fit to Image), set margins (0, 5, 10, or 20 mm), and export. In-browser processing packages your images into an ISO 32000-compliant document locally in memory without transmitting private documents to cloud servers.',
-          'While image formats like JPG and PNG are designed for visual display, PDF (Portable Document Format, standardized internationally under [ISO 32000 / RFC 8118](https://datatracker.ietf.org/doc/html/rfc8118)) is designed for document preservation and universal interchange.',
+          'While image formats like JPG and PNG are designed for visual display, PDF (Portable Document Format, standardized internationally under ISO 32000-2 / PDF 2.0) is designed for document preservation and universal interchange.',
           'When you send someone an image, their photo viewer might scale it unpredictably, rotate it according to differing orientation metadata, or split it onto multiple paper pages when printed. PDF locks down page boundaries, margins, and resolution so the document looks identical on every phone, tablet, computer, and printer.',
         ],
         subsections: [
@@ -1099,7 +1099,7 @@ export const GUIDES: GuideItem[] = [
         id: 'common-json-syntax-errors',
         heading: 'How to Validate JSON and Fix the 4 Most Common Syntax Errors',
         paragraphs: [
-          'Direct Answer: How do you format and validate JSON safely? Paste your raw or minified payload into a client-side browser tool like Tooleora’s [JSON Formatter & Validator](/tools/json-formatter), which runs native `JSON.parse()` locally in your browser tab without sending data over the network. If the payload conforms to the [RFC 8259 JSON Standard](https://datatracker.ietf.org/doc/html/rfc8259), you can pretty-print it with 2-space or 4-space indentation or minify it into a single line; if parsing fails, the validator highlights the exact syntax error message so you can correct malformed tokens immediately.',
+          'Direct Answer: How do you format and validate JSON safely? Paste your raw or minified payload into a client-side browser tool like Tooleora’s [JSON Formatter & Validator](/tools/json-formatter), which runs native `JSON.parse()` locally in your browser tab without sending data over the network. If the payload conforms to the [RFC 8259 JSON Standard](https://www.json.org/json-en.html), you can pretty-print it with 2-space or 4-space indentation or minify it into a single line; if parsing fails, the validator highlights the exact syntax error message so you can correct malformed tokens immediately.',
           'Unlike JavaScript object literals in source code, strict JSON has an intentionally minimal grammar designed for cross-language interoperability. Nearly 90% of broken API payloads and configuration files fail validation due to one of four syntax mistakes:',
         ],
         subsections: [
