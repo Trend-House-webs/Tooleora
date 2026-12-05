@@ -73,6 +73,7 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
     '@id': `${SITE_URL}/#organization`,
     name: 'Tooleora',
     url: `${SITE_URL}/`,
+    email: 'contact@tooleora.online',
     logo: {
       '@type': 'ImageObject',
       '@id': `${SITE_URL}/#logo`,
@@ -84,6 +85,13 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
     },
     image: `${SITE_URL}/og-image.png`,
     description: 'Tooleora provides 63 fast, free client-side browser utilities for images, PDFs, academic calculations, and developer workflows.',
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'customer support',
+      email: 'contact@tooleora.online',
+      url: `${SITE_URL}/contact`,
+    },
+    sameAs: [`${SITE_URL}/`, `${SITE_URL}/about`, `${SITE_URL}/contact`],
   };
 
   return (

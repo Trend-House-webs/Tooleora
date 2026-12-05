@@ -199,7 +199,9 @@ export function GuideDetailPage({ guide }: GuideDetailPageProps) {
           <span aria-hidden="true" className="text-slate-300 hidden sm:inline">·</span>
           <span className="inline-flex items-center gap-1.5 font-medium text-slate-600">
             <Calendar className="w-3.5 h-3.5 text-slate-500 shrink-0" />
-            <span>{`Last Updated: ${guide.lastUpdated || 'November 2026'}`}</span>
+            <time dateTime={guide.dateModified || '2026-11-28'}>
+              {`Last Updated: ${guide.lastUpdated || 'November 2026'}`}
+            </time>
           </span>
           <span aria-hidden="true" className="text-slate-300 hidden sm:inline">·</span>
           <span className="inline-flex items-center gap-1.5 font-medium text-slate-600">

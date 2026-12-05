@@ -233,7 +233,7 @@ for (const guide of GUIDES) {
     !guideHtml.includes('Key Takeaways') ||
     !guideHtml.includes('By Abdullah') ||
     !guideHtml.includes('Founder &amp; Developer of Tooleora') ||
-    !guideHtml.includes('Last Updated: November 2026')
+    !guideHtml.includes(`Last Updated: ${guide.lastUpdated || 'November 2026'}`)
   ) {
     unrenderedGuidesOrCategories++;
   }
@@ -384,8 +384,11 @@ for (const r of expectedRoutes) {
         !webSiteNode?.potentialAction ||
         webSiteNode.potentialAction['@type'] !== 'SearchAction' ||
         !orgNode?.['@id'] ||
+        orgNode?.email !== 'contact@tooleora.online' ||
+        orgNode?.contactPoint?.['@type'] !== 'ContactPoint' ||
         orgNode?.logo?.['@type'] !== 'ImageObject' ||
-        !orgNode?.description
+        !orgNode?.description ||
+        !Array.isArray(orgNode?.sameAs)
       ) {
         routeTypeSchemaErrors++;
       }
@@ -423,8 +426,8 @@ for (const r of expectedRoutes) {
           articleNode.author.jobTitle !== 'Founder & Developer' ||
           !articleNode.publisher ||
           articleNode.publisher.name !== 'Tooleora' ||
-          !articleNode.datePublished ||
-          !articleNode.dateModified ||
+          !/^\d{4}-\d{2}-\d{2}$/.test(articleNode.datePublished || '') ||
+          !/^\d{4}-\d{2}-\d{2}$/.test(articleNode.dateModified || '') ||
           !articleNode.image ||
           !articleNode.mainEntityOfPage
         ) {

@@ -84,6 +84,9 @@ export const GUIDES: GuideItem[] = [
     categoryName: 'Image Tools',
     categoryPath: '/category/image-tools',
     readTime: '4 min read',
+    lastUpdated: 'November 2026',
+    datePublished: '2026-11-01',
+    dateModified: '2026-11-28',
     summary: 'A practical guide to shrinking image file sizes for websites, email attachments, and online forms while preserving visual sharpness, using fast in-browser processing.',
     primaryTool: {
       slug: 'image-compressor',
@@ -280,6 +283,9 @@ export const GUIDES: GuideItem[] = [
     categoryName: 'Image Tools',
     categoryPath: '/category/image-tools',
     readTime: '5 min read',
+    lastUpdated: 'November 2026',
+    datePublished: '2026-11-01',
+    dateModified: '2026-11-28',
     summary: 'A direct comparison of JPG, PNG, and WebP covering file size, image quality, transparency support, and practical guidance on picking the right format for any project.',
     primaryTool: {
       slug: 'jpg-to-webp',
@@ -491,6 +497,9 @@ export const GUIDES: GuideItem[] = [
     categoryName: 'Image Tools',
     categoryPath: '/category/image-tools',
     readTime: '4 min read',
+    lastUpdated: 'November 2026',
+    datePublished: '2026-11-01',
+    dateModified: '2026-11-28',
     summary: 'A clear guide on how to change image dimensions without blurriness, stretching, or pixelation, using aspect ratio locking and in-browser resampling.',
     primaryTool: {
       slug: 'image-resizer',
@@ -661,6 +670,9 @@ export const GUIDES: GuideItem[] = [
     categoryName: 'PDF Tools',
     categoryPath: '/category/pdf-tools',
     readTime: '4 min read',
+    lastUpdated: 'November 2026',
+    datePublished: '2026-11-01',
+    dateModified: '2026-11-28',
     summary: 'Learn how to transform single or multiple images into neat, universally printable PDF files directly in your web browser with zero server uploads.',
     primaryTool: {
       slug: 'image-to-pdf',
@@ -850,6 +862,7 @@ export const GUIDES: GuideItem[] = [
     categoryPath: '/category/student-tools',
     readTime: '5 min read',
     lastUpdated: 'November 2026',
+    datePublished: '2026-11-01',
     dateModified: '2026-11-28',
     summary: 'A complete guide to calculating credit-weighted semester GPA and multi-term cumulative CGPA across Standard 4.0, Honors 4.33, Weighted 5.0, and 10.0 academic grading scales.',
     primaryTool: {
@@ -1029,8 +1042,9 @@ export const GUIDES: GuideItem[] = [
     categoryName: 'Daily & Text Utilities',
     categoryPath: '/category/utility-tools',
     readTime: '5 min read',
-    lastUpdated: 'November 2026',
-    dateModified: '2026-11-28',
+    lastUpdated: '2026-12-05',
+    datePublished: '2026-11-01',
+    dateModified: '2026-12-05',
     summary: 'Learn how to validate and pretty-print JSON payloads, fix common RFC 8259 syntax errors, and choose between UTF-8 Base64 encoding and URL percent-encoding locally in your browser.',
     primaryTool: {
       slug: 'json-formatter',
