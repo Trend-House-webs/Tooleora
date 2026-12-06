@@ -6,7 +6,7 @@ import { ToolCard } from '../components/common/ToolCard';
 import { SEO } from '../components/common/SEO';
 import { AdSenseBanner } from '../components/common/AdSenseBanner';
 import { Link, useRouter } from '../context/RouterContext';
-import { SITE_DESCRIPTION, SITE_URL } from '../config/site';
+import { SITE_DESCRIPTION, SITE_URL, BRAND_SAME_AS, FOUNDER_PERSON_SCHEMA } from '../config/site';
 
 interface HomePageProps {
   onOpenSearchModal: () => void;
@@ -91,7 +91,8 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
       email: 'contact@tooleora.online',
       url: `${SITE_URL}/contact`,
     },
-    sameAs: [`${SITE_URL}/`, `${SITE_URL}/about`, `${SITE_URL}/contact`],
+    founder: FOUNDER_PERSON_SCHEMA,
+    sameAs: [...BRAND_SAME_AS],
   };
 
   return (

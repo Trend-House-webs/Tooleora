@@ -31,7 +31,7 @@ import App from '../src/App.tsx';
 import { ToolPageWrapper } from '../src/pages/ToolPageWrapper.tsx';
 import { TOOLS, CATEGORIES } from '../src/data/tools.ts';
 import { GUIDES } from '../src/data/guides.ts';
-import { SITE_URL, OG_IMAGES, getCategoryOgImage } from '../src/config/site.ts';
+import { SITE_URL, OG_IMAGES, getCategoryOgImage, BRAND_SAME_AS, FOUNDER_PERSON_SCHEMA } from '../src/config/site.ts';
 
 interface PageMetadata {
   path: string;
@@ -240,6 +240,15 @@ const toolPages: PageMetadata[] = TOOLS.map((tool) => {
       isAccessibleForFree: true,
       browserRequirements: 'Requires JavaScript. Requires HTML5.',
       featureList: getToolFeatureList(tool),
+      author: FOUNDER_PERSON_SCHEMA,
+      publisher: {
+        '@type': 'Organization',
+        '@id': `${SITE_URL}/#organization`,
+        name: 'Tooleora',
+        url: `${SITE_URL}/`,
+        sameAs: [...BRAND_SAME_AS],
+      },
+      sameAs: [...BRAND_SAME_AS],
       offers: {
         '@type': 'Offer',
         price: '0',
@@ -314,20 +323,17 @@ const guidePages: PageMetadata[] = GUIDES.map((guide) => ({
       url: `${SITE_URL}/guides/${guide.slug}`,
       datePublished: guide.datePublished || '2026-11-01',
       dateModified: guide.dateModified || '2026-11-28',
-      author: {
-        '@type': 'Person',
-        name: 'Abdullah',
-        jobTitle: 'Founder & Developer',
-        url: `${SITE_URL}/about`,
-      },
+      author: FOUNDER_PERSON_SCHEMA,
       publisher: {
         '@type': 'Organization',
+        '@id': `${SITE_URL}/#organization`,
         name: 'Tooleora',
         url: `${SITE_URL}/`,
         logo: {
           '@type': 'ImageObject',
           url: `${SITE_URL}/og-image.png`,
         },
+        sameAs: [...BRAND_SAME_AS],
       },
       mainEntityOfPage: {
         '@type': 'WebPage',
@@ -557,7 +563,8 @@ const homepageSchemas = [
       email: 'contact@tooleora.online',
       url: `${SITE_URL}/contact`,
     },
-    sameAs: [`${SITE_URL}/`, `${SITE_URL}/about`, `${SITE_URL}/contact`],
+    founder: FOUNDER_PERSON_SCHEMA,
+    sameAs: [...BRAND_SAME_AS],
   },
 ];
 let homepageHtml = baseHtml;

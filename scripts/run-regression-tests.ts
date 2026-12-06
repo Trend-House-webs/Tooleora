@@ -388,7 +388,12 @@ for (const r of expectedRoutes) {
         orgNode?.contactPoint?.['@type'] !== 'ContactPoint' ||
         orgNode?.logo?.['@type'] !== 'ImageObject' ||
         !orgNode?.description ||
-        !Array.isArray(orgNode?.sameAs)
+        orgNode?.founder?.['@type'] !== 'Person' ||
+        orgNode?.founder?.name !== 'Abdullah Tunio' ||
+        !Array.isArray(orgNode?.founder?.sameAs) ||
+        orgNode.founder.sameAs.length !== 9 ||
+        !Array.isArray(orgNode?.sameAs) ||
+        orgNode.sameAs.length !== 2
       ) {
         routeTypeSchemaErrors++;
       }
@@ -407,7 +412,10 @@ for (const r of expectedRoutes) {
         appNode.isAccessibleForFree !== true ||
         !appNode.browserRequirements ||
         !Array.isArray(appNode.featureList) ||
-        appNode.featureList.length < 3
+        appNode.featureList.length < 3 ||
+        appNode.author?.name !== 'Abdullah Tunio' ||
+        !Array.isArray(appNode.author?.sameAs) ||
+        !Array.isArray(appNode.sameAs)
       ) {
         routeTypeSchemaErrors++;
       }
@@ -422,8 +430,10 @@ for (const r of expectedRoutes) {
           !articleNode.headline ||
           !articleNode.author ||
           articleNode.author['@type'] !== 'Person' ||
-          articleNode.author.name !== 'Abdullah' ||
+          articleNode.author.name !== 'Abdullah Tunio' ||
           articleNode.author.jobTitle !== 'Founder & Developer' ||
+          !Array.isArray(articleNode.author.sameAs) ||
+          articleNode.author.sameAs.length !== 9 ||
           !articleNode.publisher ||
           articleNode.publisher.name !== 'Tooleora' ||
           !/^\d{4}-\d{2}-\d{2}$/.test(articleNode.datePublished || '') ||

@@ -7,7 +7,7 @@ import { ToolCard } from '../components/common/ToolCard';
 import { SEO } from '../components/common/SEO';
 import { ArrowRight, BookOpen } from 'lucide-react';
 import { Link } from '../context/RouterContext';
-import { SITE_URL, getCategoryOgImage } from '../config/site';
+import { SITE_URL, getCategoryOgImage, BRAND_SAME_AS, FOUNDER_PERSON_SCHEMA } from '../config/site';
 import { AdSenseBanner } from '../components/common/AdSenseBanner';
 
 // Tool workspace components
@@ -387,6 +387,15 @@ export function ToolPageWrapper({ tool }: ToolPageWrapperProps) {
     isAccessibleForFree: true,
     browserRequirements: 'Requires JavaScript. Requires HTML5.',
     featureList: getToolFeatureList(tool),
+    author: FOUNDER_PERSON_SCHEMA,
+    publisher: {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: 'Tooleora',
+      url: `${SITE_URL}/`,
+      sameAs: [...BRAND_SAME_AS],
+    },
+    sameAs: [...BRAND_SAME_AS],
     offers: {
       '@type': 'Offer',
       price: '0',

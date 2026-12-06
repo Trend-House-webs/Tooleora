@@ -18,7 +18,7 @@ import { GuideItem, GUIDES } from '../data/guides';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { SEO } from '../components/common/SEO';
 import { AdSenseBanner } from '../components/common/AdSenseBanner';
-import { SITE_URL, OG_IMAGES } from '../config/site';
+import { SITE_URL, OG_IMAGES, BRAND_SAME_AS, FOUNDER_PERSON_SCHEMA } from '../config/site';
 import { Link } from '../context/RouterContext';
 
 function renderFormattedText(text: string) {
@@ -88,20 +88,17 @@ export function GuideDetailPage({ guide }: GuideDetailPageProps) {
     url: `${SITE_URL}/guides/${guide.slug}`,
     datePublished: guide.datePublished || '2026-11-01',
     dateModified: guide.dateModified || '2026-11-28',
-    author: {
-      '@type': 'Person',
-      name: 'Abdullah',
-      jobTitle: 'Founder & Developer',
-      url: `${SITE_URL}/about`,
-    },
+    author: FOUNDER_PERSON_SCHEMA,
     publisher: {
       '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
       name: 'Tooleora',
       url: `${SITE_URL}/`,
       logo: {
         '@type': 'ImageObject',
         url: `${SITE_URL}/og-image.png`,
       },
+      sameAs: [...BRAND_SAME_AS],
     },
     mainEntityOfPage: {
       '@type': 'WebPage',

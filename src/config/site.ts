@@ -42,6 +42,33 @@ export function getCategoryOgImage(categoryOrSlug?: string): string {
   }
 }
 
+export const BRAND_SAME_AS = [
+  'https://www.crunchbase.com/organization/tooleora',
+  'https://github.com/Trend-House-webs/tooleora-free-browser-tools',
+] as const;
+
+export const FOUNDER_SAME_AS = [
+  'https://about.me/abdullahtunio/',
+  'https://gravatar.com/abdullahtunio',
+  'https://peerlist.io/abdullahtunio',
+  'https://dev.to/abdullahtunio',
+  'https://www.linkedin.com/in/abdullah-tunio-dev',
+  'https://hashnode.com/@abdullahtunio',
+  'https://medium.com/@abdullahtunio',
+  'https://www.producthunt.com/@abdullahtunio',
+  'https://www.saashub.com/u/abdullahtunio',
+] as const;
+
+export const FOUNDER_PERSON_SCHEMA = {
+  '@type': 'Person',
+  '@id': `${SITE_URL}/#founder`,
+  name: 'Abdullah Tunio',
+  alternateName: 'Abdullah',
+  jobTitle: 'Founder & Developer',
+  url: `${SITE_URL}/about`,
+  sameAs: [...FOUNDER_SAME_AS],
+};
+
 /**
  * Returns a normalized, single-source-of-truth canonical URL.
  * Trailing slash is preserved for the homepage root ('/'), and omitted for all subpages.

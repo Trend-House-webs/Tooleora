@@ -161,8 +161,130 @@ export function Footer() {
           </div>
         </div>
 
+        {/* Subtle Connect & Profiles Entity Link Bar */}
+        <div className="mt-10 pt-6 border-t border-[#F1F5F9] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 shrink-0">
+            Connect &amp; Profiles
+          </span>
+          <ul
+            aria-label="Official brand and founder profiles"
+            className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-500"
+          >
+            <li>
+              <a
+                href="https://github.com/Trend-House-webs/tooleora-free-browser-tools"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-blue-600 transition-colors"
+              >
+                GitHub
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.crunchbase.com/organization/tooleora"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-blue-600 transition-colors"
+              >
+                Crunchbase
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.linkedin.com/in/abdullah-tunio-dev"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-blue-600 transition-colors"
+              >
+                LinkedIn
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.producthunt.com/@abdullahtunio"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-blue-600 transition-colors"
+              >
+                Product Hunt
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://peerlist.io/abdullahtunio"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-blue-600 transition-colors"
+              >
+                Peerlist
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://dev.to/abdullahtunio"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-blue-600 transition-colors"
+              >
+                DEV
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://hashnode.com/@abdullahtunio"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-blue-600 transition-colors"
+              >
+                Hashnode
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://medium.com/@abdullahtunio"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-blue-600 transition-colors"
+              >
+                Medium
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://about.me/abdullahtunio/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-blue-600 transition-colors"
+              >
+                About.me
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://gravatar.com/abdullahtunio"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-blue-600 transition-colors"
+              >
+                Gravatar
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.saashub.com/u/abdullahtunio"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-blue-600 transition-colors"
+              >
+                SaaSHub
+              </a>
+            </li>
+          </ul>
+        </div>
+
         {/* Bottom bar */}
-        <div className="mt-12 pt-8 border-t border-[#F1F5F9] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600">
+        <div className="mt-6 pt-6 border-t border-[#F1F5F9] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600">
           <p>© {currentYear} Tooleora. Everyday tools, made simple. All rights reserved.</p>
           <div className="flex items-center gap-4 text-slate-600">
             <span>Runs locally in your modern web browser</span>
