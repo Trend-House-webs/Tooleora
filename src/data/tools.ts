@@ -44,6 +44,90 @@ export const CATEGORIES: CategoryInfo[] = [
         toolSlugs: ['rotate-image', 'flip-image', 'rotate-flip-image', 'add-watermark', 'image-metadata-viewer', 'image-dpi-checker', 'transparent-background-checker'],
       },
     ],
+    comparisonTable: [
+      {
+        task: 'Reduce byte size while keeping original pixel width & height',
+        recommendedTool: 'Image Compressor',
+        toolSlug: 'image-compressor',
+        outputFormat: 'JPG, PNG (8-bit UPNG), WebP',
+        whyChoose: 'Quality slider (10%–100%) shrinks file weight without shrinking pixel resolution.',
+      },
+      {
+        task: 'Fit a photo or signature under a strict KB cap (20 KB, 50 KB, 100 KB)',
+        recommendedTool: 'Photo Size Reducer (KB Limit)',
+        toolSlug: 'photo-size-reducer',
+        outputFormat: 'JPG (Verified ≤ Target KB)',
+        whyChoose: 'Binary-search quality stepping + progressive downscaling targets exact portal KB limits.',
+      },
+      {
+        task: 'Change pixel width × height or scale by 25%, 50%, 75%, or 200%',
+        recommendedTool: 'Image Resizer',
+        toolSlug: 'image-resizer',
+        outputFormat: 'JPEG, PNG, WebP (1–10,000 px)',
+        whyChoose: 'Proportional aspect-ratio lock prevents stretching when changing pixel dimensions.',
+      },
+      {
+        task: 'Crop a portrait to US (2×2 in), UK/EU (35×45 mm), or India (51×51 mm) ID specs',
+        recommendedTool: 'Passport Photo Resizer',
+        toolSlug: 'passport-photo-resizer',
+        outputFormat: '300 DPI Print JPG (600×600 px, etc.)',
+        whyChoose: 'Interactive zoom and drag alignment mapped to 300 DPI country templates.',
+      },
+      {
+        task: 'Convert photos to next-gen WebP or flatten PNG transparency onto a solid color',
+        recommendedTool: 'PNG to JPG / JPG to WebP',
+        toolSlug: 'png-to-jpg',
+        outputFormat: 'JPG, PNG, WebP',
+        whyChoose: 'Custom HEX background fill for transparent PNGs or high-efficiency WebP encoding.',
+      },
+    ],
+    workflows: [
+      {
+        title: 'Government Exam & Visa Portal Photo Preparation',
+        scenario: 'When an application portal requires specific pixel dimensions (e.g., 600 × 600 px at 300 DPI) AND a strict file size ceiling (such as 20 KB–50 KB):',
+        steps: [
+          'Frame and export your portrait at 300 DPI using Passport Photo Resizer (or Crop Image for signature strips).',
+          'Upload the cropped JPG into Photo Size Reducer and select the Under 20 KB or Under 50 KB preset.',
+          'Verify the pixel dimensions and physical print resolution in Image DPI Checker before uploading to the portal.',
+        ],
+        toolSlugs: ['passport-photo-resizer', 'photo-size-reducer', 'image-dpi-checker'],
+      },
+      {
+        title: 'Website Core Web Vitals & E-Commerce Product Image Optimization',
+        scenario: 'When publishing high-resolution camera photos to a store or blog without hurting Largest Contentful Paint (LCP):',
+        steps: [
+          'Scale oversized 4000 px camera photos down to display width (e.g., 1200 px or 1600 px) in Image Resizer with Ratio Locked.',
+          'Convert JPEG or transparent PNG graphics to WebP in JPG to WebP or PNG to WebP for 25%–35% smaller payloads.',
+          'Fine-tune visual quality at 75% Balanced mode in Image Compressor while comparing Original vs. Compressed previews.',
+        ],
+        toolSlugs: ['image-resizer', 'jpg-to-webp', 'image-compressor'],
+      },
+      {
+        title: 'Logo & Transparent Graphic Verification Workflow',
+        scenario: 'When preparing brand logos or UI assets that require genuine alpha transparency or custom background flattening:',
+        steps: [
+          'Drop your PNG or WebP file into Transparent Background Checker to confirm true alpha pixels vs. fake baked-in checkerboards.',
+          'Overlay a copyright notice or proof stamp in Add Watermark to Image before sending client previews.',
+          'If a legacy portal only accepts JPEG, flatten the transparent canvas onto a custom brand HEX color in PNG to JPG.',
+        ],
+        toolSlugs: ['transparent-background-checker', 'add-watermark', 'png-to-jpg'],
+      },
+    ],
+    faq: [
+      {
+        question: 'What is the difference between Image Compressor and Photo Size Reducer?',
+        answer: 'Image Compressor lets you control visual quality (10%–100%) while keeping your original pixel width and height 100% unchanged across JPG, PNG, and WebP. Photo Size Reducer is built for strict upload limits (20 KB, 50 KB, 100 KB, 200 KB) and automatically combines JPEG quality stepping with progressive dimensional scaling if needed to fit under your KB cap.',
+      },
+      {
+        question: 'Does converting a JPG to PNG make the background transparent or improve quality?',
+        answer: 'No. Converting JPG to PNG creates a lossless container so future edits will not add new JPEG block artifacts, but it cannot recover detail already lost in the source JPG, nor does it automatically remove a solid white background.',
+      },
+      {
+        question: 'Are my photos uploaded to a server when I compress or resize them?',
+        answer: 'No. All 22 image utilities run locally inside your web browser using the HTML5 Canvas API, FileReader, and UPNG quantization. Your images stay in local browser memory on your device.',
+      },
+    ],
+    lastModified: '2026-12-07',
     get count() {
       return TOOLS.filter((t) => t.category === 'image').length;
     },
@@ -90,6 +174,90 @@ export const CATEGORIES: CategoryInfo[] = [
         toolSlugs: ['pdf-page-counter', 'pdf-metadata-viewer'],
       },
     ],
+    comparisonTable: [
+      {
+        task: 'Combine 2 or more PDF files in a specific page order',
+        recommendedTool: 'Merge PDF',
+        toolSlug: 'merge-pdf',
+        outputFormat: 'Single Merged PDF (up to 100 MB/file)',
+        whyChoose: 'Move Up / Move Down row ordering preserves native vector text, fonts, and sheet sizes.',
+      },
+      {
+        task: 'Extract specific pages (e.g. 1-3, 5) or odd/even sheets into a new PDF',
+        recommendedTool: 'Split PDF (Extract Pages)',
+        toolSlug: 'split-pdf',
+        outputFormat: 'Extracted Standalone PDF',
+        whyChoose: 'Custom range parser and odd/even filters pull exact pages without modifying your source file.',
+      },
+      {
+        task: 'Fix sideways (90°/270°) or upside-down (180°) scanned PDF pages permanently',
+        recommendedTool: 'Rotate PDF',
+        toolSlug: 'rotate-pdf',
+        outputFormat: 'Rotated PDF Document',
+        whyChoose: 'Applies rotation to all pages or custom page ranges and writes the updated orientation to the PDF.',
+      },
+      {
+        task: 'Package JPG, PNG, or WebP photos into an A4 or US Letter PDF',
+        recommendedTool: 'Image to PDF / JPG to PDF',
+        toolSlug: 'image-to-pdf',
+        outputFormat: 'A4, US Letter, or Fit-to-Image PDF',
+        whyChoose: 'Supports multi-image ordering, Portrait/Landscape orientation, and 0/5/10/20 mm margins.',
+      },
+      {
+        task: 'Audit total page count, millimeter/inch sheet sizes, or PDF metadata fields',
+        recommendedTool: 'PDF Page Counter & Metadata Viewer',
+        toolSlug: 'pdf-page-counter',
+        outputFormat: 'Browser Inspection Report',
+        whyChoose: 'Reads per-page dimensions (A4, Letter, custom) and embedded Title, Author, and Producer fields.',
+      },
+    ],
+    workflows: [
+      {
+        title: 'Assembling a Clean Application Packet from Scanned Receipts & Contracts',
+        scenario: 'When combining smartphone photo scans and existing PDF forms into a single submission packet:',
+        steps: [
+          'Convert receipt or ID photos into standardized A4 or US Letter sheets using JPG to PDF or PNG to PDF.',
+          'If any scanned PDF page is sideways or upside down, fix its orientation permanently in Rotate PDF.',
+          'Combine your cover letter, converted image PDFs, and signed forms in sequence using Merge PDF.',
+        ],
+        toolSlugs: ['jpg-to-pdf', 'rotate-pdf', 'merge-pdf'],
+      },
+      {
+        title: 'Extracting & Auditing Chapters from a Large Report',
+        scenario: 'When you only need to share specific pages from a 50-page report and want to verify document properties:',
+        steps: [
+          'Check total page counts and per-page physical sheet dimensions in PDF Page Counter.',
+          'Extract only the required pages (for example, 1-3, 12, 20-25) into a lightweight file using Split PDF.',
+          'Inspect the extracted file in PDF Metadata Viewer to review embedded Author, Title, and creation timestamps.',
+        ],
+        toolSlugs: ['pdf-page-counter', 'split-pdf', 'pdf-metadata-viewer'],
+      },
+      {
+        title: 'Duplex Scanning Recovery (Odd & Even Page Separation)',
+        scenario: 'When scanning single-sided batches of a double-sided document or separating alternating pages:',
+        steps: [
+          'Load the PDF in Split PDF and choose Even / Odd Pages mode to extract Odd pages (1, 3, 5...) or Even pages (2, 4, 6...).',
+          'Rotate any inverted scan batch by 180° in Rotate PDF.',
+          'Re-combine the separated sections in Merge PDF.',
+        ],
+        toolSlugs: ['split-pdf', 'rotate-pdf', 'merge-pdf'],
+      },
+    ],
+    faq: [
+      {
+        question: 'Are my confidential PDF contracts or statements uploaded to a cloud server?',
+        answer: 'No. Every PDF tool on Tooleora processes documents locally inside your browser tab using client-side pdf-lib and ArrayBuffer memory. Your files remain on your device and are not transmitted over the network.',
+      },
+      {
+        question: 'Why does a password-protected or encrypted PDF show an error when merging or splitting?',
+        answer: 'Client-side pdf-lib cannot modify encrypted PDF streams without decrypting them first. If a PDF requires an open password or has owner permission locks, remove the password in your desktop PDF reader before loading it into Merge PDF, Split PDF, or Rotate PDF.',
+      },
+      {
+        question: 'What is the maximum PDF file size supported in the browser?',
+        answer: 'Merge PDF, Split PDF, Rotate PDF, PDF Page Counter, and PDF Metadata Viewer accept unencrypted PDF files up to 100 MB per file. Because processing happens in your device\'s RAM, closing unused browser tabs helps when merging multiple large files on mobile devices.',
+      },
+    ],
+    lastModified: '2026-12-07',
     get count() {
       return TOOLS.filter((t) => t.category === 'pdf').length;
     },
@@ -136,6 +304,90 @@ export const CATEGORIES: CategoryInfo[] = [
         toolSlugs: ['pomodoro-timer', 'study-timer', 'reading-time-calculator', 'sentence-counter', 'date-difference-calculator'],
       },
     ],
+    comparisonTable: [
+      {
+        task: 'Calculate single-semester GPA from course credit hours & letter grades (A+ to F)',
+        recommendedTool: 'GPA Calculator',
+        toolSlug: 'gpa-calculator',
+        outputFormat: '4.0, 4.33, or 5.0 Semester & Cumulative GPA',
+        whyChoose: 'Weights individual course letter grades by credit hours (0.5–12) with optional prior GPA inputs.',
+      },
+      {
+        task: 'Combine multiple completed semester SGPAs into an overall multi-term CGPA',
+        recommendedTool: 'CGPA Calculator',
+        toolSlug: 'cgpa-calculator',
+        outputFormat: '4.0, 5.0, or 10.0 Credit-Weighted CGPA',
+        whyChoose: 'Designed for multi-semester SGPA tables with credit weighting and estimated percentage reference.',
+      },
+      {
+        task: 'Find your current weighted class percentage or required final exam score',
+        recommendedTool: 'Grade Calculator',
+        toolSlug: 'grade-calculator',
+        outputFormat: 'Weighted Class % & Required Final Exam %',
+        whyChoose: 'Handles syllabus category weights (homework, midterm, final) and Mode A/B final exam projections.',
+      },
+      {
+        task: 'Convert raw exam marks (e.g., 435 / 500) or subject scores into a percentage',
+        recommendedTool: 'Marks Percentage Calculator',
+        toolSlug: 'marks-percentage-calculator',
+        outputFormat: 'Exam % (Obtained ÷ Max × 100)',
+        whyChoose: 'Supports both aggregate total marks and multi-subject report cards with instant percentage output.',
+      },
+      {
+        task: 'Spell out numbers in Indian (Lakhs/Crores), Western, or cheque currency words',
+        recommendedTool: 'Number to Words Converter',
+        toolSlug: 'number-to-words',
+        outputFormat: 'Western, Indian & INR/USD/EUR/GBP Words',
+        whyChoose: 'Converts numeric figures into formal English words for bank cheques, invoices, and accounting.',
+      },
+    ],
+    workflows: [
+      {
+        title: 'End-of-Semester Exam Target & Transcript GPA Projection',
+        scenario: 'When preparing for final exams and checking how your expected course grades will impact your cumulative GPA:',
+        steps: [
+          'Enter your syllabus weights and current scores in Grade Calculator to find the exact Final Exam score needed for an A or B+.',
+          'Convert raw test paper scores into percentages using Marks Percentage Calculator.',
+          'Enter your projected course letter grades and credit hours into GPA Calculator (or multi-term SGPAs into CGPA Calculator) to see your updated cumulative standing.',
+        ],
+        toolSlugs: ['grade-calculator', 'marks-percentage-calculator', 'gpa-calculator', 'cgpa-calculator'],
+      },
+      {
+        title: 'Quantitative Homework Verification (Fractions, Ratios & Trigonometry)',
+        scenario: 'When checking step-by-step algebra, geometry, or statistics homework problems:',
+        steps: [
+          'Verify fraction addition, subtraction, multiplication, and Euclidean GCD reductions in Fraction Calculator.',
+          'Cross-multiply missing proportion terms (A:B = C:D) in Ratio Calculator or evaluate trig/log equations in Scientific Calculator.',
+          'Analyze dataset mean, median, mode, and range in Average Calculator or percent changes in Percentage Increase Calculator.',
+        ],
+        toolSlugs: ['fraction-calculator', 'ratio-calculator', 'scientific-calculator', 'average-calculator'],
+      },
+      {
+        title: 'Structured Revision & Essay Presentation Prep',
+        scenario: 'When scheduling exam study blocks and preparing a timed class presentation or essay:',
+        steps: [
+          'Count calendar and business days remaining until your exam date in Date Difference Calculator.',
+          'Run focused 25-minute revision sprints with automatic 5-minute breaks in Pomodoro Timer.',
+          'Paste your speech or essay draft into Reading Time Calculator and Sentence Counter to check speaking duration at 130 WPM and sentence readability.',
+        ],
+        toolSlugs: ['date-difference-calculator', 'pomodoro-timer', 'reading-time-calculator', 'sentence-counter'],
+      },
+    ],
+    faq: [
+      {
+        question: 'When should I use GPA Calculator vs. CGPA Calculator vs. Grade Calculator?',
+        answer: 'Use Grade Calculator for a single class syllabus (homework, quizzes, final exam weights). Use GPA Calculator to compute one semester\'s GPA from individual course letter grades (A+ to F) and credit hours. Use CGPA Calculator when you already know your semester GPAs (SGPAs) across multiple terms on a 4.0, 5.0, or 10.0 scale.',
+      },
+      {
+        question: 'Are CGPA-to-percentage conversions (like multiplying by 9.5) official for every university?',
+        answer: 'No. While CBSE and several Indian engineering boards use Percentage = CGPA × 9.5 on a 10.0 scale, other universities use formulas such as (CGPA − 0.75) × 10, CGPA × 10, or custom registrar tables. Always treat percentage conversions as estimates and verify your institution\'s official transcript policy.',
+      },
+      {
+        question: 'Does the GPA Calculator save my courses if I refresh the browser tab?',
+        answer: 'Yes. The GPA Calculator stores your course rows locally in your browser\'s localStorage on your own device so you do not lose your draft on refresh, and you can reset it anytime with one click.',
+      },
+    ],
+    lastModified: '2026-12-07',
     get count() {
       return TOOLS.filter((t) => t.category === 'student').length;
     },
@@ -182,6 +434,90 @@ export const CATEGORIES: CategoryInfo[] = [
         toolSlugs: ['timestamp-converter', 'unit-converter', 'age-calculator'],
       },
     ],
+    comparisonTable: [
+      {
+        task: 'Count words, characters, sentences, reading time, and word frequency',
+        recommendedTool: 'Word Counter',
+        toolSlug: 'word-counter',
+        outputFormat: 'Live Text Metrics + .txt Export',
+        whyChoose: 'Tracks target word goals, social character limits, Flesch Reading Ease, and keyword density.',
+      },
+      {
+        task: 'Check strict character and UTF-8 byte limits for X, SMS, Meta SEO & JSON',
+        recommendedTool: 'Character Counter',
+        toolSlug: 'character-counter',
+        outputFormat: 'Character, No-Space & UTF-8 Byte Counts',
+        whyChoose: 'Shows visual progress bars for 160-char SMS, 155-char Meta Description, 280-char X, and UTF-8 bytes.',
+      },
+      {
+        task: 'Validate, pretty-print (2 or 4 spaces), or minify JSON API payloads',
+        recommendedTool: 'JSON Formatter & Validator',
+        toolSlug: 'json-formatter',
+        outputFormat: 'Formatted or Minified .json',
+        whyChoose: 'Instant JSON.parse() syntax error diagnostics with one-click copy and file download.',
+      },
+      {
+        task: 'Encode/decode UTF-8 strings in Base64 or escape URL query parameters',
+        recommendedTool: 'Base64 / URL Encoder & Decoder',
+        toolSlug: 'base64-encoder-decoder',
+        outputFormat: 'UTF-8 Base64 or RFC 3986 Percent-Encoded String',
+        whyChoose: 'Handles multi-byte Unicode text safely and supports both encodeURIComponent and encodeURI.',
+      },
+      {
+        task: 'Generate cryptographic passwords, v4 UUIDs, or static 400×400 PNG QR codes',
+        recommendedTool: 'Password / UUID / QR Code Generator',
+        toolSlug: 'password-generator',
+        outputFormat: 'Web Crypto Strings or Static PNG QR',
+        whyChoose: 'Uses browser window.crypto.getRandomValues() and generates non-expiring static QR codes.',
+      },
+    ],
+    workflows: [
+      {
+        title: 'SEO Content & Social Copy Editing Pipeline',
+        scenario: 'When cleaning pasted draft text, normalizing headline casing, and verifying SEO meta tag lengths:',
+        steps: [
+          'Strip extra spaces, smart quotes, or pasted HTML tags in Text Cleaner (and deduplicate keyword lists in Remove Duplicate Lines).',
+          'Convert headings to Title Case or URL slugs to kebab-case in Text Case Converter.',
+          'Audit total word count and keyword density in Word Counter, then verify your 60-char Title and 155-char Meta Description in Character Counter.',
+        ],
+        toolSlugs: ['text-cleaner', 'text-case-converter', 'word-counter', 'character-counter'],
+      },
+      {
+        title: 'REST API & Webhook Debugging Workflow',
+        scenario: 'When inspecting raw API responses, decoding authentication tokens, and converting log timestamps:',
+        steps: [
+          'Paste minified JSON responses into JSON Formatter & Validator to check syntax and indent with 2 or 4 spaces.',
+          'Decode UTF-8 payloads in Base64 Encoder & Decoder or test query parameter escaping in URL Encoder & Decoder.',
+          'Convert 10-digit Unix seconds or 13-digit milliseconds into UTC and local ISO 8601 dates in Timestamp Converter, and generate test keys in UUID Generator.',
+        ],
+        toolSlugs: ['json-formatter', 'base64-encoder-decoder', 'url-encoder-decoder', 'timestamp-converter', 'uuid-generator'],
+      },
+      {
+        title: 'Security Credential & Wi-Fi QR Provisioning',
+        scenario: 'When creating strong account or Wi-Fi credentials and sharing guest network access:',
+        steps: [
+          'Generate a high-entropy passphrase using Web Crypto in Password Generator (with Ambiguous Characters excluded for easier typing).',
+          'Switch to QR Code Generator, select the Wi-Fi tab, and encode your SSID and password into a static 400×400 PNG QR code.',
+          'Customize the QR foreground and background HEX colors using values checked in Color Converter.',
+        ],
+        toolSlugs: ['password-generator', 'qr-code-generator', 'color-converter'],
+      },
+    ],
+    faq: [
+      {
+        question: 'What is the difference between Word Counter and Number to Words Converter?',
+        answer: 'Word Counter analyzes a block of text to count how many words, characters, sentences, and paragraphs it contains. Number to Words Converter takes a numerical value (such as 125000.50) and spells it out in English words (such as One Lakh Twenty-Five Thousand Rupees and Fifty Paise Only) for cheques and invoices.',
+      },
+      {
+        question: 'Do the QR codes created in QR Code Generator ever expire?',
+        answer: 'No. QR Code Generator encodes your URL, text, Wi-Fi config, email, or phone number directly into the static QR matrix modules in your browser without using third-party tracking redirects, so the downloaded PNG works permanently.',
+      },
+      {
+        question: 'Are my JSON payloads, passwords, or Base64 strings sent to a backend server?',
+        answer: 'No. All text formatting, JSON validation, encoding, and Web Crypto random generation execute locally in your browser tab.',
+      },
+    ],
+    lastModified: '2026-12-07',
     get count() {
       return TOOLS.filter((t) => t.category === 'utility').length;
     },
@@ -227,6 +563,83 @@ export const CATEGORIES: CategoryInfo[] = [
         toolSlugs: ['gpa-calculator', 'cgpa-calculator', 'grade-calculator', 'marks-percentage-calculator', 'pomodoro-timer', 'study-timer', 'date-difference-calculator', 'age-calculator', 'qr-code-generator'],
       },
     ],
+    comparisonTable: [
+      {
+        task: 'Write, clean, and check length & readability of essays or documentation',
+        recommendedTool: 'Word Counter + Sentence Counter + Text Cleaner',
+        toolSlug: 'word-counter',
+        outputFormat: 'Words, Chars, Sentences & Flesch Score',
+        whyChoose: 'Combines academic readability scoring with utility text cleanup and case conversion.',
+      },
+      {
+        task: 'Format JSON, encode URLs/Base64, generate UUIDs, and evaluate scientific math',
+        recommendedTool: 'JSON Formatter + Scientific Calculator + UUID Generator',
+        toolSlug: 'json-formatter',
+        outputFormat: 'Validated JSON, RFC 4122 UUIDs & Math Results',
+        whyChoose: 'Pairs developer data utilities with scientific and unit conversion calculators in one hub.',
+      },
+      {
+        task: 'Track semester GPA, cumulative CGPA, weighted course grades & exam percentages',
+        recommendedTool: 'GPA + CGPA + Grade + Marks Percentage Calculators',
+        toolSlug: 'gpa-calculator',
+        outputFormat: '4.0/5.0/10.0 GPA & Required Final Exam Score',
+        whyChoose: 'Covers every stage from single exam marks and syllabus weights to multi-year transcript CGPA.',
+      },
+      {
+        task: 'Convert numbers to cheque words or convert across 8 physical unit categories',
+        recommendedTool: 'Number to Words + Unit Converter',
+        toolSlug: 'number-to-words',
+        outputFormat: 'Indian/Western Words & Metric/Imperial Units',
+        whyChoose: 'Handles financial cheque phrasing (INR/USD/EUR/GBP) and scientific unit conversions.',
+      },
+    ],
+    workflows: [
+      {
+        title: 'Academic Research Paper & Speech Polishing Workflow',
+        scenario: 'Combine Daily Utilities and Student Tools when drafting, cleaning, and timing an essay or presentation:',
+        steps: [
+          'Clean raw notes copied from PDFs using Text Cleaner and normalize headings in Text Case Converter.',
+          'Check total word count, character limits, and keyword density in Word Counter and sentence length balance in Sentence Counter.',
+          'Estimate live speech delivery time (130 WPM) in Reading Time Calculator and practice using Study Timer.',
+        ],
+        toolSlugs: ['text-cleaner', 'word-counter', 'sentence-counter', 'reading-time-calculator'],
+      },
+      {
+        title: 'Computer Science & Data Engineering Lab Suite',
+        scenario: 'Switch seamlessly between mathematical evaluators and developer data encoders during technical coursework:',
+        steps: [
+          'Evaluate logarithmic, exponential, and trigonometric formulas in Scientific Calculator or convert units in Unit Converter.',
+          'Validate and format lab JSON fixtures in JSON Formatter & Validator and generate v4 primary keys in UUID Generator.',
+          'Convert Unix epoch timestamps in Timestamp Converter and test URL query escaping in URL Encoder & Decoder.',
+        ],
+        toolSlugs: ['scientific-calculator', 'json-formatter', 'uuid-generator', 'timestamp-converter'],
+      },
+      {
+        title: 'Financial & Quantitative Analysis Workflow',
+        scenario: 'Evaluate percentage growth, averages, and formal currency wording for business or accounting tasks:',
+        steps: [
+          'Compute salary raises or year-over-year revenue changes in Percentage Increase Calculator and Percentage Decrease Calculator.',
+          'Calculate dataset mean, median, mode, and range in Average Calculator.',
+          'Convert final invoice or cheque amounts into Indian (Lakhs/Crores) or Western currency words in Number to Words Converter.',
+        ],
+        toolSlugs: ['percentage-increase-calculator', 'average-calculator', 'number-to-words'],
+      },
+    ],
+    faq: [
+      {
+        question: 'How is the Productivity Hub different from the Student Tools and Utility Tools pages?',
+        answer: 'Student Tools lists the 18 academic calculators and math solvers, while Daily & Text Utilities lists the 16 text, developer, and conversion utilities. The Productivity Hub brings all 34 tools together on one page with instant filter tabs (All 34, Academic Solvers 18, Daily Utilities 16) for workflows that use both.',
+      },
+      {
+        question: 'Can I use all 34 tools on mobile without creating an account?',
+        answer: 'Yes. Every calculator and text utility loads directly above the fold on mobile and desktop browsers with no sign-up, login wall, or file upload queue.',
+      },
+      {
+        question: 'Do any of the calculators or developer tools store my inputs on a remote server?',
+        answer: 'No. Calculations, text transformations, and encoding run locally in your browser tab.',
+      },
+    ],
+    lastModified: '2026-12-07',
     get count() {
       return TOOLS.filter(
         (t) => t.category === 'student' || t.category === 'utility' || t.category === 'student-utility'
@@ -308,9 +721,45 @@ export const TOOLS: ToolItem[] = [
           title: 'Automatic Size-Increase Protection',
           body: 'If an uploaded image is already heavily compressed and re-encoding at a high slider setting would produce a larger byte size than the original file, the tool automatically retains the smaller original blob.',
         },
+        {
+          title: 'When to Use Image Compressor vs. Photo Size Reducer or Image Resizer',
+          body: 'Use Image Compressor when you want to keep 100% of your original pixel dimensions (e.g., 3840 × 2160 px) while reducing byte weight by 50%–80%. If an application portal enforces a strict kilobyte ceiling (such as Under 20 KB, 50 KB, or 100 KB), use Photo Size Reducer. If you need to reduce actual pixel width and height, use Image Resizer.',
+        },
       ],
-      privacyNote: 'All image decoding and compression execute locally inside your browser tab via HTML5 Canvas and UPNG. Your photos are never uploaded to external servers.',
+      privacyNote: 'All image decoding and compression execute locally inside your browser tab via HTML5 Canvas and UPNG. Your photos are not uploaded to external servers.',
     },
+    referenceTable: {
+      heading: 'JPG vs. PNG vs. WebP Compression Format Comparison',
+      intro: 'Each image format responds differently to browser-based quality compression and alpha transparency:',
+      headers: ['Format', 'Compression Method', 'Transparency (Alpha)', 'Typical Byte Savings & Best Use Case'],
+      rows: [
+        [
+          'JPG / JPEG',
+          'Lossy chroma & frequency quantization (10%–100% slider)',
+          'Not supported (solid canvas)',
+          '60%–85% smaller at 75% Balanced quality; best for camera photos and portraits.',
+        ],
+        [
+          'PNG (8-Bit UPNG)',
+          'Adaptive 8-bit palette quantization (16 to 256 RGBA colors)',
+          'Preserved (full alpha channel)',
+          '50%–75% smaller than 24-bit/32-bit PNG; best for UI screenshots, logos, and icons.',
+        ],
+        [
+          'WebP',
+          'Modern predictive lossy/lossless encoding (10%–100% slider)',
+          'Preserved (supports lossy + alpha)',
+          '25%–35% smaller than equivalent JPG or PNG; best for modern websites and Core Web Vitals.',
+        ],
+        [
+          'BMP (Input)',
+          'Transcoded via HTML5 Canvas quantization',
+          'Flattened onto solid canvas',
+          '80%–95% smaller when compressed; converts uncompressed bitmap data into compact web output.',
+        ],
+      ],
+    },
+    lastModified: '2026-12-07',
     relatedSlugs: ['photo-size-reducer', 'image-resizer', 'jpg-to-webp', 'png-to-webp', 'crop-image'],
   },
 
@@ -382,9 +831,27 @@ export const TOOLS: ToolItem[] = [
           title: 'Downscaling vs. Upscaling Limitations',
           body: 'Downscaling (e.g., 50% or 75%) reduces total pixel count and file weight cleanly. Upscaling above 100% (e.g., 200%) interpolates existing pixels on an HTML5 Canvas and cannot generate new optical detail.',
         },
+        {
+          title: 'Pixel Resizing vs. Percentage Scaling & Format Selection',
+          body: 'Use exact pixel dimensions when targeting a fixed layout container (such as 1200 × 630 px for OpenGraph cards or 1920 × 1080 px for Full HD), and use 25%, 50%, or 75% buttons when halving high-megapixel smartphone photos. Exporting as WebP or JPEG produces significantly smaller files than uncompressed PNG for photographic images.',
+        },
       ],
       privacyNote: 'All pixel resampling happens locally in browser memory via HTML5 Canvas without server uploads.',
     },
+    referenceTable: {
+      heading: 'Common Web, Social Media & Print Image Dimensions Reference',
+      intro: 'Use these standard pixel dimensions and aspect ratios when resizing photos for websites, social platforms, or 300 DPI print:',
+      headers: ['Use Case / Platform', 'Pixel Dimensions (W × H)', 'Aspect Ratio', 'Recommended Format'],
+      rows: [
+        ['Full HD Hero Banner / Presentation', '1920 × 1080 px', '16:9', 'WebP or JPEG'],
+        ['OpenGraph / Blog Featured Share Card', '1200 × 630 px', '1.91:1', 'JPEG or PNG'],
+        ['Instagram / E-Commerce Square Product', '1080 × 1080 px', '1:1', 'JPEG or WebP'],
+        ['Instagram Portrait / Vertical Feed', '1080 × 1350 px', '4:5', 'JPEG'],
+        ['Stories / Reels / TikTok Cover', '1080 × 1920 px', '9:16', 'JPEG or PNG'],
+        ['US Passport / ID Photo (at 300 DPI)', '600 × 600 px (2 × 2 in)', '1:1', 'JPEG'],
+      ],
+    },
+    lastModified: '2026-12-07',
     relatedSlugs: ['image-compressor', 'aspect-ratio-calculator', 'crop-image', 'social-media-resizer', 'passport-photo-resizer'],
   },
 
@@ -1132,7 +1599,7 @@ export const TOOLS: ToolItem[] = [
       ],
       privacyNote: 'Date of birth entries are evaluated exclusively in browser memory and are never stored or transmitted.',
     },
-    relatedSlugs: ['date-difference-calculator', 'timestamp-converter', 'study-timer'],
+    relatedSlugs: ['date-difference-calculator', 'timestamp-converter', 'study-timer', 'pomodoro-timer'],
   },
 
   // 16. GPA CALCULATOR
@@ -1204,12 +1671,31 @@ export const TOOLS: ToolItem[] = [
           body: 'Use this GPA Calculator when entering individual classes and letter grades (A+ to F) for a term. If you already know your semester GPAs across multiple terms (or use a 10.0 grading scale), use the CGPA Calculator. To calculate your percentage inside a single course syllabus, use the Weighted Grade Calculator.',
         },
         {
-          title: 'Institution-Specific Grade Point Scales',
-          body: 'In the Standard 4.0 scale, A+ and A both equal 4.00, A- = 3.70, B+ = 3.30, B = 3.00, B- = 2.70, C+ = 2.30, C = 2.00, C- = 1.70, D+ = 1.30, D = 1.00, and F = 0.00. In the 4.33 scale, A+ = 4.33 and A- = 3.67. In the 5.0 scale, A+/A = 5.00 down to D = 2.00. Because universities set their own registrar tables, verify your institution\'s official syllabus.',
+          title: 'Institution-Specific Grade Point Scales & Percentage Conversion Disclaimer',
+          body: 'In the Standard 4.0 scale, A+ and A both equal 4.00, A- = 3.70, B+ = 3.30, B = 3.00, B- = 2.70, C+ = 2.30, C = 2.00, C- = 1.70, D+ = 1.30, D = 1.00, and F = 0.00. In the 4.33 scale, A+ = 4.33 and A- = 3.67. In the 5.0 scale, A+/A = 5.00 down to D = 2.00. Please note that any conversion between GPA and percentage (such as multiplying a 10-point CGPA by 9.5 or scaling a 4.0 GPA proportionally) is only an estimate—official grade point values and percentage equivalency tables vary by university and registrar.',
         },
       ],
       privacyNote: 'Your course list is saved locally in your browser\'s localStorage (under toolora_gpa_courses) so your draft persists on refresh without transmitting data to any server.',
     },
+    referenceTable: {
+      heading: 'Letter Grade to Grade Point Reference Table (4.0, 4.33 & 5.0 Scales)',
+      intro: 'Compare how each letter grade converts to quality points per credit hour across the three supported grading systems (verify your school\'s syllabus for local variations):',
+      headers: ['Letter Grade', 'Standard 4.0 Scale', 'Honors 4.33 Scale', 'Weighted 5.0 Scale', 'Typical Course % Range (Reference)'],
+      rows: [
+        ['A+', '4.00', '4.33', '5.00', '97% – 100%'],
+        ['A', '4.00', '4.00', '5.00', '93% – 96.9%'],
+        ['A-', '3.70', '3.67', '4.70', '90% – 92.9%'],
+        ['B+', '3.30', '3.33', '4.30', '87% – 89.9%'],
+        ['B', '3.00', '3.00', '4.00', '83% – 86.9%'],
+        ['B-', '2.70', '2.67', '3.70', '80% – 82.9%'],
+        ['C+', '2.30', '2.33', '3.30', '77% – 79.9%'],
+        ['C', '2.00', '2.00', '3.00', '73% – 76.9%'],
+        ['C-', '1.70', '1.67', '2.70', '70% – 72.9%'],
+        ['D+ / D', '1.30 / 1.00', '1.33 / 1.00', '2.30 / 2.00', '60% – 69.9%'],
+        ['F', '0.00', '0.00', '0.00', 'Below 60%'],
+      ],
+    },
+    lastModified: '2026-12-07',
     relatedSlugs: ['cgpa-calculator', 'grade-calculator', 'marks-percentage-calculator', 'percentage-calculator'],
   },
 
@@ -1546,7 +2032,7 @@ export const TOOLS: ToolItem[] = [
       ],
       privacyNote: 'Wi-Fi passwords, phone numbers, and URLs are encoded directly in your browser memory and are never sent to any external server.',
     },
-    relatedSlugs: ['password-generator', 'url-encoder-decoder', 'image-compressor'],
+    relatedSlugs: ['password-generator', 'url-encoder-decoder', 'image-compressor', 'uuid-generator'],
   },
   ...ADDITIONAL_TOOLS,
 ];

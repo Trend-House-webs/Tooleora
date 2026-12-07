@@ -281,6 +281,38 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
         { label: 'Honest Status', value: 'Verified ≤ Target', subtext: 'Warns if limit unreachable' },
       ],
     },
+    methodologySection: {
+      heading: 'How Target-KB Photo Reduction & Quality vs. Dimension Trade-Offs Work',
+      intro: 'Fitting an image underneath a strict kilobyte limit (such as 20 KB or 50 KB) requires balancing JPEG compression quality against pixel resolution:',
+      items: [
+        {
+          title: 'Two-Stage Binary Search (Quality First, Dimensions Second)',
+          body: 'The reducer first tests a 6-step JPEG quality binary search (between 5% and 95%) at 100% of your original pixel dimensions. If the image is too large in pixel area to fit under a tiny target (like 20 KB) even at low JPEG quality, the engine progressively steps dimensions down (85%, 70%, 55%... down to a 60 px minimum floor) until the byte ceiling is met.',
+        },
+        {
+          title: 'Portal Dimension Rules vs. Kilobyte Caps (Important Caveat)',
+          body: 'Meeting a kilobyte target (e.g., ≤ 50 KB) does not automatically guarantee government, exam, or passport portal acceptance if the portal also enforces exact pixel dimensions (such as 200 × 230 px or 600 × 600 px) or background color rules. Always check the reported Output Dimensions in the result card, and crop your photo in Passport Photo Resizer or Image Resizer first if your portal specifies exact pixel dimensions.',
+        },
+        {
+          title: 'Transparency Flattening & Best-Effort Warning',
+          body: 'Because JPEG delivers the smallest byte size for photographic portraits and signatures, transparent PNG or WebP uploads are rendered onto a solid white background. If an image cannot reach an extreme custom cap (e.g., 5 KB), the tool displays a clear Target Size Not Fully Achieved warning with the smallest achievable output.',
+        },
+      ],
+      privacyNote: 'All iterative JPEG encoding runs locally in your browser via HTML5 Canvas without uploading your ID photos or signatures to external servers.',
+    },
+    referenceTable: {
+      heading: 'Target KB Presets & Typical Portal Upload Requirements',
+      intro: 'Choose the kilobyte preset that matches your online application form or upload portal:',
+      headers: ['Target Preset', 'Byte Ceiling', 'Common Application Use Cases', 'Resolution Behavior'],
+      rows: [
+        ['Under 20 KB', '≤ 20,480 Bytes', 'Scanned signature strips & thumb impressions on exam portals', 'May scale dimensions down if input is high-megapixel'],
+        ['Under 50 KB', '≤ 51,200 Bytes', 'Passport-size applicant portraits on government & entrance exam forms', 'Preserves full resolution on already-cropped ID photos'],
+        ['Under 100 KB', '≤ 102,400 Bytes', 'University admissions, job portals & HR profile uploads', 'High clarity JPEG quality at standard portrait dimensions'],
+        ['Under 200 KB', '≤ 204,800 Bytes', 'Visa application portals, online banking KYC & certificate scans', 'Retains 100% original pixel dimensions for most photos'],
+        ['Under 500 KB', '≤ 512,000 Bytes', 'Email attachments, CMS blog images & support ticket uploads', 'High-resolution output with light chroma compression'],
+      ],
+    },
+    lastModified: '2026-12-07',
     relatedSlugs: ['image-compressor', 'passport-photo-resizer', 'image-resizer', 'crop-image'],
   },
 
@@ -631,11 +663,11 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     category: 'student',
     description: 'Calculate percentage increase from a starting value (V₁) to a final value (V₂) with net difference, growth factor, and step-by-step math.',
     detailedDescription: 'Find the exact percentage increase from an Initial / Starting Value (V₁) to a Final / New Value (V₂). Computes the net numeric difference (V₂ − V₁), percentage growth rate rounded to 2 decimal places, growth multiplier (V₂ ÷ V₁), and a 4-line step-by-step calculation breakdown.',
-    metaTitle: 'Percentage Increase Calculator — % Growth & Pay Raises | Tooleora',
-    metaDescription: 'Calculate percentage increase between a starting value (V₁) and final value (V₂) online. View net increase, growth factor, and step-by-step formula.',
+    metaTitle: 'Percentage Increase Calculator – Salary & Price Growth | Tooleora',
+    metaDescription: 'Calculate percentage increase between two values. Check salary raises, price changes and yearly growth with formula, examples and step-by-step results.',
     icon: 'TrendingUp',
     isPopular: true,
-    usageGuide: 'Enter your **Initial / Starting Value (V₁)** and **Final / New Value (V₂)**—or load one of the 4 **Common Scenarios** (`Numeric Growth (80 → 120)`, `Salary Raise ($65k → $74.75k)`, `Price Increase ($40 → $58)`, or `Doubling (50 → 100 = 100%)`). The calculator computes the net **Difference** (`V₂ − V₁`), divides by the absolute starting baseline `|V₁|`, and multiplies by `100` to output your **Percentage Increase** rounded to 2 decimal places alongside the **Growth factor** (`V₂ ÷ V₁`, rounded to 3 decimal places) and a 4-line **Step-by-Step Calculation Breakdown**. For example, a salary increase from `$65,000` to `$74,750` is a `+$9,750` gain, or `(9,750 ÷ 65,000) × 100 = +15%` (`1.15×` growth factor). If `V₁ = 0`, the tool displays a division-by-zero explanation, and if `V₂ < V₁`, it flags the negative change and links to our [Percentage Decrease Calculator](/tools/percentage-decrease-calculator) and [Percentage Calculator](/tools/percentage-calculator).',
+    usageGuide: 'To calculate percentage increase, subtract the starting value (`V₁`) from the new value (`V₂`), divide the difference by the absolute starting value `|V₁|`, and multiply by `100`: **`Percentage Increase (%) = ((V₂ − V₁) ÷ |V₁|) × 100`**. Enter your **Initial / Starting Value (V₁)** and **Final / New Value (V₂)**—or load one of the 4 **Common Scenarios** (`Numeric Growth (80 → 120)`, `Salary Raise ($65k → $74.75k)`, `Price Increase ($40 → $58)`, or `Doubling (50 → 100 = 100%)`)—to see your **Percentage Increase** rounded to 2 decimal places, net **Difference** (`V₂ − V₁`), **Growth factor** (`V₂ ÷ V₁`), and a 4-line **Step-by-Step Calculation Breakdown**. If `V₁ = 0`, percentage increase is mathematically undefined (division by zero), and if `V₂ < V₁`, the tool flags the negative change and links to our [Percentage Decrease Calculator](/tools/percentage-decrease-calculator) and [Percentage Calculator](/tools/percentage-calculator).',
     howToUse: [
       {
         step: 1,
@@ -668,7 +700,7 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
       processDetail: 'Difference = 74,750 − 65,000 = 9,750 · (9,750 ÷ 65,000) × 100 = 15%.',
       outputLabel: 'Percentage Increase',
       outputValue: '+15% Increase (1.15× Growth Factor)',
-      outputDetail: 'Difference (V₂ − V₁): +9,750 · Growth factor (V₂ ÷ V₁): 1.15×.',
+      outputDetail: 'Difference (V₂ − V₁): +9,750/yr (+$812.50/mo) · Growth factor (V₂ ÷ V₁): 1.15×.',
       metrics: [
         { label: 'Starting Baseline V₁', value: '65,000', subtext: 'Denominator |V₁| (100%)' },
         { label: 'Difference (V₂ − V₁)', value: '+9,750', subtext: '74,750 − 65,000' },
@@ -676,7 +708,43 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
         { label: 'Growth Factor', value: '1.15×', subtext: 'V₂ ÷ V₁ = 74,750 ÷ 65,000' },
       ],
     },
-    relatedSlugs: ['percentage-calculator', 'percentage-decrease-calculator', 'marks-percentage-calculator'],
+    methodologySection: {
+      heading: 'Percentage Increase Formula, Excel Syntax & Worked Salary Examples',
+      intro: 'Whether you are calculating an annual salary raise, retail price markup, or year-over-year revenue growth, percentage increase always measures change relative to the original starting value:',
+      items: [
+        {
+          title: 'Standard Percentage Increase & Reverse Multiplier Formulas',
+          body: 'To find the percentage increase between an original value V₁ and a new value V₂: Percentage Increase = ((V₂ − V₁) ÷ |V₁|) × 100. To apply a known percentage increase P% to a starting value: New Value = V₁ × (1 + P ÷ 100). For example, a 10% raise on $50,000 is $50,000 × 1.10 = $55,000 (+$5,000/year or +$416.67/month).',
+        },
+        {
+          title: 'Excel & Google Sheets Formula Snippet',
+          body: 'In Microsoft Excel or Google Sheets, if your original value is in cell A2 and your new value is in cell B2, enter =(B2-A2)/A2 and format the cell as Percentage (Ctrl+Shift+%), or use =((B2-A2)/ABS(A2))*100 for a raw percentage number.',
+        },
+        {
+          title: 'Percentage Increase vs. Percentage Points (Key Distinction)',
+          body: 'When comparing two percentages (such as an interest rate rising from 4% to 5%), the arithmetic difference is +1 percentage point (5% − 4%), whereas the relative percentage increase is ((5 − 4) ÷ 4) × 100 = +25%. Always distinguish relative percent growth from percentage-point changes.',
+        },
+        {
+          title: 'Why Starting Value (V₁) Cannot Be Zero',
+          body: 'Because the starting value V₁ is the denominator in ((V₂ − V₁) ÷ |V₁|) × 100, starting from 0 requires dividing by zero, which is mathematically undefined. When a count grows from 0 to a positive number, report the absolute unit gain (+N) rather than a percentage.',
+        },
+      ],
+      privacyNote: 'All salary, price, and percentage calculations execute locally in your browser tab without transmitting any figures to external servers.',
+    },
+    referenceTable: {
+      heading: 'Salary Raise Reference Table (5%, 10%, 15% & 20% Annual & Monthly Gains)',
+      intro: 'Quick reference showing new annual pay and annual/monthly dollar increases across common raise percentages:',
+      headers: ['Current Annual Salary (V₁)', '+5% Raise (1.05×)', '+10% Raise (1.10×)', '+15% Raise (1.15×)', '+20% Raise (1.20×)'],
+      rows: [
+        ['$40,000 / yr', '$42,000 (+$2,000/yr · +$166.67/mo)', '$44,000 (+$4,000/yr · +$333.33/mo)', '$46,000 (+$6,000/yr · +$500.00/mo)', '$48,000 (+$8,000/yr · +$666.67/mo)'],
+        ['$50,000 / yr', '$52,500 (+$2,500/yr · +$208.33/mo)', '$55,000 (+$5,000/yr · +$416.67/mo)', '$57,500 (+$7,500/yr · +$625.00/mo)', '$60,000 (+$10,000/yr · +$833.33/mo)'],
+        ['$65,000 / yr', '$68,250 (+$3,250/yr · +$270.83/mo)', '$71,500 (+$6,500/yr · +$541.67/mo)', '$74,750 (+$9,750/yr · +$812.50/mo)', '$78,000 (+$13,000/yr · +$1,083.33/mo)'],
+        ['$80,000 / yr', '$84,000 (+$4,000/yr · +$333.33/mo)', '$88,000 (+$8,000/yr · +$666.67/mo)', '$92,000 (+$12,000/yr · +$1,000.00/mo)', '$96,000 (+$16,000/yr · +$1,333.33/mo)'],
+        ['$100,000 / yr', '$105,000 (+$5,000/yr · +$416.67/mo)', '$110,000 (+$10,000/yr · +$833.33/mo)', '$115,000 (+$15,000/yr · +$1,250.00/mo)', '$120,000 (+$20,000/yr · +$1,666.67/mo)'],
+      ],
+    },
+    lastModified: '2026-12-07',
+    relatedSlugs: ['percentage-decrease-calculator', 'percentage-calculator', 'marks-percentage-calculator', 'average-calculator'],
   },
 
   // 34. PERCENTAGE DECREASE CALCULATOR
@@ -731,7 +799,7 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
         { label: 'Remaining Value', value: '75.0%', subtext: '(187.5 ÷ 250) × 100' },
       ],
     },
-    relatedSlugs: ['percentage-calculator', 'percentage-increase-calculator', 'marks-percentage-calculator'],
+    relatedSlugs: ['percentage-calculator', 'percentage-increase-calculator', 'marks-percentage-calculator', 'average-calculator'],
   },
 
   // 35. MARKS PERCENTAGE CALCULATOR
@@ -742,13 +810,13 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     category: 'student',
     description: 'Calculate exam score percentage from total marks or subject-by-subject scores with letter grade and pass/fail status.',
     detailedDescription: 'Calculate student exam percentages from aggregate Marks Obtained and Maximum Total Marks or by summing multiple subject rows. Displays your Exam Marks Percentage rounded to 2 decimal places, total scored out of maximum marks, assigned grade tier (A+ to F), and pass/fail status.',
-    metaTitle: 'Marks Percentage Calculator — Exam Score & Multi-Subject % | Tooleora',
-    metaDescription: 'Calculate exam marks percentage online from total marks or subject-by-subject scores. Instant percentage (Obtained ÷ Max × 100), grade tier, and copy.',
+    metaTitle: 'Marks Percentage Calculator – Exam Marks & Total Score | Tooleora',
+    metaDescription: 'Calculate exam percentage from marks obtained and total marks. Add subject-wise scores, view the formula and check your percentage instantly.',
     icon: 'GraduationCap',
     isFeatured: true,
     isPopular: true,
     badge: 'Student',
-    usageGuide: 'Choose **Total Score Calculation** to enter your aggregate **Marks Obtained** and **Maximum Total Marks** (for example, `435` out of `500`), or switch to **Subject-by-Subject Marks** to add individual courses (`Mathematics`, `Science`, `English`, `History`, `Computer Science`, and additional rows via **+ Add Subject**). In both modes, the calculator applies the standard exam percentage formula `(Total Obtained ÷ Total Maximum Marks) × 100`, rounds the result to 2 decimal places, and displays your **Exam Marks Percentage**, **Total Scored** summary, **Assigned Grade**, and **Status** from a 7-tier reference scale (`≥90% A+ (Outstanding)`, `80–89.99% A (Excellent)`, `70–79.99% B (Very Good)`, `60–69.99% C (Good)`, `50–59.99% D (Pass)`, `40–49.99% E (Barely Passed)`, and `<40% F (Failed)`). For weighted syllabus categories or credit-hour GPAs, use our [Grade Calculator](/tools/grade-calculator) or [GPA Calculator](/tools/gpa-calculator).',
+    usageGuide: 'To calculate your exam percentage, divide **Marks Obtained** by **Maximum Total Marks** and multiply by `100`: **`Exam Percentage (%) = (Marks Obtained ÷ Total Marks) × 100`**. Choose **Total Score Calculation** to enter one aggregate total (such as `280` out of `500` = `56%`, `435` out of `500` = `87%`, or `720` out of `800` = `90%`), or switch to **Subject-by-Subject Marks** to add individual exam papers (`Mathematics`, `Science`, `English`, `History`, `Computer Science`, and additional rows via **+ Add Subject**). The calculator outputs your **Exam Marks Percentage** rounded to 2 decimal places, **Total Scored** summary, **Assigned Grade**, and **Status** from a 7-tier reference scale (`≥90% A+`, `80–89.99% A`, `70–79.99% B`, `60–69.99% C`, `50–59.99% D`, `40–49.99% E`, `<40% F`). Note that passing thresholds and grade divisions (First Division, Distinction, etc.) vary by school, board, and university. For syllabus category weights or credit-hour GPAs, use our [Grade Calculator](/tools/grade-calculator) or [GPA Calculator](/tools/gpa-calculator).',
     howToUse: [
       {
         step: 1,
@@ -789,6 +857,39 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
         { label: 'Assigned Grade', value: 'A (Excellent)', subtext: 'Passed with Honors' },
       ],
     },
+    methodologySection: {
+      heading: 'How to Calculate Exam Marks Percentage (Aggregate vs. Subject-Wise)',
+      intro: 'Whether you are checking a single test paper or a 5- to 8-subject board exam marksheet, exam percentage is calculated by dividing total earned marks by total possible marks:',
+      items: [
+        {
+          title: 'Marks Percentage & Reverse Marks Formulas',
+          body: 'To find percentage from marks: Percentage (%) = (Marks Obtained ÷ Maximum Total Marks) × 100. To find how many marks correspond to a target percentage: Marks Needed = (Target Percentage ÷ 100) × Maximum Total Marks. For example, 75% out of 500 total marks requires (75 ÷ 100) × 500 = 375 marks.',
+        },
+        {
+          title: 'Subject-Wise vs. Aggregate Percentage Calculation',
+          body: 'When all subjects have the same maximum marks (e.g., five 100-mark papers = 500 total), averaging the individual subject percentages gives the same result as dividing total obtained marks by 500. However, if subjects have different maximum marks (such as a 100-mark theory paper and a 50-mark practical), always sum all obtained marks first and divide by the sum of all maximum marks: (∑Obtained ÷ ∑Max) × 100.',
+        },
+        {
+          title: 'School & Board Grade Division Disclaimer',
+          body: 'The Assigned Grade (A+ through F) and Status badge shown in this calculator follow a general academic reference scale (Distinction ≥ 75%–90%, First Division ≥ 60%, Pass ≥ 40%). Because examination boards (CBSE, ICSE, State Boards, GCSE, and university registrars) set their own passing minimums and grade cutoffs, always check your official marksheet guidelines.',
+        },
+      ],
+      privacyNote: 'All exam marks and subject scores are calculated directly in your browser tab without saving or uploading student records.',
+    },
+    referenceTable: {
+      heading: 'Worked Exam Marks to Percentage Reference Table (500, 600 & 800 Total Marks)',
+      intro: 'Common exam score examples showing the substituted formula (Obtained ÷ Total × 100) and resulting percentage:',
+      headers: ['Marks Obtained', 'Maximum Total Marks', 'Formula Substitution', 'Exam Percentage', 'Reference Tier'],
+      rows: [
+        ['280 Marks', '500 Marks (5 Subjects)', '(280 ÷ 500) × 100', '56.00%', 'D (Pass / Second Division)'],
+        ['350 Marks', '500 Marks (5 Subjects)', '(350 ÷ 500) × 100', '70.00%', 'B (Very Good / First Division)'],
+        ['435 Marks', '500 Marks (5 Subjects)', '(435 ÷ 500) × 100', '87.00%', 'A (Excellent / Honors)'],
+        ['480 Marks', '600 Marks (6 Subjects)', '(480 ÷ 600) × 100', '80.00%', 'A (Excellent / Distinction)'],
+        ['540 Marks', '600 Marks (6 Subjects)', '(540 ÷ 600) × 100', '90.00%', 'A+ (Outstanding)'],
+        ['720 Marks', '800 Marks (8 Subjects)', '(720 ÷ 800) × 100', '90.00%', 'A+ (Outstanding)'],
+      ],
+    },
+    lastModified: '2026-12-07',
     relatedSlugs: ['grade-calculator', 'gpa-calculator', 'cgpa-calculator', 'percentage-calculator'],
   },
 
@@ -865,7 +966,7 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
       ],
       privacyNote: 'All date range and custom holiday calculations execute locally in your browser without sending dates to any external server.',
     },
-    relatedSlugs: ['age-calculator', 'timestamp-converter', 'study-timer'],
+    relatedSlugs: ['age-calculator', 'timestamp-converter', 'study-timer', 'pomodoro-timer'],
   },
 
   // 37. READING TIME CALCULATOR
@@ -1264,13 +1365,13 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
       title: 'Comparing encodeURIComponent vs. Full URI (encodeURI) on a Query URL',
       caption: 'encodeURIComponent escapes structural delimiters (: / ? & =), whereas encodeURI only escapes spaces and unsafe characters.',
       inputLabel: 'Sample URL With Spaces & Ampersand',
-      inputValue: 'https://www.tooleora.online/search?q=free tools & mode=client-side',
-      inputDetail: '66 characters containing protocol slashes, query delimiters (? & =), and spaces.',
+      inputValue: 'https://www.tooleora.online/tools?q=free tools & mode=client-side',
+      inputDetail: '65 characters containing protocol slashes, query delimiters (? & =), and spaces.',
       processLabel: 'Component vs. Full URI Rules',
       processDetail: 'encodeURIComponent escapes : / ? & = and spaces (%20) · encodeURI escapes only the spaces (%20).',
       outputLabel: 'Percent-Encoded Outputs',
       outputValue: 'Component: https%3A%2F%2F...%3Fq%3Dfree%20tools%20%26%20mode%3Dclient-side',
-      outputDetail: 'Full URI (encodeURI): https://www.tooleora.online/search?q=free%20tools%20&%20mode=client-side.',
+      outputDetail: 'Full URI (encodeURI): https://www.tooleora.online/tools?q=free%20tools%20&%20mode=client-side.',
       metrics: [
         { label: 'Space Character', value: '%20', subtext: 'Escaped in both modes' },
         { label: 'Ampersand (&)', value: '%26 (Component)', subtext: 'Preserved in Full URI mode' },
@@ -1561,6 +1662,26 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
         { label: 'Vector & Fonts', value: '100% Preserved', subtext: 'Direct pdf-lib page copy' },
       ],
     },
+    methodologySection: {
+      heading: 'How Local Browser PDF Merging, Page Ordering & Memory Limits Work',
+      intro: 'Merging PDF documents in your browser preserves vector text and page formatting without uploading files to external servers:',
+      items: [
+        {
+          title: 'Sequential Page Copying & Custom Document Ordering',
+          body: 'Each queued file is parsed into an in-memory PDFDocument instance via pdf-lib. When you reorder rows with Move up (↑) or Move down (↓) and click Merge & Download PDF, copyPages() appends all pages from File 1, followed by File 2, up to File N, preserving native vector text, embedded fonts, and mixed sheet sizes (e.g., A4 and US Letter pages in the same packet).',
+        },
+        {
+          title: '100 MB Per-File Limit & Browser RAM Considerations',
+          body: 'Each individual PDF upload supports up to 100 MB. Because all queued files are held simultaneously in your browser tab\'s JavaScript ArrayBuffer memory during assembly, merging several large PDFs on low-memory mobile devices works best when unused browser tabs are closed.',
+        },
+        {
+          title: 'Password-Protected & Encrypted PDF Limitation',
+          body: 'Encrypted PDFs that require an open password or enforce owner modification locks cannot be merged directly in browser memory. If a file raises an encryption error, unlock or print-to-PDF the document in your desktop viewer before merging.',
+        },
+      ],
+      privacyNote: 'All PDF parsing and page merging happen locally on your device inside browser memory—your documents are not uploaded to any server.',
+    },
+    lastModified: '2026-12-07',
     relatedSlugs: ['split-pdf', 'rotate-pdf', 'pdf-page-counter', 'pdf-metadata-viewer', 'jpg-to-pdf'],
   },
 
@@ -1618,6 +1739,26 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
         { label: 'Max File Size', value: 'Up to 100 MB', subtext: 'In-browser pdf-lib copy' },
       ],
     },
+    methodologySection: {
+      heading: 'How Page-Range Extraction, Odd/Even Splitting & Encryption Rules Work',
+      intro: 'Splitting a PDF extracts your specified pages into a clean new PDF document while leaving your original file unmodified on your device:',
+      items: [
+        {
+          title: 'Custom Range Syntax (1-3, 5, 8) & Deduplication',
+          body: 'In Custom Range or Pages mode, enter 1-indexed page numbers separated by commas and hyphenated ranges (such as 1-3, 5, 8-10). The parser validates that every number falls between 1 and the document\'s total page count, removes duplicate entries, and copies the pages in ascending sequence into the new PDF.',
+        },
+        {
+          title: 'Odd / Even Page Extraction for Duplex Scans',
+          body: 'In Even / Odd Pages mode, you can extract all odd-numbered pages (1, 3, 5...) or all even-numbered pages (2, 4, 6...) in one click—ideal for separating front and back sheets from single-sided scanner batches.',
+        },
+        {
+          title: '100 MB Limit & Encrypted PDF Restrictions',
+          body: 'Split PDF supports unencrypted PDF files up to 100 MB directly in browser memory. Password-protected or permission-locked PDFs cannot be split until encryption is removed in a desktop PDF reader.',
+        },
+      ],
+      privacyNote: 'Page extraction runs locally inside your browser tab via pdf-lib without uploading your PDF to any server.',
+    },
+    lastModified: '2026-12-07',
     relatedSlugs: ['merge-pdf', 'rotate-pdf', 'pdf-page-counter', 'pdf-metadata-viewer'],
   },
 
@@ -1803,12 +1944,44 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
         },
         {
           title: 'Estimated Percentage Disclaimer (Institution-Dependent)',
-          body: 'No single universal formula converts CGPA to percentage across every college or board. This tool displays an Estimated Percentage using CGPA × 9.5 on the 10.0 scale (widely used by CBSE and several Indian engineering curricula) and (CGPA ÷ Scale) × 100 on the 4.0 and 5.0 scales. Because universities use different multipliers (such as (CGPA − 0.75) × 10 or custom tables), treat the percentage output as an estimate and check your official transcript guide.',
+          body: 'No single universal formula converts CGPA to percentage across every college or board. This tool displays an Estimated Percentage using CGPA × 9.5 on the 10.0 scale (widely used by CBSE and several Indian engineering curricula) and (CGPA ÷ Scale) × 100 on the 4.0 and 5.0 scales. Because universities use different multipliers (such as (CGPA − 0.75) × 10, (CGPA − 0.5) × 10, or custom tables), treat the percentage output as an estimate and check your official transcript guide.',
         },
       ],
       privacyNote: 'All semester GPA and credit calculations run locally in your browser without transmitting academic records to any server.',
     },
-    relatedSlugs: ['gpa-calculator', 'grade-calculator', 'marks-percentage-calculator'],
+    referenceTable: {
+      heading: 'Multi-Scale CGPA Worked Examples & Estimated Percentage Comparison (4.0, 4.33, 5.0 & 10.0)',
+      intro: 'Compare credit-weighted CGPA calculations across global grading scales (note: percentage conversions are estimates because official rules vary by university):',
+      headers: ['Grading Scale', 'Worked 2-Term Example (SGPA × Credits)', 'Credit-Weighted CGPA', 'Assumed Percentage Formula (Estimate Only)'],
+      rows: [
+        [
+          'Standard 4.0 Scale',
+          'Sem 1: 3.80 (15cr) + Sem 2: 3.50 (15cr) = 109.5 pts ÷ 30cr',
+          '3.65 / 4.00 CGPA',
+          '(3.65 ÷ 4.0) × 100 = 91.25% (Proportional estimate; verify registrar table)',
+        ],
+        [
+          'Honors 4.33 Scale (via GPA Calc)',
+          'Sem 1: 4.10 (15cr) + Sem 2: 3.80 (15cr) = 118.5 pts ÷ 30cr',
+          '3.95 / 4.33 CGPA',
+          'A+ = 4.33 scale (use College GPA Calculator for 4.33 course letter grades)',
+        ],
+        [
+          'Weighted 5.0 Scale',
+          'Sem 1: 4.60 (16cr) + Sem 2: 4.40 (14cr) = 135.2 pts ÷ 30cr',
+          '4.51 / 5.00 CGPA',
+          '(4.51 ÷ 5.0) × 100 = 90.20% (Proportional estimate)',
+        ],
+        [
+          '10.0 Point Scale (SGPA/CGPA)',
+          'Sem 1: 8.40 (20cr) + Sem 2: 8.80 (22cr) = 361.6 pts ÷ 42cr',
+          '8.61 / 10.00 CGPA',
+          '8.61 × 9.5 = 81.80% (CBSE/AICTE 9.5 estimate; some universities use (CGPA−0.75)×10)',
+        ],
+      ],
+    },
+    lastModified: '2026-12-07',
+    relatedSlugs: ['gpa-calculator', 'grade-calculator', 'marks-percentage-calculator', 'percentage-calculator'],
   },
 
   // 53. GRADE CALCULATOR
@@ -1820,8 +1993,8 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     category: 'student',
     description: 'Calculate weighted class grades from syllabus categories and find the exact final exam score needed to reach your target grade.',
     detailedDescription: 'Two-mode weighted course grade calculator and final exam target predictor. Calculate your current weighted class percentage and US letter grade (A to F) from syllabus weights, then compute the exact final exam score required to reach your target grade or simulate predicted final course outcomes.',
-    metaTitle: 'Weighted Grade Calculator & Final Exam Target | Tooleora',
-    metaDescription: 'Calculate weighted class grades and find what score you need on your final exam to reach a target grade. Includes what-if exam score comparison matrix.',
+    metaTitle: 'Grade Calculator – Weighted Grades & Final Exam Score | Tooleora',
+    metaDescription: 'Calculate weighted course grades and find the exam score needed to reach your target grade. Add assignment, quiz and exam weights with clear steps.',
     icon: 'Calculator',
     isPopular: true,
     badge: 'Popular',
@@ -1857,7 +2030,7 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
       processLabel: 'Required Final Formula',
       processDetail: 'Needed = [90 − (86 × 0.75)] ÷ 0.25 = (90 − 64.50) ÷ 0.25 = 25.50 ÷ 0.25 = 102.00%.',
       outputLabel: 'Final Exam Target Result',
-      outputValue: '102.00% Needed on Final (83.00% for B+ 87%)',
+      outputValue: '102.00% Needed on Final (90.00% for B+ 87%)',
       outputDetail: 'Flags >100% as requiring extra credit for 90% A-, while an 87% B+ requires an achievable 90.00% final.',
       metrics: [
         { label: 'Coursework Earned', value: '64.50 / 75 pts', subtext: '86% across 75% weight' },
@@ -1867,16 +2040,20 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
       ],
     },
     methodologySection: {
-      heading: 'Weighted Average & Required Final Exam Score Formulas',
+      heading: 'Weighted Average, Final Exam Target Formula & Ungraded Assignment Rules',
       intro: 'When a course syllabus assigns different percentage weights to homework, quizzes, midterms, and the final exam, grades are calculated as follows:',
       items: [
         {
           title: 'Normalized Weighted Course Grade Formula',
-          body: 'Current Weighted Grade = ∑(Category Score % × Category Weight %) ÷ ∑(Completed Category Weights %). Dividing by the sum of completed weights normalizes your running class average even before the final exam is taken (and if weights do not equal 100%, a yellow notice shows the exact points earned out of completed weight).',
+          body: 'Current Weighted Grade = ∑(Category Score % × Category Weight %) ÷ ∑(Completed Category Weights %). Dividing by the sum of completed weights normalizes your running class average even before the final exam is taken (and if weights do not equal 100%, a notice shows the exact points earned out of completed weight).',
         },
         {
           title: 'Required Final Exam Score Formula (Mode A & Mode B)',
           body: 'Let C be your current grade (%), T be your desired target course grade (%), and W be the final exam weight as a decimal (Weight % ÷ 100). The required final exam score is: Required Final Score = [T − C × (1 − W)] ÷ W. In Mode B (and the 50%–100% What-If Matrix), the predicted final course grade for an expected exam score E is: Predicted Grade = C × (1 − W) + (E × W).',
+        },
+        {
+          title: 'Handling Missing, Zero, or Ungraded Future Assignments',
+          body: 'If you have not taken an exam or submitted a future project yet, either leave that future row out of the table or set its Weight (%) to 0 until it is graded—do not enter 0% as the Grade unless you actually received a zero for a missed assignment, because a 0% grade with a positive weight pulls down your current average.',
         },
         {
           title: 'Letter Grade Reference Scale Note',
@@ -1885,7 +2062,21 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
       ],
       privacyNote: 'All syllabus weights and exam projections are calculated in your browser memory without storing or uploading any personal grade data.',
     },
-    relatedSlugs: ['gpa-calculator', 'cgpa-calculator', 'marks-percentage-calculator'],
+    referenceTable: {
+      heading: 'Worked Semester Syllabus Weighted Grade Example (75% Graded, 25% Final Exam Pending)',
+      intro: 'See how each syllabus category contributes weighted points toward your current course standing before the 25% final exam:',
+      headers: ['Syllabus Category', 'Earned Score (%)', 'Syllabus Weight (%)', 'Weighted Points ((Score × Weight) ÷ 100)'],
+      rows: [
+        ['Homework & Lab Assignments', '94.0%', '20%', '18.80 pts (out of 20)'],
+        ['Weekly Quizzes', '85.0%', '15%', '12.75 pts (out of 15)'],
+        ['Midterm Exam', '80.0%', '25%', '20.00 pts (out of 25)'],
+        ['Term Project', '86.33%', '15%', '12.95 pts (out of 15)'],
+        ['Current Standing (Pre-Final)', '64.50 pts ÷ 75% weight = 86.00% (B)', '75% Completed', '64.50 pts earned so far'],
+        ['Final Exam Needed for 87% (B+)', 'Required Exam Score = (87 − 64.50) ÷ 0.25 = 90.00%', '25% Remaining', '22.50 pts needed on final'],
+      ],
+    },
+    lastModified: '2026-12-07',
+    relatedSlugs: ['gpa-calculator', 'cgpa-calculator', 'marks-percentage-calculator', 'percentage-calculator'],
   },
 
   // 54. FRACTION CALCULATOR
@@ -2155,16 +2346,16 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     category: 'student',
     description: 'Convert any number into Western English words (thousands, millions, billions), Indian numbering words (lakhs & crores), and check currency amounts.',
     detailedDescription: 'Convert integer and decimal numbers into written English words simultaneously across three formats: Standard Western International (Thousands, Millions, Billions up to Quadrillions), Indian Numbering System (Lakhs & Crores), and Amount in Words & Check Writing Currency Format (USD, INR Rupees, EUR, GBP, and Generic).',
-    metaTitle: 'Number to Words Converter | Tooleora',
-    metaDescription: 'Convert numbers into Western English words, Indian numbering words (lakhs and crores), and bank-check currency formats for USD, INR, EUR, and GBP.',
+    metaTitle: 'Number to Words Converter – Indian & Western | Tooleora',
+    metaDescription: 'Convert numbers into English words using Western or Indian numbering. Write amounts in INR, USD, EUR and GBP for checks, invoices and documents.',
     icon: 'Hash',
     badge: 'Utility',
-    usageGuide: 'Type any number (including negatives and decimals) into the **Enter Number to Convert** box—or click one of the 5 quick presets (`1,000`, `100,000`, `1,500,000`, `10,000,000`, `2,450.50`)—and choose **Title Case**, **Upper Case**, or **Lower Case**. The tool simultaneously renders three copyable output cards: **1. Standard Western International (Thousands, Millions, Billions)** (grouping by $10^3$ up to `quadrillion` and reading decimal digits individually after `point`), **2. Indian Numbering System (Lakhs & Crores)** (grouping by hundreds, thousands, `lakh` $10^5$, and `crore` $10^7$), and **3. Amount in Words & Check Writing Currency Format** across 5 currency buttons: **USD ($)** (`... dollars and XX/100 cents`), **INR (₹ Rupees)** (`... rupees and [paise in words] paise only` using Indian lakh/crore grouping), **EUR (€)** (`... euros and XX/100 cents`), **GBP (£)** (`... pounds and [pence in words] pence`), and **Generic** (`... units and XX/100`). For unit measurements or math expressions, see our [Unit Converter](/tools/unit-converter) and [Scientific Calculator](/tools/scientific-calculator).',
+    usageGuide: 'Type any number (including negatives and decimals) into the **Enter Number to Convert** box—or click one of the 5 quick presets (`1,000`, `1,50,000`, `15,00,000`, `1,00,00,000`, `2450.50`)—and choose **Title Case**, **Upper Case**, or **Lower Case**. The tool simultaneously renders three copyable output cards: **1. Standard Western International (Thousands, Millions, Billions)** (grouping by $10^3$ up to `quadrillion` and reading decimal digits individually after `point`), **2. Indian Numbering System (Lakhs & Crores)** (grouping by hundreds, thousands, `lakh` $10^5$, and `crore` $10^7$), and **3. Amount in Words & Check Writing Currency Format** across 5 currency buttons: **USD ($)** (`... dollars and XX/100 cents`), **INR (₹ Rupees)** (`... rupees and [paise in words] paise only` using Indian lakh/crore grouping), **EUR (€)** (`... euros and XX/100 cents`), **GBP (£)** (`... pounds and [pence in words] pence`), and **Generic** (`... units and XX/100`). Note: this tool spells out numeric digits into written English words; if you want to count how many words or characters are in an essay or paragraph, use our [Word Counter](/tools/word-counter) or [Character Counter](/tools/character-counter).',
     howToUse: [
       {
         step: 1,
         title: 'Enter Number or Click a Quick Preset',
-        description: 'Type any integer or decimal number (e.g., 125000.50) or click a preset button from 1,000 to 10,000,000.',
+        description: 'Type any integer or decimal number (e.g., 125000.50) or click 1,000, 1,50,000, 15,00,000, 1,00,00,000, or 2450.50.',
       },
       {
         step: 2,
@@ -2187,7 +2378,7 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
       caption: 'All three cards update simultaneously so you can copy Western words, Indian Lakhs/Crores, or formatted check lines in one click.',
       inputLabel: 'Default Numeric Input',
       inputValue: '125000.50 (Title Case)',
-      inputDetail: 'Six-digit integer (125,000) with a two-digit decimal (.50).',
+      inputDetail: 'Six-digit integer (125,000 / 1,25,000) with a two-digit decimal (.50).',
       processLabel: '3-System Conversion',
       processDetail: 'Western: 125 Thousand + point five zero · Indian: 1 Lakh 25 Thousand · Check: .50 → 50/100 cents or Fifty Paise.',
       outputLabel: 'Simultaneous Card Outputs',
@@ -2200,7 +2391,45 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
         { label: 'INR / GBP Check', value: 'Fifty Paise / Pence', subtext: 'Spelled-out subunit words' },
       ],
     },
-    relatedSlugs: ['percentage-calculator', 'grade-calculator', 'scientific-calculator', 'unit-converter'],
+    methodologySection: {
+      heading: 'Indian vs. Western Numbering Rules, Decimals & Check-Writing Formats',
+      intro: 'Writing numbers in words follows different place-value grouping rules depending on whether you use the Western International system or the Indian (South Asian) numbering system:',
+      items: [
+        {
+          title: 'Western (3-Digit) vs. Indian (3-2-2 Lakh/Crore) Grouping',
+          body: 'Up to 99,999, both systems read identically. At 100,000 (10⁵), the Western system continues grouping every three digits (One Hundred Thousand, One Million at 10⁶, One Billion at 10⁹), whereas the Indian system groups every two digits after the first thousand: 1,00,000 is One Lakh (10⁵), 10,00,000 is Ten Lakh (1 Million), 1,00,00,000 is One Crore (10⁷ = 10 Million), and 1,00,00,00,000 is One Hundred Crore (10⁹ = 1 Billion).',
+        },
+        {
+          title: 'Bank Cheque & Invoice Currency Formatting (INR, USD, EUR, GBP)',
+          body: 'In Card 3, decimal amounts are rounded to 2 decimal places (cents, paise, or pence). Selecting INR (₹ Rupees) uses Indian Lakh/Crore grouping and spells out non-zero paise in words followed by "Only" (e.g., "One Lakh Fifty Thousand Rupees Only" or "Two Thousand Four Hundred Fifty Rupees And Fifty Paise Only"). Selecting USD ($) or EUR (€) writes fractional cents as "and XX/100 cents", while GBP (£) spells out pence in words.',
+        },
+        {
+          title: 'Decimals & Negative Numbers in Standard Word Cards',
+          body: 'In Cards 1 and 2 (general mathematical wording), decimal digits after the period are read individually after the word "point" (for example, 2450.50 reads "...point five zero"), and numbers preceded by a minus sign (-) are prefixed with "Minus".',
+        },
+        {
+          title: 'Looking for a Text Word Counter Instead?',
+          body: 'This tool converts numerical figures (like 150000) into spelled-out English words. If you need to count the number of words, characters, or sentences in a document, use our Word Counter tool.',
+        },
+      ],
+      privacyNote: 'All number-to-word and currency cheque conversions execute locally in your browser without sending financial figures to any server.',
+    },
+    referenceTable: {
+      heading: 'Indian vs. Western Numbering & Currency Cheque Examples Reference Table',
+      intro: 'Compare how common financial amounts are written across Western International, Indian (Lakhs & Crores), and bank cheque formats:',
+      headers: ['Numeric Value', 'Western International Words', 'Indian Numbering System (Lakhs & Crores)', 'INR (₹) / USD ($) Cheque Writing Format'],
+      rows: [
+        ['1,000 (10³)', 'One Thousand', 'One Thousand', 'INR: One Thousand Rupees Only | USD: One Thousand Dollars And 00/100 Cents'],
+        ['1,00,000 / 100,000 (10⁵)', 'One Hundred Thousand', 'One Lakh', 'INR: One Lakh Rupees Only | USD: One Hundred Thousand Dollars And 00/100 Cents'],
+        ['1,50,000 / 150,000', 'One Hundred Fifty Thousand', 'One Lakh Fifty Thousand', 'INR: One Lakh Fifty Thousand Rupees Only'],
+        ['10,00,000 / 1,000,000 (10⁶)', 'One Million', 'Ten Lakh', 'INR: Ten Lakh Rupees Only | USD: One Million Dollars And 00/100 Cents'],
+        ['1,00,00,000 / 10,000,000 (10⁷)', 'Ten Million', 'One Crore', 'INR: One Crore Rupees Only | USD: Ten Million Dollars And 00/100 Cents'],
+        ['1,00,00,00,000 / 1,000,000,000 (10⁹)', 'One Billion', 'One Hundred Crore', 'INR: One Hundred Crore Rupees Only | USD: One Billion Dollars And 00/100 Cents'],
+        ['2,450.50', 'Two Thousand Four Hundred Fifty Point Five Zero', 'Two Thousand Four Hundred Fifty Point Five Zero', 'INR: Two Thousand Four Hundred Fifty Rupees And Fifty Paise Only | USD: ...And 50/100 Cents'],
+      ],
+    },
+    lastModified: '2026-12-07',
+    relatedSlugs: ['word-counter', 'percentage-calculator', 'unit-converter', 'scientific-calculator'],
   },
 
   // 59. UUID GENERATOR

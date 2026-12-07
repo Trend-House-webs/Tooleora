@@ -1226,11 +1226,24 @@ export function getGuidesByCategory(categorySlug: string): GuideItem[] {
   return GUIDES.filter((g) => g.categorySlug === categorySlug);
 }
 
-export function getGuidesForTool(toolSlug: string): GuideItem[] {
-  return GUIDES.filter(
+export function getGuidesForTool(toolSlug: string, toolCategory?: string): GuideItem[] {
+  const directMatches = GUIDES.filter(
     (g) =>
       g.primaryTool.slug === toolSlug ||
       g.relatedTools.some((r) => r.slug === toolSlug) ||
       (g.featuredTools && g.featuredTools.some((ft) => ft.slug === toolSlug))
   );
+  if (directMatches.length > 0) {
+    return directMatches;
+  }
+  const fallbackSlug =
+    toolCategory === 'image'
+      ? 'how-to-compress-images-online'
+      : toolCategory === 'pdf'
+      ? 'how-to-convert-images-to-pdf'
+      : toolCategory === 'student'
+      ? 'how-to-calculate-gpa-and-cgpa'
+      : 'json-formatting-and-base64-encoding-guide';
+  const fallbackGuide = GUIDES.find((g) => g.slug === fallbackSlug);
+  return fallbackGuide ? [fallbackGuide] : GUIDES.slice(0, 1);
 }

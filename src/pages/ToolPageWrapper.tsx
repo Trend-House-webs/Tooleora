@@ -368,7 +368,7 @@ export function ToolPageWrapper({ tool }: ToolPageWrapperProps) {
   );
 
   const relatedTools = [...explicitRelated, ...fallbackRelated].slice(0, 4);
-  const relatedGuides = getGuidesForTool(tool.slug);
+  const relatedGuides = getGuidesForTool(tool.slug, tool.category);
 
   // Schema.org WebApplication + SoftwareApplication specification
   const softwareAppSchema = {
@@ -429,7 +429,7 @@ export function ToolPageWrapper({ tool }: ToolPageWrapperProps) {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-10">
       {/* Dynamic SEO Tags & Structured Data */}
       <SEO
         title={tool.metaTitle || `${tool.name} | Tooleora`}
@@ -440,7 +440,7 @@ export function ToolPageWrapper({ tool }: ToolPageWrapperProps) {
       />
 
       {/* Breadcrumb Navigation: Home -> Category -> Tool */}
-      <div className="mb-6">
+      <div className="mb-3.5 sm:mb-6">
         <Breadcrumbs
           items={[
             { label: categoryName, href: categoryHref },
@@ -449,9 +449,9 @@ export function ToolPageWrapper({ tool }: ToolPageWrapperProps) {
         />
       </div>
 
-      {/* Header section with Single H1 and short introduction */}
-      <div className="max-w-3xl mb-8">
-        <div className="flex items-center gap-2 text-2xs sm:text-xs font-bold text-blue-600 mb-2">
+      {/* Header section with Single H1 and concise 1-2 sentence direct-answer introduction above the fold */}
+      <div className="max-w-3xl mb-5 sm:mb-8">
+        <div className="flex items-center gap-2 text-2xs sm:text-xs font-bold text-blue-600 mb-1.5">
           <Link to={categoryHref} className="hover:text-blue-800 transition-colors">
             {categoryName.toUpperCase()}
           </Link>
@@ -467,7 +467,7 @@ export function ToolPageWrapper({ tool }: ToolPageWrapperProps) {
           {tool.h1 || tool.name}
         </h1>
 
-        <p className="text-xs sm:text-sm text-slate-600 mt-2.5 leading-relaxed font-normal">
+        <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed font-normal">
           {renderFormattedText(tool.detailedDescription || tool.description)}
         </p>
       </div>
@@ -479,7 +479,7 @@ export function ToolPageWrapper({ tool }: ToolPageWrapperProps) {
             ? 'Fraction Calculator with Steps Workspace'
             : `${tool.name} Workspace`
         }
-        className="mb-12"
+        className="mb-10 sm:mb-12"
       >
         {renderWorkspace()}
       </section>
@@ -649,6 +649,55 @@ export function ToolPageWrapper({ tool }: ToolPageWrapperProps) {
               />
             </figure>
           )}
+        </section>
+      )}
+
+      {/* Optional Data-Driven Reference / Comparison Table */}
+      {tool.referenceTable && (
+        <section
+          aria-labelledby="reference-table-heading"
+          className="mb-10 bg-white rounded-2xl border border-[#E5EAF2] p-6 sm:p-8 shadow-[0_2px_12px_rgba(15,23,42,0.03)]"
+        >
+          <div className="max-w-3xl mb-4">
+            <span className="text-2xs font-bold uppercase tracking-wider text-blue-600 block mb-1">
+              Quick Reference Table
+            </span>
+            <h2 id="reference-table-heading" className="text-lg sm:text-xl font-bold text-slate-900">
+              {tool.referenceTable.heading}
+            </h2>
+            {(tool.referenceTable.caption || tool.referenceTable.intro) && (
+              <p className="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                {renderFormattedText(tool.referenceTable.caption || tool.referenceTable.intro || '')}
+              </p>
+            )}
+          </div>
+          <div className="overflow-x-auto rounded-xl border border-slate-200/90">
+            <table className="w-full text-left text-xs sm:text-sm border-collapse">
+              <thead className="bg-slate-50 border-b border-slate-200/90 text-slate-700 font-bold">
+                <tr>
+                  {tool.referenceTable.headers.map((header, idx) => (
+                    <th key={idx} className="py-2.5 px-3.5 whitespace-nowrap">
+                      {header}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-slate-700">
+                {tool.referenceTable.rows.map((row, rIdx) => (
+                  <tr key={rIdx} className="hover:bg-slate-50/60">
+                    {row.map((cell, cIdx) => (
+                      <td
+                        key={cIdx}
+                        className={`py-2.5 px-3.5 ${cIdx === 0 ? 'font-bold text-slate-900' : ''}`}
+                      >
+                        {renderFormattedText(cell)}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </section>
       )}
 

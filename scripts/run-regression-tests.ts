@@ -393,7 +393,8 @@ for (const r of expectedRoutes) {
         !Array.isArray(orgNode?.founder?.sameAs) ||
         orgNode.founder.sameAs.length !== 9 ||
         !Array.isArray(orgNode?.sameAs) ||
-        orgNode.sameAs.length !== 2
+        orgNode.sameAs.length !== 10 ||
+        orgNode.sameAs.some((u: string) => u.includes('Trend-House-webs'))
       ) {
         routeTypeSchemaErrors++;
       }

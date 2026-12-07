@@ -172,16 +172,6 @@ export function Footer() {
           >
             <li>
               <a
-                href="https://github.com/Trend-House-webs/tooleora-free-browser-tools"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-blue-600 transition-colors"
-              >
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a
                 href="https://www.crunchbase.com/organization/tooleora"
                 target="_blank"
                 rel="noopener noreferrer"

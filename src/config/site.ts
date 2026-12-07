@@ -44,7 +44,15 @@ export function getCategoryOgImage(categoryOrSlug?: string): string {
 
 export const BRAND_SAME_AS = [
   'https://www.crunchbase.com/organization/tooleora',
-  'https://github.com/Trend-House-webs/tooleora-free-browser-tools',
+  'https://about.me/abdullahtunio/',
+  'https://gravatar.com/abdullahtunio',
+  'https://peerlist.io/abdullahtunio',
+  'https://dev.to/abdullahtunio',
+  'https://www.linkedin.com/in/abdullah-tunio-dev',
+  'https://hashnode.com/@abdullahtunio',
+  'https://medium.com/@abdullahtunio',
+  'https://www.producthunt.com/@abdullahtunio',
+  'https://www.saashub.com/u/abdullahtunio',
 ] as const;
 
 export const FOUNDER_SAME_AS = [
