@@ -770,8 +770,8 @@ export function ToolPageWrapper({ tool }: ToolPageWrapperProps) {
         </section>
       )}
 
-      {/* Contextual Tutorial Guides Link Block (when matching guides exist) */}
-      {relatedGuides.length > 0 && (
+      {/* Contextual Tutorial Guides & Category Selection Guide Link Block */}
+      {relatedGuides.length > 0 ? (
         <section className="mb-12 bg-slate-50/90 rounded-2xl border border-[#E5EAF2] p-5 sm:p-6">
           <div className="flex items-center justify-between gap-4 mb-3.5">
             <div className="flex items-center gap-2">
@@ -808,6 +808,58 @@ export function ToolPageWrapper({ tool }: ToolPageWrapperProps) {
                 </p>
               </Link>
             ))}
+          </div>
+        </section>
+      ) : (
+        <section className="mb-12 bg-slate-50/90 rounded-2xl border border-[#E5EAF2] p-5 sm:p-6">
+          <div className="flex items-center justify-between gap-4 mb-3.5">
+            <div className="flex items-center gap-2">
+              <BookOpen className="w-4 h-4 text-blue-600 shrink-0" />
+              <h2 className="text-sm sm:text-base font-bold text-slate-900">
+                Workflow Guides &amp; Companion Calculators for {tool.name}
+              </h2>
+            </div>
+            <Link
+              to="/guides"
+              className="text-xs font-bold text-blue-600 hover:text-blue-800 flex items-center gap-1"
+            >
+              <span>All Guides</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <Link
+              to={categoryHref}
+              className="group bg-white rounded-xl border border-slate-200/90 p-4 hover:border-blue-300 transition-colors flex flex-col justify-between"
+            >
+              <div>
+                <span className="text-2xs font-bold uppercase tracking-wider text-blue-600">
+                  {categoryName} · Selection &amp; Workflow Guide
+                </span>
+                <h3 className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-blue-600 transition-colors mt-1">
+                  {categoryName} Comparison Table &amp; Multi-Tool Workflows
+                </h3>
+              </div>
+              <p className="text-xs text-slate-600 mt-1.5 line-clamp-2">
+                Compare {tool.name} side by side with sibling calculators and follow step-by-step multi-tool workflows.
+              </p>
+            </Link>
+            <Link
+              to="/category/student-utility"
+              className="group bg-white rounded-xl border border-slate-200/90 p-4 hover:border-blue-300 transition-colors flex flex-col justify-between"
+            >
+              <div>
+                <span className="text-2xs font-bold uppercase tracking-wider text-blue-600">
+                  Productivity Hub · 34 Browser Tools
+                </span>
+                <h3 className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-blue-600 transition-colors mt-1">
+                  Date, Time, Quantitative Math &amp; Daily Utility Workflows
+                </h3>
+              </div>
+              <p className="text-xs text-slate-600 mt-1.5 line-clamp-2">
+                Explore all 34 calculators, date/timestamp converters, study timers, and text utilities in one filterable hub.
+              </p>
+            </Link>
           </div>
         </section>
       )}

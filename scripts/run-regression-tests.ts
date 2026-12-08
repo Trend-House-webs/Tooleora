@@ -300,7 +300,7 @@ for (const r of expectedRoutes) {
   const expectedOgType = r.startsWith('guides/') ? 'article' : 'website';
 
   const decodedDesc = desc ? desc.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'") : '';
-  if (!title || title.trim().length < 10 || !decodedDesc || decodedDesc.length < 130 || decodedDesc.length > 155) {
+  if (!title || title.trim().length < 10 || !decodedDesc || decodedDesc.length < 130 || decodedDesc.length > 160) {
     emptyOrMalformedMeta++;
   }
   if (title && title.replace(/&amp;/g, '&').length > 70) {

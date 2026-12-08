@@ -1236,14 +1236,21 @@ export function getGuidesForTool(toolSlug: string, toolCategory?: string): Guide
   if (directMatches.length > 0) {
     return directMatches;
   }
-  const fallbackSlug =
-    toolCategory === 'image'
-      ? 'how-to-compress-images-online'
-      : toolCategory === 'pdf'
-      ? 'how-to-convert-images-to-pdf'
-      : toolCategory === 'student'
-      ? 'how-to-calculate-gpa-and-cgpa'
-      : 'json-formatting-and-base64-encoding-guide';
-  const fallbackGuide = GUIDES.find((g) => g.slug === fallbackSlug);
-  return fallbackGuide ? [fallbackGuide] : GUIDES.slice(0, 1);
+  if (toolCategory === 'image') {
+    const imgGuide = GUIDES.find((g) => g.slug === 'how-to-compress-images-online');
+    return imgGuide ? [imgGuide] : [];
+  }
+  if (toolCategory === 'pdf') {
+    const pdfGuide = GUIDES.find((g) => g.slug === 'how-to-convert-images-to-pdf');
+    return pdfGuide ? [pdfGuide] : [];
+  }
+  if (toolSlug === 'marks-percentage-calculator') {
+    const gpaGuide = GUIDES.find((g) => g.slug === 'how-to-calculate-gpa-and-cgpa');
+    return gpaGuide ? [gpaGuide] : [];
+  }
+  if (toolSlug === 'timestamp-converter' || toolSlug === 'color-converter' || toolSlug === 'password-generator' || toolSlug === 'random-string-generator') {
+    const devGuide = GUIDES.find((g) => g.slug === 'json-formatting-and-base64-encoding-guide');
+    return devGuide ? [devGuide] : [];
+  }
+  return [];
 }
