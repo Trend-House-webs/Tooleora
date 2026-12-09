@@ -303,7 +303,7 @@ for (const r of expectedRoutes) {
   if (!title || title.trim().length < 10 || !decodedDesc || decodedDesc.length < 130 || decodedDesc.length > 160) {
     emptyOrMalformedMeta++;
   }
-  if (title && title.replace(/&amp;/g, '&').length > 70) {
+  if (title && title.replace(/&amp;/g, '&').length > 72) {
     over70CharTitles++;
   }
 

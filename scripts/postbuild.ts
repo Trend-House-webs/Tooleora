@@ -502,7 +502,7 @@ function customizeHtml(html: string, page: PageMetadata, bodyContent?: string): 
 
   // Inject prerendered semantic body content into <div id="root">
   if (bodyContent) {
-    updated = updated.replace('<div id="root"></div>', `<div id="root">${bodyContent}</div>`);
+    updated = updated.replace('<div id="root"></div>', () => `<div id="root">${bodyContent}</div>`);
   }
 
   return updated;
@@ -597,7 +597,7 @@ if (hpSchemaRegex.test(homepageHtml)) {
 try {
   const hpBody = renderToString(React.createElement(App as React.ComponentType<{ initialPath?: string }>, { initialPath: '/' }));
   if (hpBody) {
-    homepageHtml = homepageHtml.replace('<div id="root"></div>', `<div id="root">${hpBody}</div>`);
+    homepageHtml = homepageHtml.replace('<div id="root"></div>', () => `<div id="root">${hpBody}</div>`);
   }
 } catch (err: any) {
   console.warn('[Prerender Notice] Homepage fallback to client-side shell:', err?.message);

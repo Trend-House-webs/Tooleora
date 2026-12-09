@@ -117,7 +117,7 @@ export function AspectRatioCalc() {
                     }`}
                   >
                     <span className="font-mono font-bold block">{p.w}:{p.h}</span>
-                    <span className="text-[10px] text-slate-500 truncate block">{p.label.split(' ')[1]}</span>
+                    <span className="text-[10px] text-slate-500 truncate block">{p.label.slice(p.label.indexOf('('))}</span>
                   </button>
                 );
               })}
@@ -258,7 +258,7 @@ export function AspectRatioCalc() {
                   }`}
                 >
                   <span className="font-mono font-bold block">{r.w} × {r.h}</span>
-                  <span className="text-[10px] text-slate-500 truncate block">{r.label.split(' ')[2] || ''}</span>
+                  <span className="text-[10px] text-slate-500 truncate block">{r.label.slice(r.label.indexOf('('))}</span>
                 </button>
               ))}
             </div>
