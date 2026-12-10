@@ -54,7 +54,6 @@ const staticPages: PageMetadata[] = [
     ogImage: OG_IMAGES.default,
     priority: '0.9',
     changefreq: 'daily',
-    lastmod: '2026-12-07',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -71,7 +70,6 @@ const staticPages: PageMetadata[] = [
     ogImage: OG_IMAGES.default,
     priority: '0.6',
     changefreq: 'monthly',
-    lastmod: '2026-12-06',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -88,7 +86,6 @@ const staticPages: PageMetadata[] = [
     ogImage: OG_IMAGES.default,
     priority: '0.5',
     changefreq: 'monthly',
-    lastmod: '2026-12-05',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -105,7 +102,6 @@ const staticPages: PageMetadata[] = [
     ogImage: OG_IMAGES.default,
     priority: '0.4',
     changefreq: 'monthly',
-    lastmod: '2026-12-01',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -122,7 +118,6 @@ const staticPages: PageMetadata[] = [
     ogImage: OG_IMAGES.default,
     priority: '0.4',
     changefreq: 'monthly',
-    lastmod: '2026-12-01',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -139,7 +134,6 @@ const staticPages: PageMetadata[] = [
     ogImage: OG_IMAGES.default,
     priority: '0.4',
     changefreq: 'monthly',
-    lastmod: '2026-12-01',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -165,7 +159,6 @@ const categoryPages: PageMetadata[] = CATEGORIES.map((cat) => {
     ogImage: getCategoryOgImage(cat.slug),
     priority: '0.85',
     changefreq: 'weekly',
-    lastmod: cat.lastModified || '2026-12-07',
     schema: [
       {
         '@context': 'https://schema.org',
@@ -273,15 +266,6 @@ const toolPages: PageMetadata[] = TOOLS.map((tool) => {
     },
   ];
 
-  const defaultCategoryLastmod =
-    tool.category === 'image'
-      ? '2026-12-02'
-      : tool.category === 'pdf'
-      ? '2026-12-03'
-      : tool.category === 'student'
-      ? '2026-12-04'
-      : '2026-12-05';
-
   return {
     path: `tools/${tool.slug}`,
     title: tool.metaTitle || `${tool.name} | Tooleora`,
@@ -289,7 +273,6 @@ const toolPages: PageMetadata[] = TOOLS.map((tool) => {
     ogImage: getCategoryOgImage(tool.category),
     priority: tool.isPopular || tool.isFeatured ? '0.8' : '0.75',
     changefreq: 'weekly',
-    lastmod: tool.lastModified || defaultCategoryLastmod,
     schema: schemas,
   };
 });
@@ -302,7 +285,6 @@ const guidesHubPage: PageMetadata = {
   ogImage: OG_IMAGES.guides,
   priority: '0.85',
   changefreq: 'weekly',
-  lastmod: '2026-12-05',
   schema: [
     {
       '@context': 'https://schema.org',
@@ -502,7 +484,7 @@ function customizeHtml(html: string, page: PageMetadata, bodyContent?: string): 
 
   // Inject prerendered semantic body content into <div id="root">
   if (bodyContent) {
-    updated = updated.replace('<div id="root"></div>', () => `<div id="root">${bodyContent}</div>`);
+    updated = updated.replace('<div id="root"></div>', `<div id="root">${bodyContent}</div>`);
   }
 
   return updated;
@@ -597,7 +579,7 @@ if (hpSchemaRegex.test(homepageHtml)) {
 try {
   const hpBody = renderToString(React.createElement(App as React.ComponentType<{ initialPath?: string }>, { initialPath: '/' }));
   if (hpBody) {
-    homepageHtml = homepageHtml.replace('<div id="root"></div>', () => `<div id="root">${hpBody}</div>`);
+    homepageHtml = homepageHtml.replace('<div id="root"></div>', `<div id="root">${hpBody}</div>`);
   }
 } catch (err: any) {
   console.warn('[Prerender Notice] Homepage fallback to client-side shell:', err?.message);
@@ -622,10 +604,10 @@ fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml);
 
 // Generate valid XML Sitemap directly from the registry
 const sitemapUrls: Array<{ loc: string; lastmod: string; changefreq: string; priority: string }> = [
-  { loc: `${SITE_URL}/`, lastmod: '2026-12-07', changefreq: 'daily', priority: '1.0' },
+  { loc: `${SITE_URL}/`, lastmod: '2026-11-30', changefreq: 'daily', priority: '1.0' },
   ...allPages.map((p) => ({
     loc: `${SITE_URL}/${p.path}`,
-    lastmod: p.lastmod || '2026-12-05',
+    lastmod: p.lastmod || '2026-11-30',
     changefreq: p.changefreq || 'weekly',
     priority: p.priority || '0.7',
   })),

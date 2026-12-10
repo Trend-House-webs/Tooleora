@@ -300,10 +300,10 @@ for (const r of expectedRoutes) {
   const expectedOgType = r.startsWith('guides/') ? 'article' : 'website';
 
   const decodedDesc = desc ? desc.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'") : '';
-  if (!title || title.trim().length < 10 || !decodedDesc || decodedDesc.length < 130 || decodedDesc.length > 160) {
+  if (!title || title.trim().length < 10 || !decodedDesc || decodedDesc.length < 130 || decodedDesc.length > 155) {
     emptyOrMalformedMeta++;
   }
-  if (title && title.replace(/&amp;/g, '&').length > 72) {
+  if (title && title.replace(/&amp;/g, '&').length > 70) {
     over70CharTitles++;
   }
 
@@ -393,8 +393,7 @@ for (const r of expectedRoutes) {
         !Array.isArray(orgNode?.founder?.sameAs) ||
         orgNode.founder.sameAs.length !== 9 ||
         !Array.isArray(orgNode?.sameAs) ||
-        orgNode.sameAs.length !== 10 ||
-        orgNode.sameAs.some((u: string) => u.includes('Trend-House-webs'))
+        orgNode.sameAs.length !== 2
       ) {
         routeTypeSchemaErrors++;
       }

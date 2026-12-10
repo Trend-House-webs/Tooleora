@@ -1226,31 +1226,11 @@ export function getGuidesByCategory(categorySlug: string): GuideItem[] {
   return GUIDES.filter((g) => g.categorySlug === categorySlug);
 }
 
-export function getGuidesForTool(toolSlug: string, toolCategory?: string): GuideItem[] {
-  const directMatches = GUIDES.filter(
+export function getGuidesForTool(toolSlug: string): GuideItem[] {
+  return GUIDES.filter(
     (g) =>
       g.primaryTool.slug === toolSlug ||
       g.relatedTools.some((r) => r.slug === toolSlug) ||
       (g.featuredTools && g.featuredTools.some((ft) => ft.slug === toolSlug))
   );
-  if (directMatches.length > 0) {
-    return directMatches;
-  }
-  if (toolCategory === 'image') {
-    const imgGuide = GUIDES.find((g) => g.slug === 'how-to-compress-images-online');
-    return imgGuide ? [imgGuide] : [];
-  }
-  if (toolCategory === 'pdf') {
-    const pdfGuide = GUIDES.find((g) => g.slug === 'how-to-convert-images-to-pdf');
-    return pdfGuide ? [pdfGuide] : [];
-  }
-  if (toolSlug === 'marks-percentage-calculator') {
-    const gpaGuide = GUIDES.find((g) => g.slug === 'how-to-calculate-gpa-and-cgpa');
-    return gpaGuide ? [gpaGuide] : [];
-  }
-  if (toolSlug === 'timestamp-converter' || toolSlug === 'color-converter' || toolSlug === 'password-generator' || toolSlug === 'random-string-generator') {
-    const devGuide = GUIDES.find((g) => g.slug === 'json-formatting-and-base64-encoding-guide');
-    return devGuide ? [devGuide] : [];
-  }
-  return [];
 }
