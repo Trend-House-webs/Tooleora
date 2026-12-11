@@ -177,10 +177,10 @@ export function NumberToWords() {
         <div className="flex flex-wrap gap-1.5 mt-2">
           {[
             { label: '1,000 (Thousand)', val: '1000' },
-            { label: '100,000 (1 Lakh)', val: '100000' },
-            { label: '1,500,000 (1.5M / 15 Lakh)', val: '1500000' },
-            { label: '10,000,000 (10M / 1 Crore)', val: '10000000' },
-            { label: '2,450.50 (Check Amount)', val: '2450.50' },
+            { label: '1,50,000 (1.5 Lakh / 150K)', val: '150000' },
+            { label: '15,00,000 (15 Lakh / 1.5M)', val: '1500000' },
+            { label: '1,00,00,000 (1 Crore / 10M)', val: '10000000' },
+            { label: '2450.50 (Cheque / Invoice)', val: '2450.50' },
           ].map((preset) => (
             <button
               key={preset.val}
@@ -316,27 +316,33 @@ export function NumberToWords() {
             </thead>
             <tbody className="divide-y divide-slate-100 text-slate-700">
               <tr>
-                <td className="py-1.5 px-2 font-bold text-slate-900">100,000</td>
+                <td className="py-1.5 px-2 font-bold text-slate-900">1,000</td>
+                <td className="py-1.5 px-2">One Thousand</td>
+                <td className="py-1.5 px-2 text-indigo-700 font-semibold">One Thousand</td>
+                <td className="py-1.5 px-2">10³</td>
+              </tr>
+              <tr>
+                <td className="py-1.5 px-2 font-bold text-slate-900">100,000 (1,00,000)</td>
                 <td className="py-1.5 px-2">One Hundred Thousand</td>
                 <td className="py-1.5 px-2 text-indigo-700 font-semibold">One Lakh</td>
                 <td className="py-1.5 px-2">10⁵</td>
               </tr>
               <tr>
-                <td className="py-1.5 px-2 font-bold text-slate-900">1,000,000</td>
+                <td className="py-1.5 px-2 font-bold text-slate-900">1,000,000 (10,00,000)</td>
                 <td className="py-1.5 px-2">One Million</td>
                 <td className="py-1.5 px-2 text-indigo-700 font-semibold">Ten Lakh</td>
                 <td className="py-1.5 px-2">10⁶</td>
               </tr>
               <tr>
-                <td className="py-1.5 px-2 font-bold text-slate-900">10,000,000</td>
+                <td className="py-1.5 px-2 font-bold text-slate-900">10,000,000 (1,00,00,000)</td>
                 <td className="py-1.5 px-2">Ten Million</td>
                 <td className="py-1.5 px-2 text-indigo-700 font-semibold">One Crore</td>
                 <td className="py-1.5 px-2">10⁷</td>
               </tr>
               <tr>
-                <td className="py-1.5 px-2 font-bold text-slate-900">1,000,000,000</td>
+                <td className="py-1.5 px-2 font-bold text-slate-900">1,000,000,000 (100,00,00,000)</td>
                 <td className="py-1.5 px-2">One Billion</td>
-                <td className="py-1.5 px-2 text-indigo-700 font-semibold">One Hundred Crore (Arab)</td>
+                <td className="py-1.5 px-2 text-indigo-700 font-semibold">One Hundred Crore (1 Arab)</td>
                 <td className="py-1.5 px-2">10⁹</td>
               </tr>
             </tbody>

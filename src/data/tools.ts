@@ -568,7 +568,7 @@ export const TOOLS: ToolItem[] = [
     metaTitle: 'PNG to WebP Converter — Convert Transparent PNG to WebP | Tooleora',
     metaDescription: 'Convert PNG to WebP online while preserving transparent backgrounds. Adjust WebP quality from 10% to 100% and compare file sizes directly in your browser.',
     icon: 'Layers',
-    usageGuide: 'Select a `.png` graphic, logo, or screenshot and adjust the Output Quality slider from 10% to 100% (default 90%) to re-encode the image into `.webp` format while retaining its transparent alpha channel. The converter shows a live preview on a dotted canvas along with the Original File Size, Converted WEBP Size, and percentage reduction so you can verify visual clarity before clicking Download WEBP Image.',
+    usageGuide: 'Select a `.png` graphic, logo, or screenshot and adjust the Output Quality slider from 10% to 100% (default 90%) to re-encode the image into `.webp` format while retaining its transparent alpha channel. The converter shows a live preview on a dotted canvas along with the Original File Size, Converted WEBP Size, and percentage reduction so you can verify visual clarity before clicking Download WEBP Image. For merchants preparing transparent product cutouts and managing online catalog workflows, you can also explore e-commerce seller utilities on [SellersKit](https://sellerskit.online).',
     howToUse: [
       {
         step: 1,

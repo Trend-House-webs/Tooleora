@@ -100,15 +100,27 @@ function renderFormattedText(text: string) {
     if (match[1] !== undefined && match[2] !== undefined) {
       const linkText = match[1].replace(/\*\*([^*]+)\*\*/g, '$1');
       const linkHref = match[2];
-      parts.push(
-        <Link
-          key={`${linkHref}-${match.index}`}
-          to={linkHref}
-          className="font-semibold text-blue-600 hover:text-blue-800 underline decoration-blue-300 underline-offset-2 transition-colors"
-        >
-          {linkText}
-        </Link>
-      );
+      if (linkHref.startsWith('/')) {
+        parts.push(
+          <Link
+            key={`${linkHref}-${match.index}`}
+            to={linkHref}
+            className="font-semibold text-blue-600 hover:text-blue-800 underline decoration-blue-300 underline-offset-2 transition-colors"
+          >
+            {linkText}
+          </Link>
+        );
+      } else {
+        parts.push(
+          <a
+            key={`${linkHref}-${match.index}`}
+            href={linkHref}
+            className="font-semibold text-blue-600 hover:text-blue-800 underline decoration-blue-300 underline-offset-2 transition-colors"
+          >
+            {linkText}
+          </a>
+        );
+      }
     } else if (match[3] !== undefined) {
       parts.push(
         <strong key={`bold-${match.index}`} className="font-semibold text-slate-900">

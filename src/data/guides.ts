@@ -444,7 +444,7 @@ export const GUIDES: GuideItem[] = [
         heading: 'When to Use WebP for Modern High-Efficiency Performance',
         paragraphs: [
           'WebP was engineered to modernize web asset delivery. It incorporates advanced prediction algorithms from the VP8 video codec, allowing it to compress image data far more efficiently than legacy JPEG and PNG formats.',
-          'Unlike JPEG, WebP supports full alpha transparency while still utilizing lossy compression. This means you can have a transparent product photograph that weighs 80 KB in WebP instead of 600 KB in PNG. Use [PNG to WebP](/tools/png-to-webp) to achieve this saving instantly.',
+          'Unlike JPEG, WebP supports full alpha transparency while still utilizing lossy compression. This means you can have a transparent product photograph that weighs 80 KB in WebP instead of 600 KB in PNG. Use [PNG to WebP](/tools/png-to-webp) to achieve this saving instantly, and pair lightweight product assets with e-commerce seller tools on [SellersKit](https://sellerskit.online) when preparing online storefront catalogs.',
           'For standard camera photographs, converting with [JPG to WebP](/tools/jpg-to-webp) reduces transfer size by 25% to 35% at identical visual quality, accelerating website load times on all modern browsers.',
         ],
         practicalScenario: {

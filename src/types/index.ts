@@ -58,6 +58,14 @@ export interface ToolMethodologySection {
   privacyNote?: string;
 }
 
+export interface ToolReferenceTable {
+  heading: string;
+  caption?: string;
+  intro?: string;
+  headers: string[];
+  rows: string[][];
+}
+
 export interface ToolItem {
   id: string;
   name: string;
@@ -78,11 +86,13 @@ export interface ToolItem {
   technicalDetails?: TechnicalDetails;
   practicalExample?: PracticalExample;
   visualExample?: ToolVisualExample;
+  referenceTable?: ToolReferenceTable;
   methodologySection?: ToolMethodologySection;
   metaTitle?: string;
   metaDescription?: string;
   usageGuide?: string;
   faq?: FAQItem[];
+  lastModified?: string;
   relatedSlugs: string[];
 }
 
@@ -91,6 +101,21 @@ export interface CategoryToolType {
   description: string;
   whenToChoose: string;
   toolSlugs: string[];
+}
+
+export interface CategoryComparisonRow {
+  task: string;
+  recommendedTool: string;
+  toolSlug: string;
+  outputFormat: string;
+  whyChoose: string;
+}
+
+export interface CategoryWorkflow {
+  title: string;
+  scenario: string;
+  steps: string[];
+  toolSlugs?: string[];
 }
 
 export interface CategoryInfo {
@@ -105,4 +130,8 @@ export interface CategoryInfo {
   introParagraph?: string;
   highlights?: string[];
   toolTypes?: CategoryToolType[];
+  comparisonTable?: CategoryComparisonRow[];
+  workflows?: CategoryWorkflow[];
+  faq?: FAQItem[];
+  lastModified?: string;
 }
