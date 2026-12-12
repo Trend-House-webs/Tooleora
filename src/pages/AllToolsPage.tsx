@@ -5,7 +5,6 @@ import { GUIDES } from '../data/guides';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { ToolCard } from '../components/common/ToolCard';
 import { SEO } from '../components/common/SEO';
-import { AdSenseBanner } from '../components/common/AdSenseBanner';
 import { SITE_URL } from '../config/site';
 import { Link } from '../context/RouterContext';
 
@@ -170,9 +169,6 @@ export function AllToolsPage() {
           <p className="text-xs text-slate-500 mt-1">Try resetting the search or category filter.</p>
         </div>
       )}
-
-      {/* AdSense Unit (Between Tools Directory and Guides) */}
-      <AdSenseBanner className="my-8" />
 
       {/* Category Hubs Navigation */}
       <section className="bg-white rounded-3xl border border-[#E5EAF2] p-6 sm:p-8 shadow-[0_2px_12px_rgba(15,23,42,0.03)] space-y-5">

@@ -131,6 +131,9 @@ export function AboutPage() {
           </p>
         </section>
 
+        {/* Non-intrusive AdSense Placement (Within editorial About prose, away from Contact CTA) */}
+        <AdSenseBanner className="my-8" />
+
         {/* Tooleora Online Tools Category Navigation Hub */}
         <section className="p-6 sm:p-8 bg-white rounded-2xl border border-slate-200/90 shadow-xs space-y-6">
           <div>
@@ -268,8 +271,6 @@ export function AboutPage() {
           </div>
         </section>
       </div>
-
-      <AdSenseBanner className="mt-8 sm:mt-10" />
     </div>
   );
 }
@@ -350,8 +351,6 @@ export function PrivacyPage() {
           </p>
         </div>
       </div>
-
-      <AdSenseBanner className="mt-8 sm:mt-10" />
     </div>
   );
 }
@@ -418,8 +417,6 @@ export function TermsPage() {
           </p>
         </div>
       </div>
-
-      <AdSenseBanner className="mt-8 sm:mt-10" />
     </div>
   );
 }
@@ -493,8 +490,6 @@ export function DisclaimerPage() {
           </ul>
         </div>
       </div>
-
-      <AdSenseBanner className="mt-8 sm:mt-10" />
     </div>
   );
 }
@@ -771,8 +766,6 @@ export function ContactPage() {
           </div>
         </div>
       </div>
-
-      <AdSenseBanner className="mt-12" />
     </div>
   );
 }

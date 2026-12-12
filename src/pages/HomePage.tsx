@@ -345,11 +345,6 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
         </div>
       </section>
 
-      {/* AdSense Unit (Between Popular Tools and Explore by Category) */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <AdSenseBanner className="my-0" />
-      </div>
-
       {/* 3. Categorized Catalog */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 pb-2 border-b border-[#E5EAF2] gap-4">
@@ -459,11 +454,6 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
         )}
       </section>
 
-      {/* AdSense Unit (Between Catalog and Guides) */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <AdSenseBanner className="my-0" />
-      </div>
-
       {/* 5. Tooleora Principles (Why Tooleora?) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-white rounded-3xl border border-[#E5EAF2] p-8 sm:p-12 shadow-[0_2px_12px_rgba(15,23,42,0.03)]">
@@ -522,6 +512,11 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
           </div>
         </div>
       </section>
+
+      {/* Non-intrusive AdSense Placement (After Why Tooleora editorial section, before Guides) */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <AdSenseBanner className="my-0" />
+      </div>
 
       {/* 6. Practical Guides & Workflow Tutorials */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

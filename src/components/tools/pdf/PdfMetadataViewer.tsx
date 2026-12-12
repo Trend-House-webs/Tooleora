@@ -156,7 +156,7 @@ export function PdfMetadataViewer() {
             {isLoading ? 'Reading PDF metadata locally...' : 'Select PDF document to inspect'}
           </h3>
           <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
-            Inspect document title, author, producer, creation dates, PDF version, encryption status, and exact page count up to 100 MB client-side.
+            Inspect document title, author, subject, creator, producer, timestamps, PDF version, and encryption status up to 100 MB client-side.
           </p>
           <label className="mt-4 inline-flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-xl cursor-pointer transition-colors shadow-xs">
             {isLoading ? 'Inspecting...' : 'Browse PDF File'}
@@ -197,22 +197,22 @@ export function PdfMetadataViewer() {
       {/* Metrics Row */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div className="p-4 bg-blue-50/70 border border-blue-200/60 rounded-xl text-center">
-          <span className="text-[11px] font-semibold text-blue-700 uppercase">Page Count</span>
-          <p className="text-3xl font-extrabold font-mono text-blue-600 mt-1">{pdfInfo.pageCount}</p>
-        </div>
-        <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl text-center">
-          <span className="text-[11px] font-semibold text-slate-500 uppercase">Standard Version</span>
-          <p className="text-lg font-bold font-mono text-slate-800 mt-2">{pdfInfo.pdfVersion}</p>
+          <span className="text-[11px] font-semibold text-blue-700 uppercase">PDF Standard</span>
+          <p className="text-xl font-extrabold font-mono text-blue-700 mt-2">{pdfInfo.pdfVersion}</p>
         </div>
         <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl text-center">
           <span className="text-[11px] font-semibold text-slate-500 uppercase">Encryption</span>
-          <p className="text-xs font-bold text-slate-800 mt-3">
+          <p className="text-sm font-bold text-slate-800 mt-2.5">
             {pdfInfo.isEncrypted ? 'Encrypted' : 'Unencrypted'}
           </p>
         </div>
         <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl text-center">
           <span className="text-[11px] font-semibold text-slate-500 uppercase">File Size</span>
           <p className="text-base font-bold font-mono text-slate-800 mt-2.5">{pdfInfo.sizeFormatted}</p>
+        </div>
+        <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl text-center">
+          <span className="text-[11px] font-semibold text-slate-500 uppercase">Pages</span>
+          <p className="text-xl font-bold font-mono text-slate-800 mt-2">{pdfInfo.pageCount}</p>
         </div>
       </div>
 

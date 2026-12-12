@@ -496,9 +496,6 @@ export function ToolPageWrapper({ tool }: ToolPageWrapperProps) {
         {renderWorkspace()}
       </section>
 
-      {/* Non-intrusive Ad Placement */}
-      <AdSenseBanner className="mb-12" />
-
       {/* Concise "How to Use" Section with 3-5 Tool-Specific Steps */}
       <section
         aria-labelledby="how-to-use-heading"
@@ -732,6 +729,9 @@ export function ToolPageWrapper({ tool }: ToolPageWrapperProps) {
           </div>
         </section>
       )}
+
+      {/* Non-intrusive Ad Placement (below editorial instructions, worked example, methodology & FAQs) */}
+      <AdSenseBanner className="my-10 sm:my-12" />
 
       {/* Contextual Tutorial Guides Link Block (when matching guides exist) */}
       {relatedGuides.length > 0 && (

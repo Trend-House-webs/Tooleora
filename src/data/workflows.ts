@@ -60,10 +60,10 @@ export const WORKFLOW_KITS: WorkflowKit[] = [
         name: 'Passport Photo Resizer',
         path: '/tools/passport-photo-resizer',
         actionLabel: 'Open Passport Resizer',
-        badge: 'Biometric Framing',
-        description: 'Crop and frame your portrait using standard passport dimensions (2×2 in, 35×45 mm, 30×40 mm).',
+        badge: 'Preset Crop',
+        description: 'Crop and resize your portrait using common passport pixel presets (600×600, 413×531, 590×826 px).',
         guidance:
-          'Position your face within the biometric guideline overlay, centering the eyes and chin. Confirm with your jurisdiction’s official requirements before proceeding.',
+          'Select a dimension preset and background fill, inspect the centered crop preview, and confirm all framing, head-size, and background rules with your jurisdiction’s passport authority.',
       },
       {
         stepNumber: 3,
@@ -148,7 +148,7 @@ export const WORKFLOW_KITS: WorkflowKit[] = [
       {
         stepNumber: 4,
         slug: 'pdf-page-counter',
-        name: 'PDF Page Counter & Auditor',
+        name: 'PDF Page Counter',
         path: '/tools/pdf-page-counter',
         actionLabel: 'Open Page Counter',
         badge: 'Final Audit',

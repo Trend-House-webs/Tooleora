@@ -606,7 +606,72 @@ assert('AdSense Integration', 'Google AdSense script is present in dist/index.ht
 
 const toolPageHtml = fs.readFileSync(path.join(distDir, 'tools', 'word-counter', 'index.html'), 'utf8');
 const hasAdUnitInTool = toolPageHtml.includes('class="adsbygoogle"') && toolPageHtml.includes('data-ad-slot="8603656892"');
-assert('AdSense Integration', 'AdSense ad units are present on tool pages outside interactive workspace', hasAdUnitInTool);
+const toolAdIdx = toolPageHtml.indexOf('class="adsbygoogle"');
+const toolHowToIdx = toolPageHtml.indexOf('id="how-to-use-heading"');
+const toolMethodologyIdx = toolPageHtml.indexOf('id="methodology-heading"');
+const toolAdBelowEditorial =
+  toolAdIdx !== -1 &&
+  toolHowToIdx !== -1 &&
+  toolMethodologyIdx !== -1 &&
+  toolAdIdx > toolHowToIdx &&
+  toolAdIdx > toolMethodologyIdx;
+assert(
+  'AdSense Integration',
+  'AdSense ad units on tool pages are placed below How to Use, Methodology & Q&A sections',
+  hasAdUnitInTool && toolAdBelowEditorial
+);
+
+const adFreeRoutes = [
+  'privacy',
+  'terms',
+  'disclaimer',
+  'contact',
+  'tools',
+  ...CATEGORIES.map((c) => `category/${c.slug}`),
+];
+const unexpectedAdsOnExcludedPages = adFreeRoutes.filter((r) => {
+  const html = fs.readFileSync(path.join(distDir, r, 'index.html'), 'utf8');
+  return html.includes('class="adsbygoogle"');
+});
+assert(
+  'AdSense Integration',
+  'No AdSense units appear on Privacy, Terms, Disclaimer, Contact, All Tools, or Category pages',
+  unexpectedAdsOnExcludedPages.length === 0,
+  unexpectedAdsOnExcludedPages.join(', ')
+);
+
+const homeAdMatches = distIndex.match(/class="adsbygoogle"/g) || [];
+const homeAdIdx = distIndex.indexOf('class="adsbygoogle"');
+const homeWhyIdx = distIndex.indexOf('Why Tooleora?');
+const homeGuidesIdx = distIndex.indexOf('Practical Guides &amp; Workflow Tutorials');
+assert(
+  'AdSense Integration',
+  'Homepage contains exactly 1 AdSense unit placed after Why Tooleora? and before Guides',
+  homeAdMatches.length === 1 && homeWhyIdx !== -1 && homeGuidesIdx !== -1 && homeAdIdx > homeWhyIdx && homeAdIdx < homeGuidesIdx
+);
+
+const aboutHtml = fs.readFileSync(path.join(distDir, 'about', 'index.html'), 'utf8');
+const aboutAdMatches = aboutHtml.match(/class="adsbygoogle"/g) || [];
+const aboutAdIdx = aboutHtml.indexOf('class="adsbygoogle"');
+const aboutCategoriesIdx = aboutHtml.indexOf('Explore Tooleora Categories');
+const aboutContactBtnIdx = aboutHtml.indexOf('Contact Tooleora &amp; Submit Feedback');
+assert(
+  'AdSense Integration',
+  'About page contains 1 AdSense unit separated from Contact CTA and Category navigation',
+  aboutAdMatches.length === 1 && aboutCategoriesIdx !== -1 && aboutContactBtnIdx !== -1 && aboutAdIdx < aboutCategoriesIdx && aboutAdIdx < aboutContactBtnIdx
+);
+
+const guidesIndexHtml = fs.readFileSync(path.join(distDir, 'guides', 'index.html'), 'utf8');
+const guidesIndexAdMatches = guidesIndexHtml.match(/class="adsbygoogle"/g) || [];
+const firstGuideHtml = fs.readFileSync(path.join(distDir, 'guides', GUIDES[0].slug, 'index.html'), 'utf8');
+const firstGuideAdMatches = firstGuideHtml.match(/class="adsbygoogle"/g) || [];
+const firstGuideAdIdx = firstGuideHtml.indexOf('class="adsbygoogle"');
+const firstGuideRelIdx = firstGuideHtml.indexOf('Related Tools to Explore');
+assert(
+  'AdSense Integration',
+  'Guides index and guide detail pages place 1 AdSense unit after editorial content and before Related Tools/CTA',
+  guidesIndexAdMatches.length === 1 && firstGuideAdMatches.length === 1 && firstGuideRelIdx !== -1 && firstGuideAdIdx < firstGuideRelIdx
+);
 
 const cspMatches = vercelConfig.headers?.some(
   (h: any) => h.headers?.some((item: any) => item.key === 'Content-Security-Policy' && item.value.includes('pagead2.googlesyndication.com') && item.value.includes('doubleclick.net'))
@@ -701,6 +766,66 @@ assert('Calculator Logic', 'Grade Calculator evaluates achievable passing target
 const arGcd = testGcd(1920, 1080);
 assert('Calculator Logic', 'Aspect Ratio Calculator reduces 1920x1080 to 16:9 with GCD 120',
   arGcd === 120 && 1920 / arGcd === 16 && 1080 / arGcd === 9);
+
+// -------------------------------------------------------------
+// Suite 12: UX Accuracy, Tool Separation & Quality Polish
+// -------------------------------------------------------------
+const readingTimeSource = fs.readFileSync('src/components/tools/student/ReadingTimeCalc.tsx', 'utf8');
+const readingTimeHtml = fs.readFileSync(path.join(distDir, 'tools', 'reading-time-calculator', 'index.html'), 'utf8');
+const rtWorkspaceSlice = readingTimeHtml.slice(
+  readingTimeHtml.indexOf('aria-label="Reading Time'),
+  readingTimeHtml.indexOf('id="how-to-use-heading"')
+);
+assert(
+  'UX & Quality Polish',
+  'Reading Time Calculator starts empty with explicit Load Sample Text control and no pre-calculated durations',
+  readingTimeSource.includes("useState<string>('')") &&
+    rtWorkspaceSlice.includes('Enter your text to calculate reading and speaking time.') &&
+    rtWorkspaceSlice.includes('Load Sample Text') &&
+    rtWorkspaceSlice.includes('→ —') &&
+    !rtWorkspaceSlice.includes('225 words/min') &&
+    !rtWorkspaceSlice.includes('130 words/min') &&
+    !rtWorkspaceSlice.includes('The pursuit of focused knowledge acquisition')
+);
+
+const pdfMetaHtml = fs.readFileSync(path.join(distDir, 'tools', 'pdf-metadata-viewer', 'index.html'), 'utf8');
+const pdfPageHtml = fs.readFileSync(path.join(distDir, 'tools', 'pdf-page-counter', 'index.html'), 'utf8');
+const pdfMetaH1 = (pdfMetaHtml.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || '';
+const pdfPageH1 = (pdfPageHtml.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || '';
+const pdfPageSource = fs.readFileSync('src/components/tools/pdf/PdfPageCounter.tsx', 'utf8');
+const pdfMetaSource = fs.readFileSync('src/components/tools/pdf/PdfMetadataViewer.tsx', 'utf8');
+assert(
+  'UX & Quality Polish',
+  'PDF Metadata Viewer and PDF Page Counter have distinct H1s, separated intents, and no duplicated metadata inspection',
+  pdfMetaH1.length > 0 &&
+    pdfPageH1.length > 0 &&
+    pdfMetaH1 !== pdfPageH1 &&
+    !pdfMetaH1.includes('Page Counter') &&
+    !pdfPageSource.includes('getTitle') &&
+    !pdfPageSource.includes('getAuthor') &&
+    !pdfPageSource.includes('getProducer') &&
+    pdfMetaSource.indexOf('PDF Standard') < pdfMetaSource.indexOf('Pages')
+);
+
+const passportSource = fs.readFileSync('src/components/tools/image/PassportPhotoResizer.tsx', 'utf8');
+const passportHtml = fs.readFileSync(path.join(distDir, 'tools', 'passport-photo-resizer', 'index.html'), 'utf8');
+assert(
+  'UX & Quality Polish',
+  'Passport Photo Resizer includes authority disclaimer, distinguishes pixels vs 300 PPI/DPI, and avoids compliance guarantees',
+  passportHtml.includes('Resizing alone does not guarantee acceptance') &&
+    passportSource.includes('Pixel dimensions vs. DPI metadata') &&
+    !passportHtml.toLowerCase().includes('300 dpi compliance') &&
+    !passportHtml.toLowerCase().includes('official dimensions')
+);
+
+const jpgToPdfSource = fs.readFileSync('src/components/tools/pdf/JpgToPdfTool.tsx', 'utf8');
+const jpgToPdfHtml = fs.readFileSync(path.join(distDir, 'tools', 'jpg-to-pdf', 'index.html'), 'utf8');
+const jpgPrivacyMatches = jpgToPdfHtml.match(/Your files are processed in your browser and are not uploaded to our server\./g) || [];
+assert(
+  'UX & Quality Polish',
+  'JPG to PDF renders a single privacy notice without duplicate bottom notice bar',
+  jpgPrivacyMatches.length === 1 && !jpgToPdfSource.includes('compiled directly in browser memory without server uploads')
+);
 
 // -------------------------------------------------------------
 // Output Report

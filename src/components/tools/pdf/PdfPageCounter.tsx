@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FileText, RefreshCw, ShieldCheck, AlertCircle, Copy, Check, Hash } from 'lucide-react';
+import { RefreshCw, ShieldCheck, AlertCircle, Copy, Check, Hash } from 'lucide-react';
 import { formatBytes, validatePdfFile } from '../../../utils/fileHelpers';
 
 interface PageDimension {
@@ -13,24 +13,18 @@ interface PageDimension {
   orientation: 'Portrait' | 'Landscape' | 'Square';
 }
 
-interface PdfInspectionResult {
+interface PdfPageResult {
   fileName: string;
   fileSizeBytes: number;
   pageCount: number;
-  author?: string;
-  title?: string;
-  creator?: string;
-  producer?: string;
-  creationDate?: string;
-  modificationDate?: string;
   pageDimensions: PageDimension[];
 }
 
 export function PdfPageCounter() {
-  const [result, setResult] = useState<PdfInspectionResult | null>(null);
+  const [result, setResult] = useState<PdfPageResult | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [copiedSummary, setCopiedSummary] = useState<boolean>(false);
 
   const handleFile = async (files: FileList | null) => {
     if (!files || files.length === 0) return;
@@ -74,23 +68,10 @@ export function PdfPageCounter() {
         };
       });
 
-      const title = doc.getTitle();
-      const author = doc.getAuthor();
-      const creator = doc.getCreator();
-      const producer = doc.getProducer();
-      const creationDate = doc.getCreationDate() ? doc.getCreationDate()?.toLocaleString() : undefined;
-      const modificationDate = doc.getModificationDate() ? doc.getModificationDate()?.toLocaleString() : undefined;
-
       setResult({
         fileName: file.name,
         fileSizeBytes: file.size,
         pageCount,
-        title,
-        author,
-        creator,
-        producer,
-        creationDate,
-        modificationDate,
         pageDimensions: dimensions,
       });
     } catch {
@@ -100,18 +81,30 @@ export function PdfPageCounter() {
     }
   };
 
-  const copyVal = (text: string, key: string) => {
-    navigator.clipboard.writeText(text);
-    setCopiedKey(key);
-    setTimeout(() => setCopiedKey(null), 2000);
+  const handleCopySummary = () => {
+    if (!result) return;
+    const avgKb = (result.fileSizeBytes / (result.pageCount || 1) / 1024).toFixed(1);
+    const p1 = result.pageDimensions[0];
+    const lines = [
+      `File Name: ${result.fileName}`,
+      `Total Pages: ${result.pageCount}`,
+      `File Size: ${formatBytes(result.fileSizeBytes)} (${avgKb} KB/page average)`,
+      p1 ? `Page 1 Size: ${p1.widthMm} × ${p1.heightMm} mm (${p1.widthInches} × ${p1.heightInches} in, ${p1.orientation})` : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+    navigator.clipboard.writeText(lines);
+    setCopiedSummary(true);
+    setTimeout(() => setCopiedSummary(false), 2000);
   };
 
   return (
     <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs">
       <div className="mb-6">
-        <h2 className="text-xl font-bold text-slate-900">PDF Page Counter & Size Inspector</h2>
+        <h2 className="text-xl font-bold text-slate-900">PDF Page Counter &amp; Size Inspector</h2>
         <p className="text-sm text-slate-500 mt-1">
-          Instantly determine the exact page count, dimensions (points, inches, mm), and file size of any PDF file.
+          Count total PDF pages, check file size and average KB per page, and inspect page dimensions in mm, inches, and points.
         </p>
       </div>
 
@@ -128,7 +121,7 @@ export function PdfPageCounter() {
               <Hash className="w-6 h-6" />
             </div>
             <p className="text-sm font-semibold text-slate-800">
-              {isLoading ? 'Counting pages & analyzing...' : 'Click or drop a PDF file to count pages'}
+              {isLoading ? 'Counting pages & analyzing dimensions...' : 'Click or drop a PDF file to count pages'}
             </p>
             <p className="text-xs text-slate-500 mt-1">
               Supports PDF documents up to 100 MB. Local client-side inspection.
@@ -137,6 +130,31 @@ export function PdfPageCounter() {
         </div>
       ) : (
         <div className="space-y-6 mb-6">
+          {/* File Header + Controls */}
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+            <div className="min-w-0">
+              <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Selected Document</p>
+              <p className="text-sm font-semibold text-slate-900 font-mono truncate max-w-md">{result.fileName}</p>
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handleCopySummary}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg transition-colors cursor-pointer"
+              >
+                {copiedSummary ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                {copiedSummary ? 'Copied' : 'Copy Summary'}
+              </button>
+              <button
+                type="button"
+                onClick={() => setResult(null)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-blue-600 hover:text-blue-800 bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors cursor-pointer"
+              >
+                <RefreshCw className="w-3.5 h-3.5" /> Check another file
+              </button>
+            </div>
+          </div>
+
           {/* Top Key Metric Banner */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="p-5 rounded-xl bg-blue-50/60 border border-blue-200">
@@ -166,12 +184,14 @@ export function PdfPageCounter() {
             </div>
           </div>
 
-          {/* Per-Page Dimensions Breakdown (first 10 pages when multi-page) */}
-          {result.pageDimensions.length > 1 && (
+          {/* Per-Page Dimensions Breakdown */}
+          {result.pageDimensions.length > 0 && (
             <div className="border border-slate-200 rounded-xl overflow-hidden">
               <div className="bg-slate-50 px-4 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-bold text-slate-700 uppercase tracking-wide">
-                  Per-Page Dimensions Preview (Pages 1–{result.pageDimensions.length})
+                  {result.pageDimensions.length === 1
+                    ? 'Page Dimensions Breakdown'
+                    : `Per-Page Dimensions Preview (Pages 1–${result.pageDimensions.length})`}
                 </span>
                 {result.pageCount > result.pageDimensions.length && (
                   <span className="text-2xs text-slate-500">
@@ -205,52 +225,6 @@ export function PdfPageCounter() {
               </div>
             </div>
           )}
-
-          {/* Document Properties Table */}
-          <div className="border border-slate-200 rounded-xl overflow-hidden">
-            <div className="bg-slate-50 px-4 py-3 border-b border-slate-200 flex items-center justify-between">
-              <span className="text-xs font-bold text-slate-700 uppercase tracking-wide">
-                Document Details
-              </span>
-              <button
-                onClick={() => setResult(null)}
-                className="text-xs font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1 cursor-pointer"
-              >
-                <RefreshCw className="w-3.5 h-3.5" /> Check another file
-              </button>
-            </div>
-
-            <div className="divide-y divide-slate-100 text-xs sm:text-sm">
-              <div className="grid grid-cols-3 p-3.5 hover:bg-slate-50">
-                <span className="text-slate-500 font-medium">File Name</span>
-                <span className="col-span-2 text-slate-800 font-mono break-all">{result.fileName}</span>
-              </div>
-              {result.title && (
-                <div className="grid grid-cols-3 p-3.5 hover:bg-slate-50">
-                  <span className="text-slate-500 font-medium">PDF Title</span>
-                  <span className="col-span-2 text-slate-800">{result.title}</span>
-                </div>
-              )}
-              {result.author && (
-                <div className="grid grid-cols-3 p-3.5 hover:bg-slate-50">
-                  <span className="text-slate-500 font-medium">Author</span>
-                  <span className="col-span-2 text-slate-800">{result.author}</span>
-                </div>
-              )}
-              {result.producer && (
-                <div className="grid grid-cols-3 p-3.5 hover:bg-slate-50">
-                  <span className="text-slate-500 font-medium">Producer / Software</span>
-                  <span className="col-span-2 text-slate-800">{result.producer}</span>
-                </div>
-              )}
-              {result.creationDate && (
-                <div className="grid grid-cols-3 p-3.5 hover:bg-slate-50">
-                  <span className="text-slate-500 font-medium">Created On</span>
-                  <span className="col-span-2 text-slate-800">{result.creationDate}</span>
-                </div>
-              )}
-            </div>
-          </div>
         </div>
       )}
 

@@ -510,6 +510,9 @@ export function GuideDetailPage({ guide }: GuideDetailPageProps) {
           </div>
         </section>
 
+        {/* AdSense Placement (After editorial article content & author bio, separated from tool cards) */}
+        <AdSenseBanner className="my-10" />
+
         {/* Related Tools Internal Linking Cluster */}
         <section className="pt-10 border-t border-[#E5EAF2]">
           <div className="mb-6">
@@ -543,9 +546,6 @@ export function GuideDetailPage({ guide }: GuideDetailPageProps) {
             ))}
           </div>
         </section>
-
-        {/* AdSense Placement (Below article content, before discovery links) */}
-        <AdSenseBanner className="my-10" />
 
         {/* Category Connection Banner */}
         <section className="p-6 sm:p-8 rounded-3xl bg-white border border-[#E5EAF2] shadow-[0_2px_12px_rgba(15,23,42,0.03)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">

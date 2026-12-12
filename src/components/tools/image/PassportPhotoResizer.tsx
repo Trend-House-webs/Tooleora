@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Download, RefreshCw, ShieldCheck, AlertCircle, Check } from 'lucide-react';
+import { Download, RefreshCw, ShieldCheck, AlertCircle, Check, Info, ExternalLink } from 'lucide-react';
 import { ImageDropzone } from './ImageDropzone';
 import { validateImageFile, downloadBlob, formatBytes } from '../../../utils/fileHelpers';
 import { loadImageFromFile } from '../../../utils/imageCompression';
@@ -10,17 +10,82 @@ interface PassportPreset {
   country: string;
   widthPx: number;
   heightPx: number;
-  dimensionsDesc: string;
+  printSizeDesc: string;
+  digitalNote: string;
+  isExamplePreset?: boolean;
+  sourceUrl?: string;
+  sourceLabel?: string;
 }
 
 const PRESETS: PassportPreset[] = [
-  { id: 'us', name: 'US Passport / Visa', country: 'United States', widthPx: 600, heightPx: 600, dimensionsDesc: '2 × 2 inches (51 × 51 mm) @ 300 DPI' },
-  { id: 'uk_eu', name: 'UK / Schengen Visa / EU', country: 'Europe / UK', widthPx: 413, heightPx: 531, dimensionsDesc: '35 × 45 mm @ 300 DPI' },
-  { id: 'india', name: 'India Passport / OCI', country: 'India', widthPx: 600, heightPx: 600, dimensionsDesc: '51 × 51 mm (2 × 2 inches)' },
-  { id: 'canada', name: 'Canada Passport', country: 'Canada', widthPx: 590, heightPx: 826, dimensionsDesc: '50 × 70 mm @ 300 DPI' },
-  { id: 'australia', name: 'Australia Passport', country: 'Australia', widthPx: 413, heightPx: 531, dimensionsDesc: '35 × 45 mm @ 300 DPI' },
-  { id: 'china', name: 'China Visa / Passport', country: 'China', widthPx: 390, heightPx: 567, dimensionsDesc: '33 × 48 mm @ 300 DPI' },
+  {
+    id: 'us',
+    name: 'US Square Format (2 × 2 in)',
+    country: 'United States',
+    widthPx: 600,
+    heightPx: 600,
+    printSizeDesc: 'Print size: 2 × 2 in (51 × 51 mm)',
+    digitalNote: 'Digital minimum: 600 × 600 px (300 PPI print ratio)',
+    sourceUrl: 'https://travel.state.gov/content/travel/en/passports/how-apply/photos.html',
+    sourceLabel: 'travel.state.gov',
+  },
+  {
+    id: 'uk_eu',
+    name: '35 × 45 mm Print Ratio (UK / EU)',
+    country: 'United Kingdom / EU',
+    widthPx: 413,
+    heightPx: 531,
+    printSizeDesc: 'Print ratio: 35 × 45 mm (@ 300 PPI)',
+    digitalNote: 'Note: UK online upload requires ≥600 × 750 px',
+    sourceUrl: 'https://www.gov.uk/photos-for-passports',
+    sourceLabel: 'gov.uk',
+  },
+  {
+    id: 'india',
+    name: '2 × 2 in / 51 × 51 mm (Common Example)',
+    country: 'Common Size Example',
+    widthPx: 600,
+    heightPx: 600,
+    printSizeDesc: 'Common reference: 51 × 51 mm (@ 300 PPI)',
+    digitalNote: 'Example size preset — confirm current portal pixel & KB specs',
+    isExamplePreset: true,
+  },
+  {
+    id: 'canada',
+    name: 'Canada Print Ratio (50 × 70 mm)',
+    country: 'Canada',
+    widthPx: 590,
+    heightPx: 826,
+    printSizeDesc: 'Print size: 50 × 70 mm (@ 300 PPI)',
+    digitalNote: 'Paper prints require commercial studio name/date on back',
+    sourceUrl: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html',
+    sourceLabel: 'canada.ca',
+  },
+  {
+    id: 'australia',
+    name: 'Australia Print Ratio (35 × 45 mm)',
+    country: 'Australia',
+    widthPx: 413,
+    heightPx: 531,
+    printSizeDesc: 'Print range: 35–40 × 45–50 mm (@ 300 PPI)',
+    digitalNote: 'Verify 32–36 mm head height & print guidelines',
+    sourceUrl: 'https://www.passports.gov.au/help/passport-photos',
+    sourceLabel: 'passports.gov.au',
+  },
+  {
+    id: 'china',
+    name: '33 × 48 mm (Common Example)',
+    country: 'Common Size Example',
+    widthPx: 390,
+    heightPx: 567,
+    printSizeDesc: 'Common reference: 33 × 48 mm (@ 300 PPI)',
+    digitalNote: 'Example size preset — verify exact consular specs',
+    isExamplePreset: true,
+  },
 ];
+
+const AUTHORITY_DISCLAIMER =
+  'Passport photo requirements vary by country and document type. This tool helps resize your image, but the correct dimensions, framing, background, head size, and file requirements must be checked with the relevant passport authority. Resizing alone does not guarantee acceptance.';
 
 export function PassportPhotoResizer() {
   const [file, setFile] = useState<File | null>(null);
@@ -120,9 +185,13 @@ export function PassportPhotoResizer() {
         <ImageDropzone
           onImageSelected={handleSelectFile}
           accept="image/jpeg,image/png,image/webp"
-          title="Select portrait photo to format for passport or visa"
-          subtitle="Resize to official dimensions for US, EU, UK, Canada, India, and Australia with crisp 300 DPI compliance."
+          title="Select a portrait photo to crop and resize"
+          subtitle="Resize to common pixel dimensions (600×600 px, 413×531 px, 590×826 px). Always verify framing and official rules with your passport authority."
         />
+        <div className="p-3.5 bg-amber-50/80 border border-amber-200/80 rounded-xl flex items-start gap-2.5 text-xs text-amber-950 leading-relaxed">
+          <Info className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+          <p>{AUTHORITY_DISCLAIMER}</p>
+        </div>
       </div>
     );
   }
@@ -144,11 +213,17 @@ export function PassportPhotoResizer() {
         </button>
       </div>
 
-      {/* Preset Country Standards */}
+      {/* Size Presets */}
       <div className="space-y-3">
-        <label className="block text-xs font-bold text-slate-900 uppercase tracking-wider">
-          Select Passport / Visa Requirement
-        </label>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <label className="block text-xs font-bold text-slate-900 uppercase tracking-wider">
+            Select Pixel Dimension Preset
+          </label>
+          <span className="text-[11px] text-slate-500">
+            Pixel sizes reflect print ratios scaled at 300 PPI
+          </span>
+        </div>
+
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {PRESETS.map((p) => {
             const isSelected = selectedPreset.id === p.id;
@@ -163,21 +238,39 @@ export function PassportPhotoResizer() {
                     : 'border-slate-200 hover:border-slate-300 bg-white'
                 }`}
               >
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-1.5">
                   <span className="font-semibold text-xs text-slate-900">{p.name}</span>
-                  {isSelected && <Check className="w-4 h-4 text-blue-600" />}
+                  {isSelected && <Check className="w-4 h-4 text-blue-600 shrink-0" />}
                 </div>
-                <p className="text-[11px] text-slate-500 mt-1">{p.dimensionsDesc}</p>
-                <p className="text-[11px] font-mono font-medium text-blue-700 mt-0.5">{p.widthPx} × {p.heightPx} px</p>
+                <p className="text-[11px] text-slate-600 mt-1">{p.printSizeDesc}</p>
+                <p className="text-[11px] font-mono font-medium text-blue-700 mt-0.5">
+                  Output: {p.widthPx} × {p.heightPx} px
+                </p>
+                <p className="text-[10px] text-slate-500 mt-1">{p.digitalNote}</p>
               </button>
             );
           })}
         </div>
+
+        {selectedPreset.sourceUrl && (
+          <div className="text-xs text-slate-600 flex flex-wrap items-center gap-1.5 pt-1">
+            <span>Reference guidelines for {selectedPreset.country}:</span>
+            <a
+              href={selectedPreset.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-semibold text-blue-600 hover:text-blue-800 underline"
+            >
+              <span>{selectedPreset.sourceLabel}</span>
+              <ExternalLink className="w-3 h-3" />
+            </a>
+          </div>
+        )}
       </div>
 
       {/* Background fill */}
-      <div className="flex items-center gap-4 text-xs">
-        <span className="font-semibold text-slate-700">Border / Fill Background:</span>
+      <div className="flex flex-wrap items-center gap-4 text-xs">
+        <span className="font-semibold text-slate-700">Canvas Background Fill:</span>
         <label className="flex items-center gap-1.5 cursor-pointer">
           <input
             type="radio"
@@ -212,7 +305,7 @@ export function PassportPhotoResizer() {
         >
           <img
             src={previewUrl}
-            alt="Passport crop preview"
+            alt="Resized portrait crop preview"
             className="w-full h-full object-cover"
           />
           <div className="absolute bottom-2 right-2 px-2 py-0.5 bg-black/70 backdrop-blur-xs text-white rounded text-[10px] font-mono">
@@ -229,8 +322,19 @@ export function PassportPhotoResizer() {
           className="w-full sm:flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 disabled:opacity-50 text-white font-semibold rounded-xl text-sm transition-colors cursor-pointer shadow-xs"
         >
           <Download className="w-4 h-4" />
-          {isProcessing ? 'Processing locally...' : `Download ${selectedPreset.name} Photo`}
+          {isProcessing ? 'Processing locally...' : `Download Resized JPEG (${selectedPreset.widthPx} × ${selectedPreset.heightPx} px)`}
         </button>
+      </div>
+
+      {/* Clear Authority Disclaimer & Technical Distinction */}
+      <div className="p-3.5 bg-amber-50/80 border border-amber-200/80 rounded-xl flex items-start gap-2.5 text-xs text-amber-950 leading-relaxed">
+        <Info className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+        <div className="space-y-1">
+          <p>{AUTHORITY_DISCLAIMER}</p>
+          <p className="text-[11px] text-amber-900">
+            <strong>Pixel dimensions vs. DPI metadata:</strong> This tool exports a JPEG at the exact pixel dimensions shown above (calculated for common 300 PPI print ratios). Standard browser canvas export does not write custom DPI metadata headers into the JPEG file.
+          </p>
+        </div>
       </div>
 
       <div className="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-slate-500">

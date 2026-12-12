@@ -732,7 +732,7 @@ export const GUIDES: GuideItem[] = [
         slug: 'pdf-metadata-viewer',
         name: 'PDF Metadata Viewer',
         path: '/tools/pdf-metadata-viewer',
-        context: 'Inspect page count, title metadata, and document dimensions of your generated PDF.',
+        context: 'Inspect embedded title, author, producer, creation dates, PDF version, and encryption status.',
       },
     ],
     keyTakeaways: [
@@ -846,7 +846,7 @@ export const GUIDES: GuideItem[] = [
           '[Merge PDF](/tools/merge-pdf): Combine multiple separate documents or generated PDFs into one cohesive file.',
           '[Rotate PDF](/tools/rotate-pdf): Fix upside-down or sideways pages that were scanned at an awkward angle.',
           '[Split PDF](/tools/split-pdf): Extract specific pages if you only need to submit a portion of a larger packet.',
-          '[PDF Metadata Viewer](/tools/pdf-metadata-viewer): Inspect total page count and verify file properties before submission.',
+          '[PDF Metadata Viewer](/tools/pdf-metadata-viewer): Inspect embedded title, author, producer, PDF version, and encryption status.',
           '[PDF Page Counter](/tools/pdf-page-counter): Check exact page counts and per-page millimeter/inch dimensions across submitted files.',
         ],
       },
