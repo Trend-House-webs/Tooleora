@@ -1,16 +1,22 @@
-import React, { Suspense } from 'react';
+import React from 'react';
 import { ToolItem } from '../types';
 import { getToolBySlug, TOOLS } from '../data/tools';
 import { getGuidesForTool } from '../data/guides';
+import { getToolExtendedContent } from '../data/toolExtendedContent';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { ToolCard } from '../components/common/ToolCard';
 import { SEO } from '../components/common/SEO';
-import { ArrowRight, BookOpen } from 'lucide-react';
+import { ArrowRight, BookOpen, ShieldCheck, Sliders, Zap } from 'lucide-react';
 import { Link } from '../context/RouterContext';
 import { SITE_URL, getCategoryOgImage, BRAND_SAME_AS, FOUNDER_PERSON_SCHEMA } from '../config/site';
 import { AdSenseBanner } from '../components/common/AdSenseBanner';
+import { ImageCompressorPage } from './ImageCompressorPage';
+import { ToolHeroIllustration } from '../components/tool-showcase/ToolHeroIllustration';
+import { ToolWorkflowSection } from '../components/tool-showcase/ToolWorkflowSection';
+import { ToolPracticalDemo } from '../components/tool-showcase/ToolPracticalDemo';
+import { ToolInsightsAndFaq } from '../components/tool-showcase/ToolInsightsAndFaq';
 
-// Tool workspace components
+// Tool workspace components (synchronous imports for zero-Suspense SSR prerendering)
 import { ImageCompressor } from '../components/tools/image/ImageCompressor';
 import { ImageResizer } from '../components/tools/image/ImageResizer';
 import { FormatConverter } from '../components/tools/image/FormatConverter';
@@ -73,20 +79,6 @@ import { ScientificCalculator } from '../components/tools/student/ScientificCalc
 import { SentenceCounter } from '../components/tools/student/SentenceCounter';
 import { NumberToWords } from '../components/tools/student/NumberToWords';
 
-function WorkspaceSkeleton({ toolName }: { toolName: string }) {
-  return (
-    <div
-      role="status"
-      aria-label={`Loading ${toolName} workspace`}
-      className="w-full min-h-[300px] flex flex-col items-center justify-center p-8 bg-white rounded-2xl border border-slate-200/90 shadow-xs"
-    >
-      <div className="w-9 h-9 border-3 border-blue-600 border-t-transparent rounded-full animate-spin mb-3" />
-      <span className="text-sm font-semibold text-slate-800">Loading {toolName}...</span>
-      <span className="text-xs text-slate-500 mt-1">Initializing client-side workspace in your browser</span>
-    </div>
-  );
-}
-
 function renderFormattedText(text: string) {
   const regex = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*/g;
   const parts: (string | React.ReactNode)[] = [];
@@ -105,7 +97,7 @@ function renderFormattedText(text: string) {
           <Link
             key={`${linkHref}-${match.index}`}
             to={linkHref}
-            className="font-semibold text-blue-600 hover:text-blue-800 underline decoration-blue-300 underline-offset-2 transition-colors"
+            className="font-semibold text-[#0866FF] hover:underline underline-offset-2 transition-colors"
           >
             {linkText}
           </Link>
@@ -115,7 +107,7 @@ function renderFormattedText(text: string) {
           <a
             key={`${linkHref}-${match.index}`}
             href={linkHref}
-            className="font-semibold text-blue-600 hover:text-blue-800 underline decoration-blue-300 underline-offset-2 transition-colors"
+            className="font-semibold text-[#0866FF] hover:underline underline-offset-2 transition-colors"
           >
             {linkText}
           </a>
@@ -123,7 +115,7 @@ function renderFormattedText(text: string) {
       }
     } else if (match[3] !== undefined) {
       parts.push(
-        <strong key={`bold-${match.index}`} className="font-semibold text-slate-900">
+        <strong key={`bold-${match.index}`} className="font-semibold text-[#111111]">
           {match[3]}
         </strong>
       );
@@ -364,11 +356,7 @@ export function ToolPageWrapper({ tool }: ToolPageWrapperProps) {
     }
   };
 
-  const renderWorkspace = () => (
-    <Suspense fallback={<WorkspaceSkeleton toolName={tool.name} />}>
-      {renderWorkspaceContent()}
-    </Suspense>
-  );
+  const renderWorkspace = () => renderWorkspaceContent();
 
   const explicitRelated = (tool.relatedSlugs || [])
     .map((s) => getToolBySlug(s))
@@ -381,6 +369,13 @@ export function ToolPageWrapper({ tool }: ToolPageWrapperProps) {
 
   const relatedTools = [...explicitRelated, ...fallbackRelated].slice(0, 4);
   const relatedGuides = getGuidesForTool(tool.slug);
+  const extended = getToolExtendedContent(tool);
+
+  const scrollToWorkspace = () => {
+    if (typeof document !== 'undefined') {
+      document.getElementById('tool-workspace')?.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   // Schema.org WebApplication + SoftwareApplication specification
   const softwareAppSchema = {
@@ -440,8 +435,19 @@ export function ToolPageWrapper({ tool }: ToolPageWrapperProps) {
     ],
   };
 
+  if (tool.slug === 'image-compressor') {
+    return (
+      <ImageCompressorPage
+        tool={tool}
+        relatedTools={relatedTools}
+        relatedGuides={relatedGuides}
+        schemas={[softwareAppSchema, breadcrumbSchema]}
+      />
+    );
+  }
+
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <div className="bg-[#FFFFFF] pb-16">
       {/* Dynamic SEO Tags & Structured Data */}
       <SEO
         title={tool.metaTitle || `${tool.name} | Tooleora`}
@@ -451,375 +457,229 @@ export function ToolPageWrapper({ tool }: ToolPageWrapperProps) {
         schema={[softwareAppSchema, breadcrumbSchema]}
       />
 
-      {/* Breadcrumb Navigation: Home -> Category -> Tool */}
-      <div className="mb-6">
-        <Breadcrumbs
-          items={[
-            { label: categoryName, href: categoryHref },
-            { label: tool.name },
-          ]}
-        />
-      </div>
+      {/* Section 1: Pure-White Two-Column Tool Hero */}
+      <section className="pt-6 sm:pt-10 pb-8 sm:pb-12 border-b border-[#E5E7EB]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-6">
+            <Breadcrumbs
+              items={[
+                { label: categoryName, href: categoryHref },
+                { label: tool.name },
+              ]}
+            />
+          </div>
 
-      {/* Header section with Single H1 and short introduction */}
-      <div className="max-w-3xl mb-8">
-        <div className="flex items-center gap-2 text-2xs sm:text-xs font-bold text-blue-600 mb-2">
-          <Link to={categoryHref} className="hover:text-blue-800 transition-colors">
-            {categoryName.toUpperCase()}
-          </Link>
-          {tool.badge && (
-            <>
-              <span aria-hidden="true" className="text-slate-300">·</span>
-              <span className="text-slate-500 font-medium">{tool.badge}</span>
-            </>
-          )}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="lg:col-span-6 space-y-5">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-[#0866FF]">
+                <Link to={categoryHref} className="hover:underline">
+                  {categoryName}
+                </Link>
+                <span aria-hidden="true" className="text-slate-300">·</span>
+                <span className="text-[#374151] font-semibold">{extended.heroTag}</span>
+              </div>
+
+              <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#111111] tracking-tight leading-[1.1]">
+                {tool.h1 || tool.name}
+              </h1>
+
+              <p className="text-sm sm:text-base text-[#374151] leading-relaxed max-w-xl">
+                {renderFormattedText(tool.detailedDescription || tool.description)}
+              </p>
+
+              {/* 3 Concise Capability Indicators */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2">
+                <div className="flex items-start gap-2.5">
+                  <span className="w-8 h-8 rounded-xl bg-[#EFF5FF] text-[#0866FF] flex items-center justify-center shrink-0">
+                    <Zap className="w-4 h-4" />
+                  </span>
+                  <div>
+                    <div className="text-xs font-bold text-[#111111]">
+                      {extended.heroBenefits[0].title}
+                    </div>
+                    <div className="text-[11px] text-[#374151]">
+                      {extended.heroBenefits[0].subtitle}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-2.5">
+                  <span className="w-8 h-8 rounded-xl bg-emerald-50 text-[#16A34A] flex items-center justify-center shrink-0">
+                    <ShieldCheck className="w-4 h-4" />
+                  </span>
+                  <div>
+                    <div className="text-xs font-bold text-[#111111]">
+                      {extended.heroBenefits[1].title}
+                    </div>
+                    <div className="text-[11px] text-[#374151]">
+                      {extended.heroBenefits[1].subtitle}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-2.5">
+                  <span className="w-8 h-8 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center shrink-0">
+                    <Sliders className="w-4 h-4" />
+                  </span>
+                  <div>
+                    <div className="text-xs font-bold text-[#111111]">
+                      {extended.heroBenefits[2].title}
+                    </div>
+                    <div className="text-[11px] text-[#374151]">
+                      {extended.heroBenefits[2].subtitle}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6">
+              <ToolHeroIllustration
+                tool={tool}
+                extended={extended}
+                onJumpToWorkspace={scrollToWorkspace}
+              />
+            </div>
+          </div>
         </div>
-
-        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
-          {tool.h1 || tool.name}
-        </h1>
-
-        <p className="text-xs sm:text-sm text-slate-600 mt-2.5 leading-relaxed font-normal">
-          {renderFormattedText(tool.detailedDescription || tool.description)}
-        </p>
-      </div>
-
-      {/* Primary Tool Workspace */}
-      <section
-        aria-label={
-          tool.slug === 'fraction-calculator'
-            ? 'Fraction Calculator with Steps Workspace'
-            : `${tool.name} Workspace`
-        }
-        className="mb-12"
-      >
-        {renderWorkspace()}
       </section>
 
-      {/* Concise "How to Use" Section with 3-5 Tool-Specific Steps */}
-      <section
-        aria-labelledby="how-to-use-heading"
-        className="mb-10 bg-white rounded-2xl border border-[#E5EAF2] p-6 sm:p-8 shadow-[0_2px_12px_rgba(15,23,42,0.03)]"
-      >
-        <div className="max-w-3xl">
-          <h2 id="how-to-use-heading" className="text-lg sm:text-xl font-bold text-slate-900 mb-2.5">
-            How to Use {tool.name}
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-            {renderFormattedText(tool.usageGuide || tool.detailedDescription || tool.description)}
-          </p>
-        </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 space-y-12 sm:space-y-14">
+        {/* Section 2: Primary Tool Workspace (Preserves exact aria-label invariants) */}
+        <section
+          id="tool-workspace"
+          aria-label={
+            tool.slug === 'fraction-calculator'
+              ? 'Fraction Calculator with Steps Workspace'
+              : `${tool.name} Workspace`
+          }
+        >
+          {renderWorkspace()}
+        </section>
 
-        {tool.howToUse && tool.howToUse.length > 0 && (
-          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
-            {tool.howToUse.map((stepItem) => (
-              <li
-                key={stepItem.step}
-                className="bg-slate-50/80 rounded-xl border border-slate-200/80 p-4 flex flex-col justify-between"
+        {/* Section 3: Visual 4-Step Workflow + Compact Tool Preview Card */}
+        <ToolWorkflowSection
+          tool={tool}
+          extended={extended}
+          renderedUsageGuide={renderFormattedText(
+            tool.usageGuide || tool.detailedDescription || tool.description
+          )}
+          renderStepText={renderFormattedText}
+          onJumpToWorkspace={scrollToWorkspace}
+        />
+
+        {/* Section 4: Tailored Practical Visual Demonstration */}
+        <ToolPracticalDemo
+          tool={tool}
+          extended={extended}
+          onJumpToWorkspace={scrollToWorkspace}
+        />
+
+        {/* Sections 5–7: Best Settings, Perfect For, Methodology, Limitations, Quick Fixes & <details> FAQs */}
+        <ToolInsightsAndFaq
+          tool={tool}
+          extended={extended}
+          renderFormattedText={renderFormattedText}
+        />
+
+        {/* Non-intrusive Ad Placement strictly AFTER How to Use, Methodology & FAQs */}
+        <AdSenseBanner className="my-6" />
+
+        {/* Contextual Tutorial Guides Link Block */}
+        {relatedGuides.length > 0 && (
+          <section className="bg-[#FFFFFF] rounded-3xl border border-[#E5E7EB] p-6 sm:p-7">
+            <div className="flex items-center justify-between gap-4 mb-4">
+              <div className="flex items-center gap-2">
+                <BookOpen className="w-4 h-4 text-[#0866FF] shrink-0" />
+                <h2 className="text-base sm:text-lg font-extrabold text-[#111111]">
+                  Step-by-Step Guides for {tool.name}
+                </h2>
+              </div>
+              <Link
+                to="/guides"
+                className="text-xs font-bold text-[#0866FF] hover:underline flex items-center gap-1"
               >
-                <div>
-                  <div className="flex items-center gap-2.5 mb-2">
-                    <span className="w-6 h-6 rounded-md bg-blue-600 text-white text-xs font-bold flex items-center justify-center shrink-0 tabular-nums">
-                      {stepItem.step}
+                <span>All Guides</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              {relatedGuides.map((guide) => (
+                <Link
+                  key={guide.slug}
+                  to={`/guides/${guide.slug}`}
+                  className="group bg-[#F7F9FC] rounded-2xl border border-[#E5E7EB] p-4 hover:border-[#0866FF] transition-colors flex flex-col justify-between"
+                >
+                  <div>
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#0866FF]">
+                      {guide.categoryName} · {guide.readTime}
                     </span>
-                    <h3 className="text-xs sm:text-sm font-bold text-slate-900 leading-snug">
-                      {stepItem.title}
+                    <h3 className="text-xs sm:text-sm font-bold text-[#111111] group-hover:text-[#0866FF] transition-colors mt-1">
+                      {guide.title}
                     </h3>
                   </div>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    {renderFormattedText(stepItem.description)}
+                  <p className="text-xs text-[#374151] mt-1.5 line-clamp-2">
+                    {guide.summary}
                   </p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        )}
-      </section>
-
-      {/* Lightweight Page-Specific Visual / Input-Output Example Card */}
-      {tool.visualExample && (
-        <section
-          aria-labelledby="visual-example-heading"
-          className="mb-10 bg-white rounded-2xl border border-[#E5EAF2] p-6 sm:p-8 shadow-[0_2px_12px_rgba(15,23,42,0.03)]"
-        >
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-5">
-            <div>
-              <span className="text-2xs font-bold uppercase tracking-wider text-blue-600 block mb-1">
-                Worked Input &amp; Output Example
-              </span>
-              <h2 id="visual-example-heading" className="text-lg sm:text-xl font-bold text-slate-900">
-                {tool.visualExample.title}
-              </h2>
-            </div>
-            <p className="text-xs text-slate-500 max-w-md">
-              {tool.visualExample.caption}
-            </p>
-          </div>
-
-          {/* 3-Stage Input -> Process -> Output Visual Diagram */}
-          <div className="grid grid-cols-1 lg:grid-cols-11 gap-3.5 items-stretch">
-            {/* Stage 1: Input */}
-            <div className="lg:col-span-4 rounded-xl bg-slate-50 border border-slate-200/90 p-4 flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="text-2xs font-bold uppercase tracking-wider text-slate-500">
-                    1. {tool.visualExample.inputLabel}
-                  </span>
-                  <span className="w-2 h-2 rounded-full bg-slate-400" aria-hidden="true" />
-                </div>
-                <div className="font-mono text-xs sm:text-sm font-bold text-slate-900 bg-white rounded-lg border border-slate-200/80 px-3 py-2.5 mb-2.5 break-words tabular-nums">
-                  {tool.visualExample.inputValue}
-                </div>
-              </div>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                {tool.visualExample.inputDetail}
-              </p>
-            </div>
-
-            {/* Flow Arrow SVG 1 */}
-            <div className="hidden lg:flex lg:col-span-1 items-center justify-center" aria-hidden="true">
-              <svg className="w-6 h-6 text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-5-5 5 5-5 5" />
-              </svg>
-            </div>
-
-            {/* Stage 2: Transformation / Formula */}
-            <div className="lg:col-span-2 rounded-xl bg-blue-50/60 border border-blue-200/80 p-4 flex flex-col justify-between">
-              <div>
-                <span className="text-2xs font-bold uppercase tracking-wider text-blue-700 block mb-2">
-                  2. {tool.visualExample.processLabel}
-                </span>
-                <p className="text-xs font-semibold text-slate-800 leading-relaxed">
-                  {tool.visualExample.processDetail}
-                </p>
-              </div>
-              <div className="mt-3 pt-2 border-t border-blue-200/60 text-2xs font-medium text-blue-700">
-                Client-side calculation
-              </div>
-            </div>
-
-            {/* Flow Arrow SVG 2 */}
-            <div className="hidden lg:flex lg:col-span-1 items-center justify-center" aria-hidden="true">
-              <svg className="w-6 h-6 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-5-5 5 5-5 5" />
-              </svg>
-            </div>
-
-            {/* Stage 3: Output */}
-            <div className="lg:col-span-3 rounded-xl bg-emerald-50/50 border border-emerald-200/90 p-4 flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="text-2xs font-bold uppercase tracking-wider text-emerald-800">
-                    3. {tool.visualExample.outputLabel}
-                  </span>
-                  <span className="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true" />
-                </div>
-                <div className="font-mono text-xs sm:text-sm font-bold text-emerald-950 bg-white rounded-lg border border-emerald-200/90 px-3 py-2.5 mb-2.5 break-words tabular-nums">
-                  {tool.visualExample.outputValue}
-                </div>
-              </div>
-              <p className="text-xs text-slate-700 leading-relaxed">
-                {tool.visualExample.outputDetail}
-              </p>
-            </div>
-          </div>
-
-          {/* Reference Metrics Strip */}
-          {tool.visualExample.metrics && tool.visualExample.metrics.length > 0 && (
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 pt-4 border-t border-slate-100">
-              {tool.visualExample.metrics.map((metric, idx) => (
-                <div key={idx} className="bg-slate-50/70 rounded-lg border border-slate-200/70 px-3.5 py-2.5">
-                  <span className="text-2xs font-semibold text-slate-500 block">
-                    {metric.label}
-                  </span>
-                  <span className="text-xs sm:text-sm font-bold text-slate-900 tabular-nums block mt-0.5">
-                    {metric.value}
-                  </span>
-                  {metric.subtext && (
-                    <span className="text-2xs text-slate-500 block mt-0.5">
-                      {metric.subtext}
-                    </span>
-                  )}
-                </div>
+                </Link>
               ))}
             </div>
-          )}
+          </section>
+        )}
 
-          {/* Optional Local SVG Diagram */}
-          {tool.visualExample.svgPath && (
-            <figure className="mt-6 pt-5 border-t border-slate-100">
-              <img
-                src={tool.visualExample.svgPath}
-                alt={tool.visualExample.svgAlt || `${tool.name} visual reference diagram`}
-                loading="lazy"
-                width={960}
-                height={420}
-                className="w-full h-auto rounded-xl border border-slate-200/80 bg-slate-50/40"
-              />
-            </figure>
-          )}
-        </section>
-      )}
-
-      {/* Concise Formula, Methodology, Limitations & Verified Processing Section */}
-      {tool.methodologySection && (
-        <section
-          aria-labelledby="methodology-heading"
-          className="mb-10 bg-white rounded-2xl border border-[#E5EAF2] p-6 sm:p-8 shadow-[0_2px_12px_rgba(15,23,42,0.03)]"
-        >
-          <div className="max-w-3xl mb-5">
-            <span className="text-2xs font-bold uppercase tracking-wider text-blue-600 block mb-1">
-              Methodology &amp; Technical Notes
-            </span>
-            <h2 id="methodology-heading" className="text-lg sm:text-xl font-bold text-slate-900">
-              {tool.methodologySection.heading}
-            </h2>
-            {tool.methodologySection.intro && (
-              <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-                {renderFormattedText(tool.methodologySection.intro)}
-              </p>
-            )}
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {tool.methodologySection.items.map((item, idx) => (
-              <div
-                key={idx}
-                className="p-4 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-1.5"
-              >
-                <h3 className="text-xs sm:text-sm font-bold text-slate-900">
-                  {item.title}
-                </h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  {renderFormattedText(item.body)}
+        {/* Related Free Tools */}
+        {relatedTools.length > 0 && (
+          <section className="pt-6 border-t border-[#E5E7EB]">
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+              <div>
+                <h2 className="text-xl font-extrabold text-[#111111] tracking-tight sm:text-2xl">
+                  Related Free Tools
+                </h2>
+                <p className="text-xs sm:text-sm text-[#374151] mt-1">
+                  Explore more browser-based tools in{' '}
+                  <Link
+                    to={categoryHref}
+                    className="font-semibold text-[#0866FF] hover:underline"
+                  >
+                    {categoryName}
+                  </Link>{' '}
+                  or browse all {TOOLS.length}{' '}
+                  <Link
+                    to="/tools"
+                    className="font-semibold text-[#0866FF] hover:underline"
+                  >
+                    browser tools
+                  </Link>
+                  .
                 </p>
               </div>
-            ))}
-          </div>
-
-          {tool.methodologySection.privacyNote && (
-            <div className="mt-5 pt-4 border-t border-slate-100 text-xs text-slate-600 leading-relaxed">
-              <strong className="text-slate-900 font-semibold">Processing &amp; Browser Storage: </strong>
-              <span>{renderFormattedText(tool.methodologySection.privacyNote)}</span>
-            </div>
-          )}
-        </section>
-      )}
-
-      {/* Selective High-Value User Questions (Only rendered when specific tool defines non-redundant questions) */}
-      {tool.faq && tool.faq.length > 0 && (
-        <section
-          aria-labelledby="tool-faq-heading"
-          className="mb-12 bg-white rounded-2xl border border-[#E5EAF2] p-6 sm:p-8 shadow-[0_2px_12px_rgba(15,23,42,0.03)]"
-        >
-          <h2 id="tool-faq-heading" className="text-lg sm:text-xl font-bold text-slate-900 mb-4">
-            Common Questions About {tool.name}
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {tool.faq.map((q, idx) => (
-              <div key={idx} className="p-4 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-1.5">
-                <h3 className="text-xs sm:text-sm font-bold text-slate-900">
-                  {q.question}
-                </h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  {renderFormattedText(q.answer)}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* Non-intrusive Ad Placement (below editorial instructions, worked example, methodology & FAQs) */}
-      <AdSenseBanner className="my-10 sm:my-12" />
-
-      {/* Contextual Tutorial Guides Link Block (when matching guides exist) */}
-      {relatedGuides.length > 0 && (
-        <section className="mb-12 bg-slate-50/90 rounded-2xl border border-[#E5EAF2] p-5 sm:p-6">
-          <div className="flex items-center justify-between gap-4 mb-3.5">
-            <div className="flex items-center gap-2">
-              <BookOpen className="w-4 h-4 text-blue-600 shrink-0" />
-              <h2 className="text-sm sm:text-base font-bold text-slate-900">
-                Step-by-Step Guides for {tool.name}
-              </h2>
-            </div>
-            <Link
-              to="/guides"
-              className="text-xs font-bold text-blue-600 hover:text-blue-800 flex items-center gap-1"
-            >
-              <span>All Guides</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {relatedGuides.map((guide) => (
-              <Link
-                key={guide.slug}
-                to={`/guides/${guide.slug}`}
-                className="group bg-white rounded-xl border border-slate-200/90 p-4 hover:border-blue-300 transition-colors flex flex-col justify-between"
-              >
-                <div>
-                  <span className="text-2xs font-bold uppercase tracking-wider text-blue-600">
-                    {guide.categoryName} · {guide.readTime}
-                  </span>
-                  <h3 className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-blue-600 transition-colors mt-1">
-                    {guide.title}
-                  </h3>
-                </div>
-                <p className="text-xs text-slate-600 mt-1.5 line-clamp-2">
-                  {guide.summary}
-                </p>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* Related Tools (Internal Linking to Sibling Tools, Category & All Tools Directory) */}
-      {relatedTools.length > 0 && (
-        <section className="pt-8 border-t border-[#E5EAF2]">
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-            <div>
-              <h2 className="text-xl font-extrabold text-slate-900 tracking-tight sm:text-2xl">
-                Related Free Tools
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-600 mt-1 font-normal">
-                Explore more browser-based tools in{' '}
-                <Link to={categoryHref} className="font-semibold text-blue-600 hover:text-blue-800 underline decoration-blue-200 underline-offset-2">
-                  {categoryName}
-                </Link>{' '}
-                or browse the complete{' '}
-                <Link to="/tools" className="font-semibold text-blue-600 hover:text-blue-800 underline decoration-blue-200 underline-offset-2">
-                  All Tools Directory
+              <div className="flex items-center gap-4">
+                <Link
+                  to={categoryHref}
+                  className="text-xs sm:text-sm font-bold text-[#0866FF] hover:underline flex items-center gap-1 group"
+                >
+                  <span>All {categoryName}</span>
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                 </Link>
-                .
-              </p>
+                <Link
+                  to="/tools"
+                  className="text-xs sm:text-sm font-semibold text-[#374151] hover:text-[#111111] flex items-center gap-1"
+                >
+                  <span>All {TOOLS.length} Tools</span>
+                </Link>
+              </div>
             </div>
-            <div className="flex items-center gap-4">
-              <Link
-                to={categoryHref}
-                className="text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 flex items-center gap-1 group"
-              >
-                <span>All {categoryName}</span>
-                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-              </Link>
-              <Link
-                to="/tools"
-                className="text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-1"
-              >
-                <span>All {TOOLS.length} Tools</span>
-              </Link>
-            </div>
-          </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {relatedTools.map((relTool) => (
-              <ToolCard key={relTool.id} tool={relTool} variant="compact" />
-            ))}
-          </div>
-        </section>
-      )}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {relatedTools.map((relTool) => (
+                <ToolCard key={relTool.id} tool={relTool} variant="compact" />
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
     </div>
   );
 }
+
 

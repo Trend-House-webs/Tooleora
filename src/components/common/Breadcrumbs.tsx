@@ -13,8 +13,8 @@ interface BreadcrumbsProps {
 
 export function Breadcrumbs({ items }: BreadcrumbsProps) {
   return (
-    <nav aria-label="Breadcrumb" className="flex items-center text-xs text-slate-500 font-medium">
-      <Link to="/" className="flex items-center gap-1 hover:text-slate-900 transition-colors">
+    <nav aria-label="Breadcrumb" className="flex items-center text-xs text-[#374151] font-medium">
+      <Link to="/" className="flex items-center gap-1 hover:text-[#0866FF] transition-colors">
         <Home className="w-3.5 h-3.5" />
         <span>Home</span>
       </Link>
@@ -24,11 +24,11 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
           <React.Fragment key={index}>
             <ChevronRight className="w-3.5 h-3.5 text-slate-400 mx-1.5 shrink-0" />
             {isLast || !item.href ? (
-              <span className="text-slate-900 font-semibold truncate max-w-[200px] sm:max-w-none">
+              <span className="text-[#111111] font-semibold truncate max-w-[200px] sm:max-w-none">
                 {item.label}
               </span>
             ) : (
-              <Link to={item.href} className="hover:text-slate-900 transition-colors">
+              <Link to={item.href} className="hover:text-[#0866FF] transition-colors">
                 {item.label}
               </Link>
             )}

@@ -827,6 +827,71 @@ assert(
   jpgPrivacyMatches.length === 1 && !jpgToPdfSource.includes('compiled directly in browser memory without server uploads')
 );
 
+const samplePhotoExists =
+  fs.existsSync(path.join('public', 'assets', 'sample-alpine-lake.jpg')) &&
+  fs.existsSync(path.join(distDir, 'assets', 'sample-alpine-lake.jpg'));
+assert(
+  'Redesign Verification',
+  'Real sample photo /assets/sample-alpine-lake.jpg exists in public/ and dist/',
+  samplePhotoExists
+);
+
+const imgCompHtml = fs.readFileSync(path.join(distDir, 'tools', 'image-compressor', 'index.html'), 'utf8');
+const imgCompAdIdx = imgCompHtml.indexOf('class="adsbygoogle"');
+const imgCompFaqIdx = imgCompHtml.indexOf('id="tool-faq-heading"');
+assert(
+  'Redesign Verification',
+  'Image Compressor landing page renders real sample demonstration, <details> FAQs, and AdSense below FAQs',
+  imgCompHtml.includes('Real Compression Demonstration') &&
+    imgCompHtml.includes('/assets/sample-alpine-lake.jpg') &&
+    imgCompHtml.includes('<details') &&
+    imgCompFaqIdx !== -1 &&
+    imgCompAdIdx > imgCompFaqIdx
+);
+
+const sampleAssetsExist = [
+  'sample-coastal-arch.jpg',
+  'sample-botanical-cafe.jpg',
+  'sample-wildlife-heron.jpg',
+  'sample-studio-portrait.jpg',
+  'sample-product-watch.jpg',
+  'sample-architectural-facade.jpg',
+].every(
+  (name) =>
+    fs.existsSync(path.join('public', 'assets', 'samples', name)) &&
+    fs.existsSync(path.join(distDir, 'assets', 'samples', name))
+);
+assert(
+  'Redesign Verification',
+  'All 6 generated distinct sample photos exist in public/assets/samples/ and dist/assets/samples/',
+  sampleAssetsExist
+);
+
+const toolsMissingShowcase = TOOLS.filter((t) => {
+  const html = fs.readFileSync(path.join(distDir, 'tools', t.slug, 'index.html'), 'utf8');
+  return (
+    !html.includes('id="how-to-use-heading"') ||
+    !html.includes('id="methodology-heading"') ||
+    !html.includes('id="tool-faq-heading"') ||
+    !html.includes('<details')
+  );
+}).map((t) => t.slug);
+assert(
+  'Redesign Verification',
+  'All 63 tool pages render How-to-Use, Methodology, and semantic <details> FAQs cleanly',
+  toolsMissingShowcase.length === 0,
+  `Missing: ${toolsMissingShowcase.join(', ')}`
+);
+
+assert(
+  'Redesign Verification',
+  'Homepage renders pure-white light-first canvas, 4 Dedicated Tool Categories showcase, and Guide thumbnails',
+  distIndex.includes('bg-[#FFFFFF]') &&
+    distIndex.includes('4 Dedicated Tool Categories') &&
+    distIndex.includes('Practical Guides &amp; Workflow Tutorials') &&
+    !distIndex.includes('Switch to dark theme')
+);
+
 // -------------------------------------------------------------
 // Output Report
 // -------------------------------------------------------------

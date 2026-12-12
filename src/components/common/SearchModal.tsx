@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Search, X, ArrowRight, CornerDownLeft } from 'lucide-react';
+import { Search, X, CornerDownLeft } from 'lucide-react';
 import { TOOLS } from '../../data/tools';
 import { useRouter } from '../../context/RouterContext';
 import { IconRenderer } from './IconRenderer';
+import { getCategoryTheme } from '../../config/designTokens';
 
 interface SearchModalProps {
   isOpen: boolean;
@@ -26,7 +27,6 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
     }
   }, [isOpen]);
 
-  // Handle Escape key to close modal (Cmd+K / Ctrl+K is handled globally in App.tsx)
   useEffect(() => {
     if (!isOpen) return;
 
@@ -44,11 +44,19 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
   const filteredTools = TOOLS.filter((t) => {
     if (!query.trim()) return true;
     const q = query.toLowerCase();
+    const catKeywords =
+      t.category === 'image'
+        ? 'image photo'
+        : t.category === 'pdf'
+        ? 'pdf document'
+        : t.category === 'student'
+        ? 'student academic math calculator'
+        : 'utility text developer';
     return (
       t.name.toLowerCase().includes(q) ||
       t.description.toLowerCase().includes(q) ||
       t.slug.toLowerCase().includes(q) ||
-      (t.category === 'image' ? 'image' : 'student utility math calculator').includes(q)
+      catKeywords.includes(q)
     );
   });
 
@@ -64,15 +72,15 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
       role="dialog"
       aria-modal="true"
       aria-label="Search tools"
-      className="fixed inset-0 z-50 flex items-start justify-center p-4 sm:p-6 md:p-20 bg-slate-900/40 backdrop-blur-xs animate-in fade-in duration-150"
+      className="fixed inset-0 z-50 flex items-start justify-center p-4 sm:p-6 md:p-20 bg-[#111111]/45 backdrop-blur-xs"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-[#E5EAF2] overflow-hidden flex flex-col max-h-[80vh]"
+        className="w-full max-w-2xl bg-[#FFFFFF] rounded-2xl shadow-2xl border border-[#E5E7EB] overflow-hidden flex flex-col max-h-[80vh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Search Input Bar */}
-        <div className="relative flex items-center px-4 sm:px-6 border-b border-[#E5EAF2] bg-white">
+        <div className="relative flex items-center px-4 sm:px-6 border-b border-[#E5E7EB] bg-[#FFFFFF]">
           <Search className="w-5 h-5 text-slate-400 shrink-0" />
           <input
             ref={inputRef}
@@ -95,11 +103,12 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
               }
             }}
             placeholder={`Search all ${TOOLS.length} tools (e.g. compress, pdf, gpa, percentage, qr)...`}
-            className="w-full py-4 px-3 text-sm sm:text-base bg-transparent text-slate-900 placeholder:text-slate-400 focus:outline-hidden font-normal"
+            className="w-full py-4 px-3 text-sm sm:text-base bg-transparent text-[#111111] placeholder:text-slate-400 focus:outline-hidden font-normal"
           />
           <button
+            type="button"
             onClick={onClose}
-            className="p-1.5 min-w-[36px] min-h-[36px] flex items-center justify-center text-slate-500 hover:text-slate-700 rounded-xl hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-blue-500 focus:outline-hidden transition-colors cursor-pointer"
+            className="p-1.5 min-w-[36px] min-h-[36px] flex items-center justify-center text-[#374151] hover:text-[#111111] rounded-xl hover:bg-[#F7F9FC] focus-visible:ring-2 focus-visible:ring-[#0866FF] focus:outline-hidden transition-colors cursor-pointer"
             aria-label="Close search"
           >
             <X className="w-5 h-5" />
@@ -107,46 +116,56 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
         </div>
 
         {/* Results list */}
-        <div className="overflow-y-auto p-3 divide-y divide-[#F1F5F9] flex-1">
+        <div className="overflow-y-auto p-3 divide-y divide-[#E5E7EB] flex-1">
           {filteredTools.length === 0 ? (
-            <div className="py-12 text-center text-slate-500">
-              <p className="text-base font-bold text-slate-800">No tools match "{query}"</p>
-              <p className="text-xs text-slate-500 mt-1">Try searching for "image", "calculator", "resizer", or "word".</p>
+            <div className="py-12 text-center text-[#374151]">
+              <p className="text-base font-bold text-[#111111]">No tools match "{query}"</p>
+              <p className="text-xs text-[#374151] mt-1">
+                Try searching for "image", "calculator", "resizer", or "word".
+              </p>
             </div>
           ) : (
             filteredTools.map((tool, index) => {
               const isSelected = index === selectedIndex;
+              const theme = getCategoryTheme(tool.category);
               return (
                 <button
+                  type="button"
                   key={tool.id}
                   onClick={() => handleSelect(tool.slug)}
                   onMouseEnter={() => setSelectedIndex(index)}
-                  className={`w-full text-left flex items-center justify-between p-3 rounded-2xl transition-all focus-visible:ring-2 focus-visible:ring-blue-500 focus:outline-hidden cursor-pointer ${
-                    isSelected ? 'bg-blue-50 text-blue-900' : 'hover:bg-slate-50 text-slate-800'
+                  className={`w-full text-left flex items-center justify-between p-3 rounded-xl transition-all focus-visible:ring-2 focus-visible:ring-[#0866FF] focus:outline-hidden cursor-pointer ${
+                    isSelected
+                      ? 'bg-[#EFF5FF] text-[#111111]'
+                      : 'hover:bg-[#F7F9FC] text-[#111111]'
                   }`}
                 >
                   <div className="flex items-center gap-3.5 min-w-0">
                     <div
                       className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
-                        isSelected ? 'bg-blue-600 text-white' : 'bg-blue-50 text-blue-600'
+                        isSelected ? 'bg-[#0866FF] text-white' : theme.iconBoxClass
                       }`}
                     >
                       <IconRenderer name={tool.icon} className="w-5 h-5" />
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="font-bold text-sm text-slate-900 truncate">{tool.name}</span>
-                        <span className="text-2xs text-slate-500 font-medium bg-slate-100 px-1.5 py-0.5 rounded">
-                          {tool.category === 'image' ? 'Image' : tool.category === 'pdf' ? 'PDF' : tool.category === 'student' ? 'Student' : 'Utility'}
+                        <span className="font-bold text-sm text-[#111111] truncate">
+                          {tool.name}
+                        </span>
+                        <span className="text-xs text-[#374151] font-medium">
+                          · {theme.shortLabel}
                         </span>
                       </div>
-                      <p className="text-xs text-slate-600 truncate mt-0.5 font-normal">{tool.description}</p>
+                      <p className="text-xs text-[#374151] truncate mt-0.5 font-normal">
+                        {tool.description}
+                      </p>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-1 shrink-0 ml-3 text-slate-400">
                     {isSelected && (
-                      <span className="text-xs font-bold text-blue-600 flex items-center gap-1">
+                      <span className="text-xs font-bold text-[#0866FF] flex items-center gap-1">
                         Select <CornerDownLeft className="w-3.5 h-3.5" />
                       </span>
                     )}
@@ -158,17 +177,17 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
         </div>
 
         {/* Footer info */}
-        <div className="px-5 py-3 bg-[#F8FAFC] border-t border-[#E5EAF2] text-xs text-slate-500 flex items-center justify-between">
+        <div className="px-5 py-3 bg-[#F7F9FC] border-t border-[#E5E7EB] text-xs text-[#374151] flex items-center justify-between">
           <div className="flex items-center gap-3">
             <span>
-              <kbd className="px-1.5 py-0.5 text-[10px] font-mono bg-white border border-slate-300 rounded-md shadow-2xs">↑</kbd>{' '}
-              <kbd className="px-1.5 py-0.5 text-[10px] font-mono bg-white border border-slate-300 rounded-md shadow-2xs">↓</kbd> to navigate
+              <kbd className="px-1.5 py-0.5 text-[10px] font-mono bg-[#FFFFFF] border border-[#E5E7EB] rounded-md">↑</kbd>{' '}
+              <kbd className="px-1.5 py-0.5 text-[10px] font-mono bg-[#FFFFFF] border border-[#E5E7EB] rounded-md">↓</kbd> to navigate
             </span>
             <span>
-              <kbd className="px-1.5 py-0.5 text-[10px] font-mono bg-white border border-slate-300 rounded-md shadow-2xs">ESC</kbd> to close
+              <kbd className="px-1.5 py-0.5 text-[10px] font-mono bg-[#FFFFFF] border border-[#E5E7EB] rounded-md">ESC</kbd> to close
             </span>
           </div>
-          <span className="font-medium">{filteredTools.length} tools available</span>
+          <span className="font-medium tabular-nums">{filteredTools.length} tools available</span>
         </div>
       </div>
     </div>

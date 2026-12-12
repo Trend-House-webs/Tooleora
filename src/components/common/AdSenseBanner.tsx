@@ -92,7 +92,7 @@ export function AdSenseBanner({
       <div className="w-full max-w-5xl mx-auto">
         {isAdFilled && (
           <div className="flex items-center justify-center gap-2 mb-1.5 select-none">
-            <span className="text-[10px] font-semibold tracking-wider uppercase text-slate-600">
+            <span className="text-[10px] font-semibold tracking-wider uppercase text-[#374151]">
               {label}
             </span>
           </div>
@@ -101,7 +101,7 @@ export function AdSenseBanner({
         <div
           className={`min-h-[100px] md:min-h-[250px] w-full flex items-center justify-center rounded-xl p-2 sm:p-3 overflow-hidden text-center transition-colors ${
             isAdFilled
-              ? 'bg-slate-50/70 border border-slate-200/60'
+              ? 'bg-[#F7F9FC] border border-[#E5E7EB]'
               : 'bg-transparent border border-transparent'
           }`}
         >

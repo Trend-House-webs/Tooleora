@@ -58,13 +58,13 @@ export function TooloraIcon({
   }
 
   // Color schemes based on variant
-  let topBarFill = '#2563EB'; // Royal Cobalt
-  let stemFill = '#1D4ED8';   // Deep Sapphire
+  let topBarFill = '#0866FF'; // Primary Blue
+  let stemFill = '#0654D4';   // Deep Sapphire
 
   if (variant === 'light') {
     // For dark website backgrounds
     topBarFill = '#38BDF8';   // Sky Cyan
-    stemFill = '#3B82F6';     // Vibrant Cobalt
+    stemFill = '#3B96F8';     // Vibrant Cobalt
   } else if (variant === 'monochrome') {
     topBarFill = 'currentColor';
     stemFill = 'currentColor';
@@ -134,8 +134,8 @@ export function TooloraLogo({
       />
       <div className="flex flex-col justify-center">
         <span
-          className={`font-extrabold tracking-[-0.035em] leading-none ${textSizes[size]} ${
-            variant === 'light' ? 'text-white' : 'text-slate-900'
+          className={`font-extrabold tracking-[-0.035em] leading-none whitespace-nowrap ${textSizes[size]} ${
+            variant === 'light' ? 'text-white' : 'text-[#111111]'
           }`}
           style={{ fontFamily: "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" }}
         >
@@ -144,7 +144,7 @@ export function TooloraLogo({
         {showTagline && (
           <span
             className={`font-medium tracking-normal mt-0.5 leading-tight ${taglineSizes[size]} ${
-              variant === 'light' ? 'text-slate-300' : 'text-slate-600'
+              variant === 'light' ? 'text-slate-300' : 'text-[#374151]'
             }`}
           >
             Everyday tools, made simple.

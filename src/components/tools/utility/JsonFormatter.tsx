@@ -162,7 +162,7 @@ export function JsonFormatter() {
             }
           }}
           placeholder="Paste or write JSON here to format and validate..."
-          className="w-full p-4 bg-slate-900 text-emerald-400 font-mono text-xs sm:text-sm rounded-2xl border border-slate-800 focus:outline-hidden focus:ring-2 focus:ring-blue-500 leading-relaxed selection:bg-blue-600 selection:text-white"
+          className="w-full p-4 bg-[#F7F9FC] text-[#111111] font-mono text-xs sm:text-sm rounded-2xl border border-[#E5E7EB] focus:bg-[#FFFFFF] focus:outline-hidden focus:ring-2 focus:ring-[#0866FF] leading-relaxed selection:bg-[#0866FF] selection:text-white"
           spellCheck={false}
         />
       </div>

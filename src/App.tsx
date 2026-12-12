@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { RouterProvider, useRouter } from './context/RouterContext';
+import { ThemeProvider } from './context/ThemeContext';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { SearchModal } from './components/common/SearchModal';
@@ -119,9 +120,9 @@ function AppContent({ ToolPageComponent }: { ToolPageComponent?: ToolPageCompone
         }
         return (
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-            <div className="w-full min-h-[300px] flex flex-col items-center justify-center p-8 bg-white rounded-2xl border border-slate-200/90 shadow-xs">
-              <div className="w-9 h-9 border-3 border-blue-600 border-t-transparent rounded-full animate-spin mb-3" />
-              <span className="text-sm font-semibold text-slate-800">Loading {tool.name}...</span>
+            <div className="w-full min-h-[300px] flex flex-col items-center justify-center p-8 bg-[#FFFFFF] rounded-2xl border border-[#E5E7EB]">
+              <div className="w-9 h-9 border-3 border-[#0866FF] border-t-transparent rounded-full animate-spin mb-3" />
+              <span className="text-sm font-semibold text-[#111111]">Loading {tool.name}...</span>
             </div>
           </div>
         );
@@ -141,26 +142,26 @@ function AppContent({ ToolPageComponent }: { ToolPageComponent?: ToolPageCompone
           canonicalPath="/404"
           noindex={true}
         />
-        <div className="w-16 h-16 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center font-mono font-bold text-2xl mx-auto">
+        <div className="w-16 h-16 rounded-2xl bg-[#EFF5FF] text-[#0866FF] flex items-center justify-center font-mono font-bold text-2xl mx-auto">
           404
         </div>
-        <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">
+        <h1 className="text-3xl font-extrabold text-[#111111] tracking-tight">
           Page Not Found
         </h1>
-        <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+        <p className="text-[#374151] text-sm sm:text-base leading-relaxed">
           The tool or page you are looking for doesn't exist or may have been moved.
         </p>
         <div className="flex items-center justify-center gap-3 pt-2">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold rounded-xl transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0866FF] hover:bg-[#0654D4] text-white text-xs sm:text-sm font-semibold rounded-xl transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to Homepage
           </Link>
           <button
             onClick={() => setSearchModalOpen(true)}
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold rounded-xl transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#FFFFFF] border border-[#E5E7EB] hover:bg-[#F7F9FC] text-[#111111] text-xs sm:text-sm font-semibold rounded-xl transition-colors cursor-pointer"
           >
             <Search className="w-4 h-4" />
             Search All Tools
@@ -171,10 +172,10 @@ function AppContent({ ToolPageComponent }: { ToolPageComponent?: ToolPageCompone
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5F8FF] text-slate-900">
+    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#111111]">
       <Navbar onOpenSearch={() => setSearchModalOpen(true)} />
 
-      <main className="flex-1">
+      <main className="flex-1 bg-[#FFFFFF]">
         {renderCurrentRoute()}
       </main>
 
@@ -195,8 +196,10 @@ export interface AppProps {
 
 export default function App({ initialPath = '/', ToolPageComponent }: AppProps) {
   return (
-    <RouterProvider initialPath={initialPath}>
-      <AppContent ToolPageComponent={ToolPageComponent} />
-    </RouterProvider>
+    <ThemeProvider>
+      <RouterProvider initialPath={initialPath}>
+        <AppContent ToolPageComponent={ToolPageComponent} />
+      </RouterProvider>
+    </ThemeProvider>
   );
 }

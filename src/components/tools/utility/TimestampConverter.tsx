@@ -63,32 +63,32 @@ export function TimestampConverter() {
       </div>
 
       {/* Current Live Epoch Banner */}
-      <div className="p-5 rounded-2xl bg-slate-900 text-white flex flex-wrap items-center justify-between gap-4">
+      <div className="p-5 rounded-2xl bg-[#F7F9FC] border border-[#E5E7EB] text-[#111111] flex flex-wrap items-center justify-between gap-4">
         <div>
-          <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
-            <Clock className="w-3.5 h-3.5 text-emerald-400 animate-pulse" /> Current Unix Epoch Time
+          <span className="text-xs font-semibold text-[#374151] uppercase tracking-wider flex items-center gap-1.5">
+            <Clock className="w-3.5 h-3.5 text-[#0866FF]" /> Current Unix Epoch Time
           </span>
-          <div className="text-3xl sm:text-4xl font-extrabold font-mono text-emerald-400 mt-1">
+          <div className="text-3xl sm:text-4xl font-extrabold font-mono text-[#0866FF] mt-1 tabular-nums">
             {currentSec}
           </div>
-          <p className="text-2xs text-slate-400 mt-0.5">Elapsed seconds since Jan 01 1970 00:00:00 (UTC)</p>
+          <p className="text-2xs text-[#374151] mt-0.5">Elapsed seconds since Jan 01 1970 00:00:00 (UTC)</p>
         </div>
 
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => copyVal(currentSec.toString(), 'live')}
-            className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="px-3.5 py-2 rounded-xl bg-[#0866FF] hover:bg-[#0654D4] text-white font-semibold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
           >
-            {copiedKey === 'live' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+            {copiedKey === 'live' ? <Check className="w-3.5 h-3.5 text-white" /> : <Copy className="w-3.5 h-3.5" />}
             {copiedKey === 'live' ? 'Copied' : 'Copy Epoch Seconds'}
           </button>
           <button
             type="button"
             onClick={() => copyVal(Date.now().toString(), 'live-ms')}
-            className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white font-semibold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="px-3.5 py-2 rounded-xl bg-[#FFFFFF] hover:bg-[#EFF5FF] border border-[#E5E7EB] text-[#111111] font-semibold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
           >
-            {copiedKey === 'live-ms' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+            {copiedKey === 'live-ms' ? <Check className="w-3.5 h-3.5 text-[#16A34A]" /> : <Copy className="w-3.5 h-3.5 text-[#0866FF]" />}
             {copiedKey === 'live-ms' ? 'Copied' : 'Copy Milliseconds'}
           </button>
         </div>
