@@ -72,6 +72,7 @@ function AppContent({ ToolPageComponent }: { ToolPageComponent?: ToolPageCompone
     // Static pages
     if (path === '/about') return <AboutPage />;
     if (path === '/privacy') return <PrivacyPage />;
+    if (path === '/privacy-policy') return <RedirectToPath to="/privacy" />;
     if (path === '/terms') return <TermsPage />;
     if (path === '/disclaimer') return <DisclaimerPage />;
     if (path === '/contact') return <ContactPage />;
@@ -83,8 +84,14 @@ function AppContent({ ToolPageComponent }: { ToolPageComponent?: ToolPageCompone
     }
     if (path.startsWith('/guides/')) {
       const slug = path.replace('/guides/', '');
-      if (slug === 'how-to-compress-images-without-losing-quality') {
+      if (
+        slug === 'how-to-compress-images-without-losing-quality' ||
+        slug === 'how-to-compress-images-online-without-losing-noticeable-quality'
+      ) {
         return <RedirectToPath to="/guides/how-to-compress-images-online" />;
+      }
+      if (slug === 'how-to-convert-images-to-pdf-on-any-device') {
+        return <RedirectToPath to="/guides/how-to-convert-images-to-pdf" />;
       }
       const guide = getGuideBySlug(slug);
       if (guide) {

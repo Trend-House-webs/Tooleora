@@ -78,7 +78,7 @@ export const GUIDES: GuideItem[] = [
   {
     slug: 'how-to-compress-images-online',
     title: 'How to Compress Images Online Without Losing Noticeable Quality',
-    metaTitle: 'How to Compress Images Online Without Losing Quality | Tooleora Guide',
+    metaTitle: 'How to Compress Images Online Without Quality Loss | Tooleora',
     metaDescription: 'Learn how image compression works, lossy vs. lossless trade-offs, and how to compress JPG, PNG, WebP, and BMP images in your browser without quality loss.',
     categorySlug: 'image-tools',
     categoryName: 'Image Tools',
@@ -149,7 +149,7 @@ export const GUIDES: GuideItem[] = [
         id: 'why-images-get-large',
         heading: 'Why Image Files Get Large (and the Direct Answer to Compressing Them)',
         paragraphs: [
-          'Direct Answer: To compress images online without noticeable quality loss, use an in-browser compression tool with a quality setting between 75% and 85%, or convert continuous-tone photographs to WebP. This preserves sharp edges and natural color gradations while reducing file weight by 50% to 75% on average for uncompressed originals. If you must satisfy a strict portal upload cap (such as under 100 KB or 200 KB), use an iterative size reducer that adjusts quality and dimensions to fit under your maximum kilobyte threshold.',
+          'Direct Answer: To compress images online without noticeable quality loss, use an in-browser compression tool with a quality setting between 75% and 85%, or convert continuous-tone photographs to WebP. This preserves sharp edges and natural color gradations while typically reducing file weight by 50% to 75% on uncompressed originals (actual savings depend on image detail and prior compression). If you must satisfy a strict portal upload cap (such as under 100 KB or 200 KB), use an iterative size reducer that adjusts quality and dimensions to fit under your maximum kilobyte threshold.',
           'Modern smartphone cameras and digital photography sensors routinely capture images at 12 to 48 megapixels (such as 4032 × 3024 pixels). Straight from the camera, standard compressed JPEG files typically weigh between 3 MB and 10 MB, while high-detail scenes or uncompressed RAW/DNG captures can exceed 30 MB. While high pixel resolution is valuable for large-format physical printing or aggressive cropping, it creates unnecessary bandwidth overhead when displayed on web or mobile screens, degrading user experience and slowing down Largest Contentful Paint (documented in [web.dev Core Web Vitals Guidance](https://web.dev/articles/vitals)).',
           'If you need to optimize files immediately, use our browser-based [Image Compressor](/tools/image-compressor) to adjust visual quality with an interactive slider (10% to 100%) across JPG, PNG, WebP, and BMP files. If an application portal strictly rejects files over a specific size, use the [Photo Size Reducer](/tools/photo-size-reducer) to compress directly toward a target kilobyte ceiling (such as under 100 KB, 200 KB, or 500 KB). Both tools operate locally in browser memory without server file uploads.',
         ],
@@ -184,7 +184,7 @@ export const GUIDES: GuideItem[] = [
           rows: [
             ['[Image Compressor](/tools/image-compressor)', 'Visual quality optimization', 'Interactive Quality Slider (10% to 100%)', 'JPG, PNG, WebP, BMP', 'Web publishing, portfolio galleries, blog photos'],
             ['[Photo Size Reducer](/tools/photo-size-reducer)', 'Target kilobyte ceiling', 'Iterative Binary Search (e.g. 50 KB, 100 KB, 200 KB, 500 KB)', 'JPG (JPEG)', 'Government exam portals, visa uploads, job applications'],
-            ['[JPG to WebP](/tools/jpg-to-webp)', 'Modern format efficiency', 'Predictive modern web encoding', 'JPG to WebP', 'Cutting website asset weight by 25%–35% baseline'],
+            ['[JPG to WebP](/tools/jpg-to-webp)', 'Modern format efficiency', 'Predictive modern web encoding', 'JPG to WebP', 'Typically ~25%–35% smaller than comparable JPEG photos'],
           ],
         },
         callout: {
@@ -254,10 +254,10 @@ export const GUIDES: GuideItem[] = [
           'Online recruitment platforms and government portals frequently impose strict file size limits—often capping individual file attachments at 500 KB or 1 MB.',
         ],
         practicalScenario: {
-          title: 'Resume Profile Headshot',
-          scenario: 'A smartphone camera photo is 4.8 MB with dimensions of 4032x3024 pixels. The application portal rejects files larger than 500 KB.',
+          title: 'Sample Scenario: Resume Profile Headshot',
+          scenario: 'Suppose a smartphone camera photo is 4.8 MB with dimensions of 4032x3024 pixels, and a portal rejects files larger than 500 KB.',
           solution: 'First, use the [Image Resizer](/tools/image-resizer) with aspect ratio locked to downscale dimensions from 4032x3024 to 1200x900 pixels. Then, pass the image through the [Image Compressor](/tools/image-compressor) at 75%–80% quality, or set a 450 KB cap in the [Photo Size Reducer](/tools/photo-size-reducer).',
-          result: 'The final file drops from 4.8 MB down to approximately 285 KB (over 94% total reduction) with crisp visual clarity on desktop and mobile screens.',
+          result: 'In this example, downscaling dimensions plus 75%–80% compression brings a multi-megabyte photo comfortably under the 500 KB threshold while keeping crisp clarity on desktop and mobile screens.',
         },
       },
       {
@@ -448,10 +448,10 @@ export const GUIDES: GuideItem[] = [
           'For standard camera photographs, converting with [JPG to WebP](/tools/jpg-to-webp) reduces transfer size by 25% to 35% at identical visual quality, accelerating website load times on all modern browsers.',
         ],
         practicalScenario: {
-          title: 'E-Commerce Product Catalog Optimization',
-          scenario: 'An online store features 200 product showcase photos saved as 2 MB PNG files, causing slow page loads on mobile devices.',
-          solution: 'Convert product photos from PNG to WebP using [PNG to WebP](/tools/png-to-webp) while retaining clean transparent backgrounds and high detail.',
-          result: 'Total page weight drops by over 70%, boosting mobile load speeds and keeping visuals crisp.',
+          title: 'Sample Scenario: E-Commerce Product Catalog Optimization',
+          scenario: 'Suppose an online catalog uses 2 MB PNG product showcase images, creating heavy mobile page transfers.',
+          solution: 'Convert product photos from PNG to WebP using [PNG to WebP](/tools/png-to-webp) while retaining clean transparent backgrounds and sharp detail.',
+          result: 'Transparent WebP exports routinely reduce PNG payload size significantly while keeping crisp edges and faster mobile load times.',
         },
       },
       {

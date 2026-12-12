@@ -131,7 +131,7 @@ export function PdfPageCounter() {
               {isLoading ? 'Counting pages & analyzing...' : 'Click or drop a PDF file to count pages'}
             </p>
             <p className="text-xs text-slate-500 mt-1">
-              Supports any PDF document regardless of size. Local client-side inspection.
+              Supports PDF documents up to 100 MB. Local client-side inspection.
             </p>
           </div>
         </div>
@@ -165,6 +165,46 @@ export function PdfPageCounter() {
               </p>
             </div>
           </div>
+
+          {/* Per-Page Dimensions Breakdown (first 10 pages when multi-page) */}
+          {result.pageDimensions.length > 1 && (
+            <div className="border border-slate-200 rounded-xl overflow-hidden">
+              <div className="bg-slate-50 px-4 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-bold text-slate-700 uppercase tracking-wide">
+                  Per-Page Dimensions Preview (Pages 1–{result.pageDimensions.length})
+                </span>
+                {result.pageCount > result.pageDimensions.length && (
+                  <span className="text-2xs text-slate-500">
+                    Total Pages ({result.pageCount}) reflects the full document; dimensions preview shows first {result.pageDimensions.length} pages.
+                  </span>
+                )}
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs">
+                  <thead className="bg-slate-50/60 border-b border-slate-200 text-slate-500 font-semibold">
+                    <tr>
+                      <th className="px-4 py-2">Page</th>
+                      <th className="px-4 py-2">Millimeters (mm)</th>
+                      <th className="px-4 py-2">Inches (in)</th>
+                      <th className="px-4 py-2">Points (pt)</th>
+                      <th className="px-4 py-2">Orientation</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {result.pageDimensions.map((dim) => (
+                      <tr key={dim.pageNumber} className="hover:bg-slate-50/70">
+                        <td className="px-4 py-2 font-mono font-semibold text-slate-800">#{dim.pageNumber}</td>
+                        <td className="px-4 py-2 font-mono text-slate-700">{dim.widthMm} × {dim.heightMm} mm</td>
+                        <td className="px-4 py-2 font-mono text-slate-700">{dim.widthInches} × {dim.heightInches} in</td>
+                        <td className="px-4 py-2 font-mono text-slate-500">{dim.widthPt} × {dim.heightPt} pt</td>
+                        <td className="px-4 py-2 text-slate-600">{dim.orientation}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
 
           {/* Document Properties Table */}
           <div className="border border-slate-200 rounded-xl overflow-hidden">

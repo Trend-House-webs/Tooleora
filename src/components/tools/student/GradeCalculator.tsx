@@ -24,8 +24,10 @@ export function GradeCalculator() {
   const [targetGradeInput, setTargetGradeInput] = useState<number>(90);
   const [finalWeightInput, setFinalWeightInput] = useState<number>(25);
   const [expectedExamScore, setExpectedExamScore] = useState<number>(85);
+  const [isSampleRows, setIsSampleRows] = useState<boolean>(true);
 
   const addRow = () => {
+    setIsSampleRows(false);
     setRows((prev) => [
       ...prev,
       { id: Date.now().toString(), name: `Assessment ${prev.length + 1}`, grade: 85, weight: 10 },
@@ -33,6 +35,7 @@ export function GradeCalculator() {
   };
 
   const updateRow = (id: string, field: 'name' | 'grade' | 'weight', val: string | number) => {
+    setIsSampleRows(false);
     setRows((prev) =>
       prev.map((r) => {
         if (r.id !== id) return r;
@@ -45,7 +48,23 @@ export function GradeCalculator() {
 
   const removeRow = (id: string) => {
     if (rows.length <= 1) return;
+    setIsSampleRows(false);
     setRows((prev) => prev.filter((r) => r.id !== id));
+  };
+
+  const clearRows = () => {
+    setRows([{ id: Date.now().toString(), name: 'Assignment 1', grade: 0, weight: 0 }]);
+    setIsSampleRows(false);
+  };
+
+  const loadSampleRows = () => {
+    setRows([
+      { id: '1', name: 'Homework & Assignments', grade: 92, weight: 20 },
+      { id: '2', name: 'Quizzes', grade: 88, weight: 15 },
+      { id: '3', name: 'Midterm Exam', grade: 84, weight: 25 },
+      { id: '4', name: 'Class Project', grade: 95, weight: 15 },
+    ]);
+    setIsSampleRows(true);
   };
 
   // Calculations for current weighted grade
@@ -130,6 +149,21 @@ export function GradeCalculator() {
       {/* ========================================================= */}
       {activeTab === 'currentGrade' ? (
         <div>
+          {isSampleRows && (
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-amber-50/80 border border-amber-200 text-xs text-amber-900">
+              <span>
+                <strong>Sample Example Loaded:</strong> Four illustrative syllabus categories (75% graded weight) are pre-filled.
+              </span>
+              <button
+                type="button"
+                onClick={clearRows}
+                className="font-bold text-amber-900 underline hover:text-amber-950 cursor-pointer"
+              >
+                Clear &amp; Start Blank
+              </button>
+            </div>
+          )}
+
           {/* Result Banner */}
           <div className="mb-6 p-6 rounded-2xl bg-gradient-to-br from-blue-50/60 to-indigo-50/40 border border-blue-200/80 flex flex-wrap items-center justify-between gap-4">
             <div>
@@ -231,13 +265,29 @@ export function GradeCalculator() {
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <button
-              type="button"
-              onClick={addRow}
-              className="px-4 py-2 rounded-xl border border-dashed border-slate-300 hover:border-blue-500 hover:bg-blue-50/30 text-blue-600 font-semibold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
-            >
-              <Plus className="w-4 h-4" /> Add Assessment Category
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={addRow}
+                className="px-4 py-2 rounded-xl border border-dashed border-slate-300 hover:border-blue-500 hover:bg-blue-50/30 text-blue-600 font-semibold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
+              >
+                <Plus className="w-4 h-4" /> Add Assessment Category
+              </button>
+              <button
+                type="button"
+                onClick={clearRows}
+                className="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-600 font-semibold text-xs cursor-pointer"
+              >
+                Clear
+              </button>
+              <button
+                type="button"
+                onClick={loadSampleRows}
+                className="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-600 font-semibold text-xs flex items-center gap-1 cursor-pointer"
+              >
+                <RotateCcw className="w-3.5 h-3.5" /> Sample
+              </button>
+            </div>
 
             <button
               type="button"

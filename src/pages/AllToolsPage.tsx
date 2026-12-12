@@ -66,8 +66,8 @@ export function AllToolsPage() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
       {/* SEO & Structured Data */}
       <SEO
-        title="Free Online Tools Directory — All 63 Browser Utilities | Tooleora"
-        description="Browse the complete Tooleora directory of 63 free online tools. Search and filter image editors, PDF utilities, student calculators, and developer tools."
+        title={`Free Online Tools Directory — All ${TOOLS.length} Browser Utilities | Tooleora`}
+        description={`Browse the complete Tooleora directory of ${TOOLS.length} free online tools. Search and filter image editors, PDF utilities, student calculators, and developer tools.`}
         canonicalPath="/tools"
         schema={breadcrumbSchema}
       />
@@ -186,7 +186,7 @@ export function AllToolsPage() {
             </p>
           </div>
           <span className="text-xs font-semibold text-slate-500">
-            5 Category Hubs
+            {CATEGORIES.length} Category Hubs
           </span>
         </div>
 

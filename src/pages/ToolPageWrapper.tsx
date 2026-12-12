@@ -807,7 +807,7 @@ export function ToolPageWrapper({ tool }: ToolPageWrapperProps) {
                 to="/tools"
                 className="text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-1"
               >
-                <span>All 63 Tools</span>
+                <span>All {TOOLS.length} Tools</span>
               </Link>
             </div>
           </div>

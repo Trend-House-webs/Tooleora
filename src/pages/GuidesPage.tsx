@@ -1,6 +1,7 @@
 import React from 'react';
 import { BookOpen, Clock, ArrowRight, ShieldCheck, Layers, Image as ImageIcon, FileText, GraduationCap, Wrench } from 'lucide-react';
 import { GUIDES } from '../data/guides';
+import { IMAGE_TOOLS, PDF_TOOLS, STUDENT_TOOLS, UTILITY_TOOLS } from '../data/tools';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { SEO } from '../components/common/SEO';
 import { AdSenseBanner } from '../components/common/AdSenseBanner';
@@ -184,28 +185,28 @@ export function GuidesPage() {
             className="p-4 rounded-2xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 transition-all cursor-pointer"
           >
             <div className="font-bold text-sm text-white">Image Tools</div>
-            <div className="text-2xs text-slate-400 mt-1">22 client-side photo utilities</div>
+            <div className="text-2xs text-slate-400 mt-1">{IMAGE_TOOLS.length} client-side photo utilities</div>
           </Link>
           <Link
             to="/category/pdf-tools"
             className="p-4 rounded-2xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 transition-all cursor-pointer"
           >
             <div className="font-bold text-sm text-white">PDF Tools</div>
-            <div className="text-2xs text-slate-400 mt-1">7 browser document utilities</div>
+            <div className="text-2xs text-slate-400 mt-1">{PDF_TOOLS.length} browser document utilities</div>
           </Link>
           <Link
             to="/category/student-tools"
             className="p-4 rounded-2xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 transition-all cursor-pointer"
           >
             <div className="font-bold text-sm text-white">Student & Academic</div>
-            <div className="text-2xs text-slate-400 mt-1">18 math & GPA calculators</div>
+            <div className="text-2xs text-slate-400 mt-1">{STUDENT_TOOLS.length} math & GPA calculators</div>
           </Link>
           <Link
             to="/category/utility-tools"
             className="p-4 rounded-2xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 transition-all cursor-pointer"
           >
             <div className="font-bold text-sm text-white">Daily & Text Utilities</div>
-            <div className="text-2xs text-slate-400 mt-1">16 everyday productivity tools</div>
+            <div className="text-2xs text-slate-400 mt-1">{UTILITY_TOOLS.length} everyday productivity tools</div>
           </Link>
         </div>
       </div>

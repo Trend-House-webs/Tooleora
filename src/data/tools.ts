@@ -10,7 +10,10 @@ export const CATEGORIES: CategoryInfo[] = [
     icon: 'ImageIcon',
     metaTitle: 'Online Image Tools — Compress, Resize & Convert Photos | Tooleora',
     metaDescription: 'Free online image tools: compress, resize, crop, rotate, flip, watermark, and convert JPG, PNG, WebP, and BMP photos in your browser.',
-    introParagraph: 'Tooleora\'s 22 online image tools handle photo optimization, resizing, conversion, and technical inspection locally via the HTML5 Canvas API without sending files to external servers. Each tool addresses a specific graphical workflow: compression reduces byte weight while preserving original pixel dimensions; resizing scales pixel width and height or applies platform and passport presets; cropping isolates framing; format conversion transcodes between JPG, PNG, WebP, and BMP with transparent background controls; orientation tools rotate by 90°/180°/270° or mirror across horizontal and vertical axes; and inspection utilities audit file dimensions, print DPI, and alpha transparency channels.',
+    get introParagraph() {
+      const count = TOOLS.filter((t) => t.category === 'image').length;
+      return `Tooleora's ${count} online image tools handle photo optimization, resizing, conversion, and technical inspection locally via the HTML5 Canvas API without sending files to external servers. Each tool addresses a specific graphical workflow: compression reduces byte weight while preserving original pixel dimensions; resizing scales pixel width and height or applies platform and passport presets; cropping isolates framing; format conversion transcodes between JPG, PNG, WebP, and BMP with transparent background controls; orientation tools rotate by 90°/180°/270° or mirror across horizontal and vertical axes; and inspection utilities audit file dimensions, print DPI, and alpha transparency channels.`;
+    },
     highlights: [
       'Quality-slider compression (10%–100%) and iterative kilobyte-cap reduction (20 KB to 500 KB presets)',
       'Proportional pixel resizing, aspect ratio math, passport photo templates, and social media dimension presets',
@@ -56,7 +59,10 @@ export const CATEGORIES: CategoryInfo[] = [
     icon: 'FileText',
     metaTitle: 'Online PDF Tools — Merge, Split, Rotate & Convert PDFs | Tooleora',
     metaDescription: 'Free online PDF tools: merge PDF files in order, split or extract page ranges, rotate pages, convert JPG/PNG to PDF, and view PDF metadata.',
-    introParagraph: 'Tooleora\'s 7 online PDF tools allow you to assemble, split, rotate, convert, and inspect PDF documents locally in browser memory using client-side pdf-lib processing without uploading confidential files to remote servers. Combine multiple PDF files in custom sequence, extract specific page ranges or odd/even sheets into a new PDF, permanently save 90°/180°/270° page rotations, compile JPG or PNG images into A4 or US Letter PDF documents, and inspect page counts, physical sheet sizes, and document metadata.',
+    get introParagraph() {
+      const count = TOOLS.filter((t) => t.category === 'pdf').length;
+      return `Tooleora's ${count} online PDF tools allow you to assemble, split, rotate, convert, and inspect PDF documents locally in browser memory using client-side pdf-lib processing without uploading confidential files to remote servers. Combine multiple PDF files in custom sequence, extract specific page ranges or odd/even sheets into a new PDF, permanently save 90°/180°/270° page rotations, compile JPG or PNG images into A4 or US Letter PDF documents, and inspect page counts, physical sheet sizes, and document metadata.`;
+    },
     highlights: [
       'Combine multiple unencrypted PDF documents in custom order with Move Up and Move Down controls',
       'Extract custom page ranges (e.g. 1-3, 5), individual pages, or odd/even pages into a clean new PDF',
@@ -100,9 +106,12 @@ export const CATEGORIES: CategoryInfo[] = [
     title: 'Student & Academic Tools',
     description: 'Calculators for GPA, CGPA, weighted course grades, percentages, fractions, ratios, scientific math, reading time, and study timers.',
     icon: 'GraduationCapIcon',
-    metaTitle: 'Student Tools & Calculators — GPA, Grade & Math Solvers | Tooleora',
+    metaTitle: 'Student Tools & Calculators — GPA & Math Solvers | Tooleora',
     metaDescription: 'Free online student tools and calculators: compute semester GPA, cumulative CGPA, weighted grades, percentages, fractions, and study timers.',
-    introParagraph: 'Tooleora\'s 18 student tools and calculators help high school and college students compute coursework standing, verify homework arithmetic, and manage study sessions directly in the browser. Calculate credit-weighted semester GPA and multi-term CGPA across 4.0, 5.0, and 10.0 scales, find the exact final exam score needed to reach a target course grade, solve fraction and ratio problems with step-by-step greatest common divisor (GCD) reductions, evaluate percentage changes and dataset averages, and structure study intervals with Pomodoro and custom timers.',
+    get introParagraph() {
+      const count = TOOLS.filter((t) => t.category === 'student').length;
+      return `Tooleora's ${count} student tools and calculators help high school and college students compute coursework standing, verify homework arithmetic, and manage study sessions directly in the browser. Calculate credit-weighted semester GPA and multi-term CGPA across 4.0, 5.0, and 10.0 scales, find the exact final exam score needed to reach a target course grade, solve fraction and ratio problems with step-by-step greatest common divisor (GCD) reductions, evaluate percentage changes and dataset averages, and structure study intervals with Pomodoro and custom timers.`;
+    },
     highlights: [
       'Semester GPA and cumulative multi-term CGPA calculators with 4.0, 5.0, and 10.0 grading scales',
       'Weighted course Grade Calculator with Final Exam Target Score calculation and Marks Percentage converter',
@@ -146,9 +155,12 @@ export const CATEGORIES: CategoryInfo[] = [
     title: 'Daily & Text Utilities',
     description: 'Online utility tools for word and character counting, text cleaning, JSON formatting, Base64/URL encoding, UUIDs, passwords, and unit conversion.',
     icon: 'Wrench',
-    metaTitle: 'Online Utility Tools — Text, Developer & Daily Converters | Tooleora',
+    metaTitle: 'Online Utility Tools — Text, Dev & Unit Converters | Tooleora',
     metaDescription: 'Free online utility tools: count words and characters, format JSON, encode Base64 and URLs, generate UUIDs, passwords, QR codes, and convert units.',
-    introParagraph: 'Tooleora\'s 16 online utility tools provide fast client-side text formatting, developer encoding, cryptographic generation, and everyday conversions in your browser. Count words, characters, and UTF-8 byte sizes against platform limits; convert text across 8 letter cases; strip duplicate lines, extra spaces, and HTML tags; validate, beautify, or minify JSON; encode and decode UTF-8 Base64 and URL strings; generate Web Crypto passwords, RFC 4122 v4 UUIDs, random strings, and static PNG QR codes; and convert Unix timestamps, chronological dates, color codes, and physical units.',
+    get introParagraph() {
+      const count = TOOLS.filter((t) => t.category === 'utility').length;
+      return `Tooleora's ${count} online utility tools provide fast client-side text formatting, developer encoding, cryptographic generation, and everyday conversions in your browser. Count words, characters, and UTF-8 byte sizes against platform limits; convert text across 8 letter cases; strip duplicate lines, extra spaces, and HTML tags; validate, beautify, or minify JSON; encode and decode UTF-8 Base64 and URL strings; generate Web Crypto passwords, RFC 4122 v4 UUIDs, random strings, and static PNG QR codes; and convert Unix timestamps, chronological dates, color codes, and physical units.`;
+    },
     highlights: [
       'Word Counter and Character Counter with live UTF-8 byte sizes, readability metrics, and platform limit bars',
       'Text Case Converter (8 cases), Remove Duplicate Lines (A–Z / Z–A sort), and 6-rule Text Cleaner',
@@ -190,17 +202,34 @@ export const CATEGORIES: CategoryInfo[] = [
     id: 'student-utility',
     slug: 'student-utility',
     title: 'Productivity Hub',
-    description: 'Cross-category workspace pairing all 18 academic calculators and 16 text and developer utilities with instant tab filtering.',
+    get description() {
+      const sCount = TOOLS.filter((t) => t.category === 'student').length;
+      const uCount = TOOLS.filter((t) => t.category === 'utility').length;
+      return `Cross-category workspace pairing all ${sCount} academic calculators and ${uCount} text and developer utilities with instant tab filtering.`;
+    },
     icon: 'GraduationCapIcon',
-    metaTitle: 'Productivity Hub — 34 Calculators & Everyday Text Utilities | Tooleora',
-    metaDescription: 'Browse all 34 Tooleora academic calculators and everyday text/developer utilities in one filterable Productivity Hub for writing, coding, and coursework.',
-    introParagraph: 'The Productivity Hub brings together all 18 academic calculators and 16 everyday text and developer utilities into a single filterable workspace (34 tools total). While the dedicated Student Tools page focuses purely on coursework grades and math solvers and the Daily & Text Utilities page focuses on developer encoding and text processing, this hub is designed for multi-step workflows that span both domains—such as writing an academic paper (combining Word Counter, Sentence Counter, Reading Time Calculator, and Pomodoro Timer) or completing a computer science lab (combining Scientific Calculator, JSON Formatter, UUID Generator, and Timestamp Converter). Use the instant tabs above to filter between All Productivity (34), Academic Solvers (18), and Daily Utilities (16).',
-    highlights: [
-      'Unified 34-tool directory with instant tab switching between Academic Solvers (18) and Daily Utilities (16)',
-      'Writing & Research Suite: Word Counter, Character Counter, Sentence Counter, Reading Time, and Text Cleaner',
-      'Computer Science & Data Lab Suite: JSON Formatter, Base64/URL Encoders, UUIDs, Timestamps, and Scientific Calculator',
-      'Coursework & Exam Planning Suite: GPA, CGPA, Weighted Grade, Marks Percentage, Fractions, Ratios, and Study Timers',
-    ],
+    metaTitle: 'Productivity Hub — Calculators & Text Utilities | Tooleora',
+    get metaDescription() {
+      const total = TOOLS.filter((t) => t.category === 'student' || t.category === 'utility' || t.category === 'student-utility').length;
+      return `Browse all ${total} Tooleora academic calculators and everyday text/developer utilities in one filterable Productivity Hub for writing, coding, and coursework.`;
+    },
+    get introParagraph() {
+      const sCount = TOOLS.filter((t) => t.category === 'student').length;
+      const uCount = TOOLS.filter((t) => t.category === 'utility').length;
+      const total = TOOLS.filter((t) => t.category === 'student' || t.category === 'utility' || t.category === 'student-utility').length;
+      return `The Productivity Hub brings together all ${sCount} academic calculators and ${uCount} everyday text and developer utilities into a single filterable workspace (${total} tools total). While the dedicated Student Tools page focuses purely on coursework grades and math solvers and the Daily & Text Utilities page focuses on developer encoding and text processing, this hub is designed for multi-step workflows that span both domains—such as writing an academic paper (combining Word Counter, Sentence Counter, Reading Time Calculator, and Pomodoro Timer) or completing a computer science lab (combining Scientific Calculator, JSON Formatter, UUID Generator, and Timestamp Converter). Use the instant tabs above to filter between All Productivity (${total}), Academic Solvers (${sCount}), and Daily Utilities (${uCount}).`;
+    },
+    get highlights() {
+      const sCount = TOOLS.filter((t) => t.category === 'student').length;
+      const uCount = TOOLS.filter((t) => t.category === 'utility').length;
+      const total = TOOLS.filter((t) => t.category === 'student' || t.category === 'utility' || t.category === 'student-utility').length;
+      return [
+        `Unified ${total}-tool directory with instant tab switching between Academic Solvers (${sCount}) and Daily Utilities (${uCount})`,
+        'Writing & Research Suite: Word Counter, Character Counter, Sentence Counter, Reading Time, and Text Cleaner',
+        'Computer Science & Data Lab Suite: JSON Formatter, Base64/URL Encoders, UUIDs, Timestamps, and Scientific Calculator',
+        'Coursework & Exam Planning Suite: GPA, CGPA, Weighted Grade, Marks Percentage, Fractions, Ratios, and Study Timers',
+      ];
+    },
     toolTypes: [
       {
         title: 'Writing, Essay & Research Workflow Tools',
@@ -323,7 +352,7 @@ export const TOOLS: ToolItem[] = [
     category: 'image',
     description: 'Resize image dimensions in pixels (1 to 10,000 px) or scale by percentage while locking aspect ratio proportions.',
     detailedDescription: 'Change the pixel width and height of JPG, PNG, WebP, GIF, and BMP images in your browser. Enter custom pixel dimensions or use 25%, 50%, 75%, and 200% quick scale presets, keep Ratio Locked enabled to prevent distortion, and export as JPEG, PNG, or WebP.',
-    metaTitle: 'Image Resizer Online — Resize Dimensions & Aspect Ratio | Tooleora',
+    metaTitle: 'Image Resizer Online — Dimensions & Aspect Ratio | Tooleora',
     metaDescription: 'Resize images online by exact pixel width and height or percentage scale (25%, 50%, 75%, 200%) with aspect ratio lock. Export as JPEG, PNG, or WebP.',
     icon: 'Scaling',
     isFeatured: true,
@@ -565,7 +594,7 @@ export const TOOLS: ToolItem[] = [
     category: 'image',
     description: 'Convert PNG images to WebP online while preserving transparent backgrounds and adjusting output quality.',
     detailedDescription: 'Convert opaque or transparent PNG images into WebP format in your browser. Adjust the Output Quality slider from 10% to 100% (default 90%) while keeping full alpha-channel transparency intact.',
-    metaTitle: 'PNG to WebP Converter — Convert Transparent PNG to WebP | Tooleora',
+    metaTitle: 'PNG to WebP Converter — Transparent PNG to WebP | Tooleora',
     metaDescription: 'Convert PNG to WebP online while preserving transparent backgrounds. Adjust WebP quality from 10% to 100% and compare file sizes directly in your browser.',
     icon: 'Layers',
     usageGuide: 'Select a `.png` graphic, logo, or screenshot and adjust the Output Quality slider from 10% to 100% (default 90%) to re-encode the image into `.webp` format while retaining its transparent alpha channel. The converter shows a live preview on a dotted canvas along with the Original File Size, Converted WEBP Size, and percentage reduction so you can verify visual clarity before clicking Download WEBP Image. For merchants preparing transparent product cutouts and managing online catalog workflows, you can also explore e-commerce seller utilities on [SellersKit](https://sellerskit.online).',
@@ -788,7 +817,7 @@ export const TOOLS: ToolItem[] = [
     category: 'image',
     description: 'Crop images online using exact pixel width, height, and X/Y offset inputs or aspect ratio presets (1:1, 4:3, 16:9, 3:2).',
     detailedDescription: 'Trim outer margins and isolate regions of JPG, PNG, WebP, GIF, and BMP images in your browser. Choose Freeform or standard aspect ratio presets (1:1 Square, 4:3 Standard, 16:9 Wide, 3:2 Photo), fine-tune exact Crop Width, Crop Height, Offset X, and Offset Y pixel values, and download a lossless PNG.',
-    metaTitle: 'Crop Image Online — Aspect Ratio Presets & Pixel Cropper | Tooleora',
+    metaTitle: 'Crop Image Online — Aspect Ratios & Pixel Crop | Tooleora',
     metaDescription: 'Crop images online in your browser with aspect ratio presets (Freeform, 1:1, 4:3, 16:9, 3:2) and exact pixel width, height, and X/Y offset controls.',
     icon: 'Crop',
     badge: 'Popular',
@@ -844,7 +873,7 @@ export const TOOLS: ToolItem[] = [
     category: 'image',
     description: 'Rotate images 90° left or right and flip horizontally or vertically in a single browser workspace.',
     detailedDescription: 'Combine 90° clockwise and counter-clockwise rotation with horizontal and vertical mirror flipping in one editing session. Automatically swaps canvas width and height on 90°/270° turns and exports a lossless PNG.',
-    metaTitle: 'Rotate and Flip Image Online — Orientation & Mirror Tool | Tooleora',
+    metaTitle: 'Rotate & Flip Image Online — Orientation & Mirror | Tooleora',
     metaDescription: 'Rotate images 90° left or right and flip horizontally or vertically online in one workspace. Automatic dimension swapping and lossless PNG download.',
     icon: 'RotateCw',
     usageGuide: 'Upload a JPG, PNG, WebP, GIF, or BMP image and combine the 90° Left, 90° Right, Flip Horizontal, and Flip Vertical buttons in any order to fix sideways scans and mirrored camera shots at the same time. The workspace tracks your cumulative Rotation angle (`0°`, `90°`, `180°`, `270°`) and active flip axes, swaps canvas width and height automatically on 90° and 270° turns so nothing gets cut off, and downloads `{filename}-transformed.png` when you click Download Transformed Image.',
@@ -899,7 +928,7 @@ export const TOOLS: ToolItem[] = [
     category: 'image',
     description: 'Add a custom text watermark to images online with adjustable font size, opacity, color, and 9-point positioning.',
     detailedDescription: 'Stamp custom copyright or brand text onto JPG, PNG, WebP, GIF, and BMP images in your browser. Adjust font size (14px–120px), opacity (10%–100%), text color (White, Black, Blue, or custom picker), and 9-point grid alignment with live preview.',
-    metaTitle: 'Add Watermark to Image Online — Custom Text Watermark Tool | Tooleora',
+    metaTitle: 'Add Watermark to Image Online — Custom Text Tool | Tooleora',
     metaDescription: 'Add custom text watermarks to photos online in your browser. Adjust font size (14px–120px), opacity (10%–100%), text color, and 9 anchor positions.',
     icon: 'Stamp',
     badge: 'Popular',
@@ -955,7 +984,7 @@ export const TOOLS: ToolItem[] = [
     category: 'image',
     description: 'Resize images for Instagram, Facebook, YouTube, LinkedIn, and X/Twitter using 8 platform presets or custom dimensions.',
     detailedDescription: 'Format photos for social media feeds, thumbnails, and stories in your browser. Choose from 8 built-in platform presets—Instagram Square (1080×1080), Portrait (1080×1350), Landscape (1080×566), Story/Reel (1080×1920), Facebook (1200×630), YouTube (1280×720), LinkedIn (1200×627), and X/Twitter (1200×675)—or custom dimensions with Cover (Fill) and Fit (Pad) framing modes.',
-    metaTitle: 'Social Media Image Resizer — Instagram, YouTube & X Sizes | Tooleora',
+    metaTitle: 'Social Media Image Resizer — IG, YouTube & X Sizes | Tooleora',
     metaDescription: 'Resize images for Instagram (1080×1080, 1080×1350, 1080×1920), YouTube (1280×720), LinkedIn (1200×627), Facebook (1200×630), and X/Twitter (1200×675).',
     icon: 'Share2',
     badge: 'Popular',
@@ -1011,7 +1040,7 @@ export const TOOLS: ToolItem[] = [
     category: 'student',
     description: 'Calculate X% of Y, find what percentage one number is of another, and calculate directional percentage increase or decrease online.',
     detailedDescription: 'Solve three distinct percentage calculations in your browser: find X% of a number Y, determine what percentage a part X represents of a whole Y, or calculate the directional percentage change (increase or decrease) from an initial value to a final value.',
-    metaTitle: 'Percentage Calculator — Calculate % of a Number & % Change | Tooleora',
+    metaTitle: 'Percentage Calculator — % of Number & % Change | Tooleora',
     metaDescription: 'Free online percentage calculator with 3 modes: calculate X% of Y, find what percentage X is of Y, and calculate percentage increase or decrease.',
     icon: 'Percent',
     isFeatured: true,
@@ -1314,7 +1343,7 @@ export const TOOLS: ToolItem[] = [
     category: 'utility',
     description: 'Count characters with and without spaces, words, lines, and UTF-8 byte size with a customizable character limit bar.',
     detailedDescription: 'Online character counter with live counts for total characters, characters without spaces, words, lines, and UTF-8 byte size. Features an interactive Maximum Character Limit progress bar with 6 platform presets (X/Twitter 280, SMS 160, SEO Title 60, Meta Description 160, Instagram Bio 150, LinkedIn Post 3000) and quick case/whitespace formatters.',
-    metaTitle: 'Character Counter Online — Count Characters, Bytes & Limits | Tooleora',
+    metaTitle: 'Character Counter Online — Characters, Bytes & Caps | Tooleora',
     metaDescription: 'Count characters with and without spaces, words, lines, and UTF-8 byte size online. Track character limits for X/Twitter, SMS, and SEO tags.',
     icon: 'Type',
     badge: 'Popular',
@@ -1370,7 +1399,7 @@ export const TOOLS: ToolItem[] = [
     category: 'utility',
     description: 'Convert between metric and imperial units across 8 categories: Length, Weight, Temperature, Area, Volume, Time, Data, and Speed.',
     detailedDescription: 'Interactive online unit converter supporting 8 measurement categories: Length (km, m, cm, mm, mi, yd, ft, in), Weight (kg, g, mg, lb, oz, t), Temperature (°C, °F, K), Area (m², km², ft², yd², ac, ha), Volume (L, mL, m³, US gal, US fl oz, US cup), Time (ms, s, min, h, d, wk, mo, yr), Data (B, KB, MB, GB, TB, PB), and Speed (m/s, km/h, mph, kn, ft/s).',
-    metaTitle: 'Unit Converter Online — Length, Weight, Temp, Area & Volume | Tooleora',
+    metaTitle: 'Unit Converter Online — Length, Weight, Temp & Data | Tooleora',
     metaDescription: 'Convert length, weight, temperature (°C, °F, K), area, volume, time, data, and speed online with instant metric and imperial unit conversions.',
     icon: 'ArrowRightLeft',
     isPopular: true,
@@ -1426,7 +1455,7 @@ export const TOOLS: ToolItem[] = [
     category: 'student',
     description: 'Online study timer with 25-minute Pomodoro, 5-minute Short Break, 15-minute Long Break, and Custom work/break intervals (1–180 min) plus Web Audio chime.',
     detailedDescription: 'Focus timer for studying with preset Pomodoro (25m), Short Break (5m), Long Break (15m), and Custom work (1–180 min) and break (1–60 min) durations. Includes Start, Pause, Resume, Reset, a muteable Web Audio bell chime, and a completed session counter.',
-    metaTitle: 'Study Timer Online — Custom Study & Break Interval Timer | Tooleora',
+    metaTitle: 'Study Timer Online — Study & Break Interval Timer | Tooleora',
     metaDescription: 'Free online study timer with Pomodoro (25m), Short Break (5m), Long Break (15m), custom work/break intervals (1–180 min), and Web Audio chime.',
     icon: 'Clock',
     isPopular: true,

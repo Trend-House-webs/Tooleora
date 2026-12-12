@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Download, Trash2, ArrowUp, ArrowDown, Plus, ShieldCheck, AlertCircle } from 'lucide-react';
+import { Download, Trash2, ArrowUp, ArrowDown, AlertCircle } from 'lucide-react';
 import { ImageDropzone } from '../image/ImageDropzone';
 import { validateImageFile, formatBytes, downloadBlob } from '../../../utils/fileHelpers';
 import { createImagesPdf } from '../../../utils/pdfGenerator';
@@ -236,11 +236,6 @@ export function PngToPdfTool() {
           </button>
         </div>
       )}
-
-      <div className="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-slate-500">
-        <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-        <span>Your files are processed in your browser and are not uploaded to our server.</span>
-      </div>
     </div>
   );
 }

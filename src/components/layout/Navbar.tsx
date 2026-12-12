@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Search, Menu, X, ChevronDown, Image as ImageIcon, FileText, GraduationCap, Wrench, Layers, BookOpen, Info } from 'lucide-react';
 import { Link, useRouter } from '../../context/RouterContext';
 import { TooloraLogo } from '../common/Logo';
+import { TOOLS, IMAGE_TOOLS, PDF_TOOLS, STUDENT_TOOLS, UTILITY_TOOLS } from '../../data/tools';
 
 interface NavbarProps {
   onOpenSearch: () => void;
@@ -31,16 +32,16 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
   }, [currentPath]);
 
   const coreCategoryLinks = [
-    { label: 'Image Tools', href: '/category/image-tools', count: '22', icon: ImageIcon, desc: 'Compress, resize & convert photos' },
-    { label: 'PDF Tools', href: '/category/pdf-tools', count: '7', icon: FileText, desc: 'Merge, split & convert to PDF' },
-    { label: 'Student Tools', href: '/category/student-tools', count: '18', icon: GraduationCap, desc: 'GPA, grades & math solvers' },
-    { label: 'Daily Utilities', href: '/category/utility-tools', count: '16', icon: Wrench, desc: 'UUIDs, timestamps, JSON & text' },
+    { label: 'Image Tools', href: '/category/image-tools', count: String(IMAGE_TOOLS.length), icon: ImageIcon, desc: 'Compress, resize & convert photos' },
+    { label: 'PDF Tools', href: '/category/pdf-tools', count: String(PDF_TOOLS.length), icon: FileText, desc: 'Merge, split & convert to PDF' },
+    { label: 'Student Tools', href: '/category/student-tools', count: String(STUDENT_TOOLS.length), icon: GraduationCap, desc: 'GPA, grades & math solvers' },
+    { label: 'Daily Utilities', href: '/category/utility-tools', count: String(UTILITY_TOOLS.length), icon: Wrench, desc: 'UUIDs, timestamps, JSON & text' },
   ];
 
   const productivityHubLink = {
     label: 'Productivity Hub',
     href: '/category/student-utility',
-    count: '34',
+    count: `${STUDENT_TOOLS.length} + ${UTILITY_TOOLS.length}`,
     icon: Layers,
     desc: 'Combined Workspace (Student + Utilities)',
   };
@@ -110,7 +111,7 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
                   <div className="bg-white rounded-2xl border border-[#E5EAF2] shadow-xl p-2">
                     <div className="px-3 py-1.5 flex items-center justify-between text-2xs font-semibold text-slate-600 uppercase tracking-wider">
                       <span>Core Tool Suites</span>
-                      <span className="text-slate-600 font-mono">63 Tools</span>
+                      <span className="text-slate-600 font-mono">{TOOLS.length} Tools</span>
                     </div>
                     <div className="space-y-1">
                       {coreCategoryLinks.map((cat) => {
@@ -167,7 +168,7 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
                           <div className="flex items-center justify-between">
                             <span className="text-xs font-bold">{productivityHubLink.label}</span>
                             <span className="text-2xs font-medium text-indigo-600 bg-indigo-50 px-1.5 py-0.5 rounded">
-                              18 + 16
+                              {productivityHubLink.count}
                             </span>
                           </div>
                           <p className="text-2xs text-slate-500 line-clamp-1 mt-0.5">
@@ -240,11 +241,11 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
                 className="flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-semibold text-slate-800 hover:bg-blue-50 hover:text-blue-600"
               >
                 <Wrench className="w-4 h-4 text-blue-600" />
-                All Tools Directory (63)
+                All Tools Directory ({TOOLS.length})
               </Link>
               <div className="pt-2 pb-1 px-3 flex items-center justify-between text-2xs font-bold text-slate-600 uppercase tracking-wider">
                 <span>Core Tool Suites</span>
-                <span className="text-slate-600 font-mono">63 Tools</span>
+                <span className="text-slate-600 font-mono">{TOOLS.length} Tools</span>
               </div>
               {coreCategoryLinks.map((cat) => {
                 const Icon = cat.icon;
@@ -280,7 +281,7 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
                     <span>{productivityHubLink.label}</span>
                   </div>
                   <span className="text-2xs text-indigo-600 bg-indigo-50 px-1.5 py-0.5 rounded font-mono">
-                    18 + 16
+                    {productivityHubLink.count}
                   </span>
                 </Link>
               </div>

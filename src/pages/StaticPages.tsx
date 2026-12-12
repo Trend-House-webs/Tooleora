@@ -5,6 +5,7 @@ import { ShieldCheck, CheckCircle2, Lock, Zap, AlertCircle, Send, Loader2, Messa
 import { SITE_URL } from '../config/site';
 import { Link } from '../context/RouterContext';
 import { AdSenseBanner } from '../components/common/AdSenseBanner';
+import { TOOLS, IMAGE_TOOLS, PDF_TOOLS, STUDENT_TOOLS, UTILITY_TOOLS, STUDENT_UTILITY_TOOLS } from '../data/tools';
 
 const getStaticBreadcrumbSchema = (name: string, path: string) => ({
   '@context': 'https://schema.org',
@@ -54,7 +55,7 @@ export function AboutPage() {
             The web was conceived to empower people with accessible, friction-free utilities. Yet today, basic everyday digital tasks—such as resizing a photo, calculating a weighted semester grade, converting an image format, or merging PDF documents—are often locked behind mandatory account registrations, subscription paywalls, or remote upload queues.
           </p>
           <p>
-            <strong>Tooleora</strong> was created to provide an open, straightforward alternative: a catalog of 63 browser-based utilities that anyone can use without creating an account, entering a password, or uploading personal files to remote processing servers.
+            <strong>Tooleora</strong> was created to provide an open, straightforward alternative: a catalog of {TOOLS.length} browser-based utilities that anyone can use without creating an account, entering a password, or uploading personal files to remote processing servers.
           </p>
         </section>
 
@@ -122,7 +123,7 @@ export function AboutPage() {
             Tooleora was founded and engineered by <strong>Abdullah</strong>, a web developer focused on building fast, accessible, privacy-first browser utilities. Frustrated by everyday utility sites that force users through account walls, artificial countdown timers, or remote server upload queues just to resize an image, merge a PDF, or verify a GPA calculation, Abdullah built Tooleora to run tool computations locally in the user's browser.
           </p>
           <p>
-            Every utility and technical guide on Tooleora is written, tested, and maintained with strict attention to algorithmic accuracy, clean keyboard-accessible user interfaces, and transparent client-side processing boundaries. Have a bug report, feature request, or new tool idea? Reach out directly via the{' '}
+            Every utility and technical guide on Tooleora is written, verified with automated checks and standard formulas, and maintained with strict attention to algorithmic accuracy, clean keyboard-accessible user interfaces, and transparent client-side processing boundaries. Have a bug report, feature request, or new tool idea? Reach out directly via the{' '}
             <Link to="/contact" className="text-blue-600 hover:underline font-semibold">
               Contact &amp; Feedback page
             </Link>
@@ -133,9 +134,9 @@ export function AboutPage() {
         {/* Tooleora Online Tools Category Navigation Hub */}
         <section className="p-6 sm:p-8 bg-white rounded-2xl border border-slate-200/90 shadow-xs space-y-6">
           <div>
-            <h2 className="text-xl font-bold text-slate-900">Explore Tooleora Categories (4 Core Suites · 63 Tools)</h2>
+            <h2 className="text-xl font-bold text-slate-900">Explore Tooleora Categories (4 Core Suites · {TOOLS.length} Tools)</h2>
             <p className="text-xs sm:text-sm text-slate-600 mt-1">
-              Our catalog is organized into 4 non-overlapping core suites totaling 63 browser-based utilities, plus a combined Productivity Hub workspace:
+              Our catalog is organized into 4 non-overlapping core suites totaling {TOOLS.length} browser-based utilities, plus a combined Productivity Hub workspace:
             </p>
           </div>
 
@@ -146,7 +147,7 @@ export function AboutPage() {
             >
               <div>
                 <h3 className="text-sm font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
-                  Image Tools (22)
+                  Image Tools ({IMAGE_TOOLS.length})
                 </h3>
                 <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
                   Compress, resize, convert between JPG, PNG, WebP, and BMP, crop, rotate, and inspect image DPI without server uploads.
@@ -163,7 +164,7 @@ export function AboutPage() {
             >
               <div>
                 <h3 className="text-sm font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
-                  PDF Tools (7)
+                  PDF Tools ({PDF_TOOLS.length})
                 </h3>
                 <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
                   Merge multiple documents, extract page ranges, rotate orientations, inspect metadata, and convert JPG or PNG photos to PDF.
@@ -180,7 +181,7 @@ export function AboutPage() {
             >
               <div>
                 <h3 className="text-sm font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
-                  Student Tools (18)
+                  Student Tools ({STUDENT_TOOLS.length})
                 </h3>
                 <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
                   Semester GPA and cumulative CGPA calculators, weighted course grade targets, percentages, fractions with steps, ratios, and study timers.
@@ -197,7 +198,7 @@ export function AboutPage() {
             >
               <div>
                 <h3 className="text-sm font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
-                  Daily Utilities (16)
+                  Daily Utilities ({UTILITY_TOOLS.length})
                 </h3>
                 <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
                   Word and character counters, text cleaners, JSON formatters, Base64 and URL encoders, RFC 4122 UUIDs, passwords, and unit converters.
@@ -221,14 +222,14 @@ export function AboutPage() {
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <h3 className="text-sm font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
-                    Productivity Hub (34 Combined Tools)
+                    Productivity Hub ({STUDENT_UTILITY_TOOLS.length} Combined Tools)
                   </h3>
                   <span className="text-2xs font-semibold text-blue-700 bg-blue-100/80 px-2 py-0.5 rounded-md">
-                    18 Student + 16 Daily Utilities
+                    {STUDENT_TOOLS.length} Student + {UTILITY_TOOLS.length} Daily Utilities
                   </span>
                 </div>
                 <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                  A unified cross-category workspace bringing all 18 Student Tools and 16 Daily Utilities together in one filterable view.
+                  A unified cross-category workspace bringing all {STUDENT_TOOLS.length} Student Tools and {UTILITY_TOOLS.length} Daily Utilities together in one filterable view.
                 </p>
               </div>
               <span className="text-xs font-semibold text-blue-600 shrink-0 inline-flex items-center gap-1">
@@ -245,7 +246,7 @@ export function AboutPage() {
               to="/tools"
               className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-blue-600 hover:text-blue-700 hover:underline"
             >
-              Explore All 63 Tools in Directory →
+              Explore All {TOOLS.length} Tools in Directory →
             </Link>
           </div>
         </section>
@@ -310,7 +311,7 @@ export function PrivacyPage() {
         <div>
           <h2 className="text-base font-bold text-slate-900 mb-2">2. Local Storage Usage</h2>
           <p>
-            Certain tools (such as the GPA Calculator, CGPA Calculator, and the opt-in Autosave Draft toggle in the Word Counter) allow you to save entries within your browser's local storage (<code>localStorage</code>) on your device so your coursework or draft remains available across browser reloads. This data is stored strictly on your local device and is never transmitted to any server. You can clear it at any time using the reset/clear controls inside the tool or by clearing your browser site data.
+            Certain tools (specifically the GPA Calculator and the opt-in Autosave Draft toggle in the Word Counter) store your entries locally inside your browser's storage (<code>localStorage</code>) on your device so your coursework list or draft remains available across browser reloads. This stored data stays on your local device and is not sent to any server, and you can erase it at any time using the clear/reset controls inside those tools or by clearing your browser site data.
           </p>
         </div>
 
@@ -360,7 +361,7 @@ export function TermsPage() {
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
       <SEO
         title="Terms of Service — Tooleora"
-        description="Read the Tooleora Terms of Service covering usage permissions, intellectual property, and conditions governing our 63 free client-side browser tools."
+        description={`Read the Tooleora Terms of Service covering usage permissions, intellectual property, and conditions governing our ${TOOLS.length} free client-side browser tools.`}
         canonicalPath="/terms"
         schema={getStaticBreadcrumbSchema('Terms of Service', '/terms')}
       />
@@ -519,7 +520,7 @@ export function ContactPage() {
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
       <SEO
         title="Contact & Feedback — Tooleora"
-        description="Contact the Tooleora team to suggest new client-side browser utilities, report technical bugs, or share feedback on our 63 free online tools."
+        description={`Contact the Tooleora team to suggest new client-side browser utilities, report technical bugs, or share feedback on our ${TOOLS.length} free online tools.`}
         canonicalPath="/contact"
         schema={getStaticBreadcrumbSchema('Contact & Feedback', '/contact')}
       />

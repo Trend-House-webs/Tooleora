@@ -2,6 +2,7 @@ import React from 'react';
 import { ShieldCheck, Zap, Lock } from 'lucide-react';
 import { Link } from '../../context/RouterContext';
 import { TooloraLogo } from '../common/Logo';
+import { TOOLS, IMAGE_TOOLS, PDF_TOOLS, STUDENT_TOOLS, UTILITY_TOOLS } from '../../data/tools';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -48,27 +49,27 @@ export function Footer() {
             <ul className="space-y-2.5 text-xs sm:text-sm text-slate-600">
               <li>
                 <Link to="/tools" className="font-semibold text-slate-800 hover:text-blue-600 transition-colors">
-                  All Tools Directory (63)
+                  All Tools Directory ({TOOLS.length})
                 </Link>
               </li>
               <li>
                 <Link to="/category/image-tools" className="hover:text-blue-600 transition-colors">
-                  Image Tools (22)
+                  Image Tools ({IMAGE_TOOLS.length})
                 </Link>
               </li>
               <li>
                 <Link to="/category/pdf-tools" className="hover:text-blue-600 transition-colors">
-                  PDF Tools (7)
+                  PDF Tools ({PDF_TOOLS.length})
                 </Link>
               </li>
               <li>
                 <Link to="/category/student-tools" className="hover:text-blue-600 transition-colors">
-                  Student Tools (18)
+                  Student Tools ({STUDENT_TOOLS.length})
                 </Link>
               </li>
               <li>
                 <Link to="/category/utility-tools" className="hover:text-blue-600 transition-colors">
-                  Daily Utilities (16)
+                  Daily Utilities ({UTILITY_TOOLS.length})
                 </Link>
               </li>
               <li className="pt-2.5 mt-2.5 border-t border-slate-100">
@@ -76,7 +77,7 @@ export function Footer() {
                   Combined Workspace (Student + Utilities)
                 </span>
                 <Link to="/category/student-utility" className="hover:text-blue-600 transition-colors font-medium text-slate-700">
-                  Productivity Hub (18 + 16)
+                  Productivity Hub ({STUDENT_TOOLS.length} + {UTILITY_TOOLS.length})
                 </Link>
               </li>
             </ul>

@@ -539,7 +539,7 @@ export function DateDifferenceEducationalContent() {
               <span>Rental and Contract Periods</span>
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Commercial lease agreements, vacation rentals, and equipment leasing contracts charge on an inclusive basis. Using the inclusive mode (+1 day) guarantees both the pickup day and drop-off day are accounted for in total billing days.
+              Commercial lease agreements, vacation rentals, and equipment leasing contracts charge on an inclusive basis. Using the inclusive mode (+1 day) ensures both the pickup day and drop-off day are accounted for in total billing days.
             </p>
           </div>
 

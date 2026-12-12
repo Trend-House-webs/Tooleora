@@ -84,7 +84,7 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
       caption: 'Tooleora',
     },
     image: `${SITE_URL}/og-image.png`,
-    description: 'Tooleora provides 63 fast, free client-side browser utilities for images, PDFs, academic calculations, and developer workflows.',
+    description: `Tooleora provides ${TOOLS.length} fast, free client-side browser utilities for images, PDFs, academic calculations, and developer workflows.`,
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer support',
@@ -197,7 +197,7 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
           {/* Choose a Tool Category Cards */}
           <div className="pt-8 max-w-5xl mx-auto text-left">
             <div className="text-2xs sm:text-xs font-bold text-slate-600 uppercase tracking-wider mb-3 text-center">
-              4 Core Tool Suites (63 Tools) + Combined Workspace
+              4 Core Tool Suites ({TOOLS.length} Tools) + Combined Workspace
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
               <Link
@@ -216,7 +216,7 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
                   </div>
                 </div>
                 <div className="text-2xs font-semibold text-blue-600 mt-3 flex items-center gap-1">
-                  <span>22 Tools</span>
+                  <span>{IMAGE_TOOLS.length} Tools</span>
                   <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
                 </div>
               </Link>
@@ -237,7 +237,7 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
                   </div>
                 </div>
                 <div className="text-2xs font-semibold text-blue-600 mt-3 flex items-center gap-1">
-                  <span>7 Tools</span>
+                  <span>{PDF_TOOLS.length} Tools</span>
                   <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
                 </div>
               </Link>
@@ -258,7 +258,7 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
                   </div>
                 </div>
                 <div className="text-2xs font-semibold text-blue-600 mt-3 flex items-center gap-1">
-                  <span>18 Tools</span>
+                  <span>{STUDENT_TOOLS.length} Tools</span>
                   <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
                 </div>
               </Link>
@@ -279,7 +279,7 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
                   </div>
                 </div>
                 <div className="text-2xs font-semibold text-blue-600 mt-3 flex items-center gap-1">
-                  <span>16 Tools</span>
+                  <span>{UTILITY_TOOLS.length} Tools</span>
                   <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
                 </div>
               </Link>
@@ -305,7 +305,7 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
                   </div>
                 </div>
                 <div className="text-2xs font-semibold text-indigo-600 mt-3 flex items-center gap-1">
-                  <span>18 + 16 Tools</span>
+                  <span>{STUDENT_TOOLS.length} + {UTILITY_TOOLS.length} Tools</span>
                   <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
                 </div>
               </Link>

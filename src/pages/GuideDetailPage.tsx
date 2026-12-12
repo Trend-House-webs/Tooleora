@@ -15,6 +15,7 @@ import {
   Calendar,
 } from 'lucide-react';
 import { GuideItem, GUIDES } from '../data/guides';
+import { TOOLS } from '../data/tools';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { SEO } from '../components/common/SEO';
 import { AdSenseBanner } from '../components/common/AdSenseBanner';
@@ -488,7 +489,7 @@ export function GuideDetailPage({ guide }: GuideDetailPageProps) {
                 </span>
               </div>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-                Abdullah builds and maintains Tooleora’s catalog of 63 browser-based utilities and technical tutorials, focusing on client-side execution via HTML5 Canvas, Web Crypto, and local JavaScript so everyday file and calculation tasks run without server file uploads.
+                Abdullah builds and maintains Tooleora’s catalog of {TOOLS.length} browser-based utilities and technical tutorials, focusing on client-side execution via HTML5 Canvas, Web Crypto, and local JavaScript so everyday file and calculation tasks run without server file uploads.
               </p>
             </div>
           </div>

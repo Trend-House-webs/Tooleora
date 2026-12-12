@@ -6,8 +6,8 @@
 
 - **Website**: https://www.tooleora.online/
 - **All Tools Directory**: https://www.tooleora.online/tools
-- **Execution Architecture**: 100% client-side in-browser processing via HTML5 Canvas, Web Crypto API, FileReader, and local JavaScript engines (`pdf-lib`, `pdfjs-dist`). User files never leave their device.
-- **Pricing**: 100% free (`$0 USD`), no registration or login required.
+- **Execution Architecture**: Client-side in-browser processing via HTML5 Canvas, Web Crypto API, FileReader, and local JavaScript libraries (`pdf-lib`, `jszip`, `upng-js`, `qrcode`). Files and tool inputs are processed locally in browser memory without server file uploads.
+- **Pricing**: Free (`$0 USD`), no registration or login required.
 
 ## Tool Categories
 

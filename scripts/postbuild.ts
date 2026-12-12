@@ -49,8 +49,8 @@ interface PageMetadata {
 const staticPages: PageMetadata[] = [
   {
     path: 'tools',
-    title: 'Free Online Tools Directory — All 63 Browser Utilities | Tooleora',
-    description: 'Browse the complete Tooleora directory of 63 free online tools. Search and filter image editors, PDF utilities, student calculators, and developer tools.',
+    title: `Free Online Tools Directory — All ${TOOLS.length} Browser Utilities | Tooleora`,
+    description: `Browse the complete Tooleora directory of ${TOOLS.length} free online tools. Search and filter image editors, PDF utilities, student calculators, and developer tools.`,
     ogImage: OG_IMAGES.default,
     priority: '0.9',
     changefreq: 'daily',
@@ -84,7 +84,7 @@ const staticPages: PageMetadata[] = [
   {
     path: 'contact',
     title: 'Contact & Feedback — Tooleora',
-    description: 'Contact the Tooleora team to suggest new client-side browser utilities, report technical bugs, or share feedback on our 63 free online tools.',
+    description: `Contact the Tooleora team to suggest new client-side browser utilities, report technical bugs, or share feedback on our ${TOOLS.length} free online tools.`,
     ogImage: OG_IMAGES.default,
     priority: '0.5',
     changefreq: 'monthly',
@@ -118,7 +118,7 @@ const staticPages: PageMetadata[] = [
   {
     path: 'terms',
     title: 'Terms of Service — Tooleora',
-    description: 'Read the Tooleora Terms of Service covering usage permissions, intellectual property, and conditions governing our 63 free client-side browser tools.',
+    description: `Read the Tooleora Terms of Service covering usage permissions, intellectual property, and conditions governing our ${TOOLS.length} free client-side browser tools.`,
     ogImage: OG_IMAGES.default,
     priority: '0.4',
     changefreq: 'monthly',
@@ -574,7 +574,7 @@ const homepageSchemas = [
       caption: 'Tooleora',
     },
     image: `${SITE_URL}/og-image.png`,
-    description: 'Tooleora provides 63 fast, free client-side browser utilities for images, PDFs, academic calculations, and developer workflows.',
+    description: `Tooleora provides ${TOOLS.length} fast, free client-side browser utilities for images, PDFs, academic calculations, and developer workflows.`,
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer support',

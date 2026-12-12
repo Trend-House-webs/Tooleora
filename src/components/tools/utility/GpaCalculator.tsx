@@ -91,6 +91,16 @@ export function GpaCalculator() {
   const [priorCredits, setPriorCredits] = useState<string>('30');
   const [priorGpa, setPriorGpa] = useState<string>('3.50');
   const [showExplanation, setShowExplanation] = useState<boolean>(false);
+  const [isSampleData, setIsSampleData] = useState<boolean>(() => {
+    try {
+      if (typeof window !== 'undefined' && window.localStorage) {
+        return !window.localStorage.getItem('toolora_gpa_courses');
+      }
+    } catch {
+      // ignore
+    }
+    return true;
+  });
 
   const currentScale = SCALES[scaleKey];
 
@@ -109,14 +119,17 @@ export function GpaCalculator() {
       credits: 3,
       grade: 'A',
     };
+    setIsSampleData(false);
     setCourses([...courses, newCourse]);
   };
 
   const removeCourse = (id: string) => {
+    setIsSampleData(false);
     setCourses(courses.filter((c) => c.id !== id));
   };
 
   const updateCourse = (id: string, field: keyof Course, value: any) => {
+    setIsSampleData(false);
     setCourses(
       courses.map((c) => (c.id === id ? { ...c, [field]: value } : c))
     );
@@ -138,14 +151,37 @@ export function GpaCalculator() {
   const cumulativeGpa =
     overallCredits > 0 ? (priorTotalPoints + totalPoints) / overallCredits : 0;
 
-  const resetCourses = () => {
+  const loadSampleCourses = () => {
     setCourses(DEFAULT_COURSES);
+    setPriorCredits('30');
+    setPriorGpa('3.50');
+    setIsSampleData(true);
+  };
+
+  const clearToBlank = () => {
+    setCourses([{ id: Date.now().toString(), name: 'Course 1', credits: 3, grade: 'A' }]);
     setPriorCredits('0');
     setPriorGpa('0');
+    setIsSampleData(false);
   };
 
   return (
     <div className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-xs space-y-6">
+      {isSampleData && (
+        <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-amber-50/80 border border-amber-200 text-xs text-amber-900">
+          <span>
+            <strong>Sample Example Loaded:</strong> Pre-filled courses and 30 prior credits show how credit weighting works.
+          </span>
+          <button
+            type="button"
+            onClick={clearToBlank}
+            className="font-bold text-amber-900 underline hover:text-amber-950 cursor-pointer"
+          >
+            Clear &amp; Start Blank
+          </button>
+        </div>
+      )}
+
       {/* Top GPA Banner */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-6 border-b border-slate-200">
         <div className="p-5 bg-blue-50/70 rounded-xl border border-blue-200/70 text-center">
@@ -239,9 +275,17 @@ export function GpaCalculator() {
             </button>
             <button
               type="button"
-              onClick={resetCourses}
+              onClick={clearToBlank}
+              className="px-2.5 py-1.5 text-slate-600 hover:text-slate-900 rounded-lg hover:bg-slate-100 text-xs font-medium cursor-pointer"
+              title="Clear courses to start blank"
+            >
+              Clear
+            </button>
+            <button
+              type="button"
+              onClick={loadSampleCourses}
               className="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-100 cursor-pointer"
-              title="Reset"
+              title="Reset to sample courses"
             >
               <RefreshCw className="w-4 h-4" />
             </button>

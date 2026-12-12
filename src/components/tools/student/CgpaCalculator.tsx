@@ -16,8 +16,10 @@ export function CgpaCalculator() {
     { id: '3', name: 'Semester 3', gpa: 3.9, credits: 18 },
   ]);
   const [copied, setCopied] = useState<boolean>(false);
+  const [isSampleData, setIsSampleData] = useState<boolean>(true);
 
   const addSemester = () => {
+    setIsSampleData(false);
     setSemesters((prev) => [
       ...prev,
       {
@@ -30,6 +32,7 @@ export function CgpaCalculator() {
   };
 
   const updateSemester = (id: string, field: 'name' | 'gpa' | 'credits', value: string | number) => {
+    setIsSampleData(false);
     setSemesters((prev) =>
       prev.map((row) => {
         if (row.id !== id) return row;
@@ -42,14 +45,22 @@ export function CgpaCalculator() {
 
   const removeSemester = (id: string) => {
     if (semesters.length <= 1) return;
+    setIsSampleData(false);
     setSemesters((prev) => prev.filter((r) => r.id !== id));
+  };
+
+  const clearSemesters = () => {
+    setSemesters([{ id: Date.now().toString(), name: 'Semester 1', gpa: 0, credits: 0 }]);
+    setIsSampleData(false);
   };
 
   const resetAll = () => {
     setSemesters([
       { id: '1', name: 'Semester 1', gpa: 3.8, credits: 16 },
       { id: '2', name: 'Semester 2', gpa: 3.6, credits: 15 },
+      { id: '3', name: 'Semester 3', gpa: 3.9, credits: 18 },
     ]);
+    setIsSampleData(true);
   };
 
   // Calculations
@@ -124,6 +135,22 @@ export function CgpaCalculator() {
         </div>
       </div>
 
+      {/* Sample Example Notice */}
+      {isSampleData && (
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-amber-50/80 border border-amber-200 text-xs text-amber-900">
+          <span>
+            <strong>Sample Example Loaded:</strong> Three illustrative semesters are pre-filled so you can preview the calculation immediately.
+          </span>
+          <button
+            type="button"
+            onClick={clearSemesters}
+            className="font-bold text-amber-900 underline hover:text-amber-950 cursor-pointer"
+          >
+            Clear &amp; Start Blank
+          </button>
+        </div>
+      )}
+
       {/* Main Result Card */}
       <div className="mb-8 p-6 rounded-2xl bg-gradient-to-br from-blue-50/60 to-indigo-50/40 border border-blue-200/80">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center sm:text-left">
@@ -189,12 +216,22 @@ export function CgpaCalculator() {
           <h3 className="text-sm font-bold text-slate-800 uppercase tracking-wide">
             Semester Breakdown
           </h3>
-          <button
-            onClick={resetAll}
-            className="text-xs text-slate-500 hover:text-slate-800 flex items-center gap-1 cursor-pointer"
-          >
-            <RotateCcw className="w-3 h-3" /> Reset
-          </button>
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={clearSemesters}
+              className="text-xs font-medium text-slate-600 hover:text-slate-900 cursor-pointer"
+            >
+              Clear Blank
+            </button>
+            <button
+              type="button"
+              onClick={resetAll}
+              className="text-xs text-slate-500 hover:text-slate-800 flex items-center gap-1 cursor-pointer"
+            >
+              <RotateCcw className="w-3 h-3" /> Load Sample
+            </button>
+          </div>
         </div>
 
         <div className="border border-slate-200 rounded-xl overflow-x-auto">

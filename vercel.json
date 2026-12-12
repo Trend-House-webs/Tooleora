@@ -14,6 +14,21 @@
       "permanent": true
     },
     {
+      "source": "/guides/how-to-compress-images-online-without-losing-noticeable-quality",
+      "destination": "/guides/how-to-compress-images-online",
+      "permanent": true
+    },
+    {
+      "source": "/guides/how-to-convert-images-to-pdf-on-any-device",
+      "destination": "/guides/how-to-convert-images-to-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy",
+      "permanent": true
+    },
+    {
       "source": "/brand",
       "destination": "/",
       "permanent": true

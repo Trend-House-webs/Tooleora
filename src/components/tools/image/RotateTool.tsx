@@ -96,7 +96,7 @@ export function RotateTool() {
           onImageSelected={handleSelectFile}
           accept="image/jpeg,image/png,image/webp,image/bmp"
           title="Select image to rotate"
-          subtitle="Rotate photos 90°, 180°, 270° or arbitrary angles instantly in your browser."
+          subtitle="Rotate photos 90° left, 90° right, or 180° flip instantly in your browser."
         />
       </div>
     );
