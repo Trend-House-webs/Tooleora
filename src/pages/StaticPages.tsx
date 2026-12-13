@@ -30,8 +30,8 @@ export function AboutPage() {
   return (
     <div className="bg-[#FFFFFF] max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
       <SEO
-        title="About Tooleora — Our Mission and Privacy-First Approach"
-        description="Learn about Tooleora: a suite of fast, free, client-side utility tools for images, math, and everyday tasks with in-browser processing."
+        title="About Tooleora — Practical Browser-Based Tools"
+        description="Learn why Abdullah Tunio created Tooleora, how its browser-based utilities work, and the approach behind its everyday digital tools."
         canonicalPath="/about"
         schema={getStaticBreadcrumbSchema('About Tooleora', '/about')}
       />
@@ -40,31 +40,34 @@ export function AboutPage() {
 
       <div className="space-y-4 pb-6 border-b border-[#E5E7EB]">
         <div className="text-xs font-bold uppercase tracking-wider text-[#0866FF]">
-          Platform Overview · {TOOLS.length} Client-Side Utilities
+          Platform Overview · {TOOLS.length} Browser Utilities
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-[#111111] tracking-tight">
           About Tooleora
         </h1>
         <p className="text-base sm:text-lg text-[#374151] leading-relaxed">
-          Simple, fast, free online tools for everyday tasks. Built to prioritize in-browser client-side execution, eliminate paywalls, and keep your files in your browser.
+          Tooleora was created by Abdullah Tunio to make everyday digital tasks more accessible through practical browser-based utilities.
+        </p>
+        <p className="text-sm sm:text-base text-[#374151] leading-relaxed">
+          Simple activities such as resizing a photograph, organizing PDF pages, checking academic calculations, or cleaning copied text should not require installing a separate application for every task.
         </p>
       </div>
 
       <div className="space-y-8 text-sm sm:text-base text-[#374151] leading-relaxed">
-        {/* Mission and Purpose */}
+        {/* What We Build */}
         <section className="p-6 sm:p-8 bg-[#FFFFFF] rounded-3xl border border-[#E5E7EB] space-y-4">
-          <h2 className="text-xl font-extrabold text-[#111111]">Our Mission &amp; Purpose</h2>
+          <h2 className="text-xl font-extrabold text-[#111111]">What We Build</h2>
           <p>
-            The web was conceived to empower people with accessible, friction-free utilities. Yet today, basic everyday digital tasks—such as resizing a photo, calculating a weighted semester grade, converting an image format, or merging PDF documents—are often locked behind mandatory account registrations, subscription paywalls, or remote upload queues.
+            Tooleora provides individual tools for image editing, document preparation, academic calculations, writing, and everyday technical work.
           </p>
           <p>
-            <strong className="text-[#111111]">Tooleora</strong> was created to provide an open, straightforward alternative: a catalog of {TOOLS.length} browser-based utilities that anyone can use without creating an account, entering a password, or uploading personal files to remote processing servers.
+            Each utility is intended to address a specific task with relevant controls, explanations, and practical examples.
           </p>
         </section>
 
-        {/* Visual Browser Execution Architecture + Technical Boundaries */}
+        {/* Our Approach to Browser Processing */}
         <section className="p-6 sm:p-8 bg-[#FFFFFF] rounded-3xl border border-[#E5E7EB] space-y-5">
-          <h2 className="text-xl font-extrabold text-[#111111]">How It Works: In-Browser Client-Side Processing</h2>
+          <h2 className="text-xl font-extrabold text-[#111111]">Our Approach to Browser Processing</h2>
 
           {/* Visual Diagram */}
           <div className="p-4 sm:p-5 rounded-2xl bg-[#F7F9FC] border border-[#E5E7EB]">
@@ -79,7 +82,7 @@ export function AboutPage() {
               <rect x="232" y="12" width="176" height="96" rx="14" fill="#EFF5FF" stroke="#0866FF" strokeWidth="1.5" />
               <text x="320" y="46" textAnchor="middle" fill="#0866FF" fontSize="11" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">2. BROWSER ENGINE</text>
               <text x="320" y="68" textAnchor="middle" fill="#111111" fontSize="12" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">Canvas · pdf-lib · WebCrypto</text>
-              <text x="320" y="88" textAnchor="middle" fill="#374151" fontSize="10" fontFamily="JetBrains Mono, monospace">Zero remote upload</text>
+              <text x="320" y="88" textAnchor="middle" fill="#374151" fontSize="10" fontFamily="JetBrains Mono, monospace">Local device processing</text>
 
               <path d="M418 60H458M452 54L459 60L452 66" stroke="#16A34A" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
 
@@ -91,69 +94,74 @@ export function AboutPage() {
           </div>
 
           <p>
-            Unlike traditional online utility sites that transmit your files and documents to external cloud servers for processing, Tooleora executes tool logic directly on your local device using standard web APIs—including the <strong className="text-[#111111]">HTML5 Canvas API</strong>, <strong className="text-[#111111]">Web Crypto API</strong>, <strong className="text-[#111111]">pdf-lib</strong>, and the browser&apos;s native JavaScript engine.
+            The platform uses browser technologies to perform its main tool operations locally on the user&apos;s device.
           </p>
           <p>
-            When you compress an image, convert graphics between formats, or assemble a PDF document, your computer or mobile browser performs the computation locally in active memory. Your files are not uploaded to Tooleora servers.
+            Selected files do not need to be uploaded to a remote processing service for the image and PDF operations provided by Tooleora.
           </p>
-          <div className="p-4 bg-[#F7F9FC] rounded-xl border border-[#E5E7EB] text-xs sm:text-sm text-[#374151] space-y-2">
-            <p className="font-semibold text-[#111111]">Accurate Technical Boundaries:</p>
-            <p>
-              While tool operations (such as photo compression, PDF merging, and mathematical calculations) run client-side in browser memory without server file uploads, visiting any web page inherently involves standard internet protocol communication. Our hosting infrastructure receives technical connection requests (such as your IP address and browser type to deliver web assets), and web typography is served via Google Fonts. For complete details, read our <Link to="/privacy" className="text-[#0866FF] hover:underline font-semibold">Privacy Policy</Link>.
-            </p>
-          </div>
+          <p>
+            Some features may use local browser storage. Normal website traffic, third-party resources, and feedback submissions involve network communication, as explained in our{' '}
+            <Link to="/privacy" className="text-[#0866FF] hover:underline font-semibold">
+              Privacy Policy
+            </Link>
+            .
+          </p>
         </section>
 
         {/* Feature Highlights Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
           <div className="p-5 bg-[#F7F9FC] rounded-2xl border border-[#E5E7EB] text-center">
             <ShieldCheck className="w-6 h-6 text-[#16A34A] mx-auto mb-2" />
-            <h3 className="font-bold text-[#111111] text-sm">Client-Side Processing</h3>
-            <p className="text-xs text-[#374151] mt-1">Tools run locally in browser memory without server file uploads.</p>
+            <h3 className="font-bold text-[#111111] text-sm">Local Tool Execution</h3>
+            <p className="text-xs text-[#374151] mt-1">Image and PDF operations run locally in browser memory without remote file uploads.</p>
           </div>
           <div className="p-5 bg-[#F7F9FC] rounded-2xl border border-[#E5E7EB] text-center">
             <Zap className="w-6 h-6 text-[#D97706] mx-auto mb-2" />
-            <h3 className="font-bold text-[#111111] text-sm">Instant Execution</h3>
-            <p className="text-xs text-[#374151] mt-1">No upload queues or network latency. Immediate local computations.</p>
+            <h3 className="font-bold text-[#111111] text-sm">Direct Browser Controls</h3>
+            <p className="text-xs text-[#374151] mt-1">Task-focused controls with immediate previews and worked explanations.</p>
           </div>
           <div className="p-5 bg-[#F7F9FC] rounded-2xl border border-[#E5E7EB] text-center">
             <Lock className="w-6 h-6 text-[#0866FF] mx-auto mb-2" />
-            <h3 className="font-bold text-[#111111] text-sm">No Accounts Required</h3>
-            <p className="text-xs text-[#374151] mt-1">No registration, login, or personal profile needed to access any tool.</p>
+            <h3 className="font-bold text-[#111111] text-sm">No Account Required</h3>
+            <p className="text-xs text-[#374151] mt-1">Use every available calculator, converter, and editor without signing up.</p>
           </div>
         </div>
 
-        {/* Built & Maintained By (Real Founder E-E-A-T Section) */}
+        {/* Accuracy and Transparency */}
         <section className="p-6 sm:p-8 bg-[#FFFFFF] rounded-3xl border border-[#E5E7EB] space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5E7EB]">
             <div className="flex items-center gap-3.5">
               <div className="w-12 h-12 rounded-2xl bg-[#0866FF] text-white font-extrabold text-lg flex items-center justify-center shrink-0">
-                A
+                AT
               </div>
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-[#0866FF] block">
-                  Built &amp; Maintained By
+                  Created &amp; Maintained By
                 </span>
-                <h2 className="text-lg sm:text-xl font-bold text-[#111111]">
-                  Abdullah — Founder &amp; Developer of Tooleora
-                </h2>
+                <div className="text-base sm:text-lg font-bold text-[#111111]">
+                  Abdullah Tunio — Creator of Tooleora
+                </div>
               </div>
             </div>
             <Link
               to="/contact"
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#F7F9FC] border border-[#E5E7EB] hover:border-[#0866FF] text-[#111111] text-xs font-bold transition-colors self-start sm:self-center shrink-0"
             >
-              <span>Get in Touch</span>
+              <span>Visit Contact Page</span>
               <span aria-hidden="true">→</span>
             </Link>
           </div>
+          <h2 className="text-xl font-extrabold text-[#111111]">Accuracy and Transparency</h2>
           <p>
-            Tooleora was founded and engineered by <strong className="text-[#111111]">Abdullah</strong>, a web developer focused on building fast, accessible, privacy-first browser utilities. Frustrated by everyday utility sites that force users through account walls, artificial countdown timers, or remote server upload queues just to resize an image, merge a PDF, or verify a GPA calculation, Abdullah built Tooleora to run tool computations locally in the user&apos;s browser.
+            We aim to explain what our tools can do, where their limitations apply, and when users should independently verify a result.
           </p>
           <p>
-            Every utility and technical guide on Tooleora is written, verified with automated checks and standard formulas, and maintained with strict attention to algorithmic accuracy, clean keyboard-accessible user interfaces, and transparent client-side processing boundaries. Have a bug report, feature request, or new tool idea? Reach out directly via the{' '}
+            Suggestions and reproducible bug reports help identify areas where the platform can be improved.
+          </p>
+          <p>
+            If you encounter an unexpected result or have an idea for a useful feature, please visit our{' '}
             <Link to="/contact" className="text-[#0866FF] hover:underline font-semibold">
-              Contact &amp; Feedback page
+              Contact page
             </Link>
             .
           </p>
@@ -181,7 +189,7 @@ export function AboutPage() {
                   Image Tools ({IMAGE_TOOLS.length})
                 </h3>
                 <p className="text-xs text-[#374151] mt-1.5 leading-relaxed">
-                  Compress, resize, convert between JPG, PNG, WebP, and BMP, crop, rotate, and inspect image DPI without server uploads.
+                  Compress, resize, convert between JPG, PNG, WebP, and BMP, crop, rotate, and inspect image dimensions directly in your browser.
                 </p>
               </div>
               <span className="text-xs font-semibold text-[#0866FF] mt-3 inline-flex items-center gap-1">
@@ -286,7 +294,7 @@ export function AboutPage() {
         <section className="p-6 sm:p-8 bg-[#F7F9FC] rounded-3xl border border-[#E5E7EB] space-y-3">
           <h2 className="text-base sm:text-lg font-bold text-[#111111]">Have Feedback or Tool Suggestions?</h2>
           <p className="text-xs sm:text-sm text-[#374151] leading-relaxed">
-            Tooleora is continuously refined based on real everyday workflows. If there is a calculation, document manipulation, or file formatting task you would like to see added or improved, we welcome your feedback.
+            If you encounter an unexpected result or have an idea for improving a utility, share reproducible steps or workflow details with us.
           </p>
           <div className="pt-2">
             <Link
@@ -307,8 +315,8 @@ export function PrivacyPage() {
   return (
     <div className="bg-[#FFFFFF] max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
       <SEO
-        title="Privacy Policy — Tooleora"
-        description="Read the Tooleora Privacy Policy, including client-side tool processing, browser storage, hosting logs, web fonts, advertising, and feedback submissions."
+        title="Privacy Policy | Tooleora"
+        description="Understand Tooleora's browser-based processing, local storage, hosting requests, third-party resources, advertising, and contact form data handling."
         canonicalPath="/privacy"
         schema={getStaticBreadcrumbSchema('Privacy Policy', '/privacy')}
       />
@@ -326,56 +334,127 @@ export function PrivacyPage() {
         <div className="p-4 bg-emerald-50/70 rounded-xl border border-[#16A34A]/30 flex items-start gap-3">
           <ShieldCheck className="w-5 h-5 text-[#16A34A] shrink-0 mt-0.5" />
           <p className="text-[#111111] text-xs sm:text-sm">
-            <strong>Client-Side Tool Processing:</strong> Tooleora does not upload your photos, documents, or calculation inputs to remote servers. All tool operations run locally in your browser memory.
+            <strong>Local Browser Processing:</strong> Tooleora&apos;s image, PDF, calculation, and text-processing utilities perform their main operations locally within your browser. Files selected for local processing are not uploaded to Tooleora&apos;s remote file-processing infrastructure.
           </p>
         </div>
 
-        <div>
-          <h2 className="text-base font-bold text-[#111111] mb-2">1. Tool File &amp; Data Handling (Browser-Based Processing)</h2>
+        <div className="space-y-2">
+          <h2 className="text-base font-bold text-[#111111]">1. Scope</h2>
           <p>
-            When you use our utilities (such as Image Compressor, Merge PDF, GPA Calculator, or Word Counter), your files and text inputs are loaded directly into your local browser memory. Tooleora operates no server-side file processing infrastructure; your files, photos, academic entries, and calculation inputs are not uploaded to our servers. All computational operations take place via native browser technologies including HTML5 Canvas, Web Crypto, and local JavaScript execution.
+            This policy explains how information is handled when you visit Tooleora, use its utilities, or contact us.
           </p>
         </div>
 
-        <div>
-          <h2 className="text-base font-bold text-[#111111] mb-2">2. Local Storage Usage</h2>
+        <div className="space-y-2">
+          <h2 className="text-base font-bold text-[#111111]">2. Tool Processing</h2>
           <p>
-            Certain tools (specifically the GPA Calculator and the opt-in Autosave Draft toggle in the Word Counter) store your entries locally inside your browser&apos;s storage (<code className="px-1 py-0.5 bg-[#F7F9FC] border border-[#E5E7EB] rounded text-xs">localStorage</code>) on your device so your coursework list or draft remains available across browser reloads. This stored data stays on your local device and is not sent to any server, and you can erase it at any time using the clear/reset controls inside those tools or by clearing your browser site data.
+            Tooleora&apos;s image, PDF, calculation, and text-processing utilities perform their main operations locally within your browser.
+          </p>
+          <p>
+            Files selected for local processing are not uploaded to Tooleora&apos;s remote file-processing infrastructure.
+          </p>
+          <p>
+            Local processing is separate from the network communication required to load the website or submit feedback.
           </p>
         </div>
 
-        <div>
-          <h2 className="text-base font-bold text-[#111111] mb-2">3. Hosting &amp; Web Server Logs</h2>
+        <div className="space-y-2">
+          <h2 className="text-base font-bold text-[#111111]">3. Browser Storage</h2>
           <p>
-            Like virtually all websites, when you visit Tooleora, our web hosting provider (such as Vercel) receives and records standard technical connection data. This may include your IP address, browser type, operating system, referring URL, and the date and time of page requests. This data is processed by the hosting provider to deliver web assets and protect against cyberattacks, automated abuse, and denial-of-service threats.
+            Certain features, including GPA entries and optional Word Counter draft autosaving, use local browser storage.
+          </p>
+          <p>
+            Information stored by these features can remain available after a page reload. You can remove stored information using applicable tool controls or by clearing the website&apos;s browser data.
           </p>
         </div>
 
-        <div>
-          <h2 className="text-base font-bold text-[#111111] mb-2">4. Third-Party Web Assets &amp; Fonts</h2>
+        <div className="space-y-2">
+          <h2 className="text-base font-bold text-[#111111]">4. Hosting and Technical Information</h2>
           <p>
-            Our web pages load typography from Google Fonts. When your browser fetches these font stylesheets and font files, standard network requests are made to Google&apos;s content delivery servers in accordance with Google&apos;s privacy policies.
+            Our hosting infrastructure may receive technical information required to deliver and maintain the website, including IP addresses, browser information, requested pages, and access timestamps.
+          </p>
+          <p>
+            Such information may also be processed for operational security and abuse prevention.
           </p>
         </div>
 
-        <div>
-          <h2 className="text-base font-bold text-[#111111] mb-2">5. Advertising &amp; Cookies</h2>
+        <div className="space-y-2">
+          <h2 className="text-base font-bold text-[#111111]">5. Third-Party Resources</h2>
           <p>
-            Tooleora is technically configured for third-party advertising partners (such as Google AdSense). When advertising is active, third-party advertising partners and ad servers may use cookies, web beacons, or unique device identifiers to deliver relevant advertisements based on visits to this and other websites across the internet. Users may choose to manage or opt out of personalized advertising at any time by visiting Google Ads Settings (https://adssettings.google.com) or www.aboutads.info. For regional privacy compliance decisions (such as GDPR/EEA or CCPA/CPRA consent banners), users may configure their advertising preferences through standard browser privacy controls and ad-choice frameworks.
+            Tooleora uses third-party web resources, including Google Fonts. Loading these resources can involve network requests to their providers.
+          </p>
+          <p>
+            Third-party services process information according to their applicable privacy policies.
           </p>
         </div>
 
-        <div>
-          <h2 className="text-base font-bold text-[#111111] mb-2">6. Communications &amp; Feedback</h2>
+        <div className="space-y-2">
+          <h2 className="text-base font-bold text-[#111111]">6. Advertising and Cookies</h2>
           <p>
-            When you submit feedback or tool suggestions through our feedback form on our <Link to="/contact" className="text-[#0866FF] hover:underline font-semibold">Contact Page</Link>, your message, selected topic, and optional contact details are securely transmitted to our feedback system solely for reviewing suggestions, resolving technical bugs, and improving Tooleora. No account is required and submissions are never sold or shared with advertisers.
+            Tooleora is configured to use advertising services such as Google AdSense.
+          </p>
+          <p>
+            When advertising is active, third-party vendors, including Google, may use cookies or similar technologies to serve advertisements based on previous visits to this or other websites.
+          </p>
+          <p>
+            Users can review personalized advertising preferences at:{' '}
+            <a
+              href="https://adssettings.google.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#0866FF] hover:underline font-medium break-all"
+            >
+              https://adssettings.google.com/
+            </a>
+          </p>
+          <p>
+            Information about how Google uses data from partner websites is available at:{' '}
+            <a
+              href="https://policies.google.com/technologies/partner-sites"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#0866FF] hover:underline font-medium break-all"
+            >
+              https://policies.google.com/technologies/partner-sites
+            </a>
+          </p>
+          <p>
+            Where required, applicable advertising disclosures and consent mechanisms must be provided.
           </p>
         </div>
 
-        <div>
-          <h2 className="text-base font-bold text-[#111111] mb-2">7. Updates to This Policy</h2>
+        <div className="space-y-2">
+          <h2 className="text-base font-bold text-[#111111]">7. Contact and Feedback</h2>
           <p>
-            We may update this Privacy Policy from time to time to accurately reflect technical changes or legal standards. The effective date at the top indicates the most recent revision. For questions or terms governing website usage, please refer to our <Link to="/terms" className="text-[#0866FF] hover:underline font-semibold">Terms of Service</Link> and <Link to="/disclaimer" className="text-[#0866FF] hover:underline font-semibold">Tool Disclaimer</Link>.
+            Submitting a contact form or sending an email transmits the information you choose to provide for communication, feedback review, and technical support.
+          </p>
+          <p>
+            Avoid including confidential or unnecessary personal information in your message.
+          </p>
+        </div>
+
+        <div className="space-y-2">
+          <h2 className="text-base font-bold text-[#111111]">8. Policy Updates and Contact</h2>
+          <p>
+            This policy may be updated when our features, services, or data-handling practices change.
+          </p>
+          <p>
+            For privacy-related questions, contact{' '}
+            <a
+              href="mailto:contact@tooleora.online"
+              className="text-[#0866FF] hover:underline font-semibold"
+            >
+              contact@tooleora.online
+            </a>
+            . You can also review our{' '}
+            <Link to="/terms" className="text-[#0866FF] hover:underline font-semibold">
+              Terms of Service
+            </Link>{' '}
+            and{' '}
+            <Link to="/disclaimer" className="text-[#0866FF] hover:underline font-semibold">
+              Website Disclaimer
+            </Link>
+            .
           </p>
         </div>
       </div>
@@ -387,8 +466,8 @@ export function TermsPage() {
   return (
     <div className="bg-[#FFFFFF] max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
       <SEO
-        title="Terms of Service — Tooleora"
-        description={`Read the Tooleora Terms of Service covering usage permissions, intellectual property, and conditions governing our ${TOOLS.length} free client-side browser tools.`}
+        title="Terms of Service | Tooleora"
+        description="Read the conditions governing use of Tooleora's online tools, user responsibilities, permitted use, service availability, and result verification."
         canonicalPath="/terms"
         schema={getStaticBreadcrumbSchema('Terms of Service', '/terms')}
       />
@@ -403,45 +482,75 @@ export function TermsPage() {
       </div>
 
       <div className="bg-[#FFFFFF] rounded-3xl border border-[#E5E7EB] p-6 sm:p-8 space-y-6 text-sm text-[#374151] leading-relaxed">
-        <div>
-          <h2 className="text-base font-bold text-[#111111] mb-2">1. Acceptance of Terms</h2>
+        <div className="space-y-2">
+          <h2 className="text-base font-bold text-[#111111]">1. Acceptance</h2>
           <p>
-            By accessing or using Tooleora, you agree to comply with and be bound by these Terms of Service and general website terms of use. If you do not agree to these terms, you should discontinue using the website and its utilities.
+            By accessing or using Tooleora, you agree to these Terms of Service. If you disagree with these terms, discontinue use of the website.
           </p>
         </div>
 
-        <div>
-          <h2 className="text-base font-bold text-[#111111] mb-2">2. Free Use License &amp; Permitted Usages</h2>
+        <div className="space-y-2">
+          <h2 className="text-base font-bold text-[#111111]">2. Permitted Use</h2>
           <p>
-            Tooleora grants you a free, non-exclusive, revocable license to utilize our browser-based tools for personal, educational, creative, and commercial projects without subscription fees. Under these Tooleora usage terms, you are welcome to use our calculators, file converters, image editors, and text utilities for daily academic, professional, and personal productivity.
+            Tooleora grants a free, non-exclusive, revocable permission to use its available utilities for lawful personal, educational, creative, and commercial purposes.
           </p>
         </div>
 
-        <div>
-          <h2 className="text-base font-bold text-[#111111] mb-2">3. User Responsibility &amp; Content Rights</h2>
+        <div className="space-y-2">
+          <h2 className="text-base font-bold text-[#111111]">3. User Content and Responsibility</h2>
           <p>
-            You retain full ownership of all images, documents, and text processed through our tools. Because files are handled client-side in your local browser memory, you are solely responsible for ensuring you possess the necessary legal rights, licenses, or permissions for any materials you process.
+            You retain the rights you hold in the files and information you process.
+          </p>
+          <p>
+            You are responsible for ensuring that you possess the necessary rights or permissions to use the material submitted to any utility.
+          </p>
+          <p>
+            You must not use the website in ways that violate applicable law or infringe the rights of others.
           </p>
         </div>
 
-        <div>
-          <h2 className="text-base font-bold text-[#111111] mb-2">4. In-Browser Execution &amp; Device Performance</h2>
+        <div className="space-y-2">
+          <h2 className="text-base font-bold text-[#111111]">4. Browser and Device Limitations</h2>
           <p>
-            Tooleora operates using client-side execution in your browser rather than remote server queues. Consequently, performance and memory handling depend directly on your device&apos;s available RAM, processor speed, operating system, and web browser capabilities. Extremely large photo files or multi-hundred-page PDFs may exceed local browser memory limits.
+            The performance of browser-based utilities depends on device resources, supported web technologies, and the condition of the selected files.
+          </p>
+          <p>
+            Large, damaged, unsupported, or protected files may not process successfully.
           </p>
         </div>
 
-        <div>
-          <h2 className="text-base font-bold text-[#111111] mb-2">5. Availability, Disclaimer &amp; &quot;As Is&quot; Provision</h2>
+        <div className="space-y-2">
+          <h2 className="text-base font-bold text-[#111111]">5. Service Availability and Accuracy</h2>
           <p>
-            While we strive for high reliability and continuous availability, all free online tools are provided on an &quot;as is&quot; and &quot;as available&quot; basis without warranties of any kind. Tooleora does not provide formal academic certification, legal advice, or financial guarantees. For complete details on tool limitations and calculation verification, please review our official <Link to="/disclaimer" className="text-[#0866FF] hover:underline font-semibold">Tool Disclaimer</Link>.
+            Tooleora provides its tools on an &ldquo;as is&rdquo; and &ldquo;as available&rdquo; basis, without warranties of uninterrupted availability or suitability for every purpose.
+          </p>
+          <p>
+            Users should independently verify important calculations, converted documents, and other outputs before relying on them.
           </p>
         </div>
 
         <div className="pt-4 border-t border-[#E5E7EB] space-y-2">
-          <h2 className="text-base font-bold text-[#111111] mb-2">6. Related Information &amp; Inquiries</h2>
+          <h2 className="text-base font-bold text-[#111111]">6. Related Information</h2>
           <p>
-            To understand how technical connection logs and local storage are handled, consult our <Link to="/privacy" className="text-[#0866FF] hover:underline font-semibold">Privacy Policy</Link>. If you have questions regarding these terms or wish to suggest an enhancement, visit our <Link to="/contact" className="text-[#0866FF] hover:underline font-semibold">Contact Page</Link>.
+            Read the{' '}
+            <Link to="/privacy" className="text-[#0866FF] hover:underline font-semibold">
+              Privacy Policy
+            </Link>{' '}
+            to understand information-handling practices and the{' '}
+            <Link to="/disclaimer" className="text-[#0866FF] hover:underline font-semibold">
+              Disclaimer
+            </Link>{' '}
+            for additional explanations of tool limitations.
+          </p>
+          <p>
+            Questions regarding these terms can be sent to{' '}
+            <a
+              href="mailto:contact@tooleora.online"
+              className="text-[#0866FF] hover:underline font-semibold"
+            >
+              contact@tooleora.online
+            </a>
+            .
           </p>
         </div>
       </div>
@@ -453,8 +562,8 @@ export function DisclaimerPage() {
   return (
     <div className="bg-[#FFFFFF] max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
       <SEO
-        title="Tooleora Website Disclaimer & Tool Limitations"
-        description="Read the official Tooleora disclaimer covering tool limitations, calculation accuracy, client-side browser processing, and general usage conditions."
+        title="Website Disclaimer & Tool Limitations | Tooleora"
+        description="Understand the limitations of Tooleora's utilities, calculation estimates, image transformations, file conversions, and general informational content."
         canonicalPath="/disclaimer"
         schema={getStaticBreadcrumbSchema('Disclaimer', '/disclaimer')}
       />
@@ -463,59 +572,67 @@ export function DisclaimerPage() {
 
       <div className="space-y-3 pb-5 border-b border-[#E5E7EB]">
         <h1 className="text-3xl sm:text-4xl font-extrabold text-[#111111] tracking-tight">
-          Tooleora Website Disclaimer &amp; Tool Limitations
+          Website Disclaimer
         </h1>
         <p className="text-xs text-[#374151] font-mono">Effective Date: October 2026</p>
       </div>
 
       <div className="bg-[#FFFFFF] rounded-3xl border border-[#E5E7EB] p-6 sm:p-8 space-y-6 text-sm text-[#374151] leading-relaxed">
-        <div>
-          <h2 className="text-base font-bold text-[#111111] mb-2">1. Educational &amp; General Utility Only</h2>
+        <div className="space-y-2">
+          <h2 className="text-base font-bold text-[#111111]">General Information and Utilities</h2>
           <p>
-            All tools, calculators, format converters, and text utilities provided on Tooleora are offered strictly for general informational, educational, and convenience purposes. While our formulas and conversion routines are tested against standard mathematical and algorithmic conventions, Tooleora does not provide formal legal, financial, architectural, or certified academic advice.
+            Tooleora provides tools and educational explanations for general convenience and informational purposes.
+          </p>
+          <p>
+            The platform does not provide certified academic assessments, legal advice, financial advice, or official document approval.
           </p>
         </div>
 
-        <div>
-          <h2 className="text-base font-bold text-[#111111] mb-2">2. Tool Limitations &amp; In-Browser Processing Boundaries</h2>
+        <div className="space-y-2">
+          <h2 className="text-base font-bold text-[#111111]">Tool Results and Limitations</h2>
           <p>
-            Tooleora operates without server-side processing queues; operations run directly within your web browser using HTML5 Canvas, WebAssembly, and JavaScript APIs. Consequently, processing capacity, execution speed, and file handling depend directly upon your individual device hardware, available RAM, operating system, and browser version. Extremely large files or complex documents may exceed browser memory allocations.
+            Calculated results depend on the accuracy of the entered information and the applicable calculation method.
+          </p>
+          <p>
+            Image and document transformations can alter visual quality, format characteristics, file properties, or compatibility.
+          </p>
+          <p>
+            Browser resource limitations may prevent particularly large or complex files from processing successfully.
           </p>
         </div>
 
-        <div>
-          <h2 className="text-base font-bold text-[#111111] mb-2">3. Verification of Calculations &amp; File Conversions</h2>
+        <div className="space-y-2">
+          <h2 className="text-base font-bold text-[#111111]">Independent Verification</h2>
           <p>
-            Users are advised to independently verify critical numbers—such as university GPA calculations, scientific unit conversions, financial figures, or official print resolution specifications—against institutional guidelines and authoritative source documentation before taking formal action.
+            Verify important outputs against relevant official instructions before relying on them.
+          </p>
+          <p>
+            Passport and application photographs must meet the requirements of the issuing authority. Academic calculations should be checked against institutional grading rules.
+          </p>
+          <p>
+            Keep original copies of important files before performing conversions or edits.
           </p>
         </div>
 
-        <div>
-          <h2 className="text-base font-bold text-[#111111] mb-2">4. Limitation of Liability &amp; &quot;As Is&quot; Provision</h2>
+        <div className="pt-4 border-t border-[#E5E7EB] space-y-2">
+          <h2 className="text-base font-bold text-[#111111]">Limitation of Liability</h2>
           <p>
-            Tooleora and its operators provide all utilities on an &quot;as is&quot; and &quot;as available&quot; basis without express or implied warranties of any kind. Under no circumstances shall Tooleora be liable for direct, indirect, incidental, special, or consequential damages resulting from the use or inability to use our tools, including data loss or unintended file transformations.
+            Tooleora&apos;s tools are provided on an &ldquo;as is&rdquo; and &ldquo;as available&rdquo; basis without express or implied warranties.
           </p>
-        </div>
-
-        <div className="pt-4 border-t border-[#E5E7EB]">
-          <h2 className="text-base font-bold text-[#111111] mb-2">5. Related Legal Information &amp; Terms of Use</h2>
-          <p className="mb-3">
-            Your use of Tooleora is also subject to our general platform rules and privacy disclosures:
+          <p>
+            To the extent permitted by applicable law, Tooleora and its operators are not liable for direct, indirect, incidental, special, or consequential damages resulting from the use of, or inability to use, the utilities, including data loss or unintended file transformations.
           </p>
-          <ul className="space-y-1.5 text-xs sm:text-sm list-disc pl-5">
-            <li>
-              To understand how tool data and technical connection logs are handled, read our{' '}
-              <Link to="/privacy" className="font-semibold text-[#0866FF] hover:underline">
-                Privacy Policy
-              </Link>.
-            </li>
-            <li>
-              To review user responsibilities and acceptable use rules, please see our{' '}
-              <Link to="/terms" className="font-semibold text-[#0866FF] hover:underline">
-                Terms of Service
-              </Link>.
-            </li>
-          </ul>
+          <p>
+            For further information, consult our{' '}
+            <Link to="/terms" className="font-semibold text-[#0866FF] hover:underline">
+              Terms of Service
+            </Link>{' '}
+            and{' '}
+            <Link to="/privacy" className="font-semibold text-[#0866FF] hover:underline">
+              Privacy Policy
+            </Link>
+            .
+          </p>
         </div>
       </div>
     </div>
@@ -542,20 +659,20 @@ export function ContactPage() {
   return (
     <div className="bg-[#FFFFFF] max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
       <SEO
-        title="Contact & Feedback — Tooleora"
-        description={`Contact the Tooleora team to suggest new client-side browser utilities, report technical bugs, or share feedback on our ${TOOLS.length} free online tools.`}
+        title="Contact Tooleora — Feedback and Tool Support"
+        description="Contact Tooleora to report a tool issue, suggest an improvement, or ask a question about the platform and its browser-based utilities."
         canonicalPath="/contact"
-        schema={getStaticBreadcrumbSchema('Contact & Feedback', '/contact')}
+        schema={getStaticBreadcrumbSchema('Contact Tooleora', '/contact')}
       />
 
-      <Breadcrumbs items={[{ label: 'Contact & Feedback' }]} />
+      <Breadcrumbs items={[{ label: 'Contact Tooleora' }]} />
 
       <div className="space-y-4 pb-5 border-b border-[#E5E7EB]">
         <h1 className="text-3xl sm:text-4xl font-extrabold text-[#111111] tracking-tight">
-          Contact &amp; Feedback
+          Contact Tooleora
         </h1>
         <p className="text-base text-[#374151] max-w-2xl leading-relaxed">
-          Have an idea for a new free tool or noticed something that could be improved? Send your feedback below or email us directly at{' '}
+          Have a question about a utility, encountered an unexpected result, or noticed an explanation that needs correction? Use the contact form or email us at{' '}
           <a
             href="mailto:contact@tooleora.online"
             className="font-semibold text-[#0866FF] hover:underline"
@@ -630,10 +747,10 @@ export function ContactPage() {
                 onChange={(e) => setTopic(e.target.value)}
                 className="w-full px-3.5 py-2.5 bg-[#F7F9FC] border border-[#E5E7EB] rounded-xl text-sm text-[#111111] focus:bg-[#FFFFFF] focus:outline-hidden focus:border-[#0866FF] focus:ring-2 focus:ring-[#0866FF]/15"
               >
-                <option value="Tool Suggestion">Suggest a New Free Tool</option>
-                <option value="Bug Report">Bug Report / Technical Issue</option>
-                <option value="General Feedback">General Feedback</option>
-                <option value="Feature Improvement">Feature Improvement</option>
+                <option value="Tool Suggestion">Suggest an Improvement</option>
+                <option value="Bug Report">Report a Tool Issue</option>
+                <option value="General Feedback">General Question or Feedback</option>
+                <option value="Content Correction">Explanation or Content Correction</option>
                 <option value="Other">Other Inquiry</option>
               </select>
             </div>
@@ -684,7 +801,7 @@ export function ContactPage() {
                 htmlFor="contact-message"
                 className="block text-xs font-semibold text-[#111111] mb-1.5"
               >
-                Feedback or Tool Suggestion <span className="text-[#DC2626]" aria-hidden="true">*</span>
+                Message <span className="text-[#DC2626]" aria-hidden="true">*</span>
               </label>
               <textarea
                 id="contact-message"
@@ -695,21 +812,18 @@ export function ContactPage() {
                 aria-required="true"
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                placeholder="Describe your suggestion or technical feedback..."
+                placeholder="Describe the tool URL, browser/device, steps taken, or workflow suggestion using non-sensitive sample information..."
                 className="w-full px-3.5 py-2.5 bg-[#F7F9FC] border border-[#E5E7EB] rounded-xl text-sm text-[#111111] focus:bg-[#FFFFFF] focus:outline-hidden focus:border-[#0866FF] focus:ring-2 focus:ring-[#0866FF]/15"
               />
             </div>
 
             {/* Privacy and delivery notice */}
             <div className="p-3 bg-[#F7F9FC] border border-[#E5E7EB] rounded-xl text-xs text-[#374151] leading-relaxed">
-              Feedback is delivered directly to{' '}
-              <a
-                href="mailto:contact@tooleora.online"
-                className="font-semibold text-[#0866FF] hover:underline"
-              >
-                contact@tooleora.online
-              </a>
-              . No account is required.
+              Information submitted through the contact form is transmitted for feedback and communication purposes. Please review the{' '}
+              <Link to="/privacy" className="font-semibold text-[#0866FF] hover:underline">
+                Privacy Policy
+              </Link>{' '}
+              for details. Do not send passwords, access tokens, personal identity documents, or confidential files.
             </div>
 
             {/* Action button */}
@@ -725,49 +839,55 @@ export function ContactPage() {
 
         {/* Sidebar / Helpful Guidance */}
         <div className="space-y-4">
-          <div className="p-6 bg-[#FFFFFF] rounded-2xl border border-[#E5E7EB] space-y-2">
+          <div className="p-6 bg-[#F7F9FC] rounded-2xl border border-[#E5E7EB] space-y-2.5">
             <h2 className="font-bold text-[#111111] text-sm flex items-center gap-2">
-              <Send className="w-4 h-4 text-[#0866FF]" />
-              Direct Email Contact
+              <AlertCircle className="w-4 h-4 text-[#D97706]" />
+              Report a Tool Issue
             </h2>
-            <p className="text-xs text-[#374151] leading-relaxed font-normal">
-              Prefer email? Reach Abdullah and the Tooleora team directly at:
+            <p className="text-xs text-[#374151] leading-relaxed">
+              A useful bug report includes:
             </p>
-            <a
-              href="mailto:contact@tooleora.online"
-              className="inline-block text-xs sm:text-sm font-bold text-[#0866FF] hover:underline break-all"
-            >
-              contact@tooleora.online
-            </a>
+            <ul className="text-xs text-[#374151] space-y-1 list-disc pl-4 leading-relaxed">
+              <li>The name or URL of the affected tool.</li>
+              <li>The browser and device you were using.</li>
+              <li>The settings or steps that led to the issue.</li>
+              <li>The result you expected and what happened instead.</li>
+            </ul>
+            <p className="text-xs text-[#374151] leading-relaxed pt-1">
+              Where possible, describe the problem using non-sensitive sample information. Please do not send passwords, access tokens, personal identity documents, or confidential files through the contact form.
+            </p>
           </div>
 
           <div className="p-6 bg-[#F7F9FC] rounded-2xl border border-[#E5E7EB] space-y-2">
             <h2 className="font-bold text-[#111111] text-sm flex items-center gap-2">
               <MessageSquare className="w-4 h-4 text-[#0866FF]" />
-              How Feedback Helps
+              Suggest an Improvement
             </h2>
             <p className="text-xs text-[#374151] leading-relaxed font-normal">
-              We review every suggestion to improve existing utilities, fix edge cases, and prioritize new tool requests.
+              If a particular task is difficult to complete using the existing tools, explain what you are trying to achieve. Specific workflow suggestions are more helpful than general requests for additional features.
             </p>
           </div>
 
-          <div className="p-6 bg-[#F7F9FC] rounded-2xl border border-[#E5E7EB] space-y-2">
+          <div className="p-6 bg-[#FFFFFF] rounded-2xl border border-[#E5E7EB] space-y-2">
             <h2 className="font-bold text-[#111111] text-sm flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 text-[#D97706]" />
-              Technical Issues &amp; Bugs
+              <Send className="w-4 h-4 text-[#0866FF]" />
+              Contact Information
             </h2>
             <p className="text-xs text-[#374151] leading-relaxed font-normal">
-              When reporting a bug, including your browser version, operating system, and the specific tool name or input file format helps us resolve it quickly.
+              Email:{' '}
+              <a
+                href="mailto:contact@tooleora.online"
+                className="font-bold text-[#0866FF] hover:underline break-all"
+              >
+                contact@tooleora.online
+              </a>
             </p>
-          </div>
-
-          <div className="p-5 bg-[#EFF5FF] rounded-2xl border border-blue-200 space-y-1.5">
-            <h3 className="font-semibold text-[#111111] text-xs flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-[#0866FF]" />
-              Secure Submission
-            </h3>
-            <p className="text-xs text-[#374151] leading-relaxed">
-              Feedback is submitted securely to our feedback system. No account is required.
+            <p className="text-xs text-[#374151] leading-relaxed font-normal">
+              Information submitted through the contact form is transmitted for feedback and communication purposes. Please review the{' '}
+              <Link to="/privacy" className="font-semibold text-[#0866FF] hover:underline">
+                Privacy Policy
+              </Link>{' '}
+              for details.
             </p>
           </div>
 
@@ -780,7 +900,7 @@ export function ContactPage() {
                 to="/about"
                 className="text-[#0866FF] hover:underline font-semibold flex items-center justify-between"
               >
-                <span>About Tooleora &amp; Mission</span>
+                <span>About Tooleora</span>
                 <span aria-hidden="true">→</span>
               </Link>
               <Link

@@ -13,9 +13,9 @@ export function GuidesPage() {
   const collectionSchema = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: 'Online Tool Guides — Free Browser Utility Tutorials | Tooleora',
+    name: 'Practical Tool Tutorials & Guides | Tooleora',
     description:
-      'Explore step-by-step online tool guides: learn how to compress and resize images, compare JPG/PNG/WebP, convert photos to PDF, and calculate GPA or JSON.',
+      'Learn how image compression, file formats, PDF conversion, academic calculations, JSON formatting, and other everyday digital tasks work.',
     url: `${SITE_URL}/guides`,
   };
 
@@ -41,8 +41,8 @@ export function GuidesPage() {
   return (
     <div className="bg-[#FFFFFF] max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
       <SEO
-        title="Online Tool Guides — Free Browser Utility Tutorials | Tooleora"
-        description="Explore step-by-step online tool guides: learn how to compress and resize images, compare JPG/PNG/WebP, convert photos to PDF, and calculate GPA or JSON."
+        title="Practical Tool Tutorials & Guides | Tooleora"
+        description="Learn how image compression, file formats, PDF conversion, academic calculations, JSON formatting, and other everyday digital tasks work."
         canonicalPath="/guides"
         ogType="website"
         ogImage={OG_IMAGES.guides}
@@ -64,10 +64,10 @@ export function GuidesPage() {
           <span>Practical Knowledge Base · {GUIDES.length} In-Depth Tutorials</span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-[#111111] tracking-tight">
-          Online Tool Guides &amp; Tutorials
+          Practical Tool Tutorials &amp; Guides
         </h1>
         <p className="mt-3 text-xs sm:text-sm text-[#374151] leading-relaxed font-normal">
-          Step-by-step tutorials explaining the technical mechanics behind everyday digital tasks: how lossy and palette-quantized compression reduce image weight, when to pick JPG, PNG, or WebP, how bicubic downsampling preserves sharpness when resizing, how to package multi-page photos into standardized PDFs, how credit-weighted GPA and CGPA scales (4.0, 4.33, 5.0) work, and how to validate JSON or encode UTF-8 Base64 safely in your browser.
+          Quick results are easier when you understand what happens behind the scenes. Tooleora&apos;s guides explain the practical differences between file formats, compression methods, PDF options, grading formulas, and developer encoding so you can pick the right approach immediately.
         </p>
 
         <div className="flex flex-wrap items-center gap-4 text-xs text-[#374151] mt-4 font-medium">
@@ -166,6 +166,48 @@ export function GuidesPage() {
           </article>
         ))}
       </div>
+
+      {/* What These Guides Help You Solve */}
+      <section className="bg-[#FFFFFF] rounded-3xl border border-[#E5E7EB] p-6 sm:p-8 mb-14 space-y-5">
+        <div>
+          <span className="text-xs font-bold uppercase tracking-wider text-[#0866FF] block mb-1">
+            Practical Scenarios
+          </span>
+          <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111]">
+            What These Guides Help You Solve
+          </h2>
+          <p className="text-xs sm:text-sm text-[#374151] mt-1">
+            Understand how file formats, grading weights, and browser utilities behave before running your workflow.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+          <div className="p-4 rounded-2xl bg-[#F7F9FC] border border-[#E5E7EB] space-y-1.5">
+            <h3 className="font-bold text-sm text-[#111111]">Preparing Images</h3>
+            <p className="text-[#374151] leading-relaxed">
+              Balance quality settings vs. file weight, understand JPG vs. PNG vs. WebP trade-offs, and keep aspect ratios proportional when resizing.
+            </p>
+          </div>
+          <div className="p-4 rounded-2xl bg-[#F7F9FC] border border-[#E5E7EB] space-y-1.5">
+            <h3 className="font-bold text-sm text-[#111111]">Assembling Clean PDFs</h3>
+            <p className="text-[#374151] leading-relaxed">
+              Combine smartphone scans or screenshots in order, pick A4 or US Letter paper margins, and build multi-page documents cleanly.
+            </p>
+          </div>
+          <div className="p-4 rounded-2xl bg-[#F7F9FC] border border-[#E5E7EB] space-y-1.5">
+            <h3 className="font-bold text-sm text-[#111111]">Academic Planning</h3>
+            <p className="text-[#374151] leading-relaxed">
+              Understand credit-hour weighting across GPA and cumulative CGPA scales before checking target final exam scores.
+            </p>
+          </div>
+          <div className="p-4 rounded-2xl bg-[#F7F9FC] border border-[#E5E7EB] space-y-1.5">
+            <h3 className="font-bold text-sm text-[#111111]">Structured Data &amp; Encoding</h3>
+            <p className="text-[#374151] leading-relaxed">
+              Spot common JSON syntax mistakes and learn how Base64 encoding converts binary or UTF-8 text safely for web transport.
+            </p>
+          </div>
+        </div>
+      </section>
 
       {/* AdSense Placement (Between Guides directory and Category jump) */}
       <AdSenseBanner className="mb-14" />

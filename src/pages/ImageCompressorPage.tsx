@@ -133,29 +133,29 @@ export function ImageCompressorPage({
 
   const faqItems = [
     {
-      question: 'Is Image Compressor free and do photos stay on my device?',
+      question: 'Does compression change the width or height of my image?',
       answer:
-        'Yes. Image Compressor runs directly inside your web browser using the HTML5 Canvas API and UPNG quantization. Your images are decoded, compressed, and downloaded locally without uploading files to external servers or requiring an account.',
+        'No. Compression keeps your original pixel dimensions intact while reducing file size through quality and palette encoding. If you need smaller pixel width or height, use Image Resizer instead.',
     },
     {
-      question: 'Does compression reduce visual quality or pixel resolution?',
+      question: 'What happens at 100% quality for PNG files?',
       answer:
-        'Compression preserves 100% of your original pixel width and height. Lossy JPEG and WebP encoding discards subtle high-frequency visual detail to shrink byte weight—mild at 75%–90% and more visible below 50%. PNG 100% runs lossless DEFLATE, while lower slider levels apply 8-bit adaptive palette quantization.',
+        'At 100%, PNG files keep lossless encoding without palette color reduction. Lower slider levels apply 8-bit adaptive palette quantization (scaling colors up to 256) while keeping alpha transparency intact.',
     },
     {
-      question: 'What image formats and file sizes are supported?',
+      question: 'Why did my already-compressed image stay the same file size?',
       answer:
-        'You can upload JPG/JPEG, PNG, WebP, and BMP files up to 50 MB per image within browser limits of 16,384 px per side (100 megapixels total). Exports are saved as JPEG, PNG (with alpha transparency), or modern WebP.',
+        'If an image is already tightly compressed and re-encoding at a high quality setting would actually inflate the byte size, Tooleora keeps your smaller original file automatically.',
     },
     {
-      question: 'Why did my already-compressed image keep its original file size?',
+      question: 'When should I use Photo Size Reducer instead of Image Compressor?',
       answer:
-        'If an image was already tightly compressed and re-encoding at a high slider value (for example 90%) would actually produce a larger file, Tooleora automatically retains your smaller original file instead of inflating its size.',
+        'Use Image Compressor when you want manual control over quality (10%–100%) at full pixel resolution. Use Photo Size Reducer when an upload portal enforces a strict kilobyte cap such as 20 KB, 50 KB, or 100 KB.',
     },
     {
-      question: 'When should I use Photo Size Reducer or Image Resizer instead?',
+      question: 'Are my photos uploaded to an external server during compression?',
       answer:
-        'Use Image Compressor when you want manual quality control (10%–100%) while keeping full pixel dimensions. Use Photo Size Reducer when an online portal enforces a strict kilobyte cap (like 50 KB or 100 KB), and Image Resizer when you need smaller pixel width and height.',
+        'No. Decoding, Canvas/UPNG compression, and preview comparison all run locally inside your browser tab.',
     },
   ];
 
@@ -190,12 +190,12 @@ export function ImageCompressorPage({
               </div>
 
               <h1 className="text-3xl sm:text-5xl font-extrabold text-[#111111] tracking-tight leading-[1.08]">
-                Image Compressor{' '}
-                <span className="text-[#0866FF]">Online</span>
+                Free Online{' '}
+                <span className="text-[#0866FF]">Image Compressor</span>
               </h1>
 
               <p className="text-sm sm:text-base lg:text-[17px] text-[#374151] leading-relaxed max-w-xl">
-                Reduce the file size of JPG, PNG, WebP, and BMP images right inside your browser while keeping your original pixel width and height intact.
+                Large image files can slow down websites and make attachments difficult to share. Reduce the size of JPG, PNG, WebP, and BMP images in your browser while keeping the original width and height.
               </p>
 
               {/* 3 Concise Benefit Indicators */}
@@ -324,10 +324,10 @@ export function ImageCompressorPage({
                 4 Simple Steps
               </span>
               <h2 id="how-to-use-heading" className="text-xl sm:text-2xl font-extrabold text-[#111111]">
-                How to Use Image Compressor
+                How to Compress an Image
               </h2>
               <p className="text-xs sm:text-sm text-[#374151] mt-1.5 leading-relaxed">
-                Reduce image byte weight in seconds without cropping or resizing your pixel dimensions.
+                The compression controls let you decide how much visual detail to retain rather than applying the same setting to every photograph.
               </p>
             </div>
 
@@ -335,26 +335,26 @@ export function ImageCompressorPage({
               {[
                 {
                   step: 1,
-                  title: 'Upload Image',
-                  desc: 'Drop a JPG, PNG, WebP, or BMP photo up to 50 MB.',
+                  title: 'Select your image',
+                  desc: 'Choose a JPG, PNG, WebP, or BMP file up to 50 MB directly from your device.',
                   icon: UploadCloud,
                 },
                 {
                   step: 2,
-                  title: 'Adjust Settings',
-                  desc: 'Pick 50%, 75%, or 90% or drag the 10%–100% slider.',
+                  title: 'Start at Balanced 75%',
+                  desc: 'Use the Balanced 75% quality setting or adjust the 10%–100% slider to taste.',
                   icon: Sliders,
                 },
                 {
                   step: 3,
-                  title: 'Compare Preview',
-                  desc: 'Toggle Original vs. Compressed and check exact KB savings.',
+                  title: 'Compare previews',
+                  desc: 'Toggle between the compressed preview and original view to inspect detail and size.',
                   icon: CheckCircle2,
                 },
                 {
                   step: 4,
-                  title: 'Download Result',
-                  desc: 'Save your lighter file locally with full resolution kept.',
+                  title: 'Download the result',
+                  desc: 'Save your reduced file locally once file size and clarity meet your needs.',
                   icon: Download,
                 },
               ].map((item) => {
@@ -588,10 +588,10 @@ export function ImageCompressorPage({
           <div className="lg:col-span-6 bg-[#FFFFFF] rounded-3xl border border-[#E5E7EB] p-6 sm:p-8 space-y-5">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-[#0866FF] block mb-1">
-                Optimization Tips
+                Understanding Compression Results
               </span>
               <h2 id="best-settings-heading" className="text-xl font-extrabold text-[#111111]">
-                Best Settings &amp; Use Cases
+                Understanding Compression Results
               </h2>
             </div>
 
@@ -599,30 +599,29 @@ export function ImageCompressorPage({
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 className="w-4 h-4 text-[#0866FF] shrink-0 mt-0.5" />
                 <span>
-                  <strong className="text-[#111111]">75% Balanced Preset (Default):</strong>{' '}
-                  Strong choice for blog images, product photos, and general web assets where crisp detail matters.
+                  <strong className="text-[#111111]">Balanced 75% (Default):</strong>{' '}
+                  Strong starting point for web photos and blog images where visual detail and fast downloads both matter.
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 className="w-4 h-4 text-[#0866FF] shrink-0 mt-0.5" />
                 <span>
-                  <strong className="text-[#111111]">90% High Clarity:</strong>{' '}
-                  Recommended for photography portfolios, diagrams, or text-heavy screenshots that show softness at lower levels.
+                  <strong className="text-[#111111]">Lossy JPEG &amp; WebP Encoding:</strong>{' '}
+                  Discards subtle visual information to shrink byte size—photographs with smooth backgrounds often compress dramatically more than fine textures.
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 className="w-4 h-4 text-[#0866FF] shrink-0 mt-0.5" />
                 <span>
-                  <strong className="text-[#111111]">Transparent PNGs &amp; WebP Toggle:</strong>{' '}
-                  Use 8-bit UPNG quantization to keep alpha edges crisp, 100% for lossless PNG archival, or enable{' '}
-                  <strong className="text-[#111111]">Convert PNG to WebP</strong> for modern websites.
+                  <strong className="text-[#111111]">PNG Palette Quantization &amp; WebP:</strong>{' '}
+                  At 100%, PNG stays lossless; lower slider settings reduce the available color palette while keeping transparency, or you can toggle WebP export.
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 className="w-4 h-4 text-[#0866FF] shrink-0 mt-0.5" />
                 <span>
-                  <strong className="text-[#111111]">50% Max Compression:</strong>{' '}
-                  Helpful for lightweight email attachments and previews when minor chroma smoothing is acceptable.
+                  <strong className="text-[#111111]">Size-Increase Protection:</strong>{' '}
+                  Files that are already heavily compressed may keep their original byte weight if re-encoding at a high quality setting would inflate the file.
                 </span>
               </li>
             </ul>

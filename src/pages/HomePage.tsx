@@ -95,7 +95,7 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
     '@id': `${SITE_URL}/#website`,
     name: 'Tooleora',
     url: `${SITE_URL}/`,
-    description: 'Everyday tools, made simple. Fast, free tools for images, files, calculations and everyday tasks.',
+    description: SITE_DESCRIPTION,
     publisher: {
       '@id': `${SITE_URL}/#organization`,
     },
@@ -172,7 +172,7 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
   return (
     <div className="bg-[#FFFFFF] space-y-16 sm:space-y-20 lg:space-y-24 pb-16">
       <SEO
-        title="Tooleora — Free Online Tools for Images, PDFs & Calculators"
+        title="Free Online Tools & Calculators | Tooleora"
         description={SITE_DESCRIPTION}
         canonicalPath="/"
         schema={[websiteSchema, organizationSchema]}
@@ -195,7 +195,7 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
               </h1>
 
               <p className="text-sm sm:text-base lg:text-[17px] text-[#374151] max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
-                Compress and resize images, merge or split PDFs, calculate GPA and percentages, and format text or developer data directly inside your browser—with zero sign-up or server file uploads.
+                A photo that exceeds an upload limit, a PDF with pages in the wrong order, or a calculation you need to double-check — small tasks should not require complicated software. Tooleora brings together practical image editors, PDF utilities, academic calculators, and text tools in one place so you can work directly in your browser.
               </p>
 
               {/* Hero Search Workspace */}
@@ -294,19 +294,75 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
         </div>
       </section>
 
+      {/* What Would You Like to Do? Task Guidance Strip */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-2 border-b border-[#E5E7EB]">
+          <div>
+            <span className="text-xs font-bold text-[#0866FF] uppercase tracking-wider">
+              Task Workflows
+            </span>
+            <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] tracking-tight mt-0.5">
+              What Would You Like to Do?
+            </h2>
+          </div>
+          <p className="text-xs sm:text-sm text-[#374151]">
+            Choose the right category for your file, formula, or text workflow.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <Link
+            to="/category/image-tools"
+            className="p-5 rounded-2xl bg-[#F7F9FC] border border-[#E5E7EB] hover:bg-[#FFFFFF] hover:border-[#0866FF] transition-all space-y-1.5"
+          >
+            <h3 className="text-sm font-bold text-[#111111]">Work with images</h3>
+            <p className="text-xs text-[#374151] leading-relaxed">
+              Prepare photographs for application forms, adjust image dimensions, change file formats, or check whether a graphic contains transparent pixels.
+            </p>
+          </Link>
+          <Link
+            to="/category/pdf-tools"
+            className="p-5 rounded-2xl bg-[#F7F9FC] border border-[#E5E7EB] hover:bg-[#FFFFFF] hover:border-rose-500 transition-all space-y-1.5"
+          >
+            <h3 className="text-sm font-bold text-[#111111]">Organize documents</h3>
+            <p className="text-xs text-[#374151] leading-relaxed">
+              Combine separate PDFs, extract the pages you need, correct sideways scans, or turn photographs into a single document.
+            </p>
+          </Link>
+          <Link
+            to="/category/student-tools"
+            className="p-5 rounded-2xl bg-[#F7F9FC] border border-[#E5E7EB] hover:bg-[#FFFFFF] hover:border-violet-500 transition-all space-y-1.5"
+          >
+            <h3 className="text-sm font-bold text-[#111111]">Check your calculations</h3>
+            <p className="text-xs text-[#374151] leading-relaxed">
+              Work out semester grades, calculate needed exam scores, reduce ratios, simplify fractions, or solve percentage changes.
+            </p>
+          </Link>
+          <Link
+            to="/category/utility-tools"
+            className="p-5 rounded-2xl bg-[#F7F9FC] border border-[#E5E7EB] hover:bg-[#FFFFFF] hover:border-teal-500 transition-all space-y-1.5"
+          >
+            <h3 className="text-sm font-bold text-[#111111]">Clean and format text</h3>
+            <p className="text-xs text-[#374151] leading-relaxed">
+              Count words and reading time, clean pasted text, format JSON data, or convert Unix timestamps and units.
+            </p>
+          </Link>
+        </div>
+      </section>
+
       {/* 2. 4 Core Tool Category Showcases + Combined Productivity Hub */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-2">
           <div>
             <span className="text-xs font-bold text-[#0866FF] uppercase tracking-wider">
-              Tool Suites
+              Choose the Right Category
             </span>
             <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#111111] tracking-tight mt-0.5">
               4 Dedicated Tool Categories
             </h2>
           </div>
           <p className="text-xs sm:text-sm text-[#374151]">
-            Organized around fast client-side browser workflows.
+            Dedicated hubs for photo editing, PDF assembly, academic math, and daily utilities.
           </p>
         </div>
 
@@ -530,18 +586,18 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
         )}
       </section>
 
-      {/* 5. Why Tooleora? (In-Browser Processing & Privacy) */}
+      {/* 5. Why Tooleora? (Browser-Based Tools Without Friction) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-[#F7F9FC] rounded-3xl border border-[#E5E7EB] p-8 sm:p-12">
           <div className="max-w-2xl mb-10">
             <div className="text-xs font-bold text-[#0866FF] uppercase tracking-wider mb-1">
-              Browser-Native Architecture
+              Browser-Based Tools Without Friction
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111111] tracking-tight">
               Why Tooleora?
             </h2>
             <p className="text-xs sm:text-sm text-[#374151] mt-2 leading-relaxed font-normal">
-              Built around native browser APIs—HTML5 Canvas, pdf-lib, and Web Crypto—so routine edits and calculations complete right in your tab without login walls or server upload queues.
+              Tooleora tools run directly in your browser for everyday file edits, calculations, and text checks. Choose the specific tool for your task — from reducing a photograph to an exact file size limit to extracting a single page range from a multi-page PDF — without installing extra software or registering an account.
             </p>
           </div>
 
@@ -607,7 +663,7 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
                 Practical Guides &amp; Workflow Tutorials
               </h2>
               <p className="text-xs sm:text-sm text-[#374151] mt-1 max-w-2xl leading-relaxed font-normal">
-                Clear walkthroughs on image compression, format selection, PDF assembly, GPA/CGPA calculations, and JSON/Base64 encoding.
+                Clear explanations of how image compression, file formats, PDF conversion, grading formulas, and JSON formatting work so you know which setting fits your task.
               </p>
             </div>
             <Link

@@ -49,8 +49,8 @@ interface PageMetadata {
 const staticPages: PageMetadata[] = [
   {
     path: 'tools',
-    title: `Free Online Tools Directory — All ${TOOLS.length} Browser Utilities | Tooleora`,
-    description: `Browse the complete Tooleora directory of ${TOOLS.length} free online tools. Search and filter image editors, PDF utilities, student calculators, and developer tools.`,
+    title: 'All Online Tools — Browse the Directory | Tooleora',
+    description: 'Find the right Tooleora utility by browsing image editors, PDF tools, academic calculators, text utilities, and developer tools in one directory.',
     ogImage: OG_IMAGES.default,
     priority: '0.9',
     changefreq: 'daily',
@@ -66,12 +66,12 @@ const staticPages: PageMetadata[] = [
   },
   {
     path: 'about',
-    title: 'About Tooleora — Our Mission and Privacy-First Approach',
-    description: 'Learn about Tooleora: a suite of fast, free, client-side utility tools for images, math, and everyday tasks with in-browser processing.',
+    title: 'About Tooleora — Practical Browser-Based Tools',
+    description: 'Learn why Abdullah Tunio created Tooleora, how its browser-based utilities work, and the approach behind its everyday digital tools.',
     ogImage: OG_IMAGES.default,
     priority: '0.6',
     changefreq: 'monthly',
-    lastmod: '2026-12-06',
+    lastmod: '2026-12-13',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -83,29 +83,29 @@ const staticPages: PageMetadata[] = [
   },
   {
     path: 'contact',
-    title: 'Contact & Feedback — Tooleora',
-    description: `Contact the Tooleora team to suggest new client-side browser utilities, report technical bugs, or share feedback on our ${TOOLS.length} free online tools.`,
+    title: 'Contact Tooleora — Feedback and Tool Support',
+    description: 'Contact Tooleora to report a tool issue, suggest an improvement, or ask a question about the platform and its browser-based utilities.',
     ogImage: OG_IMAGES.default,
     priority: '0.5',
     changefreq: 'monthly',
-    lastmod: '2026-12-05',
+    lastmod: '2026-12-13',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-        { '@type': 'ListItem', position: 2, name: 'Contact & Feedback', item: `${SITE_URL}/contact` },
+        { '@type': 'ListItem', position: 2, name: 'Contact Tooleora', item: `${SITE_URL}/contact` },
       ],
     },
   },
   {
     path: 'privacy',
-    title: 'Privacy Policy — Tooleora',
-    description: 'Read the Tooleora Privacy Policy, including client-side tool processing, browser storage, hosting logs, web fonts, advertising, and feedback submissions.',
+    title: 'Privacy Policy | Tooleora',
+    description: "Understand Tooleora's browser-based processing, local storage, hosting requests, third-party resources, advertising, and contact form data handling.",
     ogImage: OG_IMAGES.default,
     priority: '0.4',
     changefreq: 'monthly',
-    lastmod: '2026-12-01',
+    lastmod: '2026-12-13',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -117,12 +117,12 @@ const staticPages: PageMetadata[] = [
   },
   {
     path: 'terms',
-    title: 'Terms of Service — Tooleora',
-    description: `Read the Tooleora Terms of Service covering usage permissions, intellectual property, and conditions governing our ${TOOLS.length} free client-side browser tools.`,
+    title: 'Terms of Service | Tooleora',
+    description: "Read the conditions governing use of Tooleora's online tools, user responsibilities, permitted use, service availability, and result verification.",
     ogImage: OG_IMAGES.default,
     priority: '0.4',
     changefreq: 'monthly',
-    lastmod: '2026-12-01',
+    lastmod: '2026-12-13',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -134,12 +134,12 @@ const staticPages: PageMetadata[] = [
   },
   {
     path: 'disclaimer',
-    title: 'Tooleora Website Disclaimer & Tool Limitations',
-    description: 'Read the official Tooleora disclaimer covering tool limitations, calculation accuracy, client-side browser processing, and general usage conditions.',
+    title: 'Website Disclaimer & Tool Limitations | Tooleora',
+    description: "Understand the limitations of Tooleora's utilities, calculation estimates, image transformations, file conversions, and general informational content.",
     ogImage: OG_IMAGES.default,
     priority: '0.4',
     changefreq: 'monthly',
-    lastmod: '2026-12-01',
+    lastmod: '2026-12-13',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -296,8 +296,8 @@ const toolPages: PageMetadata[] = TOOLS.map((tool) => {
 
 const guidesHubPage: PageMetadata = {
   path: 'guides',
-  title: 'Online Tool Guides — Free Browser Utility Tutorials | Tooleora',
-  description: 'Explore step-by-step online tool guides: learn how to compress and resize images, compare JPG/PNG/WebP, convert photos to PDF, and calculate GPA or JSON.',
+  title: 'Practical Tool Tutorials & Guides | Tooleora',
+  description: 'Learn how image compression, file formats, PDF conversion, academic calculations, JSON formatting, and other everyday digital tasks work.',
   ogType: 'website',
   ogImage: OG_IMAGES.guides,
   priority: '0.85',
@@ -307,8 +307,8 @@ const guidesHubPage: PageMetadata = {
     {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
-      name: 'Online Tool Guides — Free Browser Utility Tutorials | Tooleora',
-      description: 'Explore step-by-step online tool guides: learn how to compress and resize images, compare JPG/PNG/WebP, convert photos to PDF, and calculate GPA or JSON.',
+      name: 'Practical Tool Tutorials & Guides | Tooleora',
+      description: 'Learn how image compression, file formats, PDF conversion, academic calculations, JSON formatting, and other everyday digital tasks work.',
       url: `${SITE_URL}/guides`,
     },
     {
@@ -547,7 +547,7 @@ const homepageSchemas = [
     '@id': `${SITE_URL}/#website`,
     name: 'Tooleora',
     url: `${SITE_URL}/`,
-    description: 'Everyday tools, made simple. Fast, free tools for images, files, calculations and everyday tasks.',
+    description: "Edit images, organize PDFs, calculate grades, and work with text using Tooleora's free browser-based tools. Find the right utility for your everyday task.",
     publisher: {
       '@id': `${SITE_URL}/#organization`,
     },

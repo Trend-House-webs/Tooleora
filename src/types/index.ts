@@ -122,6 +122,7 @@ export interface CategoryInfo {
   id: ToolCategory;
   slug: string;
   title: string;
+  h1?: string;
   description: string;
   icon: string;
   count: number;

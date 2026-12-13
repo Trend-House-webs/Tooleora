@@ -142,7 +142,7 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#111111] tracking-tight leading-[1.1]">
-              {category.title}
+              {category.h1 || category.title}
             </h1>
 
             <p className="text-xs sm:text-sm lg:text-base text-[#374151] leading-relaxed font-normal max-w-2xl">

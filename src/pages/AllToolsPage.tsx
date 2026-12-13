@@ -66,8 +66,8 @@ export function AllToolsPage() {
     <div className="bg-[#FFFFFF] max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
       {/* SEO & Structured Data */}
       <SEO
-        title={`Free Online Tools Directory — All ${TOOLS.length} Browser Utilities | Tooleora`}
-        description={`Browse the complete Tooleora directory of ${TOOLS.length} free online tools. Search and filter image editors, PDF utilities, student calculators, and developer tools.`}
+        title="All Online Tools — Browse the Directory | Tooleora"
+        description="Find the right Tooleora utility by browsing image editors, PDF tools, academic calculators, text utilities, and developer tools in one directory."
         canonicalPath="/tools"
         schema={breadcrumbSchema}
       />
@@ -81,10 +81,10 @@ export function AllToolsPage() {
             Complete Index · {TOOLS.length} Browser Utilities
           </div>
           <h1 className="text-2xl sm:text-4xl font-extrabold text-[#111111] tracking-tight">
-            Free Online Tools Directory ({TOOLS.length})
+            All Online Tools Directory
           </h1>
           <p className="text-xs sm:text-sm text-[#374151] mt-2 leading-relaxed max-w-2xl font-normal">
-            Use the category tabs or keyword filter to quickly locate any utility in the Tooleora catalog—spanning {imageCount} image editors, {pdfCount} PDF tools, {studentCount} student and math calculators, and {utilityCount} developer and text utilities.
+            Browse Tooleora&apos;s complete collection of {TOOLS.length} browser-based utilities in one place. Rather than guessing which utility handles your file or calculation, select a category tab or search by keyword to jump directly to the {imageCount} image editors, {pdfCount} PDF tools, {studentCount} academic calculators, and {utilityCount} text or developer utilities.
           </p>
         </div>
 
@@ -170,6 +170,48 @@ export function AllToolsPage() {
           <p className="text-xs text-[#374151] mt-1">Try resetting the search or category filter.</p>
         </div>
       )}
+
+      {/* Browse by Task Type */}
+      <section className="bg-[#F7F9FC] rounded-3xl border border-[#E5E7EB] p-6 sm:p-8 space-y-4">
+        <div>
+          <span className="text-xs font-bold uppercase tracking-wider text-[#0866FF] block mb-1">
+            Directory Overview
+          </span>
+          <h2 className="text-lg sm:text-xl font-extrabold text-[#111111]">
+            Browse by Task Type
+          </h2>
+          <p className="text-xs sm:text-sm text-[#374151] mt-1">
+            Need a quick match? Narrow the directory by the kind of file, formula, or string you are preparing.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+          <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] space-y-1.5">
+            <h3 className="font-bold text-sm text-[#111111]">Image Editing &amp; Optimization</h3>
+            <p className="text-[#374151] leading-relaxed">
+              Compress images, target specific KB sizes, resize by pixels or percentage, crop, rotate, flip, add text watermarks, check DPI, verify transparency, or inspect basic image properties.
+            </p>
+          </div>
+          <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] space-y-1.5">
+            <h3 className="font-bold text-sm text-[#111111]">PDF Organization &amp; Conversion</h3>
+            <p className="text-[#374151] leading-relaxed">
+              Convert JPG, PNG, and other supported images into PDFs, merge documents, extract page ranges, rotate PDF pages, count pages, or view document metadata.
+            </p>
+          </div>
+          <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] space-y-1.5">
+            <h3 className="font-bold text-sm text-[#111111]">Academic &amp; Math Calculators</h3>
+            <p className="text-[#374151] leading-relaxed">
+              Work out GPA, CGPA, weighted course grades, percentages, percentage increases and decreases, fractions, ratios, averages, exam study schedules, and timer intervals.
+            </p>
+          </div>
+          <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] space-y-1.5">
+            <h3 className="font-bold text-sm text-[#111111]">Text, Developer &amp; Everyday Utilities</h3>
+            <p className="text-[#374151] leading-relaxed">
+              Count words and characters, change text case, remove extra spaces or duplicate lines, format JSON, encode Base64 or URLs, generate UUIDs, passwords, and QR codes, or check timestamps and units.
+            </p>
+          </div>
+        </div>
+      </section>
 
       {/* Category Hubs Navigation */}
       <section className="bg-[#FFFFFF] rounded-3xl border border-[#E5E7EB] p-6 sm:p-8 space-y-5">
