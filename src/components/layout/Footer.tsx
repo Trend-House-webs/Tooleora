@@ -30,7 +30,7 @@ export function Footer() {
                 <span className="w-5 h-5 rounded-md bg-[#FFFBEB] text-[#D97706] flex items-center justify-center">
                   <Zap className="w-3.5 h-3.5" />
                 </span>
-                Instant Execution
+                Direct Browser Execution
               </span>
               <span className="flex items-center gap-2">
                 <span className="w-5 h-5 rounded-md bg-[#EFF5FF] text-[#0866FF] flex items-center justify-center">

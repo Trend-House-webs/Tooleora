@@ -17,14 +17,21 @@ export function CropImage() {
   const [aspectPreset, setAspectPreset] = useState<string>('free');
 
   const [croppedUrl, setCroppedUrl] = useState<string>('');
-  const [isDragging, setIsDragging] = useState<boolean>(false);
-  const dragStartRef = useRef<{ startX: number; startY: number; initCropX: number; initCropY: number } | null>(null);
-  const previewContainerRef = useRef<HTMLDivElement | null>(null);
+  const previewUrlRef = useRef<string>('');
+  const croppedUrlRef = useRef<string>('');
+
+  useEffect(() => {
+    previewUrlRef.current = previewUrl;
+  }, [previewUrl]);
+
+  useEffect(() => {
+    croppedUrlRef.current = croppedUrl;
+  }, [croppedUrl]);
 
   useEffect(() => {
     return () => {
-      if (previewUrl) URL.revokeObjectURL(previewUrl);
-      if (croppedUrl) URL.revokeObjectURL(croppedUrl);
+      if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
+      if (croppedUrlRef.current) URL.revokeObjectURL(croppedUrlRef.current);
     };
   }, []);
 
@@ -120,7 +127,7 @@ export function CropImage() {
 
         canvas.toBlob((blob) => {
           if (blob) {
-            if (croppedUrl) URL.revokeObjectURL(croppedUrl);
+            if (croppedUrlRef.current) URL.revokeObjectURL(croppedUrlRef.current);
             setCroppedUrl(URL.createObjectURL(blob));
           }
         }, 'image/png');
@@ -226,10 +233,17 @@ export function CropImage() {
                 <label className="block text-[11px] text-slate-500 mb-1">Crop Width (px)</label>
                 <input
                   type="number"
-                  min="10"
+                  min={Math.min(10, naturalWidth || 1)}
                   max={naturalWidth}
                   value={cropW}
-                  onChange={(e) => setCropW(Math.min(naturalWidth, Math.max(10, Number(e.target.value))))}
+                  onChange={(e) => {
+                    const parsed = Number(e.target.value);
+                    if (isNaN(parsed)) return;
+                    const minW = Math.min(10, naturalWidth || 1);
+                    const nextW = Math.min(naturalWidth, Math.max(minW, Math.round(parsed)));
+                    setCropW(nextW);
+                    setCropX((prev) => Math.max(0, Math.min(prev, naturalWidth - nextW)));
+                  }}
                   className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded text-xs font-mono"
                 />
               </div>
@@ -237,10 +251,17 @@ export function CropImage() {
                 <label className="block text-[11px] text-slate-500 mb-1">Crop Height (px)</label>
                 <input
                   type="number"
-                  min="10"
+                  min={Math.min(10, naturalHeight || 1)}
                   max={naturalHeight}
                   value={cropH}
-                  onChange={(e) => setCropH(Math.min(naturalHeight, Math.max(10, Number(e.target.value))))}
+                  onChange={(e) => {
+                    const parsed = Number(e.target.value);
+                    if (isNaN(parsed)) return;
+                    const minH = Math.min(10, naturalHeight || 1);
+                    const nextH = Math.min(naturalHeight, Math.max(minH, Math.round(parsed)));
+                    setCropH(nextH);
+                    setCropY((prev) => Math.max(0, Math.min(prev, naturalHeight - nextH)));
+                  }}
                   className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded text-xs font-mono"
                 />
               </div>
@@ -254,7 +275,11 @@ export function CropImage() {
                   min="0"
                   max={Math.max(0, naturalWidth - cropW)}
                   value={cropX}
-                  onChange={(e) => setCropX(Math.max(0, Math.min(naturalWidth - cropW, Number(e.target.value))))}
+                  onChange={(e) => {
+                    const parsed = Number(e.target.value);
+                    if (isNaN(parsed)) return;
+                    setCropX(Math.max(0, Math.min(naturalWidth - cropW, Math.round(parsed))));
+                  }}
                   className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded text-xs font-mono"
                 />
               </div>
@@ -265,7 +290,11 @@ export function CropImage() {
                   min="0"
                   max={Math.max(0, naturalHeight - cropH)}
                   value={cropY}
-                  onChange={(e) => setCropY(Math.max(0, Math.min(naturalHeight - cropH, Number(e.target.value))))}
+                  onChange={(e) => {
+                    const parsed = Number(e.target.value);
+                    if (isNaN(parsed)) return;
+                    setCropY(Math.max(0, Math.min(naturalHeight - cropH, Math.round(parsed))));
+                  }}
                   className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded text-xs font-mono"
                 />
               </div>

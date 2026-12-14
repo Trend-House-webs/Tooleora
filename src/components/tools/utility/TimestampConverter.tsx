@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Copy, Check, Clock, Calendar, RefreshCw, Info, Sparkles } from 'lucide-react';
+import { Copy, Check, Clock, Calendar, Info } from 'lucide-react';
 
 export function TimestampConverter() {
   const [currentSec, setCurrentSec] = useState<number>(() => Math.floor(Date.now() / 1000));
@@ -20,11 +20,12 @@ export function TimestampConverter() {
   }, []);
 
   // Parse input timestamp
-  const tsNum = parseFloat(inputTimestamp) || 0;
+  const hasTsInput = inputTimestamp.trim().length > 0;
+  const tsNum = Number(inputTimestamp);
   // If timestamp has > 11 digits, parse as milliseconds
   const isMs = tsNum > 99999999999;
   const parsedDate = new Date(isMs ? tsNum : tsNum * 1000);
-  const isValidDate = !isNaN(parsedDate.getTime()) && tsNum > 0;
+  const isValidDate = hasTsInput && Number.isFinite(tsNum) && !isNaN(parsedDate.getTime());
 
   // Convert Date picker to timestamp
   const dateObj = new Date(inputDate);
@@ -45,9 +46,13 @@ export function TimestampConverter() {
   };
 
   const copyVal = (text: string, key: string) => {
-    navigator.clipboard.writeText(text);
-    setCopiedKey(key);
-    setTimeout(() => setCopiedKey(null), 2000);
+    navigator.clipboard
+      .writeText(text)
+      .then(() => {
+        setCopiedKey(key);
+        setTimeout(() => setCopiedKey(null), 2000);
+      })
+      .catch(() => {});
   };
 
   return (

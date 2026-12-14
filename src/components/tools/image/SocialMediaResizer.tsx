@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Download, RefreshCw, Share2, ShieldCheck, Sliders, AlertCircle } from 'lucide-react';
 import { ImageDropzone } from './ImageDropzone';
 import { validateImageFile, downloadBlob, formatBytes } from '../../../utils/fileHelpers';
@@ -33,11 +33,21 @@ export function SocialMediaResizer() {
   const [mode, setMode] = useState<'cover' | 'contain'>('cover');
   const [padColor, setPadColor] = useState<string>('#ffffff');
   const [renderedUrl, setRenderedUrl] = useState<string>('');
+  const previewUrlRef = useRef<string>('');
+  const renderedUrlRef = useRef<string>('');
+
+  useEffect(() => {
+    previewUrlRef.current = previewUrl;
+  }, [previewUrl]);
+
+  useEffect(() => {
+    renderedUrlRef.current = renderedUrl;
+  }, [renderedUrl]);
 
   useEffect(() => {
     return () => {
-      if (previewUrl) URL.revokeObjectURL(previewUrl);
-      if (renderedUrl) URL.revokeObjectURL(renderedUrl);
+      if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
+      if (renderedUrlRef.current) URL.revokeObjectURL(renderedUrlRef.current);
     };
   }, []);
 
@@ -49,8 +59,8 @@ export function SocialMediaResizer() {
       return;
     }
 
-    if (previewUrl) URL.revokeObjectURL(previewUrl);
-    if (renderedUrl) URL.revokeObjectURL(renderedUrl);
+    if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
+    if (renderedUrlRef.current) URL.revokeObjectURL(renderedUrlRef.current);
 
     setFile(selectedFile);
     setPreviewUrl(URL.createObjectURL(selectedFile));
@@ -110,7 +120,7 @@ export function SocialMediaResizer() {
 
       canvas.toBlob((blob) => {
         if (blob) {
-          if (renderedUrl) URL.revokeObjectURL(renderedUrl);
+          if (renderedUrlRef.current) URL.revokeObjectURL(renderedUrlRef.current);
           setRenderedUrl(URL.createObjectURL(blob));
         }
       }, 'image/jpeg', 0.92);
@@ -195,7 +205,10 @@ export function SocialMediaResizer() {
                     min="50"
                     max="5000"
                     value={customWidth}
-                    onChange={(e) => setCustomWidth(Math.max(50, Number(e.target.value)))}
+                    onChange={(e) => {
+                      const val = Number(e.target.value);
+                      if (!isNaN(val)) setCustomWidth(Math.min(5000, Math.max(50, Math.round(val))));
+                    }}
                     className="w-full px-2 py-1 text-xs border border-slate-300 rounded font-mono"
                   />
                 </div>
@@ -206,7 +219,10 @@ export function SocialMediaResizer() {
                     min="50"
                     max="5000"
                     value={customHeight}
-                    onChange={(e) => setCustomHeight(Math.max(50, Number(e.target.value)))}
+                    onChange={(e) => {
+                      const val = Number(e.target.value);
+                      if (!isNaN(val)) setCustomHeight(Math.min(5000, Math.max(50, Math.round(val))));
+                    }}
                     className="w-full px-2 py-1 text-xs border border-slate-300 rounded font-mono"
                   />
                 </div>

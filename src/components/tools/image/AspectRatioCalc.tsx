@@ -38,13 +38,20 @@ export function AspectRatioCalc() {
   ];
 
   // Calculations
-  const rW = parseFloat(ratioW) || 1;
-  const rH = parseFloat(ratioH) || 1;
-  const kW = parseFloat(knownW) || 0;
-  const kH = parseFloat(knownH) || 0;
+  const parsedRW = parseFloat(ratioW);
+  const parsedRH = parseFloat(ratioH);
+  const parsedKW = parseFloat(knownW);
+  const parsedKH = parseFloat(knownH);
 
-  const calculatedHeight = Math.round((kW * rH) / rW);
-  const calculatedWidth = Math.round((kH * rW) / rH);
+  const isRatioValid = Number.isFinite(parsedRW) && parsedRW > 0 && Number.isFinite(parsedRH) && parsedRH > 0;
+  const isKnownDimValid =
+    solveFor === 'height'
+      ? Number.isFinite(parsedKW) && parsedKW > 0
+      : Number.isFinite(parsedKH) && parsedKH > 0;
+  const isFindDimValid = isRatioValid && isKnownDimValid;
+
+  const calculatedHeight = isFindDimValid ? Math.round((parsedKW * parsedRH) / parsedRW) : null;
+  const calculatedWidth = isFindDimValid ? Math.round((parsedKH * parsedRW) / parsedRH) : null;
 
   const gcd = (a: number, b: number): number => {
     a = Math.abs(Math.round(a));
@@ -52,16 +59,22 @@ export function AspectRatioCalc() {
     return b === 0 ? a : gcd(b, a % b);
   };
 
-  const cW = Math.max(1, parseInt(customW, 10) || 1);
-  const cH = Math.max(1, parseInt(customH, 10) || 1);
-  const divisor = gcd(cW, cH);
-  const reducedRatio = `${cW / divisor}:${cH / divisor}`;
-  const decimalRatio = (cW / cH).toFixed(3);
+  const parsedCW = parseInt(customW, 10);
+  const parsedCH = parseInt(customH, 10);
+  const isFindRatioValid = Number.isFinite(parsedCW) && parsedCW > 0 && Number.isFinite(parsedCH) && parsedCH > 0;
+  const divisor = isFindRatioValid ? gcd(parsedCW, parsedCH) || 1 : 1;
+  const reducedRatio = isFindRatioValid ? `${parsedCW / divisor}:${parsedCH / divisor}` : '—';
+  const decimalRatio = isFindRatioValid ? (parsedCW / parsedCH).toFixed(3) : '—';
 
   const handleCopy = (text: string) => {
-    navigator.clipboard.writeText(text);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    if (!text || text.includes('—')) return;
+    navigator.clipboard
+      .writeText(text)
+      .then(() => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      })
+      .catch(() => {});
   };
 
   return (
@@ -191,17 +204,25 @@ export function AspectRatioCalc() {
               </div>
               <div className="p-4 bg-blue-50 border border-blue-200 rounded-xl text-center">
                 <span className="text-[11px] font-semibold text-blue-700 uppercase">Calculated Height</span>
-                <p className="text-2xl sm:text-3xl font-bold font-mono text-blue-600 mt-1">{calculatedHeight} px</p>
-                <p className="text-xs text-slate-500 mt-0.5">
-                  Proportion: {knownW} × {calculatedHeight} ({ratioW}:{ratioH})
-                </p>
-                <button
-                  type="button"
-                  onClick={() => handleCopy(`${knownW}x${calculatedHeight}`)}
-                  className="mt-2 text-2xs font-semibold text-blue-700 hover:underline cursor-pointer"
-                >
-                  {copied ? 'Copied!' : 'Copy Dimensions'}
-                </button>
+                {isFindDimValid && calculatedHeight !== null ? (
+                  <>
+                    <p className="text-2xl sm:text-3xl font-bold font-mono text-blue-600 mt-1">{calculatedHeight} px</p>
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      Proportion: {parsedKW} × {calculatedHeight} ({ratioW}:{ratioH})
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => handleCopy(`${parsedKW}x${calculatedHeight}`)}
+                      className="mt-2 text-2xs font-semibold text-blue-700 hover:underline cursor-pointer"
+                    >
+                      {copied ? 'Copied!' : 'Copy Dimensions'}
+                    </button>
+                  </>
+                ) : (
+                  <p className="text-xs font-medium text-rose-600 mt-2">
+                    Enter positive numbers greater than 0 for ratio and width.
+                  </p>
+                )}
               </div>
             </div>
           ) : (
@@ -219,17 +240,25 @@ export function AspectRatioCalc() {
               </div>
               <div className="p-4 bg-blue-50 border border-blue-200 rounded-xl text-center">
                 <span className="text-[11px] font-semibold text-blue-700 uppercase">Calculated Width</span>
-                <p className="text-2xl sm:text-3xl font-bold font-mono text-blue-600 mt-1">{calculatedWidth} px</p>
-                <p className="text-xs text-slate-500 mt-0.5">
-                  Proportion: {calculatedWidth} × {knownH} ({ratioW}:{ratioH})
-                </p>
-                <button
-                  type="button"
-                  onClick={() => handleCopy(`${calculatedWidth}x${knownH}`)}
-                  className="mt-2 text-2xs font-semibold text-blue-700 hover:underline cursor-pointer"
-                >
-                  {copied ? 'Copied!' : 'Copy Dimensions'}
-                </button>
+                {isFindDimValid && calculatedWidth !== null ? (
+                  <>
+                    <p className="text-2xl sm:text-3xl font-bold font-mono text-blue-600 mt-1">{calculatedWidth} px</p>
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      Proportion: {calculatedWidth} × {parsedKH} ({ratioW}:{ratioH})
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => handleCopy(`${calculatedWidth}x${parsedKH}`)}
+                      className="mt-2 text-2xs font-semibold text-blue-700 hover:underline cursor-pointer"
+                    >
+                      {copied ? 'Copied!' : 'Copy Dimensions'}
+                    </button>
+                  </>
+                ) : (
+                  <p className="text-xs font-medium text-rose-600 mt-2">
+                    Enter positive numbers greater than 0 for ratio and height.
+                  </p>
+                )}
               </div>
             </div>
           )}
@@ -291,21 +320,29 @@ export function AspectRatioCalc() {
 
           <div className="p-6 bg-blue-50/70 rounded-2xl border border-blue-200 text-center space-y-3">
             <span className="text-xs font-semibold text-blue-700 uppercase tracking-wider">Simplified Aspect Ratio</span>
-            <div className="text-5xl font-extrabold font-mono text-blue-900">
-              {reducedRatio}
-            </div>
-            <p className="text-xs text-slate-600">
-              Decimal ratio: <strong className="font-mono text-slate-800">{decimalRatio}:1</strong> · GCD factor: <strong className="font-mono text-slate-800">{divisor}</strong>
-            </p>
+            {isFindRatioValid ? (
+              <>
+                <div className="text-5xl font-extrabold font-mono text-blue-900">
+                  {reducedRatio}
+                </div>
+                <p className="text-xs text-slate-600">
+                  Decimal ratio: <strong className="font-mono text-slate-800">{decimalRatio}:1</strong> · GCD factor: <strong className="font-mono text-slate-800">{divisor}</strong>
+                </p>
 
-            <button
-              type="button"
-              onClick={() => handleCopy(reducedRatio)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-blue-200 rounded-lg text-xs font-medium text-blue-700 hover:bg-blue-50 shadow-2xs cursor-pointer"
-            >
-              {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-              {copied ? 'Copied' : 'Copy Aspect Ratio'}
-            </button>
+                <button
+                  type="button"
+                  onClick={() => handleCopy(reducedRatio)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-blue-200 rounded-lg text-xs font-medium text-blue-700 hover:bg-blue-50 shadow-2xs cursor-pointer"
+                >
+                  {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copied ? 'Copied' : 'Copy Aspect Ratio'}
+                </button>
+              </>
+            ) : (
+              <p className="text-sm font-medium text-rose-600">
+                Enter positive width and height pixel values greater than 0.
+              </p>
+            )}
           </div>
         </div>
       )}

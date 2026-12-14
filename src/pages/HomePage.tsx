@@ -123,7 +123,7 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
       caption: 'Tooleora',
     },
     image: `${SITE_URL}/og-image.png`,
-    description: `Tooleora provides ${TOOLS.length} fast, free client-side browser utilities for images, PDFs, academic calculations, and developer workflows.`,
+    description: `Tooleora provides ${TOOLS.length} free browser-based utilities for images, PDFs, academic calculations, and developer workflows.`,
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer support',
@@ -281,7 +281,7 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
                 <span aria-hidden="true" className="text-slate-300">·</span>
                 <span className="flex items-center gap-1.5">
                   <Lock className="w-4 h-4 text-[#16A34A]" />
-                  Zero server file uploads
+                  No server file uploads
                 </span>
               </div>
             </div>
@@ -616,9 +616,9 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
               <div className="w-11 h-11 rounded-2xl bg-amber-50 text-[#D97706] flex items-center justify-center">
                 <Zap className="w-5 h-5" />
               </div>
-              <h3 className="text-base font-bold text-[#111111]">Instant Browser Speed</h3>
+              <h3 className="text-base font-bold text-[#111111]">Responsive Browser Speed</h3>
               <p className="text-xs sm:text-sm text-[#374151] leading-relaxed font-normal">
-                Processing runs directly on your device CPU and memory with zero remote upload latency.
+                Processing runs directly on your device without remote upload queues.
               </p>
             </div>
 
@@ -628,7 +628,7 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
               </div>
               <h3 className="text-base font-bold text-[#111111]">Client-Side File Handling</h3>
               <p className="text-xs sm:text-sm text-[#374151] leading-relaxed font-normal">
-                Images, PDFs, and text inputs stay in your browser session with zero server file uploads.
+                Images, PDFs, and text inputs stay in your browser session without server file uploads.
               </p>
             </div>
 
@@ -636,9 +636,9 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
               <div className="w-11 h-11 rounded-2xl bg-violet-50 text-violet-600 flex items-center justify-center">
                 <UserX className="w-5 h-5" />
               </div>
-              <h3 className="text-base font-bold text-[#111111]">Zero Sign-Up</h3>
+              <h3 className="text-base font-bold text-[#111111]">No Account Required</h3>
               <p className="text-xs sm:text-sm text-[#374151] leading-relaxed font-normal">
-                No email forms, password prompts, or verification barriers—open a tool and start immediately.
+                No email forms, password prompts, or registration barriers—open a tool and start right away.
               </p>
             </div>
           </div>

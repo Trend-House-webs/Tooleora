@@ -587,15 +587,32 @@ for (const f of toolFiles) {
 }
 assert('Privacy Compliance', 'Tool components make zero external network requests', toolNetworkHits === 0);
 
-const broadClaims = [/100% private/i, /completely private/i, /zero tracking/i, /zero data collection/i, /never leave your device/i];
+const broadClaims = [
+  /100% private/i,
+  /100% locally/i,
+  /completely private/i,
+  /zero tracking/i,
+  /zero data collection/i,
+  /never leave your device/i,
+  /never touch an external server/i,
+];
 let broadHits = 0;
-for (const f of ['src/data/tools.ts', 'src/data/additionalTools.ts', 'src/pages/StaticPages.tsx']) {
+for (const f of [
+  'src/data/tools.ts',
+  'src/data/additionalTools.ts',
+  'src/data/toolExtendedContent.ts',
+  'src/data/toolExtendedContentImagePdf.ts',
+  'src/data/toolExtendedContentStudent.ts',
+  'src/data/toolExtendedContentUtility.ts',
+  'src/pages/StaticPages.tsx',
+  'public/llms.txt',
+]) {
   const content = fs.readFileSync(f, 'utf8');
   for (const pat of broadClaims) {
     if (pat.test(content)) broadHits++;
   }
 }
-assert('Privacy Compliance', 'No unsupported absolute privacy claims exist in data or static pages', broadHits === 0);
+assert('Privacy Compliance', 'No unsupported absolute privacy claims exist in data, static pages, or llms.txt', broadHits === 0, `${broadHits} matches found`);
 
 // -------------------------------------------------------------
 // Suite 10: Google AdSense Integration Integrity
@@ -890,6 +907,42 @@ assert(
     distIndex.includes('4 Dedicated Tool Categories') &&
     distIndex.includes('Practical Guides &amp; Workflow Tutorials') &&
     !distIndex.includes('Switch to dark theme')
+);
+
+const qrHtml = fs.readFileSync(path.join(distDir, 'tools', 'qr-code-generator', 'index.html'), 'utf8');
+const colorHtml = fs.readFileSync(path.join(distDir, 'tools', 'color-converter', 'index.html'), 'utf8');
+const watermarkHtml = fs.readFileSync(path.join(distDir, 'tools', 'add-watermark', 'index.html'), 'utf8');
+const gpaHtml = fs.readFileSync(path.join(distDir, 'tools', 'gpa-calculator', 'index.html'), 'utf8');
+const gpaGuideHtml = fs.readFileSync(path.join(distDir, 'guides', 'how-to-calculate-gpa-and-cgpa', 'index.html'), 'utf8');
+
+assert(
+  'Audit Accuracy',
+  'Showcase cards and copy accurately match actual tool outputs (QR PNG, Color CSS Var, Watermark 9-Anchor Text, PDF Image Assembly)',
+  !qrHtml.includes('Crisp SVG') &&
+    !qrHtml.includes('No Tracking') &&
+    colorHtml.includes('--brand-color') &&
+    !colorHtml.includes('>CMYK<') &&
+    !watermarkHtml.includes('Full Tiled Grid') &&
+    !watermarkHtml.includes('Logo Overlays') &&
+    !jpgToPdfHtml.includes('Zero-Raster Vector PDF Pipeline') &&
+    gpaHtml.includes('3.58') &&
+    gpaGuideHtml.includes('3.58')
+);
+
+const sampleSizesValid =
+  fs.statSync(path.join('public', 'assets', 'sample-alpine-lake.jpg')).size === 1086930 &&
+  [
+    'sample-coastal-arch.jpg',
+    'sample-botanical-cafe.jpg',
+    'sample-wildlife-heron.jpg',
+    'sample-studio-portrait.jpg',
+    'sample-product-watch.jpg',
+    'sample-architectural-facade.jpg',
+  ].every((name) => fs.statSync(path.join('public', 'assets', 'samples', name)).size < 250000);
+assert(
+  'Asset Optimization',
+  'Decorative sample photos are compressed (<250 KB each) while sample-alpine-lake.jpg retains exact 1,086,930 byte weight',
+  sampleSizesValid
 );
 
 // -------------------------------------------------------------

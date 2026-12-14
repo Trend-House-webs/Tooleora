@@ -3,7 +3,6 @@ import {
   Copy,
   Check,
   RotateCcw,
-  FileText,
   FileUp,
   FileDown,
   Target,
@@ -14,7 +13,6 @@ import {
   BookOpen,
   Info,
   ShieldCheck,
-  Trash2,
   Search,
   CheckCircle2,
   AlertCircle,
@@ -190,9 +188,13 @@ export function WordCounter() {
   const handleCopy = () => {
     if (!text) return;
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      navigator.clipboard
+        .writeText(text)
+        .then(() => {
+          setCopied(true);
+          setTimeout(() => setCopied(false), 2000);
+        })
+        .catch(() => {});
     }
   };
 

@@ -19,8 +19,8 @@ export function getToolExtendedContent(tool: ToolItem): ToolExtendedContent {
   return {
     heroTag: `${tool.category.toUpperCase()} · Browser Utility`,
     heroBenefits: [
-      { title: 'Instant Engine', subtitle: 'Runs inside your tab' },
-      { title: 'Zero Uploads', subtitle: 'Local memory only' },
+      { title: 'Browser Engine', subtitle: 'Runs inside your tab' },
+      { title: 'No Server Uploads', subtitle: 'Local memory only' },
       { title: 'Free Access', subtitle: 'No signup needed' },
     ],
     preview: {
@@ -35,7 +35,7 @@ export function getToolExtendedContent(tool: ToolItem): ToolExtendedContent {
     tips: [
       {
         label: 'Run Directly in Browser',
-        detail: 'All adjustments calculate immediately in local browser state with zero waiting queues.',
+        detail: 'All adjustments calculate directly in local browser state without waiting in remote queues.',
       },
       {
         label: 'Inspect Preview Before Saving',

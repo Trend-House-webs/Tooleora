@@ -27,6 +27,17 @@ function gcd(a: number, b: number): number {
   return a || 1;
 }
 
+function scaleToIntegers(n: number, d: number): { num: number; den: number } {
+  if (Number.isInteger(n) && Number.isInteger(d)) return { num: n, den: d };
+  const decCount = (x: number) => {
+    const str = String(x);
+    const idx = str.indexOf('.');
+    return idx === -1 ? 0 : Math.min(6, str.length - idx - 1);
+  };
+  const factor = Math.pow(10, Math.max(decCount(n), decCount(d)));
+  return { num: Math.round(n * factor), den: Math.round(d * factor) };
+}
+
 export function FractionCalculator() {
   const [activeTab, setActiveTab] = useState<'arithmetic' | 'simplify' | 'compare'>('arithmetic');
 
@@ -50,9 +61,13 @@ export function FractionCalculator() {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
   const copyText = (text: string, key: string) => {
-    navigator.clipboard.writeText(text);
-    setCopiedKey(key);
-    setTimeout(() => setCopiedKey(null), 2000);
+    navigator.clipboard
+      .writeText(text)
+      .then(() => {
+        setCopiedKey(key);
+        setTimeout(() => setCopiedKey(null), 2000);
+      })
+      .catch(() => {});
   };
 
   // -------------------------------------------------------------
@@ -102,6 +117,9 @@ export function FractionCalculator() {
   // Prevent -0 in JavaScript display
   if (rawNum === 0) rawNum = 0;
 
+  const scaledArith = scaleToIntegers(rawNum, rawDen);
+  rawNum = scaledArith.num;
+  rawDen = scaledArith.den;
   const arithDivisor = gcd(rawNum, rawDen);
   const simpNum = rawNum / arithDivisor;
   const simpDen = rawDen / arithDivisor;
@@ -130,6 +148,9 @@ export function FractionCalculator() {
   }
   if (singleNum === 0) singleNum = 0;
 
+  const scaledSingle = scaleToIntegers(singleNum, singleDen);
+  singleNum = scaledSingle.num;
+  singleDen = scaledSingle.den;
   const singleGcd = !isSimpZeroDen ? gcd(singleNum, singleDen) : 1;
   const reducedSingleNum = !isSimpZeroDen ? singleNum / singleGcd : singleNum;
   const reducedSingleDen = !isSimpZeroDen ? singleDen / singleGcd : 1;

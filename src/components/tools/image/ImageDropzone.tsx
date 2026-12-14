@@ -91,6 +91,7 @@ export function ImageDropzone({
         }
       }
     }
+    e.target.value = '';
   };
 
   return (

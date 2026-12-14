@@ -86,50 +86,72 @@ export function NumberToWords() {
   const [selectedCurrency, setSelectedCurrency] = useState<CurrencyType>('USD');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
-  const numVal = parseFloat(inputVal) || 0;
-  const parts = inputVal.split('.');
-  const integerPart = Math.abs(parseInt(parts[0] || '0', 10));
+  const sanitizeInput = (raw: string) => {
+    const cleaned = raw.replace(/[^0-9.-]/g, '');
+    const isNeg = cleaned.startsWith('-');
+    const unsigned = cleaned.replace(/-/g, '');
+    const dotIdx = unsigned.indexOf('.');
+    const normalized =
+      dotIdx === -1
+        ? unsigned
+        : unsigned.slice(0, dotIdx + 1) + unsigned.slice(dotIdx + 1).replace(/\./g, '');
+    return (isNeg ? '-' : '') + normalized;
+  };
+
+  const trimmed = inputVal.trim();
+  const isNegative = trimmed.startsWith('-');
+  const unsignedStr = isNegative ? trimmed.slice(1) : trimmed;
+  const parts = unsignedStr.split('.');
+  const rawIntDigits = (parts[0] || '').replace(/^0+(?=\d)/, '');
   const decimalDigits = parts[1] || '';
+  const exceedsLimit = rawIntDigits.length > 15;
+
+  const parsedInt = rawIntDigits ? parseInt(rawIntDigits.slice(0, 15), 10) : 0;
+  const integerPart = isNaN(parsedInt) ? 0 : parsedInt;
+  const hasNonZeroMagnitude = integerPart > 0 || /[1-9]/.test(decimalDigits);
+  const negativePrefix = isNegative && hasNonZeroMagnitude ? 'negative ' : '';
 
   // 1. Standard Western Words
   const westernBase = numberToWesternWords(integerPart);
   const westernDecimal = decimalDigits ? ' ' + convertDecimalToWords(decimalDigits) : '';
-  const standardResult = (numVal < 0 ? 'negative ' : '') + westernBase + westernDecimal;
+  const standardResult = negativePrefix + westernBase + westernDecimal;
 
   // 2. Indian Lakh / Crore Format
   const indianBase = numberToIndianWords(integerPart);
-  const indianResult = (numVal < 0 ? 'negative ' : '') + indianBase + westernDecimal;
+  const indianResult = negativePrefix + indianBase + westernDecimal;
 
   // 3. Currency / Amount in Words formatting
   const cents = decimalDigits ? parseInt(decimalDigits.slice(0, 2).padEnd(2, '0'), 10) : 0;
   let currencyResult = '';
 
   if (selectedCurrency === 'USD') {
-    currencyResult = `${westernBase} dollars and ${cents}/100 cents`;
+    currencyResult = `${negativePrefix}${westernBase} dollars and ${cents}/100 cents`;
   } else if (selectedCurrency === 'INR') {
-    // Rupee formatting uses Indian lakh/crore grouping
     const paiseText = cents > 0 ? ` and ${convertUnderThousand(cents)} paise` : '';
-    currencyResult = `${indianBase} rupees${paiseText} only`;
+    currencyResult = `${negativePrefix}${indianBase} rupees${paiseText} only`;
   } else if (selectedCurrency === 'EUR') {
-    currencyResult = `${westernBase} euros and ${cents}/100 cents`;
+    currencyResult = `${negativePrefix}${westernBase} euros and ${cents}/100 cents`;
   } else if (selectedCurrency === 'GBP') {
     const penceText = cents > 0 ? ` and ${convertUnderThousand(cents)} pence` : '';
-    currencyResult = `${westernBase} pounds${penceText}`;
+    currencyResult = `${negativePrefix}${westernBase} pounds${penceText}`;
   } else {
-    currencyResult = `${westernBase} units and ${cents}/100`;
+    currencyResult = `${negativePrefix}${westernBase} units and ${cents}/100`;
   }
 
   const applyCase = (str: string) => {
     if (caseFormat === 'upper') return str.toUpperCase();
     if (caseFormat === 'lower') return str.toLowerCase();
-    // Title Case
     return str.replace(/\b[a-z]/g, (c) => c.toUpperCase());
   };
 
   const copyVal = (text: string, key: string) => {
-    navigator.clipboard.writeText(text);
-    setCopiedKey(key);
-    setTimeout(() => setCopiedKey(null), 2000);
+    navigator.clipboard
+      .writeText(text)
+      .then(() => {
+        setCopiedKey(key);
+        setTimeout(() => setCopiedKey(null), 2000);
+      })
+      .catch(() => {});
   };
 
   return (
@@ -169,10 +191,15 @@ export function NumberToWords() {
           <input
             type="text"
             value={inputVal}
-            onChange={(e) => setInputVal(e.target.value.replace(/[^0-9.-]/g, ''))}
+            onChange={(e) => setInputVal(sanitizeInput(e.target.value))}
             placeholder="e.g. 1500000 or 2450.50"
             className="w-full px-4 py-3 rounded-xl border border-slate-300 text-lg font-mono font-bold text-slate-900 focus:outline-hidden focus:border-blue-500 bg-white"
           />
+          {exceedsLimit && (
+            <p className="text-xs text-amber-700 mt-1.5 font-medium">
+              Maximum supported integer precision is 15 digits (up to 999 trillion). Extra trailing integer digits are truncated.
+            </p>
+          )}
         </div>
         <div className="flex flex-wrap gap-1.5 mt-2">
           {[

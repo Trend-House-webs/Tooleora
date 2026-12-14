@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Copy, Check, RotateCcw, Sparkles, Sliders } from 'lucide-react';
+import { Copy, Check, RotateCcw } from 'lucide-react';
 
 export function TextCleaner() {
   const [inputText, setInputText] = useState<string>(
@@ -45,9 +45,13 @@ export function TextCleaner() {
   }
 
   const copyCleaned = () => {
-    navigator.clipboard.writeText(cleaned);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    navigator.clipboard
+      .writeText(cleaned)
+      .then(() => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      })
+      .catch(() => {});
   };
 
   return (

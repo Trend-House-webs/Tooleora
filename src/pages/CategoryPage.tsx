@@ -175,7 +175,7 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
               </div>
               <div className="flex items-center justify-between text-xs text-[#374151] font-mono tabular-nums">
                 <span>{baseCategoryTools.length} utilities active</span>
-                <span>Zero uploads</span>
+                <span>No server uploads</span>
               </div>
             </div>
           </div>

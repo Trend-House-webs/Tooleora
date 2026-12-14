@@ -94,9 +94,13 @@ export function PdfPageCounter() {
       .filter(Boolean)
       .join('\n');
 
-    navigator.clipboard.writeText(lines);
-    setCopiedSummary(true);
-    setTimeout(() => setCopiedSummary(false), 2000);
+    navigator.clipboard
+      .writeText(lines)
+      .then(() => {
+        setCopiedSummary(true);
+        setTimeout(() => setCopiedSummary(false), 2000);
+      })
+      .catch(() => {});
   };
 
   return (
@@ -113,7 +117,10 @@ export function PdfPageCounter() {
           <input
             type="file"
             accept="application/pdf"
-            onChange={(e) => handleFile(e.target.files)}
+            onChange={(e) => {
+              handleFile(e.target.files);
+              e.target.value = '';
+            }}
             className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
           />
           <div className="flex flex-col items-center">

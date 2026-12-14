@@ -34,6 +34,9 @@ export function PomodoroTimerTool() {
       gain.connect(ctx.destination);
       osc.start(ctx.currentTime);
       osc.stop(ctx.currentTime + 0.6);
+      setTimeout(() => {
+        ctx.close().catch(() => {});
+      }, 800);
     } catch (e) {
       // Audio autoplay restrictions
     }

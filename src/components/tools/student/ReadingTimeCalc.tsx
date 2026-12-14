@@ -7,8 +7,11 @@ const SAMPLE_TEXT =
 export function ReadingTimeCalc() {
   const [text, setText] = useState<string>('');
   const [isSampleLoaded, setIsSampleLoaded] = useState<boolean>(false);
-  const [customWpm, setCustomWpm] = useState<number>(225);
+  const [customWpmInput, setCustomWpmInput] = useState<string>('225');
   const [copied, setCopied] = useState<boolean>(false);
+
+  const parsedWpm = parseInt(customWpmInput, 10);
+  const customWpm = Number.isFinite(parsedWpm) && parsedWpm >= 10 ? Math.min(1000, parsedWpm) : 225;
 
   const trimmed = text.trim();
   const wordCount = trimmed ? trimmed.split(/\s+/).length : 0;
@@ -16,7 +19,8 @@ export function ReadingTimeCalc() {
   const hasText = wordCount > 0;
 
   const calcDuration = (wpm: number) => {
-    const totalSeconds = Math.round((wordCount / wpm) * 60);
+    const safeWpm = wpm > 0 ? wpm : 225;
+    const totalSeconds = Math.round((wordCount / safeWpm) * 60);
     const m = Math.floor(totalSeconds / 60);
     const s = totalSeconds % 60;
     if (m === 0) return `${s}s`;
@@ -52,9 +56,13 @@ export function ReadingTimeCalc() {
 
   const handleCopy = () => {
     if (!hasText) return;
-    navigator.clipboard.writeText(`${wordCount} words · Reading time: ~${averageReading} · Speaking time: ~${speakingPace}`);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    navigator.clipboard
+      .writeText(`${wordCount} words · Reading time: ~${averageReading} · Speaking time: ~${speakingPace}`)
+      .then(() => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      })
+      .catch(() => {});
   };
 
   return (
@@ -137,10 +145,11 @@ export function ReadingTimeCalc() {
           <input
             id="custom-wpm"
             type="number"
-            min="50"
+            min="10"
             max="1000"
-            value={customWpm}
-            onChange={(e) => setCustomWpm(Math.max(10, Number(e.target.value)))}
+            value={customWpmInput}
+            onChange={(e) => setCustomWpmInput(e.target.value)}
+            onBlur={() => setCustomWpmInput(String(customWpm))}
             className="w-20 px-2 py-1 bg-white border border-slate-300 rounded font-mono text-center"
           />
           <span className="font-mono text-blue-600 font-bold">

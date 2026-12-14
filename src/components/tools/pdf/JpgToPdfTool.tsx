@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Download, Trash2, ArrowUp, ArrowDown, AlertCircle } from 'lucide-react';
 import { ImageDropzone } from '../image/ImageDropzone';
 import { validateImageFile, formatBytes, downloadBlob } from '../../../utils/fileHelpers';
@@ -19,6 +19,17 @@ export function JpgToPdfTool() {
   const [margin, setMargin] = useState<number>(10);
   const [isGenerating, setIsGenerating] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
+  const imagesRef = useRef<UploadedJpg[]>([]);
+
+  useEffect(() => {
+    imagesRef.current = images;
+  }, [images]);
+
+  useEffect(() => {
+    return () => {
+      imagesRef.current.forEach((img) => URL.revokeObjectURL(img.previewUrl));
+    };
+  }, []);
 
   const handleSelectFiles = (file: File) => {
     setError(null);

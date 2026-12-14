@@ -20,7 +20,7 @@ export function ToolPracticalDemo({
   // Interactive demo states for key interactive demonstrations
   const [ratioPreset, setRatioPreset] = useState<'16:9' | '4:5' | '1:1' | '9:16'>('16:9');
   const [transformPreset, setTransformPreset] = useState<'0' | '90' | '180' | 'flipH'>('90');
-  const [watermarkMode, setWatermarkMode] = useState<'corner' | 'diagonal' | 'tiled'>('diagonal');
+  const [watermarkMode, setWatermarkMode] = useState<'bottom-right' | 'center' | 'top-left'>('center');
   const [alphaBg, setAlphaBg] = useState<'checker' | 'white' | 'dark' | 'blue'>('checker');
   const [dpiTarget, setDpiTarget] = useState<300 | 150 | 72>(300);
   const [passportPreset, setPassportPreset] = useState<'us' | 'eu' | 'in'>('us');
@@ -139,6 +139,7 @@ export function ToolPracticalDemo({
             src={ve.svgPath}
             alt={ve.svgAlt || `${tool.name} visual reference diagram`}
             loading="lazy"
+            decoding="async"
             width={960}
             height={420}
             className="w-full h-auto rounded-2xl border border-[#E5E7EB] bg-[#F7F9FC]"
@@ -246,6 +247,8 @@ export function ToolPracticalDemo({
                 <img
                   src={sampleImg}
                   alt="Original framing reference"
+                  loading="lazy"
+                  decoding="async"
                   width={640}
                   height={480}
                   className="w-full h-full object-cover"
@@ -263,6 +266,8 @@ export function ToolPracticalDemo({
                   <img
                     src={sampleImg}
                     alt={`${ratioPreset} framed crop preview`}
+                    loading="lazy"
+                    decoding="async"
                     width={640}
                     height={480}
                     className="w-full h-full object-cover"
@@ -316,7 +321,7 @@ export function ToolPracticalDemo({
             <div className="rounded-xl bg-[#FFFFFF] border border-[#E5E7EB] p-3 space-y-2">
               <div className="text-[11px] font-bold text-[#374151]">Source Pixel Grid</div>
               <div className="aspect-[4/3] rounded-lg overflow-hidden bg-slate-100">
-                <img src={sampleImg} alt="Unmodified orientation" width={640} height={480} className="w-full h-full object-cover" />
+                <img src={sampleImg} alt="Unmodified orientation" loading="lazy" decoding="async" width={640} height={480} className="w-full h-full object-cover" />
               </div>
             </div>
             <div className="rounded-xl bg-[#FFFFFF] border border-[#0866FF]/40 p-3 space-y-2">
@@ -325,6 +330,8 @@ export function ToolPracticalDemo({
                 <img
                   src={sampleImg}
                   alt="Transformed orientation preview"
+                  loading="lazy"
+                  decoding="async"
                   width={640}
                   height={480}
                   className={`w-full h-full object-cover transition-transform duration-300 ${transformCss}`}
@@ -340,12 +347,12 @@ export function ToolPracticalDemo({
       return (
         <div className="rounded-2xl bg-[#F7F9FC] border border-[#E5E7EB] p-4 sm:p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="text-xs font-bold text-[#111111]">Interactive Watermark Placement Demo</span>
+            <span className="text-xs font-bold text-[#111111]">Interactive 9-Anchor Text Watermark Preview</span>
             <div className="flex flex-wrap gap-1.5">
               {[
-                { id: 'corner' as const, label: 'Bottom-Right Subtle' },
-                { id: 'diagonal' as const, label: 'Center Proof' },
-                { id: 'tiled' as const, label: 'Full Tiled Grid' },
+                { id: 'bottom-right' as const, label: 'Bottom-Right Anchor' },
+                { id: 'center' as const, label: 'Center Proof' },
+                { id: 'top-left' as const, label: 'Top-Left Anchor' },
               ].map((opt) => (
                 <button
                   key={opt.id}
@@ -364,26 +371,22 @@ export function ToolPracticalDemo({
           </div>
 
           <div className="relative aspect-[16/9] max-h-64 w-full rounded-xl overflow-hidden border border-[#E5E7EB]">
-            <img src={sampleImg} alt="Sample wildlife heron with overlay proof" width={960} height={540} className="w-full h-full object-cover" />
-            {watermarkMode === 'corner' && (
+            <img src={sampleImg} alt="Sample wildlife heron with text watermark overlay" loading="lazy" decoding="async" width={960} height={540} className="w-full h-full object-cover" />
+            {watermarkMode === 'bottom-right' && (
               <div className="absolute bottom-3 right-3 px-3 py-1 rounded bg-white/80 text-[#111111] text-xs font-bold border border-[#E5E7EB]">
                 © Studio Proof
               </div>
             )}
-            {watermarkMode === 'diagonal' && (
+            {watermarkMode === 'center' && (
               <div className="absolute inset-0 flex items-center justify-center">
-                <span className="px-5 py-2 rounded-lg bg-white/75 text-[#111111] font-extrabold text-base tracking-widest -rotate-12 border border-[#E5E7EB]">
+                <span className="px-5 py-2 rounded-lg bg-white/75 text-[#111111] font-extrabold text-base tracking-widest border border-[#E5E7EB]">
                   © CLIENT PROOF COPY
                 </span>
               </div>
             )}
-            {watermarkMode === 'tiled' && (
-              <div className="absolute inset-0 grid grid-cols-3 grid-rows-3 place-items-center pointer-events-none">
-                {Array.from({ length: 9 }).map((_, idx) => (
-                  <span key={idx} className="text-white/75 font-extrabold text-xs tracking-wider -rotate-12 drop-shadow">
-                    PROOF COPY
-                  </span>
-                ))}
+            {watermarkMode === 'top-left' && (
+              <div className="absolute top-3 left-3 px-3 py-1 rounded bg-white/80 text-[#111111] text-xs font-bold border border-[#E5E7EB]">
+                © Archive Copy
               </div>
             )}
           </div>
@@ -474,7 +477,7 @@ export function ToolPracticalDemo({
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
             <div className="sm:col-span-4 flex justify-center">
               <div className="w-32 aspect-[3/4] rounded-xl overflow-hidden border-2 border-[#0866FF] bg-white">
-                <img src={sampleImg} alt="Centered portrait framing guide" width={240} height={320} className="w-full h-full object-cover" />
+                <img src={sampleImg} alt="Centered portrait framing guide" loading="lazy" decoding="async" width={240} height={320} className="w-full h-full object-cover" />
               </div>
             </div>
             <div className="sm:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -501,7 +504,7 @@ export function ToolPracticalDemo({
       <div className="rounded-2xl bg-[#F7F9FC] border border-[#E5E7EB] p-4 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
         <div className="md:col-span-4 rounded-xl bg-[#FFFFFF] border border-[#E5E7EB] p-2.5">
           <div className="aspect-[16/10] rounded-lg overflow-hidden">
-            <img src={sampleImg} alt={extended.sampleCaption || tool.name} width={640} height={400} className="w-full h-full object-cover" />
+            <img src={sampleImg} alt={extended.sampleCaption || tool.name} loading="lazy" decoding="async" width={640} height={400} className="w-full h-full object-cover" />
           </div>
         </div>
         <div className="md:col-span-8 space-y-2">
@@ -603,7 +606,11 @@ export function ToolPracticalDemo({
               <Layers className="w-5 h-5" />
             </span>
             <div>
-              <div className="text-xs font-bold text-[#111111]">Zero-Raster Vector PDF Pipeline</div>
+              <div className="text-xs font-bold text-[#111111]">
+                {slug === 'jpg-to-pdf' || slug === 'png-to-pdf' || slug === 'image-to-pdf'
+                  ? 'Client-Side Image-to-PDF Assembly'
+                  : 'Client-Side Structural PDF Pipeline'}
+              </div>
               <div className="text-xs text-[#374151]">
                 {extended.preview.controlLabel}: {extended.preview.controlValue} · Up to 100 MB per PDF locally
               </div>

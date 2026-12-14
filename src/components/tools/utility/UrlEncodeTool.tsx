@@ -33,9 +33,13 @@ export function UrlEncodeTool() {
 
   const handleCopy = () => {
     if (!outputVal) return;
-    navigator.clipboard.writeText(outputVal);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    navigator.clipboard
+      .writeText(outputVal)
+      .then(() => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      })
+      .catch(() => {});
   };
 
   const handleSwap = () => {

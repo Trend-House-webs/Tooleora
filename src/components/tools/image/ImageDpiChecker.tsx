@@ -14,7 +14,6 @@ interface DpiResult {
   print72: { inches: string; cm: string };
   print150: { inches: string; cm: string };
   print300: { inches: string; cm: string };
-  imageUrl: string;
 }
 
 export function ImageDpiChecker() {
@@ -29,8 +28,9 @@ export function ImageDpiChecker() {
       return;
     }
 
+    let url = '';
     try {
-      const url = URL.createObjectURL(file);
+      url = URL.createObjectURL(file);
       const img = new Image();
       img.src = url;
       await new Promise((resolve, reject) => {
@@ -40,11 +40,15 @@ export function ImageDpiChecker() {
 
       const width = img.naturalWidth;
       const height = img.naturalHeight;
+      if (!width || !height) {
+        setErrorMsg('Could not read intrinsic pixel dimensions from this image.');
+        return;
+      }
       const mp = ((width * height) / 1000000).toFixed(2);
 
       // Simple GCD for aspect ratio
       const calcGcd = (a: number, b: number): number => (b === 0 ? a : calcGcd(b, a % b));
-      const g = calcGcd(width, height);
+      const g = calcGcd(width, height) || 1;
       const aspect = `${width / g}:${height / g}`;
 
       // Calculate print sizes
@@ -70,10 +74,11 @@ export function ImageDpiChecker() {
         print72: formatPrint(72),
         print150: formatPrint(150),
         print300: formatPrint(300),
-        imageUrl: url,
       });
     } catch {
       setErrorMsg('Failed to read image dimensions.');
+    } finally {
+      if (url) URL.revokeObjectURL(url);
     }
   };
 

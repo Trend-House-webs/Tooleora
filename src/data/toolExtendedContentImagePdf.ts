@@ -85,7 +85,7 @@ export const IMAGE_PDF_EXTENDED_CONTENT: Record<string, ToolExtendedContent> = {
     heroBenefits: [
       { title: 'Lossless Wrapper', subtitle: 'Stops repeat JPEG loss' },
       { title: 'Batch Ready', subtitle: 'Convert multiple files' },
-      { title: 'Zero Uploads', subtitle: 'Processed in tab RAM' },
+      { title: 'No Server Uploads', subtitle: 'Processed in tab RAM' },
     ],
     sampleImage: '/assets/samples/sample-product-watch.jpg',
     sampleCaption: 'Minimalist Watch Flat-Lay (JPEG -> PNG)',
@@ -251,7 +251,7 @@ export const IMAGE_PDF_EXTENDED_CONTENT: Record<string, ToolExtendedContent> = {
           body: 'The canvas exports standard image/jpeg data compatible with virtually every legacy and modern portal.',
         },
       ],
-      privacyNote: 'Conversion runs locally inside your browser tab with zero remote storage.',
+      privacyNote: 'Conversion runs locally inside your browser tab without remote storage.',
     },
     faqs: [
       {
@@ -727,7 +727,7 @@ export const IMAGE_PDF_EXTENDED_CONTENT: Record<string, ToolExtendedContent> = {
           body: 'Images are scaled proportionally inside A4, US Letter, or exact-fit page bounds without distortion.',
         },
         {
-          title: 'Zero-Server pdf-lib Assembly',
+          title: 'Local pdf-lib Assembly',
           body: 'Page cross-reference tables and streams are generated in memory and downloaded straight as .pdf.',
         },
       ],
@@ -945,18 +945,18 @@ export const IMAGE_PDF_EXTENDED_CONTENT: Record<string, ToolExtendedContent> = {
     ],
   },
   'add-watermark': {
-    heroTag: 'Brand Protection · Text & Logo Overlays',
+    heroTag: 'Brand Protection · Custom Text Overlays',
     heroBenefits: [
-      { title: 'Text or Logo', subtitle: 'Custom font & opacity' },
-      { title: '9-Point / Tile', subtitle: 'Corner or full grid' },
-      { title: 'Private Assets', subtitle: 'Photos never uploaded' },
+      { title: 'Custom Text', subtitle: 'Font size, color & opacity' },
+      { title: '9-Point Anchors', subtitle: 'Corners, edges & center' },
+      { title: 'Browser Assets', subtitle: 'Processed in browser memory' },
     ],
     sampleImage: '/assets/samples/sample-wildlife-heron.jpg',
     sampleCaption: 'Wildlife Marsh Heron (Protected Proof Copy)',
     preview: {
       title: 'Watermark Layer',
       controlLabel: 'Placement',
-      controlValue: 'Corner / Center / Tiled',
+      controlValue: '9-Point Anchor Grid',
       secondaryLabel: 'Opacity',
       secondaryValue: '10%–100% Adjustable',
       progressPercent: 45,
@@ -964,16 +964,16 @@ export const IMAGE_PDF_EXTENDED_CONTENT: Record<string, ToolExtendedContent> = {
     },
     tips: [
       {
-        label: 'Use 25%–45% Opacity for Clean Proofs',
-        detail: 'Semi-transparent text or logos protect client proofs without obscuring lighting and framing details.',
+        label: 'Use 25%–50% Opacity for Clean Proofs',
+        detail: 'Semi-transparent text marks protect client proofs without obscuring lighting and framing details.',
       },
       {
-        label: 'Pick Tiled Diagonal Mode for Strict Samples',
-        detail: 'Repeating diagonal stamps discourage tight cropping around corners when sharing draft work.',
+        label: 'Pick Center Anchor for Strict Proof Previews',
+        detail: 'Centering your watermark text across the main subject discourages simple edge cropping on draft proofs.',
       },
       {
-        label: 'Upload a Transparent PNG Logo',
-        detail: 'For image watermarks, choose a transparent PNG mark so no boxy background sits over your photo.',
+        label: 'Match Text Contrast to the Image Backdrop',
+        detail: 'Switch between White, Black, Blue, or custom text colors so attribution stays legible over bright or dark regions.',
       },
       {
         label: 'Keep Unwatermarked Originals Backed Up',
@@ -987,17 +987,17 @@ export const IMAGE_PDF_EXTENDED_CONTENT: Record<string, ToolExtendedContent> = {
       { icon: 'share', label: 'Social Branding' },
     ],
     limitations: [
-      'Flattens the watermark permanently into the exported copy (cannot be toggled off after download).',
-      'Processes one base photo and optional logo overlay at a time in browser memory.',
-      'Extreme diagonal tiling on ultra-large photos uses proportional font scaling.',
+      'Flattens the text watermark permanently into the exported copy (cannot be toggled off after download).',
+      'Supports customizable text overlays positioned across 9 anchor points (does not upload separate image logo overlays or tiled repeats).',
+      'Processes one base photo at a time in browser memory.',
       'Max 50 MB per image.',
     ],
     quickFixes: [
       {
-        symptom: 'Logo watermark has a white box?',
-        solution: 'Check if your overlay mark actually has transparency in Transparent Background Checker.',
-        linkSlug: 'transparent-background-checker',
-        linkText: 'Check Logo Alpha',
+        symptom: 'Preparing a graphic before stamping attribution?',
+        solution: 'Adjust pixel width or aspect framing first in Image Resizer.',
+        linkSlug: 'image-resizer',
+        linkText: 'Resize Before Stamp',
       },
       {
         symptom: 'Need to stamp AND shrink for email?',
@@ -1008,18 +1008,18 @@ export const IMAGE_PDF_EXTENDED_CONTENT: Record<string, ToolExtendedContent> = {
     ],
     methodologyFallback: {
       heading: 'How Composite Canvas Watermarking Works',
-      intro: 'Your base photo paints onto a full-resolution canvas first, followed by an alpha-blended text or PNG layer.',
+      intro: 'Your base photo paints onto a full-resolution canvas first, followed by an alpha-blended text layer anchored to your chosen position.',
       cards: [
         {
           title: 'Global Alpha Blending',
-          body: 'Canvas globalAlpha controls transparency smoothly between subtle proof marks and bold brand stamps.',
+          body: 'Canvas globalAlpha controls transparency smoothly between subtle proof marks and bold attribution stamps.',
         },
         {
-          title: 'Exact Coordinate Grid',
-          body: 'Corner, center, and tiled repeat layouts calculate proportional padding relative to image width.',
+          title: '9-Point Anchor Grid',
+          body: 'Corner, mid-edge, and center anchors calculate proportional padding relative to image dimensions.',
         },
       ],
-      privacyNote: 'Sensitive client proofs and watermarked ID copies never touch an external server.',
+      privacyNote: 'Client proofs and watermarked document copies are processed locally in your browser without server uploads.',
     },
     faqs: [
       {
@@ -1211,7 +1211,7 @@ export const IMAGE_PDF_EXTENDED_CONTENT: Record<string, ToolExtendedContent> = {
           body: 'Orthogonal 90° increments map every source pixel 1:1 to an output coordinate without blurring.',
         },
       ],
-      privacyNote: 'Images stay inside your browser tab with zero remote uploads.',
+      privacyNote: 'Images stay inside your browser tab without remote uploads.',
     },
     faqs: [
       {

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Copy, Check } from 'lucide-react';
+import { Copy, Check, AlertCircle } from 'lucide-react';
 
 export function PercentageCalculator() {
   const [activeTab, setActiveTab] = useState<'mode1' | 'mode2' | 'mode3'>('mode1');
@@ -18,26 +18,35 @@ export function PercentageCalculator() {
   const [v3, setV3] = useState<string>('150');
 
   // Calculation 1
-  const numP1 = parseFloat(p1) || 0;
-  const numV1 = parseFloat(v1) || 0;
-  const result1 = (numP1 / 100) * numV1;
+  const numP1 = parseFloat(p1);
+  const numV1 = parseFloat(v1);
+  const valid1 = !isNaN(numP1) && !isNaN(numV1);
+  const result1 = valid1 ? Number(((numP1 / 100) * numV1).toFixed(10)) : 0;
 
   // Calculation 2
-  const numP2 = parseFloat(p2) || 0;
-  const numV2 = parseFloat(v2) || 0;
-  const result2 = numV2 !== 0 ? (numP2 / numV2) * 100 : 0;
+  const numP2 = parseFloat(p2);
+  const numV2 = parseFloat(v2);
+  const valid2 = !isNaN(numP2) && !isNaN(numV2);
+  const zeroDiv2 = valid2 && numV2 === 0;
+  const result2 = valid2 && numV2 !== 0 ? (numP2 / numV2) * 100 : 0;
 
   // Calculation 3
-  const numP3 = parseFloat(p3) || 0;
-  const numV3 = parseFloat(v3) || 0;
-  const diff3 = numV3 - numP3;
-  const result3 = numP3 !== 0 ? (diff3 / numP3) * 100 : 0;
+  const numP3 = parseFloat(p3);
+  const numV3 = parseFloat(v3);
+  const valid3 = !isNaN(numP3) && !isNaN(numV3);
+  const zeroDiv3 = valid3 && numP3 === 0;
+  const diff3 = valid3 ? Number((numV3 - numP3).toFixed(10)) : 0;
+  const result3 = valid3 && numP3 !== 0 ? (diff3 / Math.abs(numP3)) * 100 : 0;
   const isIncrease = diff3 >= 0;
 
   const handleCopy = (text: string) => {
-    navigator.clipboard.writeText(text);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    navigator.clipboard
+      .writeText(text)
+      .then(() => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      })
+      .catch(() => {});
   };
 
   return (
@@ -117,33 +126,35 @@ export function PercentageCalculator() {
             </div>
 
             {/* Result Box */}
-            <div className="p-6 bg-slate-50 rounded-2xl border border-slate-200 text-center">
-              <span className="text-xs font-medium text-slate-500 uppercase tracking-wider">Result</span>
-              <div className="text-4xl font-bold font-mono text-blue-600 mt-2">
-                {Number.isInteger(result1) ? result1 : result1.toFixed(4).replace(/\.?0+$/, '')}
-              </div>
-              <p className="text-xs text-slate-500 mt-2">
-                {p1}% of {v1} = <span className="font-semibold text-slate-800">{result1}</span>
-              </p>
+            {valid1 && (
+              <div className="p-6 bg-slate-50 rounded-2xl border border-slate-200 text-center">
+                <span className="text-xs font-medium text-slate-500 uppercase tracking-wider">Result</span>
+                <div className="text-4xl font-bold font-mono text-blue-600 mt-2">
+                  {Number.isInteger(result1) ? result1 : result1.toFixed(4).replace(/\.?0+$/, '')}
+                </div>
+                <p className="text-xs text-slate-500 mt-2">
+                  {p1}% of {v1} = <span className="font-semibold text-slate-800">{result1}</span>
+                </p>
 
-              <div className="mt-4 pt-4 border-t border-slate-200/80 flex items-center justify-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => handleCopy(result1.toString())}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-50 shadow-2xs"
-                >
-                  {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-                  {copied ? 'Copied' : 'Copy Result'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => { setP1('0'); setV1('0'); }}
-                  className="px-3 py-1.5 text-xs text-slate-500 hover:text-slate-800"
-                >
-                  Clear
-                </button>
+                <div className="mt-4 pt-4 border-t border-slate-200/80 flex items-center justify-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(result1.toString())}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-50 shadow-2xs"
+                  >
+                    {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                    {copied ? 'Copied' : 'Copy Result'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => { setP1(''); setV1(''); }}
+                    className="px-3 py-1.5 text-xs text-slate-500 hover:text-slate-800"
+                  >
+                    Clear
+                  </button>
+                </div>
               </div>
-            </div>
+            )}
           </div>
         )}
 
@@ -180,34 +191,43 @@ export function PercentageCalculator() {
               </div>
             </div>
 
-            {/* Result Box */}
-            <div className="p-6 bg-slate-50 rounded-2xl border border-slate-200 text-center">
-              <span className="text-xs font-medium text-slate-500 uppercase tracking-wider">Percentage</span>
-              <div className="text-4xl font-bold font-mono text-blue-600 mt-2">
-                {result2.toFixed(2).replace(/\.?0+$/, '')}%
+            {zeroDiv2 && (
+              <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-center gap-2">
+                <AlertCircle className="w-4 h-4 shrink-0 text-amber-600" />
+                <span>Total / Whole (Y) cannot be 0 because dividing by zero is undefined.</span>
               </div>
-              <p className="text-xs text-slate-500 mt-2">
-                {p2} is <span className="font-semibold text-slate-800">{result2.toFixed(2)}%</span> of {v2}
-              </p>
+            )}
 
-              <div className="mt-4 pt-4 border-t border-slate-200/80 flex items-center justify-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => handleCopy(`${result2.toFixed(2)}%`)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-50 shadow-2xs"
-                >
-                  {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-                  {copied ? 'Copied' : 'Copy Result'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => { setP2('0'); setV2('0'); }}
-                  className="px-3 py-1.5 text-xs text-slate-500 hover:text-slate-800"
-                >
-                  Clear
-                </button>
+            {/* Result Box */}
+            {valid2 && !zeroDiv2 && (
+              <div className="p-6 bg-slate-50 rounded-2xl border border-slate-200 text-center">
+                <span className="text-xs font-medium text-slate-500 uppercase tracking-wider">Percentage</span>
+                <div className="text-4xl font-bold font-mono text-blue-600 mt-2">
+                  {result2.toFixed(2).replace(/\.?0+$/, '')}%
+                </div>
+                <p className="text-xs text-slate-500 mt-2">
+                  {p2} is <span className="font-semibold text-slate-800">{result2.toFixed(2)}%</span> of {v2}
+                </p>
+
+                <div className="mt-4 pt-4 border-t border-slate-200/80 flex items-center justify-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(`${result2.toFixed(2)}%`)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-50 shadow-2xs"
+                  >
+                    {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                    {copied ? 'Copied' : 'Copy Result'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => { setP2(''); setV2(''); }}
+                    className="px-3 py-1.5 text-xs text-slate-500 hover:text-slate-800"
+                  >
+                    Clear
+                  </button>
+                </div>
               </div>
-            </div>
+            )}
           </div>
         )}
 
@@ -244,41 +264,50 @@ export function PercentageCalculator() {
               </div>
             </div>
 
-            {/* Result Box */}
-            <div className="p-6 bg-slate-50 rounded-2xl border border-slate-200 text-center">
-              <span className="text-xs font-medium text-slate-500 uppercase tracking-wider">
-                {isIncrease ? 'Percentage Increase' : 'Percentage Decrease'}
-              </span>
-              <div
-                className={`text-4xl font-bold font-mono mt-2 ${
-                  isIncrease ? 'text-emerald-600' : 'text-rose-600'
-                }`}
-              >
-                {isIncrease ? '+' : ''}
-                {result3.toFixed(2)}%
+            {zeroDiv3 && (
+              <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-center gap-2">
+                <AlertCircle className="w-4 h-4 shrink-0 text-amber-600" />
+                <span>Initial value cannot be 0 because percentage change divides by the starting value.</span>
               </div>
-              <p className="text-xs text-slate-500 mt-2">
-                Difference of {diff3 > 0 ? `+${diff3}` : diff3} from {p3} to {v3}
-              </p>
+            )}
 
-              <div className="mt-4 pt-4 border-t border-slate-200/80 flex items-center justify-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => handleCopy(`${result3.toFixed(2)}%`)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-50 shadow-2xs"
+            {/* Result Box */}
+            {valid3 && !zeroDiv3 && (
+              <div className="p-6 bg-slate-50 rounded-2xl border border-slate-200 text-center">
+                <span className="text-xs font-medium text-slate-500 uppercase tracking-wider">
+                  {isIncrease ? 'Percentage Increase' : 'Percentage Decrease'}
+                </span>
+                <div
+                  className={`text-4xl font-bold font-mono mt-2 ${
+                    isIncrease ? 'text-emerald-600' : 'text-rose-600'
+                  }`}
                 >
-                  {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-                  {copied ? 'Copied' : 'Copy Result'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => { setP3('0'); setV3('0'); }}
-                  className="px-3 py-1.5 text-xs text-slate-500 hover:text-slate-800"
-                >
-                  Clear
-                </button>
+                  {isIncrease ? '+' : ''}
+                  {result3.toFixed(2)}%
+                </div>
+                <p className="text-xs text-slate-500 mt-2">
+                  Difference of {diff3 > 0 ? `+${diff3}` : diff3} from {p3} to {v3}
+                </p>
+
+                <div className="mt-4 pt-4 border-t border-slate-200/80 flex items-center justify-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(`${result3.toFixed(2)}%`)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-50 shadow-2xs"
+                  >
+                    {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                    {copied ? 'Copied' : 'Copy Result'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => { setP3(''); setV3(''); }}
+                    className="px-3 py-1.5 text-xs text-slate-500 hover:text-slate-800"
+                  >
+                    Clear
+                  </button>
+                </div>
               </div>
-            </div>
+            )}
           </div>
         )}
       </div>

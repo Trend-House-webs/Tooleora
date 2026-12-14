@@ -215,7 +215,7 @@ export function ImageCompressorPage({
                     <ShieldCheck className="w-4 h-4" />
                   </span>
                   <div>
-                    <div className="text-xs font-bold text-[#111111]">Zero Uploads</div>
+                    <div className="text-xs font-bold text-[#111111]">No Server Uploads</div>
                     <div className="text-[11px] text-[#374151]">Runs in browser memory</div>
                   </div>
                 </div>
@@ -248,6 +248,7 @@ export function ImageCompressorPage({
                       <img
                         src={SAMPLE_IMAGE_URL}
                         alt="Sample alpine landscape prior to browser compression"
+                        decoding="async"
                         width={1376}
                         height={768}
                         className="w-full h-full object-cover"
@@ -270,6 +271,7 @@ export function ImageCompressorPage({
                       <img
                         src={demoPreviewUrl || SAMPLE_IMAGE_URL}
                         alt="Browser-compressed output preview"
+                        decoding="async"
                         width={1376}
                         height={768}
                         className="w-full h-full object-cover"
@@ -396,6 +398,10 @@ export function ImageCompressorPage({
                 <img
                   src={SAMPLE_IMAGE_URL}
                   alt="Preview thumbnail"
+                  loading="lazy"
+                  decoding="async"
+                  width={64}
+                  height={48}
                   className="w-16 h-12 rounded-xl object-cover shrink-0 border border-[#E5E7EB]"
                 />
                 <div className="min-w-0">
@@ -487,6 +493,8 @@ export function ImageCompressorPage({
                 <img
                   src={SAMPLE_IMAGE_URL}
                   alt="Original 1.04 MB sample alpine lake photograph"
+                  loading="lazy"
+                  decoding="async"
                   width={1376}
                   height={768}
                   className="w-full h-full object-cover"
@@ -514,6 +522,8 @@ export function ImageCompressorPage({
                 <img
                   src={demoPreviewUrl || SAMPLE_IMAGE_URL}
                   alt="Browser-compressed alpine lake photograph"
+                  loading="lazy"
+                  decoding="async"
                   width={1376}
                   height={768}
                   className="w-full h-full object-cover"
@@ -751,7 +761,7 @@ export function ImageCompressorPage({
 
             <div className="text-[11px] text-[#374151] flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5 text-[#16A34A]" />
-              <span>Local browser Canvas &amp; UPNG execution · Zero external server upload</span>
+              <span>Local browser Canvas &amp; UPNG execution · No external server uploads</span>
             </div>
           </div>
         </section>

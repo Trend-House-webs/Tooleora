@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Copy, Check, Trash2, ArrowUpDown, ShieldCheck } from 'lucide-react';
+import { Copy, Check, ArrowUpDown } from 'lucide-react';
 
 const SAMPLE_LIST = `apple
 banana
@@ -20,7 +20,6 @@ export function RemoveDuplicateLines() {
 
   const processLines = (sortOrder?: 'asc' | 'desc') => {
     let lines = text.split(/\r?\n/);
-    const initialCount = lines.length;
 
     if (trimWhitespace) {
       lines = lines.map((l) => l.trim());
@@ -51,9 +50,13 @@ export function RemoveDuplicateLines() {
   };
 
   const handleCopy = () => {
-    navigator.clipboard.writeText(text);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    navigator.clipboard
+      .writeText(text)
+      .then(() => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      })
+      .catch(() => {});
   };
 
   const totalLines = text ? text.split(/\r?\n/).length : 0;

@@ -78,6 +78,7 @@ export function ToolHeroIllustration({
                   <img
                     src={extended.sampleImage}
                     alt={`${tool.name} sample preview`}
+                    decoding="async"
                     width={640}
                     height={480}
                     className="w-full h-full object-cover"
@@ -103,6 +104,7 @@ export function ToolHeroIllustration({
                   <img
                     src={extended.sampleImage}
                     alt={`${tool.name} processed visual preview`}
+                    decoding="async"
                     width={640}
                     height={480}
                     className={`w-full h-full object-cover ${
@@ -259,11 +261,11 @@ function renderDomainHeroCard(tool: ToolItem, extended: ToolExtendedContent) {
           </svg>
         </div>
         <div className="col-span-7 space-y-2.5">
-          <div className="text-xs font-bold text-[#0866FF] uppercase tracking-wider">Static Vector QR</div>
-          <div className="text-sm font-extrabold text-[#111111]">Crisp SVG &amp; PNG Export</div>
+          <div className="text-xs font-bold text-[#0866FF] uppercase tracking-wider">Client-Side QR Code</div>
+          <div className="text-sm font-extrabold text-[#111111]">400 × 400 PNG Export</div>
           <div className="rounded-xl bg-[#F7F9FC] border border-[#E5E7EB] p-2.5 font-mono text-[11px] text-[#374151] space-y-1">
-            <div>URL · Text · Wi-Fi · Email</div>
-            <div className="text-[#16A34A] font-bold">Never Expires · No Tracking</div>
+            <div>URL · Text · Wi-Fi · Email · Phone</div>
+            <div className="text-[#16A34A] font-bold">Static Code · Copy or Download PNG</div>
           </div>
         </div>
       </div>
@@ -293,8 +295,8 @@ function renderDomainHeroCard(tool: ToolItem, extended: ToolExtendedContent) {
             <div className="font-bold">217° 100% 52%</div>
           </div>
           <div className="rounded-xl bg-[#F7F9FC] border border-[#E5E7EB] p-2.5 text-[#111111]">
-            <div className="text-[10px] text-[#374151]">CMYK</div>
-            <div className="font-bold">97·60·0·0%</div>
+            <div className="text-[10px] text-[#374151]">CSS VAR</div>
+            <div className="font-bold truncate">--brand-color</div>
           </div>
         </div>
       </div>

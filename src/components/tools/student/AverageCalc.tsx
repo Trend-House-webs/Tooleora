@@ -11,8 +11,9 @@ export function AverageCalc() {
     .map((s) => parseFloat(s.trim()))
     .filter((n) => !isNaN(n));
 
+  const cleanNum = (v: number) => Number(v.toFixed(10));
   const count = numbers.length;
-  const sum = numbers.reduce((a, b) => a + b, 0);
+  const sum = cleanNum(numbers.reduce((a, b) => a + b, 0));
   const mean = count > 0 ? sum / count : 0;
 
   // Median
@@ -20,7 +21,7 @@ export function AverageCalc() {
   let median = 0;
   if (count > 0) {
     const mid = Math.floor(count / 2);
-    median = count % 2 !== 0 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+    median = cleanNum(count % 2 !== 0 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2);
   }
 
   // Mode
@@ -41,15 +42,20 @@ export function AverageCalc() {
   const modeStr = count > 0 && maxFreq > 1 ? modes.join(', ') : 'No unique mode';
 
   // Range & Min/Max
-  const min = count > 0 ? sorted[0] : 0;
-  const max = count > 0 ? sorted[count - 1] : 0;
-  const range = max - min;
+  const min = count > 0 ? cleanNum(sorted[0]) : 0;
+  const max = count > 0 ? cleanNum(sorted[count - 1]) : 0;
+  const range = cleanNum(max - min);
 
   const handleCopy = () => {
-    const summary = `Mean: ${mean.toFixed(2)}, Median: ${median}, Mode: ${modeStr}, Count: ${count}, Sum: ${sum}`;
-    navigator.clipboard.writeText(summary);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    if (count === 0) return;
+    const summary = `Mean: ${Number(mean.toFixed(4))}, Median: ${median}, Mode: ${modeStr}, Count: ${count}, Sum: ${sum}`;
+    navigator.clipboard
+      .writeText(summary)
+      .then(() => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      })
+      .catch(() => {});
   };
 
   return (
@@ -106,7 +112,8 @@ export function AverageCalc() {
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-50 shadow-2xs cursor-pointer"
+            disabled={count === 0}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-50 shadow-2xs cursor-pointer disabled:opacity-50"
           >
             {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
             {copied ? 'Copied' : 'Copy Statistics'}

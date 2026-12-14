@@ -3,7 +3,7 @@ import { Copy, Check, RotateCcw, AlignLeft, BookOpen, Clock, FileText } from 'lu
 
 export function SentenceCounter() {
   const [text, setText] = useState<string>(
-    'Tooleora provides private, fast, client-side tools for everyday tasks. Everything runs directly in your browser without uploading files to remote servers. This ensures your documents, photos, and calculations remain completely confidential.'
+    'Tooleora provides private, fast, client-side tools for everyday tasks. Everything runs directly in your browser without uploading files to remote servers. This helps keep your documents, photos, and calculations under your control.'
   );
   const [copied, setCopied] = useState<boolean>(false);
 
@@ -54,9 +54,10 @@ export function SentenceCounter() {
         .reduce((sum, w) => sum + countSyllables(w), 0)
     : 0;
 
+  const hasReadability = words > 0 && sentences > 0;
   // Flesch Reading Ease: 206.835 - 1.015 * (total words / total sentences) - 84.6 * (total syllables / total words)
   let fleschScore = 0;
-  if (words > 0 && sentences > 0) {
+  if (hasReadability) {
     fleschScore = Math.max(
       0,
       Math.min(
@@ -69,6 +70,7 @@ export function SentenceCounter() {
   }
 
   const getFleschDescription = (score: number) => {
+    if (!hasReadability) return { label: 'Add text with punctuation to evaluate', color: 'text-slate-600 bg-slate-100 border-slate-200' };
     if (score >= 90) return { label: 'Very Easy (5th Grade)', color: 'text-emerald-700 bg-emerald-50 border-emerald-200' };
     if (score >= 80) return { label: 'Easy (6th Grade)', color: 'text-emerald-700 bg-emerald-50 border-emerald-200' };
     if (score >= 70) return { label: 'Fairly Easy (7th Grade)', color: 'text-blue-700 bg-blue-50 border-blue-200' };
@@ -81,10 +83,15 @@ export function SentenceCounter() {
   const readability = getFleschDescription(fleschScore);
 
   const copyStats = () => {
-    const stats = `Sentence Count: ${sentences}\nWord Count: ${words}\nParagraphs: ${paragraphs}\nCharacters: ${characters}\nAverage Sentence Length: ${avgSentenceLength} words\nFlesch Reading Ease: ${fleschScore} (${readability.label})`;
-    navigator.clipboard.writeText(stats);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    const scoreLine = hasReadability ? `Flesch Reading Ease: ${fleschScore}/100 (${readability.label})` : `Flesch Reading Ease: N/A`;
+    const stats = `Sentence Count: ${sentences}\nWord Count: ${words}\nParagraphs: ${paragraphs}\nCharacters: ${characters}\nAverage Sentence Length: ${avgSentenceLength} words\n${scoreLine}`;
+    navigator.clipboard
+      .writeText(stats)
+      .then(() => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      })
+      .catch(() => {});
   };
 
   return (
@@ -160,7 +167,7 @@ export function SentenceCounter() {
           </span>
           <div className="flex flex-wrap items-center gap-3 mt-1.5">
             <span className={`text-xs font-bold px-2.5 py-1 rounded-md border ${readability.color}`}>
-              Score: {fleschScore}/100 — {readability.label}
+              {hasReadability ? `Score: ${fleschScore}/100 — ${readability.label}` : readability.label}
             </span>
             <span className="text-xs text-slate-600">
               Avg <strong className="text-slate-800">{avgSentenceLength}</strong> words/sentence

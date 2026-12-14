@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   Download,
   RefreshCw,
@@ -21,11 +21,21 @@ export function ImageCompressor() {
   const [result, setResult] = useState<CompressionResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<'compressed' | 'original'>('compressed');
+  const originalPreviewUrlRef = useRef<string>('');
+  const compressedUrlRef = useRef<string>('');
+
+  useEffect(() => {
+    originalPreviewUrlRef.current = originalPreviewUrl;
+  }, [originalPreviewUrl]);
+
+  useEffect(() => {
+    compressedUrlRef.current = compressedUrl;
+  }, [compressedUrl]);
 
   useEffect(() => {
     return () => {
-      if (originalPreviewUrl) URL.revokeObjectURL(originalPreviewUrl);
-      if (compressedUrl) URL.revokeObjectURL(compressedUrl);
+      if (originalPreviewUrlRef.current) URL.revokeObjectURL(originalPreviewUrlRef.current);
+      if (compressedUrlRef.current) URL.revokeObjectURL(compressedUrlRef.current);
     };
   }, []);
 
@@ -37,8 +47,8 @@ export function ImageCompressor() {
       return;
     }
 
-    if (originalPreviewUrl) URL.revokeObjectURL(originalPreviewUrl);
-    if (compressedUrl) URL.revokeObjectURL(compressedUrl);
+    if (originalPreviewUrlRef.current) URL.revokeObjectURL(originalPreviewUrlRef.current);
+    if (compressedUrlRef.current) URL.revokeObjectURL(compressedUrlRef.current);
 
     setFile(selectedFile);
     const objUrl = URL.createObjectURL(selectedFile);
@@ -62,7 +72,7 @@ export function ImageCompressor() {
       const res = await compressImageClientSide(targetFile, q, desiredFormat);
       setResult(res);
 
-      if (compressedUrl) URL.revokeObjectURL(compressedUrl);
+      if (compressedUrlRef.current) URL.revokeObjectURL(compressedUrlRef.current);
       const newUrl = URL.createObjectURL(res.blob);
       setCompressedUrl(newUrl);
     } catch (err: any) {

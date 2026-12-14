@@ -35,15 +35,20 @@ export function FlipTool() {
   const [generalError, setGeneralError] = useState<string | null>(null);
 
   const addInputRef = useRef<HTMLInputElement>(null);
+  const itemsRef = useRef<FlipItem[]>([]);
 
-  // Clean up object URLs on unmount
+  useEffect(() => {
+    itemsRef.current = items;
+  }, [items]);
+
+  // Clean up object URLs on unmount only
   useEffect(() => {
     return () => {
-      items.forEach((item) => {
+      itemsRef.current.forEach((item) => {
         if (item.previewUrl) URL.revokeObjectURL(item.previewUrl);
       });
     };
-  }, [items]);
+  }, []);
 
   const addFiles = (selectedFiles: File[]) => {
     setGeneralError(null);

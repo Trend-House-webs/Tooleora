@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Download, RefreshCw, Stamp, ShieldCheck, AlertCircle } from 'lucide-react';
 import { ImageDropzone } from './ImageDropzone';
 import { validateImageFile, downloadBlob, formatBytes } from '../../../utils/fileHelpers';
@@ -13,11 +13,21 @@ export function WatermarkTool() {
   const [color, setColor] = useState<string>('#ffffff');
   const [position, setPosition] = useState<string>('bottom-right');
   const [watermarkedUrl, setWatermarkedUrl] = useState<string>('');
+  const previewUrlRef = useRef<string>('');
+  const watermarkedUrlRef = useRef<string>('');
+
+  useEffect(() => {
+    previewUrlRef.current = previewUrl;
+  }, [previewUrl]);
+
+  useEffect(() => {
+    watermarkedUrlRef.current = watermarkedUrl;
+  }, [watermarkedUrl]);
 
   useEffect(() => {
     return () => {
-      if (previewUrl) URL.revokeObjectURL(previewUrl);
-      if (watermarkedUrl) URL.revokeObjectURL(watermarkedUrl);
+      if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
+      if (watermarkedUrlRef.current) URL.revokeObjectURL(watermarkedUrlRef.current);
     };
   }, []);
 
@@ -29,8 +39,8 @@ export function WatermarkTool() {
       return;
     }
 
-    if (previewUrl) URL.revokeObjectURL(previewUrl);
-    if (watermarkedUrl) URL.revokeObjectURL(watermarkedUrl);
+    if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
+    if (watermarkedUrlRef.current) URL.revokeObjectURL(watermarkedUrlRef.current);
 
     setFile(selectedFile);
     setPreviewUrl(URL.createObjectURL(selectedFile));
@@ -87,7 +97,7 @@ export function WatermarkTool() {
 
       canvas.toBlob((blob) => {
         if (blob) {
-          if (watermarkedUrl) URL.revokeObjectURL(watermarkedUrl);
+          if (watermarkedUrlRef.current) URL.revokeObjectURL(watermarkedUrlRef.current);
           setWatermarkedUrl(URL.createObjectURL(blob));
         }
       }, 'image/png');

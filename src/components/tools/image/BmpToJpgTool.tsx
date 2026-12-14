@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Download, RefreshCw, ShieldCheck, AlertCircle } from 'lucide-react';
 import { ImageDropzone } from './ImageDropzone';
 import { validateImageFile, downloadBlob, formatBytes } from '../../../utils/fileHelpers';
@@ -8,22 +8,33 @@ export function BmpToJpgTool() {
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string>('');
   const [convertedUrl, setConvertedUrl] = useState<string>('');
-  const [quality, setQuality] = useState<number>(90);
+  const [quality] = useState<number>(90);
   const [convertedSize, setConvertedSize] = useState<number>(0);
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
-  React.useEffect(() => {
+  const previewUrlRef = useRef<string>('');
+  const convertedUrlRef = useRef<string>('');
+
+  useEffect(() => {
+    previewUrlRef.current = previewUrl;
+  }, [previewUrl]);
+
+  useEffect(() => {
+    convertedUrlRef.current = convertedUrl;
+  }, [convertedUrl]);
+
+  useEffect(() => {
     return () => {
-      if (previewUrl) URL.revokeObjectURL(previewUrl);
-      if (convertedUrl) URL.revokeObjectURL(convertedUrl);
+      if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
+      if (convertedUrlRef.current) URL.revokeObjectURL(convertedUrlRef.current);
     };
-  }, [previewUrl, convertedUrl]);
+  }, []);
 
   const handleSelectFile = (selectedFile: File) => {
     setError(null);
-    if (previewUrl) URL.revokeObjectURL(previewUrl);
-    if (convertedUrl) URL.revokeObjectURL(convertedUrl);
+    if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
+    if (convertedUrlRef.current) URL.revokeObjectURL(convertedUrlRef.current);
 
     setFile(selectedFile);
     setPreviewUrl(URL.createObjectURL(selectedFile));
@@ -51,7 +62,7 @@ export function BmpToJpgTool() {
         (blob) => {
           setIsProcessing(false);
           if (blob) {
-            if (convertedUrl) URL.revokeObjectURL(convertedUrl);
+            if (convertedUrlRef.current) URL.revokeObjectURL(convertedUrlRef.current);
             setConvertedUrl(URL.createObjectURL(blob));
             setConvertedSize(blob.size);
           } else {

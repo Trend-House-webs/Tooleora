@@ -263,9 +263,13 @@ export function DateDifferenceCalc() {
   };
 
   const copyShareLink = (url: string) => {
-    navigator.clipboard.writeText(url);
-    setShareSuccess(true);
-    setTimeout(() => setShareSuccess(false), 2500);
+    navigator.clipboard
+      .writeText(url)
+      .then(() => {
+        setShareSuccess(true);
+        setTimeout(() => setShareSuccess(false), 2500);
+      })
+      .catch(() => {});
   };
 
   // Main Calculation Engine
@@ -331,9 +335,8 @@ export function DateDifferenceCalc() {
     // Hours
     const totalHours = totalCalendarDays * 24;
 
-    // Business Days, Weekends & Holiday Audit
+    // Business Days, Weekends & Holiday Audit in O(1 + customHolidays.length)
     const workingSet = new Set(workingDays);
-    const holidaySet = new Set(customHolidays);
 
     let workingDaysCount = 0;
     let weekendDaysCount = 0;
@@ -342,31 +345,40 @@ export function DateDifferenceCalc() {
     const holidayAudit: HolidayAuditItem[] = [];
 
     const limitUtc = includeEndDay ? endUtc : endUtc - 86400000;
+    const totalCountedDays = limitUtc >= startUtc ? Math.round((limitUtc - startUtc) / 86400000) + 1 : 0;
 
-    for (let t = startUtc; t <= limitUtc; t += 86400000) {
-      const d = new Date(t);
-      const dayOfWeek = d.getUTCDay();
-      const dateIso = `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
-      const isWorkDay = workingSet.has(dayOfWeek);
+    if (totalCountedDays > 0) {
+      const fullWeeks = Math.floor(totalCountedDays / 7);
+      const extraDays = totalCountedDays % 7;
+      workingDaysCount = fullWeeks * workingSet.size;
+      weekendDaysCount = fullWeeks * (7 - workingSet.size);
 
-      if (isWorkDay) {
-        if (holidaySet.has(dateIso)) {
+      const startDow = new Date(startUtc).getUTCDay();
+      for (let i = 0; i < extraDays; i++) {
+        const dow = (startDow + i) % 7;
+        if (workingSet.has(dow)) workingDaysCount++;
+        else weekendDaysCount++;
+      }
+
+      for (const hol of customHolidays) {
+        const hp = parseLocalDateParts(hol);
+        if (!hp) continue;
+        const holUtc = Date.UTC(hp.year, hp.month - 1, hp.day);
+        if (holUtc < startUtc || holUtc > limitUtc) continue;
+        const holDow = new Date(holUtc).getUTCDay();
+        if (workingSet.has(holDow)) {
           deductedHolidaysCount++;
+          workingDaysCount = Math.max(0, workingDaysCount - 1);
           holidayAudit.push({
-            dateStr: dateIso,
-            dayName: DAY_NAMES[dayOfWeek],
+            dateStr: hol,
+            dayName: DAY_NAMES[holDow],
             status: 'deducted',
           });
         } else {
-          workingDaysCount++;
-        }
-      } else {
-        weekendDaysCount++;
-        if (holidaySet.has(dateIso)) {
           alreadyOffHolidaysCount++;
           holidayAudit.push({
-            dateStr: dateIso,
-            dayName: DAY_NAMES[dayOfWeek],
+            dateStr: hol,
+            dayName: DAY_NAMES[holDow],
             status: 'already-off',
           });
         }
@@ -417,15 +429,23 @@ export function DateDifferenceCalc() {
       .filter((line) => line !== null)
       .join('\n');
 
-    navigator.clipboard.writeText(report);
-    setCopiedKey('all');
-    setTimeout(() => setCopiedKey(null), 2000);
+    navigator.clipboard
+      .writeText(report)
+      .then(() => {
+        setCopiedKey('all');
+        setTimeout(() => setCopiedKey(null), 2000);
+      })
+      .catch(() => {});
   };
 
   const copyMetric = (val: string, key: string) => {
-    navigator.clipboard.writeText(val);
-    setCopiedKey(key);
-    setTimeout(() => setCopiedKey(null), 2000);
+    navigator.clipboard
+      .writeText(val)
+      .then(() => {
+        setCopiedKey(key);
+        setTimeout(() => setCopiedKey(null), 2000);
+      })
+      .catch(() => {});
   };
 
   return (

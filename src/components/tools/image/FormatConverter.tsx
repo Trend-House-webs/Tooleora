@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Download, RefreshCw, ShieldCheck, AlertCircle } from 'lucide-react';
 import { ImageDropzone } from './ImageDropzone';
 import { formatBytes, validateImageFile, downloadBlob } from '../../../utils/fileHelpers';
@@ -27,11 +27,21 @@ export function FormatConverter({
   const [isConverting, setIsConverting] = useState<boolean>(false);
   const [bgColor, setBgColor] = useState<string>('#ffffff');
   const [quality, setQuality] = useState<number>(90);
+  const previewUrlRef = useRef<string>('');
+  const convertedUrlRef = useRef<string>('');
+
+  useEffect(() => {
+    previewUrlRef.current = previewUrl;
+  }, [previewUrl]);
+
+  useEffect(() => {
+    convertedUrlRef.current = convertedUrl;
+  }, [convertedUrl]);
 
   useEffect(() => {
     return () => {
-      if (previewUrl) URL.revokeObjectURL(previewUrl);
-      if (convertedUrl) URL.revokeObjectURL(convertedUrl);
+      if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
+      if (convertedUrlRef.current) URL.revokeObjectURL(convertedUrlRef.current);
     };
   }, []);
 
@@ -43,8 +53,8 @@ export function FormatConverter({
       return;
     }
 
-    if (previewUrl) URL.revokeObjectURL(previewUrl);
-    if (convertedUrl) URL.revokeObjectURL(convertedUrl);
+    if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
+    if (convertedUrlRef.current) URL.revokeObjectURL(convertedUrlRef.current);
 
     setFile(selectedFile);
     setOriginalSize(selectedFile.size);
@@ -69,7 +79,7 @@ export function FormatConverter({
 
       // If target is JPEG and source may have transparent pixels, fill background color
       if (targetMime === 'image/jpeg') {
-        ctx.fillStyle = bgColor;
+        ctx.fillStyle = /^#[0-9a-fA-F]{3,6}$/.test(bgColor) ? bgColor : '#ffffff';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
       }
 
@@ -78,7 +88,7 @@ export function FormatConverter({
       canvas.toBlob(
         (blob) => {
           if (blob) {
-            if (convertedUrl) URL.revokeObjectURL(convertedUrl);
+            if (convertedUrlRef.current) URL.revokeObjectURL(convertedUrlRef.current);
             setConvertedSize(blob.size);
             setConvertedUrl(URL.createObjectURL(blob));
           }
@@ -174,7 +184,7 @@ export function FormatConverter({
               <div className="flex items-center gap-2">
                 <input
                   type="color"
-                  value={bgColor}
+                  value={/^#[0-9a-fA-F]{6}$/.test(bgColor) ? bgColor : '#ffffff'}
                   onChange={(e) => setBgColor(e.target.value)}
                   className="w-9 h-9 p-0.5 border border-slate-300 rounded cursor-pointer"
                 />

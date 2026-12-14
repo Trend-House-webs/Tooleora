@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Download, RefreshCw, Lock, Unlock, ShieldCheck, AlertCircle } from 'lucide-react';
 import { ImageDropzone } from './ImageDropzone';
 import { validateImageFile, downloadBlob, formatBytes } from '../../../utils/fileHelpers';
@@ -16,11 +16,21 @@ export function ImageResizer() {
   const [resizedUrl, setResizedUrl] = useState<string>('');
   const [resizedSize, setResizedSize] = useState<number>(0);
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
+  const previewUrlRef = useRef<string>('');
+  const resizedUrlRef = useRef<string>('');
+
+  useEffect(() => {
+    previewUrlRef.current = previewUrl;
+  }, [previewUrl]);
+
+  useEffect(() => {
+    resizedUrlRef.current = resizedUrl;
+  }, [resizedUrl]);
 
   useEffect(() => {
     return () => {
-      if (previewUrl) URL.revokeObjectURL(previewUrl);
-      if (resizedUrl) URL.revokeObjectURL(resizedUrl);
+      if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
+      if (resizedUrlRef.current) URL.revokeObjectURL(resizedUrlRef.current);
     };
   }, []);
 
@@ -32,8 +42,8 @@ export function ImageResizer() {
       return;
     }
 
-    if (previewUrl) URL.revokeObjectURL(previewUrl);
-    if (resizedUrl) URL.revokeObjectURL(resizedUrl);
+    if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
+    if (resizedUrlRef.current) URL.revokeObjectURL(resizedUrlRef.current);
 
     setFile(selectedFile);
     const objectUrl = URL.createObjectURL(selectedFile);
@@ -49,29 +59,35 @@ export function ImageResizer() {
     img.src = objectUrl;
   };
 
+  const clampDim = (n: number) => Math.max(0, Math.min(10000, Math.round(n)));
+
   const handleWidthChange = (val: number) => {
-    setWidth(val);
-    if (lockRatio && originalWidth > 0 && originalHeight > 0) {
-      setHeight(Math.max(1, Math.round((val / originalWidth) * originalHeight)));
+    if (isNaN(val)) return;
+    const clampedW = clampDim(val);
+    setWidth(clampedW);
+    if (lockRatio && clampedW > 0 && originalWidth > 0 && originalHeight > 0) {
+      setHeight(Math.max(1, Math.min(10000, Math.round((clampedW / originalWidth) * originalHeight))));
     }
   };
 
   const handleHeightChange = (val: number) => {
-    setHeight(val);
-    if (lockRatio && originalWidth > 0 && originalHeight > 0) {
-      setWidth(Math.max(1, Math.round((val / originalHeight) * originalWidth)));
+    if (isNaN(val)) return;
+    const clampedH = clampDim(val);
+    setHeight(clampedH);
+    if (lockRatio && clampedH > 0 && originalWidth > 0 && originalHeight > 0) {
+      setWidth(Math.max(1, Math.min(10000, Math.round((clampedH / originalHeight) * originalWidth))));
     }
   };
 
   const handleScalePercent = (percent: number) => {
     if (originalWidth > 0 && originalHeight > 0) {
-      setWidth(Math.max(1, Math.round((originalWidth * percent) / 100)));
-      setHeight(Math.max(1, Math.round((originalHeight * percent) / 100)));
+      setWidth(Math.max(1, Math.min(10000, Math.round((originalWidth * percent) / 100))));
+      setHeight(Math.max(1, Math.min(10000, Math.round((originalHeight * percent) / 100))));
     }
   };
 
   useEffect(() => {
-    if (!previewUrl || width <= 0 || height <= 0) return;
+    if (!previewUrl || width <= 0 || height <= 0 || width > 10000 || height > 10000) return;
 
     const timer = setTimeout(() => {
       setIsProcessing(true);
@@ -92,7 +108,7 @@ export function ImageResizer() {
         canvas.toBlob(
           (blob) => {
             if (blob) {
-              if (resizedUrl) URL.revokeObjectURL(resizedUrl);
+              if (resizedUrlRef.current) URL.revokeObjectURL(resizedUrlRef.current);
               setResizedSize(blob.size);
               setResizedUrl(URL.createObjectURL(blob));
             }

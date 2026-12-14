@@ -141,8 +141,8 @@ function getToolFeatureList(tool: ToolItem): string[] {
   return [
     ...unique,
     `Client-side ${tool.name} execution in your browser`,
-    'Zero server file uploads and no account required',
-    'Instant calculation and local download support',
+    'No server file uploads and no account required',
+    'Direct calculation and local download support',
   ].slice(0, 5);
 }
 

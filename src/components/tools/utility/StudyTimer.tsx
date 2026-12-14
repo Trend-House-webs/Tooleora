@@ -1,12 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { Play, Pause, RotateCcw, Volume2, VolumeX, CheckCircle2, Settings, Sliders } from 'lucide-react';
+import { Play, Pause, RotateCcw, Volume2, VolumeX, CheckCircle2 } from 'lucide-react';
 
 export function StudyTimer() {
   const [mode, setMode] = useState<'pomodoro' | 'shortBreak' | 'longBreak' | 'custom'>('pomodoro');
   const [customWorkMin, setCustomWorkMin] = useState<number>(30);
   const [customBreakMin, setCustomBreakMin] = useState<number>(10);
   const [isCustomBreak, setIsCustomBreak] = useState<boolean>(false);
-  const [showSettings, setShowSettings] = useState<boolean>(false);
 
   const getDuration = (m: 'pomodoro' | 'shortBreak' | 'longBreak' | 'custom', customBreakState = false) => {
     if (m === 'pomodoro') return 25 * 60;
@@ -52,8 +51,11 @@ export function StudyTimer() {
       playTone(659.25, 0.2, 0.4); // E5
       playTone(783.99, 0.4, 0.6); // G5
       playTone(1046.50, 0.6, 0.9); // C6
-    } catch (e) {
-      console.log('Audio playback prevented', e);
+      setTimeout(() => {
+        ctx.close().catch(() => {});
+      }, 1700);
+    } catch {
+      // Audio playback prevented
     }
   };
 
@@ -165,7 +167,8 @@ export function StudyTimer() {
                   max="180"
                   value={customWorkMin}
                   onChange={(e) => {
-                    const val = Math.max(1, Number(e.target.value));
+                    const parsed = Number(e.target.value);
+                    const val = Math.min(180, Math.max(1, Number.isFinite(parsed) ? Math.trunc(parsed) : 1));
                     setCustomWorkMin(val);
                     if (!isCustomBreak && !isRunning) setTimeLeft(val * 60);
                   }}
@@ -180,7 +183,8 @@ export function StudyTimer() {
                   max="60"
                   value={customBreakMin}
                   onChange={(e) => {
-                    const val = Math.max(1, Number(e.target.value));
+                    const parsed = Number(e.target.value);
+                    const val = Math.min(60, Math.max(1, Number.isFinite(parsed) ? Math.trunc(parsed) : 1));
                     setCustomBreakMin(val);
                     if (isCustomBreak && !isRunning) setTimeLeft(val * 60);
                   }}

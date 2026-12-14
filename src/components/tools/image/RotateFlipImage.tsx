@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Download, RefreshCw, RotateCw, RotateCcw, FlipHorizontal, FlipVertical, ShieldCheck, AlertCircle } from 'lucide-react';
 import { ImageDropzone } from './ImageDropzone';
 import { validateImageFile, downloadBlob, formatBytes } from '../../../utils/fileHelpers';
@@ -11,11 +11,21 @@ export function RotateFlipImage() {
   const [flipH, setFlipH] = useState<boolean>(false);
   const [flipV, setFlipV] = useState<boolean>(false);
   const [renderedUrl, setRenderedUrl] = useState<string>('');
+  const previewUrlRef = useRef<string>('');
+  const renderedUrlRef = useRef<string>('');
+
+  useEffect(() => {
+    previewUrlRef.current = previewUrl;
+  }, [previewUrl]);
+
+  useEffect(() => {
+    renderedUrlRef.current = renderedUrl;
+  }, [renderedUrl]);
 
   useEffect(() => {
     return () => {
-      if (previewUrl) URL.revokeObjectURL(previewUrl);
-      if (renderedUrl) URL.revokeObjectURL(renderedUrl);
+      if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
+      if (renderedUrlRef.current) URL.revokeObjectURL(renderedUrlRef.current);
     };
   }, []);
 
@@ -27,8 +37,8 @@ export function RotateFlipImage() {
       return;
     }
 
-    if (previewUrl) URL.revokeObjectURL(previewUrl);
-    if (renderedUrl) URL.revokeObjectURL(renderedUrl);
+    if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
+    if (renderedUrlRef.current) URL.revokeObjectURL(renderedUrlRef.current);
 
     setFile(selectedFile);
     setPreviewUrl(URL.createObjectURL(selectedFile));
@@ -65,7 +75,7 @@ export function RotateFlipImage() {
 
       canvas.toBlob((blob) => {
         if (blob) {
-          if (renderedUrl) URL.revokeObjectURL(renderedUrl);
+          if (renderedUrlRef.current) URL.revokeObjectURL(renderedUrlRef.current);
           setRenderedUrl(URL.createObjectURL(blob));
         }
       }, 'image/png');

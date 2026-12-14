@@ -36,6 +36,10 @@ export function ScientificCalculator() {
   const calculate = () => {
     try {
       const evaluated = safeEvaluateMath(display, { angleUnit });
+      if (!Number.isFinite(evaluated) || Number.isNaN(evaluated)) {
+        setDisplay('Error');
+        return;
+      }
       const formatted = Number(evaluated.toFixed(8)).toString();
       setHistory((prev) => [`${display} = ${formatted}`, ...prev.slice(0, 9)]);
       setDisplay(formatted);
@@ -53,8 +57,13 @@ export function ScientificCalculator() {
       if (fnName === 'sqrt') res = Math.sqrt(val);
       else if (fnName === 'sqr') res = val * val;
       else if (fnName === 'inv') res = 1 / val;
-      else if (fnName === 'fact') res = factorial(Math.floor(val));
+      else if (fnName === 'fact') res = Number.isInteger(val) ? factorial(val) : NaN;
       else if (fnName === 'neg') res = -val;
+
+      if (!Number.isFinite(res) || Number.isNaN(res)) {
+        setDisplay('Error');
+        return;
+      }
 
       const formatted = Number(res.toFixed(8)).toString();
       setHistory((prev) => [`${fnName}(${val}) = ${formatted}`, ...prev.slice(0, 9)]);
@@ -65,9 +74,13 @@ export function ScientificCalculator() {
   };
 
   const copyDisplay = () => {
-    navigator.clipboard.writeText(display);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    navigator.clipboard
+      .writeText(display)
+      .then(() => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      })
+      .catch(() => {});
   };
 
   return (

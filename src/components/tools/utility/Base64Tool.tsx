@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import { Copy, Check, ArrowRightLeft, FileText, Download, ShieldCheck, AlertCircle } from 'lucide-react';
-import { downloadBlob } from '../../../utils/fileHelpers';
+import { Copy, Check, ArrowRightLeft, ShieldCheck, AlertCircle } from 'lucide-react';
 
 export function Base64Tool() {
   const [mode, setMode] = useState<'encode' | 'decode'>('encode');
@@ -58,9 +57,13 @@ export function Base64Tool() {
 
   const handleCopy = () => {
     if (!outputVal) return;
-    navigator.clipboard.writeText(outputVal);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    navigator.clipboard
+      .writeText(outputVal)
+      .then(() => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      })
+      .catch(() => {});
   };
 
   const handleSwap = () => {

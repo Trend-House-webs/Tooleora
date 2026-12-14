@@ -8,35 +8,37 @@ export function RandomStringGenerator() {
   const [useLower, setUseLower] = useState<boolean>(true);
   const [useNumbers, setUseNumbers] = useState<boolean>(true);
   const [useSpecial, setUseSpecial] = useState<boolean>(false);
-  const [customCharset, setCustomCharset] = useState<string>('');
-  const [useCustom, setUseCustom] = useState<boolean>(false);
   const [strings, setStrings] = useState<string[]>([]);
   const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
   const [copiedAll, setCopiedAll] = useState<boolean>(false);
 
+  const noCharsetSelected = !useUpper && !useLower && !useNumbers && !useSpecial;
+
   const generateStrings = () => {
     let charset = '';
-    if (useCustom && customCharset) {
-      charset = customCharset;
-    } else {
-      if (useUpper) charset += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-      if (useLower) charset += 'abcdefghijklmnopqrstuvwxyz';
-      if (useNumbers) charset += '0123456789';
-      if (useSpecial) charset += '!@#$%^&*()_+-=[]{}|;:,.<>?';
-    }
+    if (useUpper) charset += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    if (useLower) charset += 'abcdefghijklmnopqrstuvwxyz';
+    if (useNumbers) charset += '0123456789';
+    if (useSpecial) charset += '!@#$%^&*()_+-=[]{}|;:,.<>?';
 
     if (!charset) {
       charset = 'abcdefghijklmnopqrstuvwxyz0123456789';
     }
 
     const results: string[] = [];
-    const array = new Uint32Array(length);
+    const buf = new Uint32Array(1);
+    const maxUint32 = 0x100000000;
+    const limit = maxUint32 - (maxUint32 % charset.length);
 
     for (let c = 0; c < count; c++) {
-      crypto.getRandomValues(array);
       let str = '';
       for (let i = 0; i < length; i++) {
-        str += charset[array[i] % charset.length];
+        let rand: number;
+        do {
+          crypto.getRandomValues(buf);
+          rand = buf[0];
+        } while (rand >= limit);
+        str += charset[rand % charset.length];
       }
       results.push(str);
     }
@@ -50,15 +52,23 @@ export function RandomStringGenerator() {
   }, []);
 
   const copySingle = (str: string, idx: number) => {
-    navigator.clipboard.writeText(str);
-    setCopiedIdx(idx);
-    setTimeout(() => setCopiedIdx(null), 1500);
+    navigator.clipboard
+      .writeText(str)
+      .then(() => {
+        setCopiedIdx(idx);
+        setTimeout(() => setCopiedIdx(null), 1500);
+      })
+      .catch(() => {});
   };
 
   const copyAll = () => {
-    navigator.clipboard.writeText(strings.join('\n'));
-    setCopiedAll(true);
-    setTimeout(() => setCopiedAll(false), 2000);
+    navigator.clipboard
+      .writeText(strings.join('\n'))
+      .then(() => {
+        setCopiedAll(true);
+        setTimeout(() => setCopiedAll(false), 2000);
+      })
+      .catch(() => {});
   };
 
   return (
@@ -118,7 +128,6 @@ export function RandomStringGenerator() {
             <input
               type="checkbox"
               checked={useUpper}
-              disabled={useCustom}
               onChange={(e) => setUseUpper(e.target.checked)}
               className="rounded text-blue-600 focus:ring-blue-500"
             />
@@ -128,7 +137,6 @@ export function RandomStringGenerator() {
             <input
               type="checkbox"
               checked={useLower}
-              disabled={useCustom}
               onChange={(e) => setUseLower(e.target.checked)}
               className="rounded text-blue-600 focus:ring-blue-500"
             />
@@ -138,7 +146,6 @@ export function RandomStringGenerator() {
             <input
               type="checkbox"
               checked={useNumbers}
-              disabled={useCustom}
               onChange={(e) => setUseNumbers(e.target.checked)}
               className="rounded text-blue-600 focus:ring-blue-500"
             />
@@ -148,13 +155,17 @@ export function RandomStringGenerator() {
             <input
               type="checkbox"
               checked={useSpecial}
-              disabled={useCustom}
               onChange={(e) => setUseSpecial(e.target.checked)}
               className="rounded text-blue-600 focus:ring-blue-500"
             />
             <span>Symbols (!@#$%)</span>
           </label>
         </div>
+        {noCharsetSelected && (
+          <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+            No character sets selected — defaulting to lowercase alphanumeric (a–z, 0–9).
+          </p>
+        )}
       </div>
 
       {/* Output strings */}

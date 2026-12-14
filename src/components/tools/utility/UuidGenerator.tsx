@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Copy, Check, RefreshCw, Key, ShieldCheck } from 'lucide-react';
+import { Copy, Check, RefreshCw, ShieldCheck } from 'lucide-react';
 
 function generateRandomUuid(): string {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
@@ -31,10 +31,10 @@ export function UuidGenerator() {
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
   const [copiedAll, setCopiedAll] = useState<boolean>(false);
 
-  const regenerate = () => {
+  const regenerate = (withHyphens = includeHyphens) => {
     const list = Array.from({ length: quantity }, () => {
       let u = generateRandomUuid();
-      if (!includeHyphens) u = u.replace(/-/g, '');
+      if (!withHyphens) u = u.replace(/-/g, '');
       return uppercase ? u.toUpperCase() : u.toLowerCase();
     });
     setUuids(list);
@@ -47,19 +47,27 @@ export function UuidGenerator() {
 
   const handleHyphenChange = (val: boolean) => {
     setIncludeHyphens(val);
-    regenerate();
+    regenerate(val);
   };
 
   const copySingle = (uuid: string, idx: number) => {
-    navigator.clipboard.writeText(uuid);
-    setCopiedIndex(idx);
-    setTimeout(() => setCopiedIndex(null), 1500);
+    navigator.clipboard
+      .writeText(uuid)
+      .then(() => {
+        setCopiedIndex(idx);
+        setTimeout(() => setCopiedIndex(null), 1500);
+      })
+      .catch(() => {});
   };
 
   const copyAll = () => {
-    navigator.clipboard.writeText(uuids.join('\n'));
-    setCopiedAll(true);
-    setTimeout(() => setCopiedAll(false), 2000);
+    navigator.clipboard
+      .writeText(uuids.join('\n'))
+      .then(() => {
+        setCopiedAll(true);
+        setTimeout(() => setCopiedAll(false), 2000);
+      })
+      .catch(() => {});
   };
 
   return (
@@ -73,7 +81,7 @@ export function UuidGenerator() {
         </div>
 
         <button
-          onClick={regenerate}
+          onClick={() => regenerate()}
           className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
         >
           <RefreshCw className="w-3.5 h-3.5" /> Generate New

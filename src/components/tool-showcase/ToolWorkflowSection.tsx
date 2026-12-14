@@ -93,6 +93,8 @@ export function ToolWorkflowSection({
               <img
                 src={extended.sampleImage}
                 alt={`${tool.name} sample thumbnail`}
+                loading="lazy"
+                decoding="async"
                 width={64}
                 height={48}
                 className="w-16 h-12 rounded-xl object-cover shrink-0 border border-[#E5E7EB]"

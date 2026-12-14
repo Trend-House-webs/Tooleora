@@ -208,8 +208,8 @@ const getToolFeatureList = (tool: (typeof TOOLS)[number]): string[] => {
   return [
     ...unique,
     `Client-side ${tool.name} execution in your browser`,
-    'Zero server file uploads and no account required',
-    'Instant calculation and local download support',
+    'No server file uploads and no account required',
+    'Direct calculation and local download support',
   ].slice(0, 5);
 };
 
@@ -574,7 +574,7 @@ const homepageSchemas = [
       caption: 'Tooleora',
     },
     image: `${SITE_URL}/og-image.png`,
-    description: `Tooleora provides ${TOOLS.length} fast, free client-side browser utilities for images, PDFs, academic calculations, and developer workflows.`,
+    description: `Tooleora provides ${TOOLS.length} free browser-based utilities for images, PDFs, academic calculations, and developer workflows.`,
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer support',

@@ -139,7 +139,10 @@ export function MergePdfTool() {
           type="file"
           accept="application/pdf"
           multiple
-          onChange={(e) => handleFileSelect(e.target.files)}
+          onChange={(e) => {
+            handleFileSelect(e.target.files);
+            e.target.value = '';
+          }}
           className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
         />
         <div className="flex flex-col items-center">

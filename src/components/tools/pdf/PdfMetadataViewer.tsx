@@ -27,6 +27,7 @@ export function PdfMetadataViewer() {
 
   const handleSelectFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = e.target.files?.[0];
+    e.target.value = '';
     if (!selectedFile) return;
 
     const val = validatePdfFile(selectedFile, 100);
@@ -130,9 +131,13 @@ export function PdfMetadataViewer() {
       .filter(Boolean)
       .join('\n');
 
-    navigator.clipboard.writeText(summary);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    navigator.clipboard
+      .writeText(summary)
+      .then(() => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      })
+      .catch(() => {});
   };
 
   const handleReset = () => {

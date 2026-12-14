@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Copy, Check, RefreshCw, Key, Shield, ShieldCheck, AlertTriangle } from 'lucide-react';
+import { Copy, Check, RefreshCw, ShieldCheck } from 'lucide-react';
 
 export function PasswordGen() {
   const [length, setLength] = useState<number>(16);
@@ -28,11 +28,19 @@ export function PasswordGen() {
     let charPool = '';
     const guaranteed: string[] = [];
 
-    const getRandomChar = (str: string) => {
-      const arr = new Uint32Array(1);
-      window.crypto.getRandomValues(arr);
-      return str[arr[0] % str.length];
+    const uniformInt = (max: number) => {
+      const buf = new Uint32Array(1);
+      const maxUint32 = 0x100000000;
+      const limit = maxUint32 - (maxUint32 % max);
+      let r: number;
+      do {
+        window.crypto.getRandomValues(buf);
+        r = buf[0];
+      } while (r >= limit);
+      return r % max;
     };
+
+    const getRandomChar = (str: string) => str[uniformInt(str.length)];
 
     if (includeLower && lowerChars) {
       charPool += lowerChars;
@@ -58,19 +66,14 @@ export function PasswordGen() {
 
     const remainingLength = Math.max(0, length - guaranteed.length);
     const randomChars: string[] = [];
-    const randomBuffer = new Uint32Array(remainingLength);
-    window.crypto.getRandomValues(randomBuffer);
-
     for (let i = 0; i < remainingLength; i++) {
-      randomChars.push(charPool[randomBuffer[i] % charPool.length]);
+      randomChars.push(getRandomChar(charPool));
     }
 
-    const allChars = [...guaranteed, ...randomChars];
+    const allChars = [...guaranteed.slice(0, length), ...randomChars];
     // Secure Fisher-Yates shuffle
     for (let i = allChars.length - 1; i > 0; i--) {
-      const jBuffer = new Uint32Array(1);
-      window.crypto.getRandomValues(jBuffer);
-      const j = jBuffer[0] % (i + 1);
+      const j = uniformInt(i + 1);
       const temp = allChars[i];
       allChars[i] = allChars[j];
       allChars[j] = temp;
@@ -85,18 +88,22 @@ export function PasswordGen() {
 
   const handleCopy = () => {
     if (!password) return;
-    navigator.clipboard.writeText(password);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    navigator.clipboard
+      .writeText(password)
+      .then(() => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      })
+      .catch(() => {});
   };
 
   // Evaluate password entropy and strength
   const getStrength = () => {
     let poolSize = 0;
-    if (includeLower) poolSize += 26;
-    if (includeUpper) poolSize += 26;
-    if (includeNumbers) poolSize += 10;
-    if (includeSymbols) poolSize += 30;
+    if (includeLower) poolSize += excludeAmbiguous ? 23 : 26;
+    if (includeUpper) poolSize += excludeAmbiguous ? 24 : 26;
+    if (includeNumbers) poolSize += excludeAmbiguous ? 8 : 10;
+    if (includeSymbols) poolSize += excludeAmbiguous ? 27 : 29;
 
     const entropy = length * (poolSize > 0 ? Math.log2(poolSize) : 0);
 
@@ -221,7 +228,7 @@ export function PasswordGen() {
 
         <div className="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-slate-500">
           <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-          <span>Generated locally with the browser Web Crypto API (`window.crypto`) without transmitting inputs or passwords to a server.</span>
+          <span>Generated locally with the browser Web Crypto API (window.crypto) without transmitting inputs or passwords to a server.</span>
         </div>
       </div>
     </div>

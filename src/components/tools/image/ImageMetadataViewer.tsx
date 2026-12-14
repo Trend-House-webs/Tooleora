@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { FileText, RefreshCw, ShieldCheck, AlertCircle, Info, Copy, Check } from 'lucide-react';
 import { ImageDropzone } from './ImageDropzone';
 import { formatBytes, validateImageFile } from '../../../utils/fileHelpers';
@@ -24,12 +24,17 @@ export function ImageMetadataViewer() {
   const [metadata, setMetadata] = useState<MetadataInfo | null>(null);
   const [copied, setCopied] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
+  const previewUrlRef = useRef<string>('');
+
+  useEffect(() => {
+    previewUrlRef.current = previewUrl;
+  }, [previewUrl]);
 
   useEffect(() => {
     return () => {
-      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
     };
-  }, [previewUrl]);
+  }, []);
 
   const handleSelectFile = async (selectedFile: File) => {
     setError(null);
@@ -50,8 +55,8 @@ export function ImageMetadataViewer() {
 
       // Calculate simplified aspect ratio
       const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
-      const divisor = gcd(w, h);
-      const ratioStr = `${w / divisor}:${h / divisor}`;
+      const divisor = gcd(w, h) || 1;
+      const ratioStr = w > 0 && h > 0 ? `${w / divisor}:${h / divisor}` : 'N/A';
 
       const orientation: 'Landscape' | 'Portrait' | 'Square' =
         w > h ? 'Landscape' : h > w ? 'Portrait' : 'Square';
@@ -89,9 +94,13 @@ export function ImageMetadataViewer() {
       `Last Modified: ${metadata.lastModified}`,
     ].join('\n');
 
-    navigator.clipboard.writeText(summary);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    navigator.clipboard
+      .writeText(summary)
+      .then(() => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      })
+      .catch(() => {});
   };
 
   const handleReset = () => {

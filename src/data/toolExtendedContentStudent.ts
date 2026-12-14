@@ -105,9 +105,9 @@ export const STUDENT_EXTENDED_CONTENT: Record<string, ToolExtendedContent> = {
     preview: {
       title: 'Semester GPA',
       controlLabel: 'Worked Example',
-      controlValue: '35 Quality Pts / 10 Credits',
+      controlValue: '35.8 Quality Pts / 10 Credits',
       secondaryLabel: 'Calculated GPA',
-      secondaryValue: '3.50 GPA (∑(Pts × Cr) / ∑Cr)',
+      secondaryValue: '3.58 GPA (∑(Pts × Cr) / ∑Cr)',
       progressPercent: 88,
       ctaLabel: 'Calculate Term GPA',
     },
@@ -158,7 +158,7 @@ export const STUDENT_EXTENDED_CONTENT: Record<string, ToolExtendedContent> = {
     faqs: [
       {
         question: 'How is credit-weighted GPA calculated?',
-        answer: 'Multiply each course’s grade points by its credit hours to find quality points, sum all quality points (e.g., 12 + 9 + 14 = 35), and divide by total credit hours (35 ÷ 10 = 3.50).',
+        answer: 'Multiply each course’s grade points by its credit hours to find quality points, sum all quality points (e.g., 12 + 9 + 14.8 = 35.8), and divide by total credit hours (35.8 ÷ 10 = 3.58).',
       },
       {
         question: 'Does an A+ count as 4.33 or 4.0?',
@@ -1300,7 +1300,7 @@ export const STUDENT_EXTENDED_CONTENT: Record<string, ToolExtendedContent> = {
           body: 'Solves any selected missing slot A, B, C, or D—for 2:5 = 8:x, 2x = 5 × 8 = 40 yields x = 20.',
         },
       ],
-      privacyNote: 'Pure browser math with zero server transmission.',
+      privacyNote: 'Calculations run locally in your browser without server transmission.',
     },
     faqs: [
       {

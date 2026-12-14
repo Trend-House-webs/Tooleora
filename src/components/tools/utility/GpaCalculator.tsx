@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Plus, Trash2, RefreshCw, Calculator, HelpCircle, ChevronDown, ChevronUp } from 'lucide-react';
+import { Plus, Trash2, RefreshCw, HelpCircle, ChevronDown, ChevronUp, AlertCircle } from 'lucide-react';
 
 interface Course {
   id: string;
@@ -130,22 +130,29 @@ export function GpaCalculator() {
 
   const updateCourse = (id: string, field: keyof Course, value: any) => {
     setIsSampleData(false);
+    const sanitized =
+      field === 'credits' ? Math.max(0, Math.min(24, Number(value) || 0)) : value;
     setCourses(
-      courses.map((c) => (c.id === id ? { ...c, [field]: value } : c))
+      courses.map((c) => (c.id === id ? { ...c, [field]: sanitized } : c))
     );
   };
 
   // Semester GPA Calculation
-  const totalCredits = courses.reduce((sum, c) => sum + (Number(c.credits) || 0), 0);
+  const totalCredits = courses.reduce((sum, c) => sum + Math.max(0, Number(c.credits) || 0), 0);
   const totalPoints = courses.reduce((sum, c) => {
     const pts = currentScale.points[c.grade] ?? 0;
-    return sum + pts * (Number(c.credits) || 0);
+    return sum + pts * Math.max(0, Number(c.credits) || 0);
   }, 0);
   const semesterGpa = totalCredits > 0 ? totalPoints / totalCredits : 0;
 
   // Cumulative CGPA Calculation
-  const numPriorCredits = parseFloat(priorCredits) || 0;
-  const numPriorGpa = parseFloat(priorGpa) || 0;
+  const rawPriorCredits = parseFloat(priorCredits);
+  const rawPriorGpa = parseFloat(priorGpa);
+  const priorOutOfRange =
+    (!isNaN(rawPriorCredits) && rawPriorCredits < 0) ||
+    (!isNaN(rawPriorGpa) && (rawPriorGpa < 0 || rawPriorGpa > currentScale.max));
+  const numPriorCredits = Math.max(0, isNaN(rawPriorCredits) ? 0 : rawPriorCredits);
+  const numPriorGpa = Math.max(0, Math.min(currentScale.max, isNaN(rawPriorGpa) ? 0 : rawPriorGpa));
   const priorTotalPoints = numPriorCredits * numPriorGpa;
   const overallCredits = numPriorCredits + totalCredits;
   const cumulativeGpa =
@@ -379,7 +386,7 @@ export function GpaCalculator() {
             />
           </div>
           <div>
-            <label className="block text-xs text-slate-500 mb-1">Prior Cumulative GPA</label>
+            <label className="block text-xs text-slate-500 mb-1">Prior Cumulative GPA (0–{currentScale.max})</label>
             <input
               type="number"
               min="0"
@@ -391,6 +398,13 @@ export function GpaCalculator() {
             />
           </div>
         </div>
+
+        {priorOutOfRange && (
+          <div className="mt-3 p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-center gap-2 max-w-md">
+            <AlertCircle className="w-3.5 h-3.5 shrink-0 text-amber-600" />
+            <span>Prior values were clamped to non-negative credits and 0–{currentScale.max} GPA scale limits.</span>
+          </div>
+        )}
 
         <p className="text-2xs text-slate-500 mt-4 leading-relaxed bg-slate-50 p-3 rounded-lg border border-slate-200">
           * Note: College grading policies, plus/minus values, and honors weights differ across universities. This tool implements the standard credit-weighted formula: <code className="font-mono text-slate-800 font-semibold">Semester GPA = ∑(Credits × Grade Points) ÷ Total Credits</code>. Consult your university syllabus or registrar for institution-specific plus/minus variations.

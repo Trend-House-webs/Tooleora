@@ -272,7 +272,7 @@ export function GuideDetailPage({ guide }: GuideDetailPageProps) {
                 {guide.primaryTool.name}
               </div>
               <p className="text-xs text-[#374151] font-normal">
-                Run this tool directly in your browser with zero server uploads and no account required.
+                Run this tool directly in your browser without server uploads or account registration.
               </p>
             </div>
             <Link
@@ -560,7 +560,7 @@ export function GuideDetailPage({ guide }: GuideDetailPageProps) {
               Browse More in {guide.categoryName}
             </h3>
             <p className="text-xs sm:text-sm text-[#374151] mt-1 font-normal">
-              Explore the entire collection of browser-based utilities with zero file uploads.
+              Explore the entire collection of browser-based utilities without file uploads.
             </p>
           </div>
           <Link

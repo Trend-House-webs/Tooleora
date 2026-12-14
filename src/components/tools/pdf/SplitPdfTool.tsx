@@ -141,7 +141,10 @@ export function SplitPdfTool() {
           <input
             type="file"
             accept="application/pdf"
-            onChange={(e) => handleFileChange(e.target.files)}
+            onChange={(e) => {
+              handleFileChange(e.target.files);
+              e.target.value = '';
+            }}
             className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
           />
           <div className="flex flex-col items-center">

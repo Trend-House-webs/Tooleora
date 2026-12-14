@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Download, Trash2, ArrowUp, ArrowDown, Plus, ShieldCheck, AlertCircle } from 'lucide-react';
 import { ImageDropzone } from './ImageDropzone';
 import { validateImageFile, formatBytes, downloadBlob } from '../../../utils/fileHelpers';
@@ -17,10 +17,15 @@ export function ImageToPdf() {
   const [pageSize, setPageSize] = useState<'a4' | 'letter'>('a4');
   const [isGenerating, setIsGenerating] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
+  const imagesRef = useRef<ImageItem[]>([]);
+
+  useEffect(() => {
+    imagesRef.current = images;
+  }, [images]);
 
   useEffect(() => {
     return () => {
-      images.forEach((img) => URL.revokeObjectURL(img.previewUrl));
+      imagesRef.current.forEach((img) => URL.revokeObjectURL(img.previewUrl));
     };
   }, []);
 
@@ -122,6 +127,7 @@ export function ImageToPdf() {
               className="hidden"
               onChange={(e) => {
                 if (e.target.files) handleAddFiles(Array.from(e.target.files));
+                e.target.value = '';
               }}
             />
           </label>

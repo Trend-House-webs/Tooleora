@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Copy, Check, Download, AlertCircle, CheckCircle2, Code2, Sparkles } from 'lucide-react';
+import { Copy, Check, Download, AlertCircle, CheckCircle2, Sparkles } from 'lucide-react';
 import { downloadBlob } from '../../../utils/fileHelpers';
 
 const SAMPLE_JSON = `{
@@ -11,8 +11,8 @@ const SAMPLE_JSON = `{
     "Lightning Fast"
   ],
   "stats": {
-    "toolsAvailable": 40,
-    "privacyCompliant": true
+    "toolsAvailable": 63,
+    "clientSideProcessing": true
   }
 }`;
 
@@ -23,6 +23,10 @@ export function JsonFormatter() {
   const [copied, setCopied] = useState<boolean>(false);
 
   const formatJson = (spaces: number) => {
+    if (!inputVal.trim()) {
+      setValidationError(null);
+      return;
+    }
     try {
       const parsed = JSON.parse(inputVal);
       setValidationError(null);
@@ -33,6 +37,10 @@ export function JsonFormatter() {
   };
 
   const minifyJson = () => {
+    if (!inputVal.trim()) {
+      setValidationError(null);
+      return;
+    }
     try {
       const parsed = JSON.parse(inputVal);
       setValidationError(null);
@@ -42,22 +50,19 @@ export function JsonFormatter() {
     }
   };
 
-  const validateJson = () => {
-    try {
-      JSON.parse(inputVal);
-      setValidationError(null);
-    } catch (err: any) {
-      setValidationError(err?.message || 'Invalid JSON syntax.');
-    }
-  };
-
   const handleCopy = () => {
-    navigator.clipboard.writeText(inputVal);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    if (!inputVal) return;
+    navigator.clipboard
+      .writeText(inputVal)
+      .then(() => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      })
+      .catch(() => {});
   };
 
   const handleDownload = () => {
+    if (!inputVal.trim()) return;
     downloadBlob(new Blob([inputVal], { type: 'application/json' }), 'formatted.json');
   };
 
