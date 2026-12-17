@@ -74,17 +74,39 @@ export function ToolInsightsAndFaq({
     extended.methodologyFallback?.privacyNote ||
     'Runs strictly inside your browser tab without uploading files externally.';
 
+  const tipsSectionEyebrow =
+    tool.category === 'image'
+      ? 'Image Quality & File Size'
+      : tool.category === 'pdf'
+      ? 'Document Preparation'
+      : tool.category === 'student'
+      ? 'Calculation Guidance'
+      : 'Workflow Guidance';
+
+  const tipsSectionHeading =
+    tool.category === 'image'
+      ? `${tool.name} Settings & Tips`
+      : tool.category === 'pdf'
+      ? `Practical Tips for ${tool.name}`
+      : tool.category === 'student'
+      ? `Using ${tool.name} Accurately`
+      : `Practical Tips for ${tool.name}`;
+
+  const useCasesHeading = `Common Uses for ${tool.name}`;
+  const limitsHeading = `Supported Inputs & Limits`;
+  const troubleshootingHeading = `Troubleshooting ${tool.name}`;
+
   return (
     <div className="space-y-10 sm:space-y-12">
-      {/* Section 5: Best Settings, Perfect For & Methodology */}
+      {/* Section 5: Practical Settings, Common Uses & Methodology */}
       <section aria-labelledby="best-settings-heading" className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div className="lg:col-span-6 bg-[#FFFFFF] rounded-3xl border border-[#E5E7EB] p-6 sm:p-8 space-y-5">
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-[#0866FF] block mb-1">
-              Optimization Tips
+              {tipsSectionEyebrow}
             </span>
             <h2 id="best-settings-heading" className="text-xl font-extrabold text-[#111111]">
-              Best Settings &amp; Use Cases
+              {tipsSectionHeading}
             </h2>
           </div>
 
@@ -93,7 +115,7 @@ export function ToolInsightsAndFaq({
               <li key={tip.label} className="flex items-start gap-2.5">
                 <CheckCircle2 className="w-4 h-4 text-[#0866FF] shrink-0 mt-0.5" />
                 <span>
-                  <strong className="text-[#111111]">{tip.label}:</strong> {tip.detail}
+                  <strong className="text-[#111111]">{tip.label}:</strong> {renderFormattedText(tip.detail)}
                 </span>
               </li>
             ))}
@@ -102,7 +124,7 @@ export function ToolInsightsAndFaq({
 
         <div className="lg:col-span-6 space-y-6">
           <div className="bg-[#FFFFFF] rounded-3xl border border-[#E5E7EB] p-6 sm:p-7 space-y-4">
-            <h3 className="text-base font-extrabold text-[#111111]">Perfect for</h3>
+            <h3 className="text-base font-extrabold text-[#111111]">{useCasesHeading}</h3>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {extended.useCases.map((item) => {
                 const Icon = USE_CASE_ICONS[item.icon] || Globe;
@@ -160,7 +182,7 @@ export function ToolInsightsAndFaq({
         </div>
       </section>
 
-      {/* Section 6: Limitations & Quick Fixes */}
+      {/* Section 6: Supported Inputs, Limits & Troubleshooting */}
       <section aria-labelledby="limitations-heading" className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div className="lg:col-span-7 bg-[#FFFFFF] rounded-3xl border border-[#E5E7EB] p-6 sm:p-8 space-y-4">
           <div className="flex items-center gap-2.5">
@@ -168,13 +190,13 @@ export function ToolInsightsAndFaq({
               <AlertTriangle className="w-4 h-4" />
             </span>
             <h2 id="limitations-heading" className="text-lg sm:text-xl font-extrabold text-[#111111]">
-              Limitations &amp; Technical Boundaries
+              {limitsHeading}
             </h2>
           </div>
 
           <ul className="space-y-2.5 text-xs sm:text-sm text-[#374151] leading-relaxed list-disc pl-5">
             {extended.limitations.map((item, idx) => (
-              <li key={idx}>{item}</li>
+              <li key={idx}>{renderFormattedText(item)}</li>
             ))}
           </ul>
         </div>
@@ -185,13 +207,13 @@ export function ToolInsightsAndFaq({
               <span className="w-8 h-8 rounded-xl bg-[#EFF5FF] text-[#0866FF] flex items-center justify-center shrink-0">
                 <Lightbulb className="w-4 h-4" />
               </span>
-              <h3 className="text-base font-extrabold text-[#111111]">Quick Fixes</h3>
+              <h3 className="text-base font-extrabold text-[#111111]">{troubleshootingHeading}</h3>
             </div>
 
             <div className="p-3.5 rounded-2xl bg-[#F7F9FC] border border-[#E5E7EB] space-y-2.5 text-xs text-[#374151]">
               {extended.quickFixes.map((fix, idx) => (
                 <p key={idx}>
-                  <strong className="text-[#111111]">{fix.symptom}</strong> {fix.solution}{' '}
+                  <strong className="text-[#111111]">{fix.symptom}</strong> {renderFormattedText(fix.solution)}{' '}
                   {fix.linkSlug && fix.linkText && (
                     <Link
                       to={`/tools/${fix.linkSlug}`}
@@ -207,7 +229,7 @@ export function ToolInsightsAndFaq({
 
           <div className="text-[11px] text-[#374151] flex items-center gap-1.5">
             <ShieldCheck className="w-3.5 h-3.5 text-[#16A34A]" />
-            <span>Client-side browser execution · Zero server upload queues</span>
+            <span>Runs locally in your browser · No external file uploads</span>
           </div>
         </div>
       </section>

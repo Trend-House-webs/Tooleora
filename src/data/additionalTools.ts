@@ -29,12 +29,12 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
       {
         step: 3,
         title: 'Confirm Swapped Output Dimensions',
-        description: 'Check the live canvas preview and updated `Current Output: W × H px · Rotation: X°` readout.',
+        description: 'Check the live canvas preview and updated Current Output: W × H px · Rotation: X° readout.',
       },
       {
         step: 4,
         title: 'Download Rotated Image',
-        description: 'Click Download Rotated Image to save `{filename}-rotated-{angle}deg` with zero cropped edges.',
+        description: 'Click Download Rotated Image to save {filename}-rotated-{angle}deg with zero cropped edges.',
       },
     ],
     visualExample: {
@@ -71,7 +71,7 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     metaDescription: 'Flip single or multiple JPG, PNG, WebP, and BMP images horizontally or vertically online. Export individual images or a combined ZIP file.',
     icon: 'FlipHorizontal',
     badge: 'Popular',
-    usageGuide: 'Select one or multiple JPG, PNG, WebP, or BMP photos and click Flip All Horizontally, Flip All Vertically, or toggle individual `H` and `V` switches per card. Inspect the mirrored live previews and download single files or click Download All as ZIP for batch exports.',
+    usageGuide: 'Select one or multiple JPG, PNG, WebP, or BMP photos and click Flip All Horizontally, Flip All Vertically, or toggle individual H and V switches per card. Inspect the mirrored live previews and download single files or click Download All as ZIP for batch exports.',
     howToUse: [
       {
         step: 1,
@@ -86,7 +86,7 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
       {
         step: 3,
         title: 'Verify Live Mirrored Previews',
-        description: 'Check each card preview and status badge (`Flipped H`, `Flipped V`, or `Flipped H+V`) to confirm orientation.',
+        description: 'Check each card preview and status badge (`Flipped H`, Flipped V, or Flipped H+V) to confirm orientation.',
       },
       {
         step: 4,
@@ -127,7 +127,7 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     metaTitle: 'View Image Metadata & File Properties | Tooleora',
     metaDescription: 'Inspect pixel dimensions, megapixels, aspect ratio, orientation, exact byte size, MIME type, color depth, and last-modified date locally.',
     icon: 'FileText',
-    usageGuide: 'Select any JPG, PNG, WebP, GIF, BMP, or SVG image to inspect its browser-readable file and bitmap properties locally: pixel Dimensions (`W × H`), Total Resolution (`MP`), Aspect Ratio and Orientation, Exact File Size in bytes, MIME Type, Estimated Depth (`24-bit sRGB` or `32-bit RGBA`), and Last Modified timestamp, with one-click Copy Data. Note: this tool reads file and image properties directly in your browser and does not show GPS coordinates or camera EXIF tags, nor does it edit or strip metadata.',
+    usageGuide: 'Select any JPG, PNG, WebP, GIF, BMP, or SVG image to inspect its browser-readable file and bitmap properties locally: pixel Dimensions (`W × H`), Total Resolution (`MP`), Aspect Ratio and Orientation, Exact File Size in bytes, MIME Type, Estimated Depth (`24-bit sRGB` or 32-bit RGBA), and Last Modified timestamp, with one-click Copy Data. Note: this tool reads file and image properties directly in your browser and does not show GPS coordinates or camera EXIF tags, nor does it edit or strip metadata.',
     howToUse: [
       {
         step: 1,
@@ -152,7 +152,7 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     ],
     visualExample: {
       title: 'Technical Property Report for a High-Resolution Photograph',
-      caption: 'Reads intrinsic bitmap dimensions (`naturalWidth × naturalHeight`) and local `File` object attributes without uploading.',
+      caption: 'Reads intrinsic bitmap dimensions (`naturalWidth × naturalHeight`) and local File object attributes without uploading.',
       inputLabel: 'Selected Image File',
       inputValue: 'DSC_0482.JPG (4,825,600 bytes)',
       inputDetail: 'Loaded locally in browser memory via HTMLImageElement & File API.',
@@ -185,7 +185,7 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     icon: 'Maximize2',
     isFeatured: true,
     badge: 'Popular',
-    usageGuide: 'Upload a well-lit, front-facing JPG, PNG, or WebP portrait and select a dimension preset: US Square Format (`600 × 600 px`, 2×2 in print / digital minimum per [travel.state.gov](https://travel.state.gov/content/travel/en/passports/how-apply/photos.html)), 35×45 mm Print Ratio for UK/EU (`413 × 531 px` at 300 PPI; note [gov.uk](https://www.gov.uk/photos-for-passports) online uploads require at least `600 × 750 px`), Canada Print Ratio (`590 × 826 px` for 50×70 mm at 300 PPI per [canada.ca](https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html)), Australia Print Ratio (`413 × 531 px` for 35×45 mm at 300 PPI per [passports.gov.au](https://www.passports.gov.au/help/passport-photos)), or two common example presets (`600 × 600 px` and `390 × 567 px`). Select Pure White (`#FFFFFF`) or Off-White (`#F8FAFC`) canvas fill and export a 95% quality JPEG. Note that browser canvas export writes exact pixel dimensions without embedded EXIF/JFIF DPI headers, and resizing alone does not guarantee acceptance—always verify head size, lighting, background, and KB limits with your passport agency.',
+    usageGuide: 'Upload a well-lit, front-facing JPG, PNG, or WebP portrait and select a dimension preset: US Square Format (`600 × 600 px`, 2×2 in print / digital minimum per [travel.state.gov](https://travel.state.gov/content/travel/en/passports/how-apply/photos.html)), 35×45 mm Print Ratio for UK/EU (`413 × 531 px` at 300 PPI; note [gov.uk](https://www.gov.uk/photos-for-passports) online uploads require at least 600 × 750 px), Canada Print Ratio (`590 × 826 px` for 50×70 mm at 300 PPI per [canada.ca](https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html)), Australia Print Ratio (`413 × 531 px` for 35×45 mm at 300 PPI per [passports.gov.au](https://www.passports.gov.au/help/passport-photos)), or two common example presets (`600 × 600 px` and 390 × 567 px). Select Pure White (`#FFFFFF`) or Off-White (`#F8FAFC`) canvas fill and export a 95% quality JPEG. Note that browser canvas export writes exact pixel dimensions without embedded EXIF/JFIF DPI headers, and resizing alone does not guarantee acceptance—always verify head size, lighting, background, and KB limits with your passport agency.',
     howToUse: [
       {
         step: 1,
@@ -300,12 +300,12 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     metaDescription: 'Convert Windows bitmap images to JPEG online at their original pixel dimensions. Compare the BMP and JPG file sizes before downloading.',
     icon: 'FileImage',
     badge: 'Converter',
-    usageGuide: 'Select a Windows Bitmap (`.bmp`) image to decode it in your browser and encode a 90% quality `.jpg` file at the same pixel width and height. Review the Original BMP size, JPEG Output size, and live percentage savings before clicking Download JPG Image.',
+    usageGuide: 'Select a Windows Bitmap (`.bmp`) image to decode it in your browser and encode a 90% quality .jpg file at the same pixel width and height. Review the Original BMP size, JPEG Output size, and live percentage savings before clicking Download JPG Image.',
     howToUse: [
       {
         step: 1,
         title: 'Select a .BMP Bitmap File',
-        description: 'Drop or choose a `.bmp` (`image/bmp` or `image/x-ms-bmp`) file from your computer or scanner.',
+        description: 'Drop or choose a .bmp (`image/bmp` or `image/x-ms-bmp`) file from your computer or scanner.',
       },
       {
         step: 2,
@@ -320,7 +320,7 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
       {
         step: 4,
         title: 'Download Converted JPG',
-        description: 'Click Download JPG Image to save `{filename}.jpg` for web, email, or document use.',
+        description: 'Click Download JPG Image to save {filename}.jpg for web, email, or document use.',
       },
     ],
     visualExample: {
@@ -415,7 +415,7 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     icon: 'Scaling',
     isPopular: true,
     badge: 'Popular',
-    usageGuide: 'Select Calculate Missing Dimension (Width or Height) to pick a preset ratio (`16:9`, `9:16`, `4:3`, `1:1`, `21:9`, `3:2`) or enter custom ratio values, then type either Width or Height to compute the matching pixel size. Switch to Find Aspect Ratio from Pixels (`W × H`) to pick a resolution preset or enter custom dimensions and read the simplified integer ratio, decimal `X:1` ratio, and Greatest Common Divisor (`GCD factor`).',
+    usageGuide: 'Select Calculate Missing Dimension (Width or Height) to pick a preset ratio (`16:9`, 9:16, 4:3, 1:1, 21:9, 3:2) or enter custom ratio values, then type either Width or Height to compute the matching pixel size. Switch to Find Aspect Ratio from Pixels (`W × H`) to pick a resolution preset or enter custom dimensions and read the simplified integer ratio, decimal X:1 ratio, and Greatest Common Divisor (`GCD factor`).',
     howToUse: [
       {
         step: 1,
@@ -474,12 +474,12 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     isFeatured: true,
     isPopular: true,
     badge: 'Popular',
-    usageGuide: 'Multiple photo attachments can be inconvenient to review on a phone or computer, so converting `.jpg` or `.jpeg` files (up to 50 MB each) into one PDF keeps scanned forms, receipts, and notes together. Add your photos into the dropzone, arrange their sequence in the Document Pages list using Move up (`↑`), Move down (`↓`), and Remove, then select Standard Page Size (`A4 210 × 297 mm` or `US Letter 8.5 × 11 in`), Orientation (`Portrait (Vertical)` or `Landscape (Horizontal)`), and Margin (`0 mm`, `5 mm`, `10 mm`, or `20 mm`) before downloading `converted-document.pdf`. Each image is scaled proportionally onto clean white pages, and if your batch also includes PNG or WebP images or sideways phone scans, check [Image to PDF](/tools/image-to-pdf), [Rotate Image](/tools/rotate-image), or our [How to Convert Images to PDF](/guides/how-to-convert-images-to-pdf) guide.',
+    usageGuide: 'Multiple photo attachments can be inconvenient to review on a phone or computer, so converting .jpg or .jpeg files (up to 50 MB each) into one PDF keeps scanned forms, receipts, and notes together. Add your photos into the dropzone, arrange their sequence in the Document Pages list using Move up (`↑`), Move down (`↓`), and Remove, then select Standard Page Size (`A4 210 × 297 mm` or US Letter 8.5 × 11 in), Orientation (`Portrait (Vertical)` or Landscape (Horizontal)), and Margin (`0 mm`, 5 mm, 10 mm, or 20 mm) before downloading `converted-document.pdf`. Each image is scaled proportionally onto clean white pages, and if your batch also includes PNG or WebP images or sideways phone scans, check [Image to PDF](/tools/image-to-pdf), [Rotate Image](/tools/rotate-image), or our [How to Convert Images to PDF](/guides/how-to-convert-images-to-pdf) guide.',
     howToUse: [
       {
         step: 1,
         title: 'Add One or Multiple JPG Photos',
-        description: 'Select or drop `.jpg` or `.jpeg` files (up to 50 MB per photo) into the Document Pages queue.',
+        description: 'Select or drop .jpg or .jpeg files (up to 50 MB per photo) into the Document Pages queue.',
       },
       {
         step: 2,
@@ -531,12 +531,12 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     metaDescription: 'Organize PNG screenshots, diagrams, and graphics into a single PDF. Set page order, paper dimensions, orientation, and margins in browser.',
     icon: 'FileText',
     badge: 'Essential',
-    usageGuide: 'PNG files are widely used for interface screenshots, diagrams, and exports with transparent backgrounds, making PDF packaging ideal when sharing clean documentation. Add one or more `.png` files (up to 50 MB each), arrange their order in the Pages Queue using Move up (`↑`) and Move down (`↓`), and configure Standard Page Size (`A4 210 × 297 mm` or `US Letter 8.5 × 11 in`), Orientation (`Portrait` or `Landscape`), and Margin (`0 mm`, `5 mm`, `10 mm`, or `20 mm`). Transparent PNG areas are composited onto solid white (`#ffffff`) before saving `converted-pngs.pdf`, and wide desktop screenshots typically look clearest in Landscape orientation. Need mixed formats or extra document assembly? Use [Image to PDF](/tools/image-to-pdf) or [Merge PDF](/tools/merge-pdf).',
+    usageGuide: 'PNG files are widely used for interface screenshots, diagrams, and exports with transparent backgrounds, making PDF packaging ideal when sharing clean documentation. Add one or more .png files (up to 50 MB each), arrange their order in the Pages Queue using Move up (`↑`) and Move down (`↓`), and configure Standard Page Size (`A4 210 × 297 mm` or US Letter 8.5 × 11 in), Orientation (`Portrait` or Landscape), and Margin (`0 mm`, 5 mm, 10 mm, or 20 mm). Transparent PNG areas are composited onto solid white (`#ffffff`) before saving `converted-pngs.pdf`, and wide desktop screenshots typically look clearest in Landscape orientation. Need mixed formats or extra document assembly? Use [Image to PDF](/tools/image-to-pdf) or [Merge PDF](/tools/merge-pdf).',
     howToUse: [
       {
         step: 1,
         title: 'Add One or Multiple PNG Files',
-        description: 'Select or drop `.png` screenshots, charts, or transparent graphics (up to 50 MB per file).',
+        description: 'Select or drop .png screenshots, charts, or transparent graphics (up to 50 MB per file).',
       },
       {
         step: 2,
@@ -583,17 +583,17 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     slug: 'pdf-metadata-viewer',
     category: 'pdf',
     description: 'Inspect available PDF metadata and document properties online: title, author, subject, creator, producer, creation dates, PDF version, and encryption status.',
-    detailedDescription: 'Read-only client-side PDF metadata inspector for files up to 100 MB. Checks the %PDF-x.y header signature and uses pdf-lib to display PDF Standard Version, Encryption status, Document Title, Author, Subject, Creator Application, Producer, Created/Modified timestamps, exact File Size, and Page Count without altering the document.',
+    detailedDescription: 'Read-only browser-local PDF metadata inspector for files up to 100 MB. Checks the PDF header signature and reads PDF Standard Version, Encryption status, Document Title, Author, Subject, Creator Application, Producer, Created/Modified timestamps, exact File Size, and Page Count locally without altering the document.',
     metaTitle: 'PDF Metadata and Document Properties Viewer | Tooleora',
     metaDescription: 'Inspect available PDF title, author, creator, producer, version, timestamps, encryption status, and file properties without editing the document.',
     icon: 'FileCheck',
     badge: 'Utility',
-    usageGuide: 'A PDF can store internal document properties alongside visible page content, including Title, Author, Subject, Creator Application, Producer software, creation and modification dates, PDF Standard version, and encryption status. Select a PDF file (up to 100 MB) to inspect embedded metadata fields locally in your browser without modifying the original document, and use Copy Data to copy a clean text summary. When fields such as Title or Author were never embedded by the exporting app, the table notes `Not embedded`, and password-encrypted files may prevent reading protected attributes. Need physical page dimensions or average KB per page instead? Open [PDF Page Counter](/tools/pdf-page-counter).',
+    usageGuide: 'A PDF can store internal document properties alongside visible page content, including Title, Author, Subject, Creator Application, Producer software, creation and modification dates, PDF Standard version, and encryption status. Select a PDF file (up to 100 MB) to inspect embedded metadata fields locally in your browser without modifying the original document, and use Copy Data to copy a clean text summary. When fields such as Title or Author were never embedded by the exporting app, the table notes Not embedded, and password-encrypted files may prevent reading protected attributes. Need physical page dimensions or average KB per page instead? Open [PDF Page Counter](/tools/pdf-page-counter).',
     howToUse: [
       {
         step: 1,
         title: 'Select a PDF Document',
-        description: 'Click Browse PDF File to load any `.pdf` document up to 100 MB locally in browser memory.',
+        description: 'Click Browse PDF File to load any .pdf document up to 100 MB locally in browser memory.',
       },
       {
         step: 2,
@@ -617,7 +617,7 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
       inputLabel: 'Selected PDF File',
       inputValue: 'annual-report-2026.pdf (1.84 MB)',
       inputDetail: '1,929,380 bytes · Inspected locally up to 100 MB limit.',
-      processLabel: 'Header & pdf-lib Parse',
+      processLabel: 'Header & Metadata Parse',
       processDetail: 'Checks %PDF-x.y signature, encryption status, and embedded info dictionary fields.',
       outputLabel: 'Displayed Properties',
       outputValue: 'PDF 1.7 · Unencrypted · Title, Author & Dates',
@@ -753,14 +753,14 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     slug: 'marks-percentage-calculator',
     category: 'student',
     description: 'Calculate exam percentages from obtained and maximum marks using aggregate totals or subject-by-subject scores in your browser.',
-    detailedDescription: 'Exam marks are easier to compare when expressed as a share of the available total. Switch between Total Score Calculation and Subject-by-Subject Marks to compute `(Total Obtained ÷ Total Max) × 100` accurately across papers with equal or different maximum marks.',
+    detailedDescription: 'Exam marks are easier to compare when expressed as a share of the available total. Switch between Total Score Calculation and Subject-by-Subject Marks to compute (Total Obtained ÷ Total Max) × 100 accurately across papers with equal or different maximum marks.',
     metaTitle: 'Exam Marks Percentage Calculator | Tooleora',
     metaDescription: 'Calculate exam percentages from obtained and maximum marks in your browser. Enter a total score or combine marks across individual subjects.',
     icon: 'GraduationCap',
     isFeatured: true,
     isPopular: true,
     badge: 'Student',
-    usageGuide: 'Exam marks are much easier to compare across tests when expressed as a percentage of total available marks. Choose **Total Score Calculation** for an aggregate score or **Subject-by-Subject Marks** to enter each exam’s obtained marks and matching maximum marks (for example, `70/100` in English and `120/150` in Mathematics combine to `190 ÷ 250 × 100 = 76%`, rather than an unweighted average of `70%` and `80%`). Note that zero maximum marks are invalid because division by zero is undefined, and the displayed grade tier is a general reference—always check your institution’s passing and grading rules. For syllabus weights or credit-hour GPA, open [Grade Calculator](/tools/grade-calculator) or [GPA Calculator](/tools/gpa-calculator).',
+    usageGuide: 'Exam marks are much easier to compare across tests when expressed as a percentage of total available marks. Choose **Total Score Calculation** for an aggregate score or **Subject-by-Subject Marks** to enter each exam’s obtained marks and matching maximum marks (for example, 70/100 in English and 120/150 in Mathematics combine to 190 ÷ 250 × 100 = 76%, rather than an unweighted average of 70% and 80%). Note that zero maximum marks are invalid because division by zero is undefined, and the displayed grade tier is a general reference—always check your institution’s passing and grading rules. For syllabus weights or credit-hour GPA, open [Grade Calculator](/tools/grade-calculator) or [GPA Calculator](/tools/gpa-calculator).',
     howToUse: [
       {
         step: 1,
@@ -775,7 +775,7 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
       {
         step: 3,
         title: 'Read Combined Percentage',
-        description: 'Inspect `(Total Obtained ÷ Total Maximum) × 100` rounded to 2 decimal places.',
+        description: 'Inspect (Total Obtained ÷ Total Maximum) × 100 rounded to 2 decimal places.',
       },
       {
         step: 4,
@@ -817,7 +817,7 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     metaDescription: 'Calculate calendar days, elapsed time, working days, and date differences. Include the end date or exclude specified holidays when required.',
     icon: 'Calendar',
     isPopular: true,
-    usageGuide: 'Counting days across varying month lengths, weekends, and leap years is prone to off-by-one errors. Pick a **Start Date** and **End Date** (or load a Quick Range Preset), toggle **Include end date in calculation (+1 day)** depending on whether your deadline counts elapsed days (such as June 1 to June 5 = `4` days) or both dates inclusively (`5` days), and configure your **Working Weekdays Schedule** and **Custom Public Holidays & Off-Days** exclusions. Because public holidays differ by region, do not assume local bank holidays are excluded automatically—add any applicable holiday dates in the exclusions panel. For date-of-birth age breakdowns or Unix timestamps, try [Age Calculator](/tools/age-calculator) or [Timestamp Converter](/tools/timestamp-converter).',
+    usageGuide: 'Counting days across varying month lengths, weekends, and leap years is prone to off-by-one errors. Pick a **Start Date** and **End Date** (or load a Quick Range Preset), toggle **Include end date in calculation (+1 day)** depending on whether your deadline counts elapsed days (such as June 1 to June 5 = 4 days) or both dates inclusively (`5` days), and configure your **Working Weekdays Schedule** and **Custom Public Holidays & Off-Days** exclusions. Because public holidays differ by region, do not assume local bank holidays are excluded automatically—add any applicable holiday dates in the exclusions panel. For date-of-birth age breakdowns or Unix timestamps, try [Age Calculator](/tools/age-calculator) or [Timestamp Converter](/tools/timestamp-converter).',
     howToUse: [
       {
         step: 1,
@@ -1023,7 +1023,7 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     metaTitle: 'Random Number Generator with Custom Range | Tooleora',
     metaDescription: 'Pick random integers between selected minimum and maximum values in browser. Control quantity, duplicate handling, and display order.',
     icon: 'Dices',
-    usageGuide: 'Random integer draws are handy for assigning numbered tasks, picking practice problems from a numbered exercise list, or sampling entries without bias. Enter inclusive **Minimum (From)** and **Maximum (To)** integers (both endpoints are included in the draw pool), set **Quantity to Pick** (`1` to `500`), leave **Allow Duplicate Numbers** unchecked for unique selections (note: you cannot request more unique numbers than the total integers inside the range), and choose **Original Random**, **Ascending**, or **Descending** output ordering. For UUIDs or random alphanumeric tokens, visit [UUID Generator](/tools/uuid-generator) or [Random String Generator](/tools/random-string-generator).',
+    usageGuide: 'Random integer draws are handy for assigning numbered tasks, picking practice problems from a numbered exercise list, or sampling entries without bias. Enter inclusive **Minimum (From)** and **Maximum (To)** integers (both endpoints are included in the draw pool), set **Quantity to Pick** (`1` to 500), leave **Allow Duplicate Numbers** unchecked for unique selections (note: you cannot request more unique numbers than the total integers inside the range), and choose **Original Random**, **Ascending**, or **Descending** output ordering. For UUIDs or random alphanumeric tokens, visit [UUID Generator](/tools/uuid-generator) or [Random String Generator](/tools/random-string-generator).',
     howToUse: [
       {
         step: 1,
@@ -1134,14 +1134,14 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     slug: 'password-generator',
     category: 'utility',
     description: 'Generate random passwords in your browser using length (6–64 chars) and character-set controls with an optional look-alike filter.',
-    detailedDescription: 'Create random character passwords in your browser using the Web Crypto API (`window.crypto.getRandomValues`). Adjust password length from 6 to 64 characters, combine uppercase letters, lowercase letters, numbers, and special symbols, optionally filter out ambiguous look-alike characters (`1`, `l`, `I`, `0`, `O`), and copy the result.',
+    detailedDescription: 'Create random character passwords in your browser using the Web Crypto API (`window.crypto.getRandomValues`). Adjust password length from 6 to 64 characters, combine uppercase letters, lowercase letters, numbers, and special symbols, optionally filter out ambiguous look-alike characters (`1`, l, I, 0, O), and copy the result.',
     metaTitle: 'Password Generator with Custom Character Sets | Tooleora',
     metaDescription: 'Generate random passwords in your browser using length and character-set controls. Adjust uppercase, lowercase, numbers, symbols, and look-alikes.',
     icon: 'Key',
     isFeatured: true,
     isPopular: true,
     badge: 'Security',
-    usageGuide: 'Choose a **Password Length** between **`6` and `64` characters** (`16–32` characters is a practical default) and select which character pools to include: **Uppercase Letters (A-Z)**, **Lowercase Letters (a-z)**, **Numbers (0-9)**, and **Special Symbols (!@#$%)**. Check **Avoid Ambiguous Characters (e.g. 1, l, I, 0, O)** if you plan to type or transcribe the password manually across devices. The generator pulls random values via browser Web Crypto (`window.crypto.getRandomValues`) and includes at least one character from each enabled set before shuffling. Treat the on-screen **Security Strength** bar as a rough length-and-pool indicator rather than a guarantee against compromised services, and remember that generated strings are not saved automatically once the tab closes. Need unique API tokens or RFC 4122 IDs? See [Random String Generator](/tools/random-string-generator) and [UUID Generator](/tools/uuid-generator).',
+    usageGuide: 'Choose a **Password Length** between **6 and 64 characters** (`16–32` characters is a practical default) and select which character pools to include: **Uppercase Letters (A-Z)**, **Lowercase Letters (a-z)**, **Numbers (0-9)**, and **Special Symbols (!@#$%)**. Check **Avoid Ambiguous Characters (e.g. 1, l, I, 0, O)** if you plan to type or transcribe the password manually across devices. The generator pulls random values via browser Web Crypto (`window.crypto.getRandomValues`) and includes at least one character from each enabled set before shuffling. Treat the on-screen **Security Strength** bar as a rough length-and-pool indicator rather than a guarantee against compromised services, and remember that generated strings are not saved automatically once the tab closes. Need unique API tokens or RFC 4122 IDs? See [Random String Generator](/tools/random-string-generator) and [UUID Generator](/tools/uuid-generator).',
     howToUse: [
       {
         step: 1,
@@ -1255,7 +1255,7 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     metaDescription: 'Encode and decode URLs and query parameter text in your browser. Switch between component and full-URI encoding modes before copying.',
     icon: 'Code',
     isPopular: true,
-    usageGuide: 'Choose **URL Encode** or **URL Decode**, then pick either **`encodeURIComponent` (Recommended)** for query parameter values (which escapes `&`, `=`, `?`, `/`, `:`, and spaces—for example turning `tea & coffee` into `tea%20%26%20coffee`) or **Full URI (`encodeURI`)** for complete links where protocol slashes and `?` separators must stay intact. Always inspect decoded URLs carefully before opening unknown destinations, since percent-encoding alters character representation rather than making links safe or encrypted. Pair with [Base64 Encoder & Decoder](/tools/base64-encoder-decoder) or [QR Code Generator](/tools/qr-code-generator).',
+    usageGuide: 'Choose **URL Encode** or **URL Decode**, then pick either **`encodeURIComponent` (Recommended)** for query parameter values (which escapes &, =, ?, /, :, and spaces—for example turning tea & coffee into `tea%20%26%20coffee`) or **Full URI (`encodeURI`)** for complete links where protocol slashes and ? separators must stay intact. Always inspect decoded URLs carefully before opening unknown destinations, since percent-encoding alters character representation rather than making links safe or encrypted. Pair with [Base64 Encoder & Decoder](/tools/base64-encoder-decoder) or [QR Code Generator](/tools/qr-code-generator).',
     howToUse: [
       {
         step: 1,
@@ -1307,7 +1307,7 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     slug: 'json-formatter',
     category: 'utility',
     description: 'Format, validate, indent, and minify JSON in your browser. Check syntax errors, copy cleaned JSON, or download a formatted .json file.',
-    detailedDescription: 'Format, validate, beautify, and minify JSON strings directly in your browser. Inspect `Valid JSON Syntax` or syntax error messages immediately, switch between 2-space and 4-space indentation, compact payloads into one line, copy output, or download `formatted.json`.',
+    detailedDescription: 'Format, validate, beautify, and minify JSON strings directly in your browser. Inspect Valid JSON Syntax or syntax error messages immediately, switch between 2-space and 4-space indentation, compact payloads into one line, copy output, or download `formatted.json`.',
     metaTitle: 'JSON Formatter, Validator & Minifier | Tooleora',
     metaDescription: 'Format, validate, indent, and minify JSON in your browser. Check syntax errors, copy cleaned JSON, or download a formatted .json file.',
     icon: 'Code',
@@ -1484,7 +1484,7 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     metaDescription: 'Remove duplicate lines from lists and text blocks in your browser. Configure case sensitivity, trimming, blank-line removal, and sorting.',
     icon: 'ArrowUpDown',
     badge: 'Utility',
-    usageGuide: 'Paste your line-by-line list and choose your cleanup checkboxes: **Case Sensitive Comparison** (off by default so `Apple` and `apple` count as duplicates; enable to keep different capitalizations separate), **Trim Whitespace** (strips leading and trailing spaces around each line before comparing), and **Remove Empty Lines**. Click **Remove Duplicates** to keep the first matching line in its original order, or choose **Dedupe & Sort (A-Z)** / **Dedupe & Sort (Z-A)** when alphabetical ordering is helpful—keeping in mind that sorting changes the original sequence of items. Check **Current Lines** below and copy the cleaned list. Pair with [Text Cleaner](/tools/text-cleaner) for extra inline spacing.',
+    usageGuide: 'Paste your line-by-line list and choose your cleanup checkboxes: **Case Sensitive Comparison** (off by default so Apple and apple count as duplicates; enable to keep different capitalizations separate), **Trim Whitespace** (strips leading and trailing spaces around each line before comparing), and **Remove Empty Lines**. Click **Remove Duplicates** to keep the first matching line in its original order, or choose **Dedupe & Sort (A-Z)** / **Dedupe & Sort (Z-A)** when alphabetical ordering is helpful—keeping in mind that sorting changes the original sequence of items. Check **Current Lines** below and copy the cleaned list. Pair with [Text Cleaner](/tools/text-cleaner) for extra inline spacing.',
     howToUse: [
       {
         step: 1,
@@ -1543,12 +1543,12 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     isFeatured: true,
     isPopular: true,
     badge: 'Popular',
-    usageGuide: 'Select at least two `.pdf` files (up to 100 MB each) to queue them for merging. As each file loads, `pdf-lib` inspects its size and page count and totals all pages in the queue header. Use Move up (`↑`), Move down (`↓`), or Remove on each row to set the exact sequence, click Merge & Download PDF to compile `merged-document-{timestamp}.pdf`, and open the downloaded file to verify the first and last pages match your intended order. Need to trim extra appendix pages before combining or convert photos to PDF first? Try [Split PDF](/tools/split-pdf), [JPG to PDF](/tools/jpg-to-pdf), or read [How to Convert Images to PDF](/guides/how-to-convert-images-to-pdf).',
+    usageGuide: 'Select at least two .pdf files (up to 100 MB each) to queue them for merging. As each file loads, the browser inspects its size and page count and totals all pages in the queue header. Use Move up (`↑`), Move down (`↓`), or Remove on each row to set the exact sequence, click Merge & Download PDF to compile merged-document-{timestamp}.pdf, and open the downloaded file to verify the first and last pages match your intended order. Need to trim extra appendix pages before combining or convert photos to PDF first? Try [Split PDF](/tools/split-pdf), [JPG to PDF](/tools/jpg-to-pdf), or read [How to Convert Images to PDF](/guides/how-to-convert-images-to-pdf).',
     howToUse: [
       {
         step: 1,
         title: 'Select at Least Two PDF Files',
-        description: 'Click or drop two or more `.pdf` documents (up to 100 MB each) into the merge queue.',
+        description: 'Click or drop two or more .pdf documents (up to 100 MB each) into the merge queue.',
       },
       {
         step: 2,
@@ -1573,7 +1573,7 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
       inputValue: '1. cover.pdf (2p) · 2. report.pdf (8p) · 3. appendix.pdf (3p)',
       inputDetail: 'Sequence ordered 1 → 2 → 3 using Move up (↑) and Move down (↓) controls.',
       processLabel: 'Sequential Page Assembly',
-      processDetail: 'pdf-lib copyPages() appends pages 1–2, pages 3–10, and pages 11–13 into one PDF.',
+      processDetail: 'Appends pages 1–2, pages 3–10, and pages 11–13 sequentially into one combined PDF.',
       outputLabel: 'Merged Output PDF',
       outputValue: 'merged-document.pdf (13 Total Pages)',
       outputDetail: 'Preserves selectable vector text, fonts, and original page dimensions.',
@@ -1601,12 +1601,12 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     icon: 'Crop',
     isPopular: true,
     badge: 'Essential',
-    usageGuide: 'Load a `.pdf` file (up to 100 MB) to detect its total page count (`1 to N`). Choose **Custom Range or Pages** and enter comma-separated single page numbers or hyphenated ranges (such as `4-7` or `1-3, 5, 8`), or choose **Even / Odd Pages** to extract `Odd pages only` or `Even pages only`. Note that extraction uses PDF page positions from `1 to N` rather than printed footer numbers when front matter uses Roman numerals; clicking Extract & Download PDF saves `{filename}-extracted-{count}pages.pdf` while leaving your original file unchanged. Combine extracted sections later with [Merge PDF](/tools/merge-pdf) or adjust orientation in [Rotate PDF](/tools/rotate-pdf).',
+    usageGuide: 'Load a .pdf file (up to 100 MB) to detect its total page count (1 to N). Choose **Custom Range or Pages** and enter comma-separated single page numbers or hyphenated ranges (such as 4-7 or 1-3, 5, 8), or choose **Even / Odd Pages** to extract Odd pages only or Even pages only. Note that extraction uses PDF page positions from 1 to N rather than printed footer numbers when front matter uses Roman numerals; clicking Extract & Download PDF saves {filename}-extracted-{count}pages.pdf while leaving your original file unchanged. Combine extracted sections later with [Merge PDF](/tools/merge-pdf) or adjust orientation in [Rotate PDF](/tools/rotate-pdf).',
     howToUse: [
       {
         step: 1,
         title: 'Load a PDF Document',
-        description: 'Select or drop a `.pdf` file (up to 100 MB) to inspect its total PDF page count (`1 to N`).',
+        description: 'Select or drop a .pdf file (up to 100 MB) to inspect its total PDF page count (1 to N).',
       },
       {
         step: 2,
@@ -1616,12 +1616,12 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
       {
         step: 3,
         title: 'Specify Pages or Odd / Even Selection',
-        description: 'Enter comma-separated pages and ranges (such as `4-7` or `1-3, 5`) or pick Odd/Even pages.',
+        description: 'Enter comma-separated pages and ranges (such as 4-7 or 1-3, 5) or pick Odd/Even pages.',
       },
       {
         step: 4,
         title: 'Extract & Save New PDF',
-        description: 'Click Extract & Download PDF to download `{filename}-extracted-{count}pages.pdf` untouched from source.',
+        description: 'Click Extract & Download PDF to download {filename}-extracted-{count}pages.pdf untouched from source.',
       },
     ],
     visualExample: {
@@ -1639,7 +1639,7 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
         { label: 'Custom Ranges', value: 'e.g. 4-7 or 1, 3-5', subtext: 'Single pages & ranges' },
         { label: 'Odd / Even Mode', value: 'Alternating Pages', subtext: '1,3,5… or 2,4,6…' },
         { label: 'Output File', value: 'Standalone PDF', subtext: 'Original stays untouched' },
-        { label: 'Max File Size', value: 'Up to 100 MB', subtext: 'Direct pdf-lib page copy' },
+        { label: 'Max File Size', value: 'Up to 100 MB', subtext: 'Direct local page copy' },
       ],
     },
     relatedSlugs: ['merge-pdf', 'rotate-pdf', 'pdf-page-counter', 'pdf-metadata-viewer'],
@@ -1658,12 +1658,12 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     metaDescription: 'Correct sideways and upside-down PDF pages. Apply 90-degree, 180-degree, or 270-degree rotation to selected pages or an entire document.',
     icon: 'RotateCw',
     badge: 'Tool',
-    usageGuide: 'Select a `.pdf` document (up to 100 MB) to load its page count. Choose **90° Clockwise** (Rotate Right) for pages rotated left, **270° (90° Left)** for pages tilted right, or **180° Flip** for upside-down sheets, then choose whether to apply rotation to **All pages in document** or **Specific pages only** using comma-separated page numbers and ranges (such as `3` or `1, 3, 5-7`). Clicking Rotate & Download PDF permanently updates each target page’s rotation metadata without re-compressing text or scans, saving `{filename}-rotated-{angle}deg.pdf` so it opens upright in any PDF viewer. Need to trim pages afterward or rotate a photo instead of a PDF? Try [Split PDF](/tools/split-pdf) or [Rotate Image](/tools/rotate-image).',
+    usageGuide: 'Select a .pdf document (up to 100 MB) to load its page count. Choose **90° Clockwise** (Rotate Right) for pages rotated left, **270° (90° Left)** for pages tilted right, or **180° Flip** for upside-down sheets, then choose whether to apply rotation to **All pages in document** or **Specific pages only** using comma-separated page numbers and ranges (such as 3 or 1, 3, 5-7). Clicking Rotate & Download PDF permanently updates each target page’s rotation metadata without re-compressing text or scans, saving {filename}-rotated-{angle}deg.pdf so it opens upright in any PDF viewer. Need to trim pages afterward or rotate a photo instead of a PDF? Try [Split PDF](/tools/split-pdf) or [Rotate Image](/tools/rotate-image).',
     howToUse: [
       {
         step: 1,
         title: 'Select a PDF File (Up to 100 MB)',
-        description: 'Click or drop a `.pdf` document containing sideways or upside-down pages.',
+        description: 'Click or drop a .pdf document containing sideways or upside-down pages.',
       },
       {
         step: 2,
@@ -1673,22 +1673,22 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
       {
         step: 3,
         title: 'Choose All Pages or Specific Pages',
-        description: 'Apply rotation across All pages in document or target Specific pages only (e.g., `3` or `1, 3, 5-7`).',
+        description: 'Apply rotation across All pages in document or target Specific pages only (e.g., 3 or 1, 3, 5-7).',
       },
       {
         step: 4,
         title: 'Save & Open Rotated PDF',
-        description: 'Click Rotate & Download PDF to permanently save `{filename}-rotated-{angle}deg.pdf`.',
+        description: 'Click Rotate & Download PDF to permanently save {filename}-rotated-{angle}deg.pdf.',
       },
     ],
     visualExample: {
       title: 'Rotating Sideways Page 3 by 90° Clockwise Inside a 6-Page PDF',
-      caption: 'Updates `(currentRotation + rotationAngle) % 360` only on page 3 so pages 1–2 and 4–6 stay upright.',
+      caption: 'Updates page rotation by your chosen angle modulo 360° only on page 3 so pages 1–2 and 4–6 stay upright.',
       inputLabel: '6-Page Scanned Packet',
       inputValue: 'application-scan.pdf (6 Pages)',
       inputDetail: 'Page 3 landscape chart was scanned sideways; pages 1–2 and 4–6 are upright.',
       processLabel: 'Selective Rotation',
-      processDetail: 'Direction: 90° Clockwise · Apply Rotation To: Specific pages only (`3`).',
+      processDetail: 'Direction: 90° Clockwise · Apply Rotation To: Specific pages only (3).',
       outputLabel: 'Saved PDF Output',
       outputValue: 'application-scan-rotated-90deg.pdf',
       outputDetail: 'Page 3 rotated +90° upright permanently · Remaining pages untouched.',
@@ -1715,12 +1715,12 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     metaDescription: 'Check a PDF\'s total page count, file size, average size per page, and available page dimensions before printing or submitting your document.',
     icon: 'FileText',
     badge: 'Utility',
-    usageGuide: 'Drop or choose a `.pdf` file (up to 100 MB) to inspect its internal page catalog in your browser via `pdf-lib`. The summary cards report the **Total Pages** for the entire document, **File Size** alongside average KB per page, and **Page 1 Dimensions** in millimeters, inches, and orientation (`Portrait`, `Landscape`, or `Square`), while the **Per-Page Dimensions Preview** table lists measurements for up to the first 10 pages (`mm`, `in`, `pt`). Note that total PDF pages differ from printed sheet counts when printing double-sided (duplex) or multiple slides per sheet, and files requiring an open password cannot be counted here. Need author/producer metadata or want to extract pages? Open [PDF Metadata Viewer](/tools/pdf-metadata-viewer) or [Split PDF](/tools/split-pdf).',
+    usageGuide: 'Drop or choose a .pdf file (up to 100 MB) to inspect its internal page catalog locally in your browser. The summary cards report the **Total Pages** for the entire document, **File Size** alongside average KB per page, and **Page 1 Dimensions** in millimeters, inches, and orientation (Portrait, Landscape, or Square), while the **Per-Page Dimensions Preview** table lists measurements for up to the first 10 pages (mm, in, pt). Note that total PDF pages differ from printed sheet counts when printing double-sided (duplex) or multiple slides per sheet, and files requiring an open password cannot be counted here. Need author/producer metadata or want to extract pages? Open [PDF Metadata Viewer](/tools/pdf-metadata-viewer) or [Split PDF](/tools/split-pdf).',
     howToUse: [
       {
         step: 1,
         title: 'Choose a PDF File (Up to 100 MB)',
-        description: 'Click Browse PDF File to load one `.pdf` document locally into the page counter.',
+        description: 'Click Browse PDF File to load one .pdf document locally into the page counter.',
       },
       {
         step: 2,
@@ -1743,14 +1743,14 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
       caption: 'Counts all 18 PDF pages, computes average KB per page, and previews physical dimensions in mm, inches, and points.',
       inputLabel: 'Selected PDF File',
       inputValue: 'project-proposal.pdf (1.44 MB)',
-      inputDetail: 'Loaded directly in browser memory via pdf-lib without modifying the file.',
+      inputDetail: 'Loaded directly in browser memory without modifying the original file.',
       processLabel: 'Page Tree & Size Inspection',
       processDetail: 'Counts 18 pages · Divides 1,474.5 KB by 18 (~81.9 KB/page) · Reads Page 1–10 sheet boxes.',
       outputLabel: 'Inspection Summary',
       outputValue: '18 Total Pages · 1.44 MB (81.9 KB/page)',
       outputDetail: 'Page 1 Dimensions: 210 × 297 mm (8.27 × 11.69 in) · Portrait · A4.',
       metrics: [
-        { label: 'Full Page Count', value: '18 Total Pages', subtext: 'Via pdf-lib getPages()' },
+        { label: 'Full Page Count', value: '18 Total Pages', subtext: 'Full PDF page tree count' },
         { label: 'Average Weight', value: '81.9 KB / Page', subtext: 'File size ÷ total pages' },
         { label: 'Page 1 Sheet Size', value: '210 × 297 mm', subtext: '8.27 × 11.69 in · Portrait' },
         { label: 'Dimensions Table', value: 'First 10 Pages', subtext: 'mm, in, pt & orientation' },
@@ -1774,7 +1774,7 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     isFeatured: true,
     isPopular: true,
     badge: 'Academic',
-    usageGuide: 'Cumulative Grade Point Average combines academic performance across completed semesters, whereas simply averaging semester GPAs can mislead when terms carry different credit loads. Select your institution’s **Grading Scale** (`4.0`, `5.0`, or `10.0`), enter each term’s **GPA / SGPA** and **Credit Hours**, and add rows for additional semesters (`CGPA = Σ(Semester GPA × Credits) ÷ Total Credits`). Note that the displayed Estimated Percentage (`CGPA × 9.5` on `10.0`, `(CGPA ÷ Scale) × 100` on `4.0/5.0`) is illustrative only—official CGPA-to-percentage conversion always depends on institutional rules. For single-semester course grades, open [GPA Calculator](/tools/gpa-calculator) or [Grade Calculator](/tools/grade-calculator).',
+    usageGuide: 'Cumulative Grade Point Average combines academic performance across completed semesters, whereas simply averaging semester GPAs can mislead when terms carry different credit loads. Select your institution’s **Grading Scale** (`4.0`, 5.0, or 10.0), enter each term’s **GPA / SGPA** and **Credit Hours**, and add rows for additional semesters (`CGPA = Σ(Semester GPA × Credits) ÷ Total Credits`). Note that the displayed Estimated Percentage (`CGPA × 9.5` on 10.0, (CGPA ÷ Scale) × 100 on 4.0/5.0) is illustrative only—official CGPA-to-percentage conversion always depends on institutional rules. For single-semester course grades, open [GPA Calculator](/tools/gpa-calculator) or [Grade Calculator](/tools/grade-calculator).',
     howToUse: [
       {
         step: 1,
@@ -1851,7 +1851,7 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     icon: 'Calculator',
     isPopular: true,
     badge: 'Popular',
-    usageGuide: 'Assignments, quizzes, labs, and exams frequently contribute different percentages toward a course result, so a weighted calculation accounts for each category’s share. Enter each assessment’s earned percentage and syllabus weight in **Weighted Class Grade**, or switch to **Final Exam Target & Predictor** to enter your current grade, desired target grade, and final exam weight (`Needed = [Target − Current × (1 − FinalWeight)] ÷ FinalWeight`). If the calculated required score exceeds `100%`, the target may be unreachable under those weights unless extra credit is available, and because letter boundaries differ across courses, always verify syllabus cutoffs. For semester GPA or raw exam marks, visit [GPA Calculator](/tools/gpa-calculator) or [Marks Percentage Calculator](/tools/marks-percentage-calculator).',
+    usageGuide: 'Assignments, quizzes, labs, and exams frequently contribute different percentages toward a course result, so a weighted calculation accounts for each category’s share. Enter each assessment’s earned percentage and syllabus weight in **Weighted Class Grade**, or switch to **Final Exam Target & Predictor** to enter your current grade, desired target grade, and final exam weight (`Needed = [Target − Current × (1 − FinalWeight)] ÷ FinalWeight`). If the calculated required score exceeds 100%, the target may be unreachable under those weights unless extra credit is available, and because letter boundaries differ across courses, always verify syllabus cutoffs. For semester GPA or raw exam marks, visit [GPA Calculator](/tools/gpa-calculator) or [Marks Percentage Calculator](/tools/marks-percentage-calculator).',
     howToUse: [
       {
         step: 1,
@@ -1927,7 +1927,7 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     metaDescription: 'Add, subtract, multiply, divide, compare, and simplify fractions. Review reduced results, mixed numbers, and decimal approximations.',
     icon: 'Scale',
     badge: 'Math',
-    usageGuide: 'Fractions represent parts of a whole, and tracking denominators is critical when adding, subtracting, multiplying, dividing, or comparing them. Choose **Arithmetic (+, −, ×, ÷)**, **Simplify Fraction**, or **Compare Fractions**, enter integer numerators and non-zero denominators (division by zero is undefined), and express mixed numbers as improper fractions first (such as entering `7/4` for `1 3/4`). Results display the **Simplest Fraction** (reduced by Euclidean GCD), converted **Mixed Number** when applicable for improper fractions, **Decimal Approximation**, and numbered working steps. For proportions (`A:B = C:D`) or trigonometry, visit [Ratio Calculator](/tools/ratio-calculator) or [Scientific Calculator](/tools/scientific-calculator).',
+    usageGuide: 'Fractions represent parts of a whole, and tracking denominators is critical when adding, subtracting, multiplying, dividing, or comparing them. Choose **Arithmetic (+, −, ×, ÷)**, **Simplify Fraction**, or **Compare Fractions**, enter integer numerators and non-zero denominators (division by zero is undefined), and express mixed numbers as improper fractions first (such as entering 7/4 for 1 3/4). Results display the **Simplest Fraction** (reduced by Euclidean GCD), converted **Mixed Number** when applicable for improper fractions, **Decimal Approximation**, and numbered working steps. For proportions (`A:B = C:D`) or trigonometry, visit [Ratio Calculator](/tools/ratio-calculator) or [Scientific Calculator](/tools/scientific-calculator).',
     howToUse: [
       {
         step: 1,
@@ -2013,7 +2013,7 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     metaDescription: 'Simplify ratios or calculate a missing value in equivalent proportions. Review the relationship between quantities using worked examples.',
     icon: 'ArrowRightLeft',
     badge: 'Math',
-    usageGuide: 'Ratios compare the relative quantities of two separate values (not necessarily part-to-whole), and equivalent ratios keep the same relationship at different scales. Use **Simplify Ratio** to divide both terms by their greatest common factor (such as `18:24` dividing by `6` to give `3:4`), or switch to **Solve Proportion (A:B = C:D)**, select the missing variable (`A`, `B`, `C`, or `D`), and enter the three known values to solve via cross multiplication (such as `2:5 = 8:x` giving `2x = 40`, so `x = 20`). For screen and image dimensions specifically, open our [Aspect Ratio Calculator](/tools/aspect-ratio-calculator).',
+    usageGuide: 'Ratios compare the relative quantities of two separate values (not necessarily part-to-whole), and equivalent ratios keep the same relationship at different scales. Use **Simplify Ratio** to divide both terms by their greatest common factor (such as 18:24 dividing by 6 to give 3:4), or switch to **Solve Proportion (A:B = C:D)**, select the missing variable (`A`, B, C, or D), and enter the three known values to solve via cross multiplication (such as 2:5 = 8:x giving 2x = 40, so x = 20). For screen and image dimensions specifically, open our [Aspect Ratio Calculator](/tools/aspect-ratio-calculator).',
     howToUse: [
       {
         step: 1,
@@ -2071,7 +2071,7 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     icon: 'Calculator',
     isPopular: true,
     badge: 'Essential',
-    usageGuide: 'Scientific calculations depend on accurate parenthesis grouping and angle units. Select **DEG** for angles in degrees or **RAD** for angles in radians before calling `sin`, `cos`, or `tan`, build expressions using parentheses, `log(` (base 10), `ln(` (natural base e), `√` (`sqrt(`), `xʸ` (`^`), `π`, and `e`, or use immediate unary keys (`x²`, `n!` up to `170!`, `1/x`, `±`). Check the **Recent Calculations** log below the keypad to review your latest results; for exact rational fractions or proportions, visit [Fraction Calculator](/tools/fraction-calculator) or [Ratio Calculator](/tools/ratio-calculator).',
+    usageGuide: 'Scientific calculations depend on accurate parenthesis grouping and angle units. Select **DEG** for angles in degrees or **RAD** for angles in radians before calling sin, cos, or tan, build expressions using parentheses, log( (base 10), ln( (natural base e), √ (`sqrt(`), xʸ (`^`), π, and e, or use immediate unary keys (`x²`, n! up to 170!, 1/x, ±). Check the **Recent Calculations** log below the keypad to review your latest results; for exact rational fractions or proportions, visit [Fraction Calculator](/tools/fraction-calculator) or [Ratio Calculator](/tools/ratio-calculator).',
     howToUse: [
       {
         step: 1,
@@ -2128,7 +2128,7 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     metaDescription: 'Count sentences in pasted text and inspect average sentence length, paragraphs, and estimated readability to review written material.',
     icon: 'AlignLeft',
     badge: 'Writing',
-    usageGuide: 'Sentence length shapes how smoothly readers follow your writing, and checking sentence counts alongside word counts helps spot overly dense passages. Paste your text to inspect **Sentences**, **Words**, **Paragraphs**, **Characters**, **Avg words/sentence**, **Avg chars/word**, and **Flesch Reading Ease**. Keep in mind that abbreviations (`Mr.`, `Dr.`, `U.S.`), decimal numbers followed by spaces, and unusual punctuation can affect automatic sentence detection, and shorter sentences alone do not guarantee readability without clear structure and varied phrasing. Pair this analyzer with [Word Counter](/tools/word-counter) or [Reading Time Calculator](/tools/reading-time-calculator).',
+    usageGuide: 'Sentence length shapes how smoothly readers follow your writing, and checking sentence counts alongside word counts helps spot overly dense passages. Paste your text to inspect **Sentences**, **Words**, **Paragraphs**, **Characters**, **Avg words/sentence**, **Avg chars/word**, and **Flesch Reading Ease**. Keep in mind that abbreviations (`Mr.`, Dr., U.S.), decimal numbers followed by spaces, and unusual punctuation can affect automatic sentence detection, and shorter sentences alone do not guarantee readability without clear structure and varied phrasing. Pair this analyzer with [Word Counter](/tools/word-counter) or [Reading Time Calculator](/tools/reading-time-calculator).',
     howToUse: [
       {
         step: 1,
@@ -2185,7 +2185,7 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     metaDescription: 'Convert integers and decimal amounts into written English using Western and Indian numbering systems and available currency formats.',
     icon: 'Hash',
     badge: 'Utility',
-    usageGuide: 'Writing large figures in words reduces transcription mistakes on invoices, contracts, and formal drafts. Enter an integer or decimal value, pick **Title Case**, **Upper Case**, or **Lower Case**, and inspect all three cards simultaneously: **Standard Western International** (thousands, millions, billions), **Indian Numbering System** (lakhs and crores), and **Amount in Words & Check Writing Currency Format** (`USD`, `INR`, `EUR`, `GBP`, or `Generic`). Always confirm currency wording and your bank’s required check format before writing a financial instrument. For unit conversions or scientific expressions, open [Unit Converter](/tools/unit-converter) or [Scientific Calculator](/tools/scientific-calculator).',
+    usageGuide: 'Writing large figures in words reduces transcription mistakes on invoices, contracts, and formal drafts. Enter an integer or decimal value, pick **Title Case**, **Upper Case**, or **Lower Case**, and inspect all three cards simultaneously: **Standard Western International** (thousands, millions, billions), **Indian Numbering System** (lakhs and crores), and **Amount in Words & Check Writing Currency Format** (`USD`, INR, EUR, GBP, or Generic). Always confirm currency wording and your bank’s required check format before writing a financial instrument. For unit conversions or scientific expressions, open [Unit Converter](/tools/unit-converter) or [Scientific Calculator](/tools/scientific-calculator).',
     howToUse: [
       {
         step: 1,
@@ -2243,7 +2243,7 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     icon: 'Key',
     isPopular: true,
     badge: 'Developer',
-    usageGuide: 'Select a **Count** preset (**`1`**, **`5`**, **`10`**, or **`25`**), toggle **UPPERCASE** or **Include Hyphens (Standard)**, and click **Generate New** to create a fresh set of random RFC 4122 Version 4 identifiers (`8-4-4-4-12` hyphenated or 32-character unhyphenated hex). Removing hyphens changes only the text formatting while keeping the exact underlying 128-bit identifier. Keep in mind that while the random bit space makes collisions extraordinarily unlikely in practice, random generation does not provide a global central registry guarantee—and avoid passing sample documentation IDs into production data. Pair with [Random String Generator](/tools/random-string-generator) and [JSON Formatter](/tools/json-formatter).',
+    usageGuide: 'Select a **Count** preset (**1**, **5**, **10**, or **25**), toggle **UPPERCASE** or **Include Hyphens (Standard)**, and click **Generate New** to create a fresh set of random RFC 4122 Version 4 identifiers (`8-4-4-4-12` hyphenated or 32-character unhyphenated hex). Removing hyphens changes only the text formatting while keeping the exact underlying 128-bit identifier. Keep in mind that while the random bit space makes collisions extraordinarily unlikely in practice, random generation does not provide a global central registry guarantee—and avoid passing sample documentation IDs into production data. Pair with [Random String Generator](/tools/random-string-generator) and [JSON Formatter](/tools/json-formatter).',
     howToUse: [
       {
         step: 1,
@@ -2498,7 +2498,7 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     ],
     visualExample: {
       title: 'Calculating Physical Print Dimensions at 300, 150, and 72 DPI (3000 × 2400 px)',
-      caption: 'Physical print size is determined by dividing pixel width and height by the print density (`Inches = Pixels ÷ DPI`, `cm = Inches × 2.54`).',
+      caption: 'Physical print size is determined by dividing pixel width and height by the print density (`Inches = Pixels ÷ DPI`, cm = Inches × 2.54).',
       inputLabel: 'Inspected Photo',
       inputValue: 'studio-portrait.jpg (3000 × 2400 px)',
       inputDetail: '7.20 MP · Aspect Ratio: 5:4 · Evaluated in local browser memory.',

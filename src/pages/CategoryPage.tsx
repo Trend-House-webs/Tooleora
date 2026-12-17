@@ -134,7 +134,7 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
       {/* Two-Column Visual Category Hero */}
       <div className="pb-8 border-b border-[#E5E7EB]">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-8 space-y-4">
+          <div className="lg:col-span-8 space-y-4 min-w-0">
             <div className={`flex items-center gap-2 text-xs font-bold uppercase tracking-wider ${theme.accentTextClass}`}>
               <span>Category Hub</span>
               <span aria-hidden="true" className="text-slate-300">·</span>
@@ -164,11 +164,11 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
           </div>
 
           {/* Bespoke Visual Preview Card */}
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-4 min-w-0">
             <div className="rounded-3xl bg-[#F7F9FC] border border-[#E5E7EB] p-5 space-y-3">
               <div className="flex items-center justify-between text-xs font-semibold text-[#374151]">
                 <span>Suite Architecture</span>
-                <span className="font-mono text-[#16A34A]">Client-Side</span>
+                <span className="font-mono text-[#16A34A]">Browser Local</span>
               </div>
               <div className="rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] p-4">
                 <CategoryIllustration category={category.id} />
@@ -184,7 +184,7 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
         {/* Distinct purpose banner and sub-tabs for student-utility */}
         {category.id === 'student-utility' && (
           <div className="mt-6 pt-6 border-t border-[#E5E7EB] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex items-center gap-1.5 p-1 bg-[#F7F9FC] border border-[#E5E7EB] rounded-2xl overflow-x-auto" role="tablist">
+            <div className="flex items-center gap-1.5 p-1 bg-[#F7F9FC] border border-[#E5E7EB] rounded-2xl overflow-x-auto max-w-full" role="tablist">
               <button
                 role="tab"
                 aria-selected={studentUtilityTab === 'all'}

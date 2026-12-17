@@ -1,18 +1,36 @@
 import React, { useState, useEffect } from 'react';
 import { Copy, Check, Clock, Calendar, Info } from 'lucide-react';
 
+function parseDateTimeLocalParts(value: string): Date | null {
+  const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(value);
+  if (!match) return null;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const hour = Number(match[4]);
+  const minute = Number(match[5]);
+  return new Date(Date.UTC(year, month - 1, day, hour, minute, 0, 0));
+}
+
 export function TimestampConverter() {
-  const [currentSec, setCurrentSec] = useState<number>(() => Math.floor(Date.now() / 1000));
-  const [inputTimestamp, setInputTimestamp] = useState<string>(() => Math.floor(Date.now() / 1000).toString());
-  const [inputDate, setInputDate] = useState<string>(() => {
-    const d = new Date();
-    d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
-    return d.toISOString().slice(0, 16);
-  });
+  const [mounted, setMounted] = useState<boolean>(false);
+  const [currentSec, setCurrentSec] = useState<number | null>(null);
+  const [inputTimestamp, setInputTimestamp] = useState<string>('1700000000');
+  const [inputDate, setInputDate] = useState<string>('2023-11-14T22:13');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
-  // Live ticking clock
+  // Sync with client clock and live ticking timer after hydration
   useEffect(() => {
+    setMounted(true);
+    const nowMs = Date.now();
+    const nowSec = Math.floor(nowMs / 1000);
+    setCurrentSec(nowSec);
+    setInputTimestamp(nowSec.toString());
+
+    const d = new Date(nowMs);
+    d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+    setInputDate(d.toISOString().slice(0, 16));
+
     const timer = setInterval(() => {
       setCurrentSec(Math.floor(Date.now() / 1000));
     }, 1000);
@@ -27,13 +45,14 @@ export function TimestampConverter() {
   const parsedDate = new Date(isMs ? tsNum : tsNum * 1000);
   const isValidDate = hasTsInput && Number.isFinite(tsNum) && !isNaN(parsedDate.getTime());
 
-  // Convert Date picker to timestamp
-  const dateObj = new Date(inputDate);
+  // Convert Date picker to timestamp (deterministic UTC before mount, browser local after mount)
+  const dateObj = mounted ? new Date(inputDate) : parseDateTimeLocalParts(inputDate) ?? new Date(0);
   const calculatedSec = !isNaN(dateObj.getTime()) ? Math.floor(dateObj.getTime() / 1000) : 0;
   const calculatedMs = !isNaN(dateObj.getTime()) ? dateObj.getTime() : 0;
 
-  // Relative time helper
+  // Relative time helper (only runs post-mount to keep SSR/hydration deterministic)
   const getRelativeTime = (d: Date) => {
+    if (!mounted) return 'Calculates relative time in browser';
     const diffSec = Math.round((d.getTime() - Date.now()) / 1000);
     const rtf = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
     if (Math.abs(diffSec) < 60) return rtf.format(diffSec, 'second');
@@ -74,16 +93,17 @@ export function TimestampConverter() {
             <Clock className="w-3.5 h-3.5 text-[#0866FF]" /> Current Unix Epoch Time
           </span>
           <div className="text-3xl sm:text-4xl font-extrabold font-mono text-[#0866FF] mt-1 tabular-nums">
-            {currentSec}
+            {currentSec !== null ? currentSec : 'Loading…'}
           </div>
           <p className="text-2xs text-[#374151] mt-0.5">Elapsed seconds since Jan 01 1970 00:00:00 (UTC)</p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
-            onClick={() => copyVal(currentSec.toString(), 'live')}
-            className="px-3.5 py-2 rounded-xl bg-[#0866FF] hover:bg-[#0654D4] text-white font-semibold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
+            disabled={currentSec === null}
+            onClick={() => currentSec !== null && copyVal(currentSec.toString(), 'live')}
+            className="px-3.5 py-2 rounded-xl bg-[#0866FF] hover:bg-[#0654D4] disabled:opacity-60 text-white font-semibold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             {copiedKey === 'live' ? <Check className="w-3.5 h-3.5 text-white" /> : <Copy className="w-3.5 h-3.5" />}
             {copiedKey === 'live' ? 'Copied' : 'Copy Epoch Seconds'}
@@ -130,7 +150,7 @@ export function TimestampConverter() {
               />
               <button
                 type="button"
-                onClick={() => setInputTimestamp(currentSec.toString())}
+                onClick={() => setInputTimestamp(Math.floor(Date.now() / 1000).toString())}
                 className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold shrink-0 cursor-pointer"
               >
                 Now
@@ -139,15 +159,15 @@ export function TimestampConverter() {
             {/* Quick preset buttons */}
             <div className="flex flex-wrap gap-1.5 mt-2">
               {[
-                { label: 'Now (Seconds)', val: currentSec.toString() },
-                { label: 'Now (Milliseconds)', val: Date.now().toString() },
-                { label: '1,700,000,000 (Nov 2023)', val: '1700000000' },
-                { label: 'Year 2030 (1893456000)', val: '1893456000' },
+                { label: 'Now (Seconds)', action: () => setInputTimestamp(Math.floor(Date.now() / 1000).toString()) },
+                { label: 'Now (Milliseconds)', action: () => setInputTimestamp(Date.now().toString()) },
+                { label: '1,700,000,000 (Nov 2023)', action: () => setInputTimestamp('1700000000') },
+                { label: 'Year 2030 (1893456000)', action: () => setInputTimestamp('1893456000') },
               ].map((p) => (
                 <button
                   key={p.label}
                   type="button"
-                  onClick={() => setInputTimestamp(p.val)}
+                  onClick={p.action}
                   className="px-2 py-0.5 rounded text-3xs font-medium bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-600 border border-slate-200 cursor-pointer"
                 >
                   {p.label}
@@ -158,30 +178,32 @@ export function TimestampConverter() {
 
           {isValidDate ? (
             <div className="border border-slate-200 rounded-xl overflow-hidden divide-y divide-slate-100 text-xs sm:text-sm">
-              <div className="p-3 bg-slate-50 flex items-center justify-between">
-                <div>
+              <div className="p-3 bg-slate-50 flex items-center justify-between gap-2">
+                <div className="min-w-0">
                   <span className="text-slate-500 font-medium block text-2xs">Coordinated Universal Time</span>
-                  <span className="font-mono text-slate-900 font-bold">{parsedDate.toUTCString()}</span>
+                  <span className="font-mono text-slate-900 font-bold break-words">{parsedDate.toUTCString()}</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => copyVal(parsedDate.toUTCString(), 'utc')}
-                  className="text-xs font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1 cursor-pointer"
+                  className="text-xs font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1 cursor-pointer shrink-0"
                 >
                   {copiedKey === 'utc' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                   {copiedKey === 'utc' ? 'Copied' : 'Copy'}
                 </button>
               </div>
 
-              <div className="p-3 bg-white flex items-center justify-between">
-                <div>
+              <div className="p-3 bg-white flex items-center justify-between gap-2">
+                <div className="min-w-0">
                   <span className="text-slate-500 font-medium block text-2xs">Local Browser Time</span>
-                  <span className="font-mono text-slate-900 font-bold">{parsedDate.toString()}</span>
+                  <span className="font-mono text-slate-900 font-bold break-words">
+                    {mounted ? parsedDate.toString() : parsedDate.toUTCString()}
+                  </span>
                 </div>
                 <button
                   type="button"
-                  onClick={() => copyVal(parsedDate.toString(), 'local')}
-                  className="text-xs font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1 cursor-pointer"
+                  onClick={() => copyVal(mounted ? parsedDate.toString() : parsedDate.toUTCString(), 'local')}
+                  className="text-xs font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1 cursor-pointer shrink-0"
                 >
                   {copiedKey === 'local' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                   {copiedKey === 'local' ? 'Copied' : 'Copy'}

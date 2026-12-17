@@ -172,7 +172,7 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
   return (
     <div className="bg-[#FFFFFF] space-y-16 sm:space-y-20 lg:space-y-24 pb-16">
       <SEO
-        title="Free Online Tools & Calculators | Tooleora"
+        title="Free Online Image, PDF, Text & Calculator Tools | Tooleora"
         description={SITE_DESCRIPTION}
         canonicalPath="/"
         schema={[websiteSchema, organizationSchema]}
@@ -183,19 +183,19 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Hero Editorial Column */}
-            <div className="lg:col-span-7 space-y-5 text-center lg:text-left">
+            <div className="lg:col-span-7 space-y-5 text-center lg:text-left min-w-0">
               <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#0866FF]">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>{TOOLS.length} Free Browser Tools · Runs Locally · No Account Required</span>
               </div>
 
-              <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-extrabold text-[#111111] tracking-tight leading-[1.09]">
+              <h1 className="text-3xl sm:text-5xl lg:text-[50px] font-extrabold text-[#111111] tracking-tight leading-[1.09]">
                 Free Online Tools for{' '}
-                <span className="text-[#0866FF]">Everyday Tasks</span>
+                <span className="text-[#0866FF]">Images, PDFs, Text and Calculations</span>
               </h1>
 
               <p className="text-sm sm:text-base lg:text-[17px] text-[#374151] max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
-                A photo that exceeds an upload limit, a PDF with pages in the wrong order, or a calculation you need to double-check — small tasks should not require complicated software. Tooleora brings together practical image editors, PDF utilities, academic calculators, and text tools in one place so you can work directly in your browser.
+                Compress a photo for an application, combine documents into one PDF, calculate your semester GPA or check an essay&apos;s word count. Choose a tool and start working directly in your browser.
               </p>
 
               {/* Hero Search Workspace */}
@@ -287,7 +287,7 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
             </div>
 
             {/* Hero Visual Showcase Column */}
-            <div className="lg:col-span-5">
+            <div className="lg:col-span-5 min-w-0">
               <HeroWorkflowIllustration />
             </div>
           </div>
@@ -626,7 +626,7 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
               <div className="w-11 h-11 rounded-2xl bg-emerald-50 text-[#16A34A] flex items-center justify-center">
                 <Shield className="w-5 h-5" />
               </div>
-              <h3 className="text-base font-bold text-[#111111]">Client-Side File Handling</h3>
+              <h3 className="text-base font-bold text-[#111111]">Browser-Local File Handling</h3>
               <p className="text-xs sm:text-sm text-[#374151] leading-relaxed font-normal">
                 Images, PDFs, and text inputs stay in your browser session without server file uploads.
               </p>

@@ -28,7 +28,6 @@ import { SEO } from '../components/common/SEO';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { ToolCard } from '../components/common/ToolCard';
 import { AdSenseBanner } from '../components/common/AdSenseBanner';
-import { ImageCompressor } from '../components/tools/image/ImageCompressor';
 import { getCategoryOgImage } from '../config/site';
 import { compressImageClientSide, CompressionResult } from '../utils/imageCompression';
 import { formatBytes } from '../utils/fileHelpers';
@@ -38,6 +37,7 @@ interface ImageCompressorPageProps {
   relatedTools: ToolItem[];
   relatedGuides: GuideItem[];
   schemas: Array<Record<string, any>>;
+  workspaceNode?: React.ReactNode;
 }
 
 type DemoPreset = {
@@ -63,6 +63,7 @@ export function ImageCompressorPage({
   relatedTools,
   relatedGuides,
   schemas,
+  workspaceNode,
 }: ImageCompressorPageProps) {
   const [selectedDemoPreset, setSelectedDemoPreset] = useState<DemoPreset>(DEMO_PRESETS[0]);
   const [demoLoading, setDemoLoading] = useState<boolean>(false);
@@ -169,10 +170,10 @@ export function ImageCompressorPage({
         schema={schemas}
       />
 
-      {/* Section 1: Two-Column Hero on Pure White Canvas */}
-      <section className="pt-6 sm:pt-10 pb-8 sm:pb-12 border-b border-[#E5E7EB]">
+      {/* Section 1: Two-Column Hero on Pure White Canvas (compact above-the-fold flow on mobile) */}
+      <section className="pt-4 sm:pt-8 lg:pt-10 pb-5 sm:pb-8 lg:pb-12 border-b border-[#E5E7EB]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-6">
+          <div className="mb-3 sm:mb-5">
             <Breadcrumbs
               items={[
                 { label: 'Image Tools', href: '/category/image-tools' },
@@ -181,15 +182,15 @@ export function ImageCompressorPage({
             />
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
             {/* Hero Copy */}
-            <div className="lg:col-span-6 space-y-5">
+            <div className="lg:col-span-6 space-y-3 sm:space-y-4 min-w-0">
               <div className="inline-flex items-center gap-2 text-xs font-bold text-[#0866FF]">
                 <Zap className="w-3.5 h-3.5" />
-                <span>Image Optimization · Client-Side Browser Engine</span>
+                <span>Image Optimization · Local Browser Processing</span>
               </div>
 
-              <h1 className="text-3xl sm:text-5xl font-extrabold text-[#111111] tracking-tight leading-[1.08]">
+              <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[#111111] tracking-tight leading-[1.1]">
                 Free Online{' '}
                 <span className="text-[#0866FF]">Image Compressor</span>
               </h1>
@@ -199,14 +200,14 @@ export function ImageCompressorPage({
               </p>
 
               {/* 3 Concise Benefit Indicators */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2">
+              <div className="hidden sm:grid sm:grid-cols-3 gap-3.5 pt-2">
                 <div className="flex items-start gap-2.5">
                   <span className="w-8 h-8 rounded-xl bg-[#EFF5FF] text-[#0866FF] flex items-center justify-center shrink-0">
                     <Zap className="w-4 h-4" />
                   </span>
                   <div>
                     <div className="text-xs font-bold text-[#111111]">Fast Processing</div>
-                    <div className="text-[11px] text-[#374151]">Instant Canvas &amp; UPNG</div>
+                    <div className="text-[11px] text-[#374151]">Instant preview &amp; export</div>
                   </div>
                 </div>
 
@@ -216,7 +217,7 @@ export function ImageCompressorPage({
                   </span>
                   <div>
                     <div className="text-xs font-bold text-[#111111]">No Server Uploads</div>
-                    <div className="text-[11px] text-[#374151]">Runs in browser memory</div>
+                    <div className="text-[11px] text-[#374151]">Runs directly in browser</div>
                   </div>
                 </div>
 
@@ -232,8 +233,8 @@ export function ImageCompressorPage({
               </div>
             </div>
 
-            {/* Hero Compression Visual */}
-            <div className="lg:col-span-6">
+            {/* Hero Compression Visual (Desktop 2-col hero; on mobile interactive workspace leads above the fold) */}
+            <div className="hidden lg:block lg:col-span-6 min-w-0">
               <div className="relative mx-auto max-w-[540px] rounded-3xl bg-[#FFFFFF] border border-[#E5E7EB] shadow-[0_20px_48px_rgba(17,17,17,0.06)] p-4 sm:p-5">
                 <div className="grid grid-cols-12 gap-3 items-center">
                   {/* Source Card */}
@@ -309,10 +310,10 @@ export function ImageCompressorPage({
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 space-y-12 sm:space-y-14">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 space-y-10 sm:space-y-14">
         {/* Section 2: Primary Compression Workspace (MUST retain exact aria-label) */}
-        <section id="compressor-workspace" aria-label="Image Compressor Workspace">
-          <ImageCompressor />
+        <section id="compressor-workspace" aria-label="Image Compressor Workspace" className="min-w-0">
+          {workspaceNode}
         </section>
 
         {/* Section 3: How to Use + Compact Tool Preview */}
@@ -640,7 +641,7 @@ export function ImageCompressorPage({
           {/* Right Column: Perfect For 4-Tile Strip + Compression vs Resizing */}
           <div className="lg:col-span-6 space-y-6">
             <div className="bg-[#FFFFFF] rounded-3xl border border-[#E5E7EB] p-6 sm:p-7 space-y-4">
-              <h3 className="text-base font-extrabold text-[#111111]">Perfect for</h3>
+              <h3 className="text-base font-extrabold text-[#111111]">Common Compression Use Cases</h3>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 {[
                   { icon: Globe, label: 'Websites & Blogs' },
@@ -693,7 +694,7 @@ export function ImageCompressorPage({
                 >
                   <div className="font-bold text-[#111111] mb-1">Photo Size Reducer →</div>
                   <p className="text-[#374151] leading-relaxed">
-                    Iteratively hits strict kilobyte portal caps such as 50 KB or 100 KB.
+                    Adjusts quality steps to meet strict kilobyte portal caps such as 50 KB or 100 KB.
                   </p>
                 </Link>
               </div>
@@ -701,7 +702,7 @@ export function ImageCompressorPage({
           </div>
         </section>
 
-        {/* Section 6: Limitations & Troubleshooting + Quick Fix */}
+        {/* Section 6: Practical Limits & Troubleshooting */}
         <section
           aria-labelledby="limitations-heading"
           className="grid grid-cols-1 lg:grid-cols-12 gap-6"
@@ -712,7 +713,7 @@ export function ImageCompressorPage({
                 <AlertTriangle className="w-4 h-4" />
               </span>
               <h2 id="limitations-heading" className="text-lg sm:text-xl font-extrabold text-[#111111]">
-                Limitations &amp; Technical Boundaries
+                Supported Formats &amp; Practical Limits
               </h2>
             </div>
 
@@ -738,7 +739,7 @@ export function ImageCompressorPage({
                 <span className="w-8 h-8 rounded-xl bg-[#EFF5FF] text-[#0866FF] flex items-center justify-center shrink-0">
                   <Lightbulb className="w-4 h-4" />
                 </span>
-                <h3 className="text-base font-extrabold text-[#111111]">Quick Fixes</h3>
+                <h3 className="text-base font-extrabold text-[#111111]">Troubleshooting Compression Results</h3>
               </div>
 
               <div className="p-3.5 rounded-2xl bg-[#F7F9FC] border border-[#E5E7EB] space-y-2 text-xs text-[#374151]">
@@ -761,7 +762,7 @@ export function ImageCompressorPage({
 
             <div className="text-[11px] text-[#374151] flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5 text-[#16A34A]" />
-              <span>Local browser Canvas &amp; UPNG execution · No external server uploads</span>
+              <span>Local browser processing · No external server uploads</span>
             </div>
           </div>
         </section>

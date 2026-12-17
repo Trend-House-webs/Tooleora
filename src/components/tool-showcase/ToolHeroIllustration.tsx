@@ -178,17 +178,28 @@ function renderDomainHeroCard(tool: ToolItem, extended: ToolExtendedContent) {
   const slug = tool.slug;
 
   if (tool.category === 'pdf') {
+    const pdfInputFormat =
+      slug === 'jpg-to-pdf'
+        ? 'JPG / JPEG'
+        : slug === 'png-to-pdf'
+        ? 'PNG'
+        : slug === 'merge-pdf'
+        ? '2+ PDF Files'
+        : slug === 'split-pdf'
+        ? 'Single PDF'
+        : 'PDF';
+
     return (
       <div className="space-y-3">
         <div className="flex items-center justify-between text-xs font-bold text-[#111111]">
           <span>{extended.preview.title}</span>
-          <span className="font-mono text-[#0866FF]">pdf-lib Client Engine</span>
+          <span className="font-mono text-[#0866FF]">Local PDF Processing</span>
         </div>
         <div className="grid grid-cols-11 gap-2 items-center">
           <div className="col-span-5 rounded-2xl bg-[#F7F9FC] border border-[#E5E7EB] p-3 space-y-2">
             <div className="flex items-center justify-between text-[10px] font-mono text-[#374151]">
               <span>INPUT</span>
-              <span>.PDF / IMG</span>
+              <span>{pdfInputFormat}</span>
             </div>
             <div className="space-y-1.5">
               <div className="h-7 rounded-lg bg-[#FFFFFF] border border-[#E5E7EB] px-2.5 flex items-center justify-between text-[11px] font-semibold text-[#111111]">
@@ -350,8 +361,8 @@ function renderDomainHeroCard(tool: ToolItem, extended: ToolExtendedContent) {
               </div>
             </div>
             <div className="rounded-xl bg-[#EFF5FF] border border-[#0866FF]/25 p-2.5">
-              <div className="text-[10px] text-[#0866FF]">Execution</div>
-              <div className="text-xs font-bold text-[#111111] mt-0.5">Browser Math</div>
+              <div className="text-[10px] text-[#0866FF]">Processing</div>
+              <div className="text-xs font-bold text-[#111111] mt-0.5">Local Formula</div>
             </div>
           </div>
         </div>
@@ -364,7 +375,7 @@ function renderDomainHeroCard(tool: ToolItem, extended: ToolExtendedContent) {
     <div className="space-y-3">
       <div className="flex items-center justify-between text-xs font-bold">
         <span className="text-[#111111]">{extended.preview.title}</span>
-        <span className="font-mono text-[#16A34A]">Client-Side</span>
+        <span className="font-mono text-[#16A34A]">Browser Local</span>
       </div>
       <div className="rounded-2xl bg-[#F7F9FC] border border-[#E5E7EB] p-3.5 space-y-2.5">
         <div className="text-[11px] font-semibold text-[#374151]">{extended.preview.controlLabel}</div>

@@ -699,7 +699,7 @@ export const IMAGE_PDF_EXTENDED_CONTENT: Record<string, ToolExtendedContent> = {
       { icon: 'mail', label: 'Invoice Bundles' },
     ],
     limitations: [
-      'Non-JPG/PNG images (such as WebP) are canvas-normalized locally before pdf-lib embedding.',
+      'Non-JPG/PNG images (such as WebP) are canvas-normalized locally before PDF embedding.',
       'No OCR text layer is generated; output pages contain embedded raster images.',
       'Large batches of 20+ uncompressed smartphone photos can consume noticeable tab RAM.',
       'Up to 50 MB per source image.',
@@ -720,14 +720,14 @@ export const IMAGE_PDF_EXTENDED_CONTENT: Record<string, ToolExtendedContent> = {
     ],
     methodologyFallback: {
       heading: 'How Multi-Image PDF Packing Works',
-      intro: 'Tooleora normalizes source images in the browser and embeds each sheet into a compliant PDF document via pdf-lib.',
+      intro: 'Tooleora normalizes source images and embeds each sheet into a compliant PDF document locally in your browser.',
       cards: [
         {
           title: 'Smart Sheet Scaling',
           body: 'Images are scaled proportionally inside A4, US Letter, or exact-fit page bounds without distortion.',
         },
         {
-          title: 'Local pdf-lib Assembly',
+          title: 'Local PDF Assembly',
           body: 'Page cross-reference tables and streams are generated in memory and downloaded straight as .pdf.',
         },
       ],
@@ -1132,7 +1132,7 @@ export const IMAGE_PDF_EXTENDED_CONTENT: Record<string, ToolExtendedContent> = {
       },
       {
         question: 'What output format does Social Media Image Resizer download?',
-        answer: 'Exports are saved directly as `{filename}-{W}x{H}.jpg` at 92% JPEG quality ready for social uploads.',
+        answer: 'Exports are saved directly as {filename}-{W}x{H}.jpg at 92% JPEG quality ready for social uploads.',
       },
     ],
   },
@@ -1583,28 +1583,28 @@ export const IMAGE_PDF_EXTENDED_CONTENT: Record<string, ToolExtendedContent> = {
       },
     ],
     methodologyFallback: {
-      heading: 'How Iterative KB Convergence Works',
-      intro: 'Instead of guessing one quality percentage, the engine runs binary quality search inside browser Canvas and downscales proportionally only if needed.',
+      heading: 'How Target File-Size Adjustment Works',
+      intro: 'Instead of guessing one quality percentage, the tool tests JPEG and WebP quality steps in your browser and reduces dimensions proportionally only if needed.',
       cards: [
         {
-          title: 'Binary Quality Search',
+          title: 'Step-by-Step Quality Search',
           body: 'Tests JPEG/WebP encoding steps to find the highest clarity setting that stays safely below your target KB ceiling.',
         },
         {
-          title: 'Strict Blob Byte Check',
-          body: 'Every candidate Blob is checked directly (finalSize <= maxBytes) before marking the target achieved.',
+          title: 'Strict File-Size Check',
+          body: 'Every candidate export is measured directly against your KB ceiling before confirming the target has been reached.',
         },
       ],
-      privacyNote: 'All compression iterations run privately inside your browser tab.',
+      privacyNote: 'All compression steps run privately inside your browser tab.',
     },
     faqs: [
       {
         question: 'How does Photo Size Reducer reach strict limits like 20 KB or 50 KB?',
-        answer: 'It runs a binary search over JPEG quality at full resolution first, then progressively scales pixel dimensions down when needed until the output Blob fits under your target cap.',
+        answer: 'It tests lower JPEG quality steps at full resolution first, then scales pixel dimensions down when needed until the exported file fits under your target cap.',
       },
       {
         question: 'Why can very small limits cause blurriness or a warning?',
-        answer: 'Detailed high-resolution photos sometimes cannot fit under tiny caps like 15 KB or 20 KB without visible JPEG artifacts or reduced dimensions; if the target is unreachable, Tooleora shows a clear best-effort warning.',
+        answer: 'Detailed high-resolution photos sometimes cannot fit under tiny caps like 15 KB or 20 KB without visible JPEG compression artifacts or reduced dimensions; if the target is unreachable, Tooleora shows a clear best-effort warning.',
       },
       {
         question: 'Should I use Photo Size Reducer or Image Compressor?',
@@ -1947,7 +1947,7 @@ export const IMAGE_PDF_EXTENDED_CONTENT: Record<string, ToolExtendedContent> = {
       { icon: 'graduation', label: 'Thesis Figures' },
     ],
     limitations: [
-      'Calculates physical print dimensions directly from pixel width and height (`Pixels ÷ DPI`); it does not read or modify embedded EXIF/JFIF DPI header tags.',
+      'Calculates physical print dimensions directly from pixel width and height (Pixels ÷ DPI); it does not read or modify embedded EXIF/JFIF DPI header tags.',
       'True perceived print sharpness also depends on camera focus, motion blur, and prior JPEG compression.',
       'Does not resample, resize, or edit the uploaded file.',
       'Max file upload is 50 MB.',
@@ -1968,7 +1968,7 @@ export const IMAGE_PDF_EXTENDED_CONTENT: Record<string, ToolExtendedContent> = {
     ],
     methodologyFallback: {
       heading: 'How Pixel Dimensions Translate to Physical Print Inches & cm',
-      intro: 'Physical print width and height equal pixel dimensions divided by target print density (`Inches = Pixels ÷ DPI`, `cm = Inches × 2.54`).',
+      intro: 'Physical print width and height equal pixel dimensions divided by target print density (Inches = Pixels ÷ DPI, cm = Inches × 2.54).',
       cards: [
         {
           title: '300, 150 & 72 DPI Benchmarks',
@@ -2251,8 +2251,8 @@ export const IMAGE_PDF_EXTENDED_CONTENT: Record<string, ToolExtendedContent> = {
       },
     ],
     methodologyFallback: {
-      heading: 'How Client-Side PDF Property Inspection Works',
-      intro: 'Checks the %PDF-x.y signature in the file header and uses pdf-lib to read embedded Info dictionary properties locally.',
+      heading: 'How Local PDF Property Inspection Works',
+      intro: 'Checks the PDF signature in the file header and reads embedded Info dictionary properties locally in your browser.',
       cards: [
         {
           title: 'Header & Encryption Verification',
@@ -2285,7 +2285,7 @@ export const IMAGE_PDF_EXTENDED_CONTENT: Record<string, ToolExtendedContent> = {
     ],
   },
   'merge-pdf': {
-    heroTag: 'Document Assembler · Multi-PDF Combiner',
+    heroTag: 'Multi-PDF Combiner · Custom Page Order',
     heroBenefits: [
       { title: 'Sequence Control', subtitle: 'Move up / down ordering' },
       { title: 'Page Count Check', subtitle: 'Per-file & total readout' },
@@ -2346,11 +2346,11 @@ export const IMAGE_PDF_EXTENDED_CONTENT: Record<string, ToolExtendedContent> = {
     ],
     methodologyFallback: {
       heading: 'How Sequential In-Browser PDF Merging Works',
-      intro: 'pdf-lib reads each queued document’s page tree and appends every page in your chosen file order into one combined PDF.',
+      intro: 'Reads each queued document’s page tree locally and appends every page in your chosen file order into one combined PDF.',
       cards: [
         {
           title: 'Native Vector Text & Fonts',
-          body: 'copyPages() transfers existing page objects without rasterizing crisp typography into blurry images.',
+          body: 'Transfers existing page objects directly without rasterizing crisp typography into blurry images.',
         },
         {
           title: 'Preserves Individual Page Dimensions',
@@ -2534,7 +2534,7 @@ export const IMAGE_PDF_EXTENDED_CONTENT: Record<string, ToolExtendedContent> = {
     ],
     methodologyFallback: {
       heading: 'How Permanent PDF Page Rotation Works',
-      intro: 'pdf-lib reads each target page’s existing /Rotate angle and applies your 90°, 180°, or 270° offset modulo 360°.',
+      intro: 'Reads each target page’s existing rotation angle and applies your 90°, 180°, or 270° offset modulo 360°.',
       cards: [
         {
           title: 'All Pages or Specific Pages',
@@ -2628,7 +2628,7 @@ export const IMAGE_PDF_EXTENDED_CONTENT: Record<string, ToolExtendedContent> = {
     ],
     methodologyFallback: {
       heading: 'How In-Browser PDF Page Counting & Dimension Checks Work',
-      intro: 'pdf-lib reads the document’s internal /Pages catalog tree without rendering heavy bitmaps, returning full page totals and physical dimensions.',
+      intro: 'Reads the document’s internal page catalog tree without rendering heavy bitmaps, returning full page totals and physical dimensions.',
       cards: [
         {
           title: 'Fast Catalog Readout',

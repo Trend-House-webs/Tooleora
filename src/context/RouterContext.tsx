@@ -19,17 +19,22 @@ interface RouterProviderProps {
   initialPath?: string;
 }
 
+function normalizeRoutePath(pathname: string): string {
+  const clean = pathname.replace(/\/+$/, '');
+  return clean || '/';
+}
+
 export function RouterProvider({ children, initialPath = '/' }: RouterProviderProps) {
   const [currentPath, setCurrentPath] = useState<string>(() => {
     if (typeof window !== 'undefined') {
-      return window.location.pathname || '/';
+      return normalizeRoutePath(window.location.pathname || '/');
     }
-    return initialPath;
+    return normalizeRoutePath(initialPath);
   });
 
   useEffect(() => {
     const handlePopState = () => {
-      setCurrentPath(window.location.pathname || '/');
+      setCurrentPath(normalizeRoutePath(window.location.pathname || '/'));
     };
 
     window.addEventListener('popstate', handlePopState);

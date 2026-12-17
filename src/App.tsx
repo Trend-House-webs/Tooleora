@@ -16,8 +16,13 @@ import { Link } from './context/RouterContext';
 import { ArrowLeft, Search } from 'lucide-react';
 import { SEO } from './components/common/SEO';
 import type { ToolItem } from './types';
+import { loadToolWorkspace } from './utils/toolWorkspaceLoader';
 
-export type ToolPageComponentType = React.ComponentType<{ tool: ToolItem }>;
+export type ToolPageComponentType = React.ComponentType<{
+  tool: ToolItem;
+  WorkspaceComponent?: React.ComponentType<any>;
+  CompressorPageComponent?: React.ComponentType<any>;
+}>;
 
 function RedirectToPath({ to }: { to: string }) {
   const { navigate } = useRouter();
@@ -28,21 +33,66 @@ function RedirectToPath({ to }: { to: string }) {
   return null;
 }
 
-function AppContent({ ToolPageComponent }: { ToolPageComponent?: ToolPageComponentType }) {
+interface AppContentProps {
+  ToolPageComponent?: ToolPageComponentType;
+  initialToolSlug?: string;
+  InitialToolWorkspace?: React.ComponentType<any>;
+  InitialCompressorPage?: React.ComponentType<any>;
+}
+
+function AppContent({
+  ToolPageComponent,
+  initialToolSlug,
+  InitialToolWorkspace,
+  InitialCompressorPage,
+}: AppContentProps) {
   const { currentPath } = useRouter();
   const [searchModalOpen, setSearchModalOpen] = useState(false);
   const [LoadedToolPage, setLoadedToolPage] = useState<ToolPageComponentType | null>(
     () => ToolPageComponent || null
   );
+  const [toolWorkspaces, setToolWorkspaces] = useState<Record<string, React.ComponentType<any>>>(() =>
+    initialToolSlug && InitialToolWorkspace ? { [initialToolSlug]: InitialToolWorkspace } : {}
+  );
+  const [CompressorPage, setCompressorPage] = useState<React.ComponentType<any> | null>(
+    () => InitialCompressorPage || null
+  );
 
   useEffect(() => {
     const path = currentPath.split('?')[0].replace(/\/+$/, '') || '/';
-    if (path.startsWith('/tools/') && !LoadedToolPage && !ToolPageComponent) {
-      import('./pages/ToolPageWrapper').then((mod) => {
-        setLoadedToolPage(() => mod.ToolPageWrapper);
-      });
+    if (!path.startsWith('/tools/')) return;
+    const slug = path.replace('/tools/', '');
+    let cancelled = false;
+
+    const tasks: Array<Promise<any>> = [];
+    if (!LoadedToolPage && !ToolPageComponent) {
+      tasks.push(
+        import('./pages/ToolPageWrapper').then((mod) => {
+          if (!cancelled) setLoadedToolPage(() => mod.ToolPageWrapper);
+        })
+      );
     }
-  }, [currentPath, LoadedToolPage, ToolPageComponent]);
+    if (!toolWorkspaces[slug] && !(slug === initialToolSlug && InitialToolWorkspace)) {
+      tasks.push(
+        loadToolWorkspace(slug).then((comp) => {
+          if (!cancelled && comp) {
+            setToolWorkspaces((prev) => (prev[slug] ? prev : { ...prev, [slug]: comp }));
+          }
+        })
+      );
+    }
+    if (slug === 'image-compressor' && !CompressorPage && !InitialCompressorPage) {
+      tasks.push(
+        import('./pages/ImageCompressorPage').then((mod) => {
+          if (!cancelled) setCompressorPage(() => mod.ImageCompressorPage);
+        })
+      );
+    }
+
+    return () => {
+      cancelled = true;
+    };
+  }, [currentPath, LoadedToolPage, ToolPageComponent, toolWorkspaces, initialToolSlug, InitialToolWorkspace, CompressorPage, InitialCompressorPage]);
 
   // Global hotkey for Search modal (Cmd+K / Ctrl+K)
   useEffect(() => {
@@ -115,8 +165,17 @@ function AppContent({ ToolPageComponent }: { ToolPageComponent?: ToolPageCompone
       const tool = getToolBySlug(slug);
       if (tool) {
         const ActiveToolPage = ToolPageComponent || LoadedToolPage;
-        if (ActiveToolPage) {
-          return <ActiveToolPage tool={tool} />;
+        const ActiveWorkspace =
+          toolWorkspaces[slug] || (slug === initialToolSlug ? InitialToolWorkspace : undefined);
+        const ActiveCompressorPage = CompressorPage || InitialCompressorPage;
+        if (ActiveToolPage && (ActiveWorkspace || slug !== initialToolSlug && toolWorkspaces[slug])) {
+          return (
+            <ActiveToolPage
+              tool={tool}
+              WorkspaceComponent={ActiveWorkspace}
+              CompressorPageComponent={ActiveCompressorPage}
+            />
+          );
         }
         return (
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -175,7 +234,7 @@ function AppContent({ ToolPageComponent }: { ToolPageComponent?: ToolPageCompone
     <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#111111]">
       <Navbar onOpenSearch={() => setSearchModalOpen(true)} />
 
-      <main className="flex-1 bg-[#FFFFFF]">
+      <main className="flex-1 bg-[#FFFFFF] min-w-0">
         {renderCurrentRoute()}
       </main>
 
@@ -192,13 +251,27 @@ function AppContent({ ToolPageComponent }: { ToolPageComponent?: ToolPageCompone
 export interface AppProps {
   initialPath?: string;
   ToolPageComponent?: ToolPageComponentType;
+  initialToolSlug?: string;
+  InitialToolWorkspace?: React.ComponentType<any>;
+  InitialCompressorPage?: React.ComponentType<any>;
 }
 
-export default function App({ initialPath = '/', ToolPageComponent }: AppProps) {
+export default function App({
+  initialPath = '/',
+  ToolPageComponent,
+  initialToolSlug,
+  InitialToolWorkspace,
+  InitialCompressorPage,
+}: AppProps) {
   return (
     <ThemeProvider>
       <RouterProvider initialPath={initialPath}>
-        <AppContent ToolPageComponent={ToolPageComponent} />
+        <AppContent
+          ToolPageComponent={ToolPageComponent}
+          initialToolSlug={initialToolSlug}
+          InitialToolWorkspace={InitialToolWorkspace}
+          InitialCompressorPage={InitialCompressorPage}
+        />
       </RouterProvider>
     </ThemeProvider>
   );

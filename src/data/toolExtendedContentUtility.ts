@@ -486,7 +486,7 @@ export const UTILITY_EXTENDED_CONTENT: Record<string, ToolExtendedContent> = {
     ],
     methodologyFallback: {
       heading: 'How Web Crypto Sampling & Pool Sizing Work',
-      intro: 'Draws random values from browser Web Crypto (`window.crypto.getRandomValues`) and guarantees at least one character per selected set.',
+      intro: 'Draws random characters in your browser using cryptographic randomness (`window.crypto.getRandomValues`) and guarantees at least one character per selected set.',
       cards: [
         {
           title: 'Cryptographic Random Sampling',
@@ -810,9 +810,9 @@ export const UTILITY_EXTENDED_CONTENT: Record<string, ToolExtendedContent> = {
     preview: {
       title: 'Swatch Sync',
       controlLabel: 'Sample HEX',
-      controlValue: '#FF0000 (or #F00)',
+      controlValue: '#0866FF (or #F00)',
       secondaryLabel: 'Web Formats',
-      secondaryValue: 'rgb(255, 0, 0) · hsl(0, 100%, 50%)',
+      secondaryValue: 'rgb(8, 102, 255) · hsl(217, 100%, 52%)',
       progressPercent: 88,
       ctaLabel: 'Convert Color Values',
     },
@@ -1426,7 +1426,7 @@ export const UTILITY_EXTENDED_CONTENT: Record<string, ToolExtendedContent> = {
     ],
     methodologyFallback: {
       heading: 'How Web Crypto Batch String Generation Works',
-      intro: 'Combines your checked character sets and draws each character index with `crypto.getRandomValues`.',
+      intro: 'Combines your checked character sets and draws each character index with crypto.getRandomValues.',
       cards: [
         {
           title: 'Configurable Character Pools',

@@ -155,10 +155,10 @@ export function NumberToWords() {
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-6">
+    <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-8 shadow-xs space-y-6 min-w-0 max-w-full">
       {/* Top Banner */}
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
+        <div className="min-w-0">
           <h2 className="text-xl font-bold text-slate-900">Number to Words Converter</h2>
           <p className="text-sm text-slate-500 mt-1">
             Convert numbers into words for international documents, bank checks, and Indian lakhs/crores.
@@ -166,7 +166,7 @@ export function NumberToWords() {
         </div>
 
         {/* Case Toggle */}
-        <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-xl text-xs font-semibold text-slate-600">
+        <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-xl text-xs font-semibold text-slate-600 max-w-full">
           {(['title', 'upper', 'lower'] as const).map((fmt) => (
             <button
               key={fmt}
@@ -224,22 +224,22 @@ export function NumberToWords() {
       {/* Outputs */}
       <div className="space-y-4">
         {/* Output 1: Standard Western International Words */}
-        <div className="p-5 rounded-2xl bg-blue-50/70 border border-blue-200">
-          <div className="flex items-center justify-between mb-2">
+        <div className="p-4 sm:p-5 rounded-2xl bg-blue-50/70 border border-blue-200 min-w-0">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
             <span className="text-xs font-bold text-blue-700 uppercase tracking-wide flex items-center gap-1.5">
-              <Globe2 className="w-3.5 h-3.5 text-blue-600" />
-              Standard Western International (Thousands, Millions, Billions)
+              <Globe2 className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+              <span>Standard Western International (Thousands, Millions, Billions)</span>
             </span>
             <button
               type="button"
               onClick={() => copyVal(applyCase(standardResult), 'standard')}
-              className="text-xs font-semibold text-blue-700 hover:text-blue-900 flex items-center gap-1 cursor-pointer bg-white px-2.5 py-1 rounded-lg border border-blue-200 shadow-2xs"
+              className="text-xs font-semibold text-blue-700 hover:text-blue-900 flex items-center gap-1 cursor-pointer bg-white px-2.5 py-1 rounded-lg border border-blue-200 shadow-2xs shrink-0"
             >
               {copiedKey === 'standard' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
               {copiedKey === 'standard' ? 'Copied' : 'Copy Words'}
             </button>
           </div>
-          <p className="text-base sm:text-lg font-bold text-slate-900 leading-relaxed font-sans">
+          <p className="text-base sm:text-lg font-bold text-slate-900 leading-relaxed font-sans break-words">
             {applyCase(standardResult)}
           </p>
           <span className="text-2xs text-blue-600/80 block mt-1">
@@ -248,22 +248,22 @@ export function NumberToWords() {
         </div>
 
         {/* Output 2: South Asian / Indian System (Lakhs & Crores) */}
-        <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200">
-          <div className="flex items-center justify-between mb-2">
+        <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 min-w-0">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
             <span className="text-xs font-bold text-slate-700 uppercase tracking-wide flex items-center gap-1.5">
-              <Hash className="w-3.5 h-3.5 text-indigo-600" />
-              Indian Numbering System (Lakhs & Crores)
+              <Hash className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
+              <span>Indian Numbering System (Lakhs &amp; Crores)</span>
             </span>
             <button
               type="button"
               onClick={() => copyVal(applyCase(indianResult), 'indian')}
-              className="text-xs font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-1 cursor-pointer bg-white px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs"
+              className="text-xs font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-1 cursor-pointer bg-white px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs shrink-0"
             >
               {copiedKey === 'indian' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
               {copiedKey === 'indian' ? 'Copied' : 'Copy Indian Words'}
             </button>
           </div>
-          <p className="text-base sm:text-lg font-bold text-slate-900 leading-relaxed font-sans">
+          <p className="text-base sm:text-lg font-bold text-slate-900 leading-relaxed font-sans break-words">
             {applyCase(indianResult)}
           </p>
           <span className="text-2xs text-slate-500 block mt-1">
@@ -272,15 +272,15 @@ export function NumberToWords() {
         </div>
 
         {/* Output 3: Currency & Bank Check Writing Format */}
-        <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+        <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 min-w-0">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-bold text-slate-700 uppercase tracking-wide flex items-center gap-1.5">
-              <DollarSign className="w-3.5 h-3.5 text-emerald-600" />
-              Amount in Words & Check Writing Currency Format
+              <DollarSign className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+              <span>Amount in Words &amp; Check Writing Currency Format</span>
             </span>
 
             {/* Currency selector */}
-            <div className="flex items-center gap-1 p-0.5 bg-slate-200/80 rounded-lg text-2xs font-semibold">
+            <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-200/80 rounded-lg text-2xs font-semibold max-w-full">
               {[
                 { code: 'USD', label: 'USD ($)' },
                 { code: 'INR', label: 'INR (₹ Rupees)' },
@@ -304,11 +304,11 @@ export function NumberToWords() {
             </div>
           </div>
 
-          <p className="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed font-sans">
+          <p className="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed font-sans break-words">
             {applyCase(currencyResult)}
           </p>
 
-          <div className="flex items-center justify-between pt-2 border-t border-slate-200 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200 text-xs">
             <span className="text-2xs text-slate-500">
               {selectedCurrency === 'INR'
                 ? 'Formatted using Indian numbering (Rupees & Paise) for cheques and vouchers.'
@@ -317,7 +317,7 @@ export function NumberToWords() {
             <button
               type="button"
               onClick={() => copyVal(applyCase(currencyResult), 'currency')}
-              className="text-xs font-semibold text-slate-700 hover:text-slate-900 flex items-center gap-1 cursor-pointer bg-white px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs"
+              className="text-xs font-semibold text-slate-700 hover:text-slate-900 flex items-center gap-1 cursor-pointer bg-white px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs shrink-0"
             >
               {copiedKey === 'currency' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
               {copiedKey === 'currency' ? 'Copied' : 'Copy Amount in Words'}

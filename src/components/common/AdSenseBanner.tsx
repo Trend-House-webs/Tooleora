@@ -53,26 +53,52 @@ export function AdSenseBanner({
       }
     };
 
-    const observer = new MutationObserver(checkAdStatus);
-    observer.observe(insEl, { attributes: true, attributeFilter: ['data-ad-status'] });
+    const mutationObserver = new MutationObserver(checkAdStatus);
+    mutationObserver.observe(insEl, { attributes: true, attributeFilter: ['data-ad-status'] });
 
-    // Avoid duplicate initialization on the same element instance
-    if (!isPushedRef.current) {
+    let resizeObserver: ResizeObserver | null = null;
+
+    const tryPushAd = (): boolean => {
+      if (isPushedRef.current || !insEl.isConnected) return true;
+      if (insEl.getAttribute('data-adsbygoogle-status')) {
+        isPushedRef.current = true;
+        return true;
+      }
+      // Require visible layout and non-zero width before calling adsbygoogle.push({})
+      if (insEl.offsetParent === null) return false;
+      const rect = insEl.getBoundingClientRect();
+      if (rect.width <= 0) return false;
+
       try {
         (window.adsbygoogle = window.adsbygoogle || []).push({});
         isPushedRef.current = true;
+        return true;
       } catch (err) {
-        // In React SPAs, duplicate push or adblocker blocking may throw a TagError.
-        // Suppress gracefully so app execution and user experience never breaks.
-        if (process.env.NODE_ENV !== 'production') {
+        if (import.meta.env?.DEV) {
           console.warn('AdSense push notice:', err);
         }
+        return true;
       }
+    };
+
+    if (!tryPushAd() && typeof ResizeObserver !== 'undefined') {
+      resizeObserver = new ResizeObserver(() => {
+        if (tryPushAd() && resizeObserver) {
+          resizeObserver.disconnect();
+          resizeObserver = null;
+        }
+      });
+      resizeObserver.observe(insEl);
     }
 
     checkAdStatus();
-    return () => observer.disconnect();
-  }, [adReady]);
+    return () => {
+      mutationObserver.disconnect();
+      if (resizeObserver) {
+        resizeObserver.disconnect();
+      }
+    };
+  }, [adReady, slot, client]);
 
   // If AdSense is disabled or credentials are not configured, do not render
   if (!adReady) {

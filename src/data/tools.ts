@@ -498,104 +498,104 @@ export const CATEGORIES: CategoryInfo[] = [
     get description() {
       const sCount = TOOLS.filter((t) => t.category === 'student').length;
       const uCount = TOOLS.filter((t) => t.category === 'utility').length;
-      return `Real assignments rarely stay inside one category. Filter all ${sCount} academic calculators and ${uCount} text and developer utilities side by side in one workspace.`;
+      return `Focused workflows for calculating semester results, preparing assignments, checking essay length, organizing study sessions, and finalizing submissions (${sCount} academic solvers + ${uCount} utilities).`;
     },
     icon: 'GraduationCapIcon',
     metaTitle: 'Student Productivity & Assignment Tools | Tooleora',
-    metaDescription: 'Prepare coursework with academic calculators, writing counters, reading-time estimates, study timers, and everyday browser utilities.',
+    metaDescription: 'Calculate semester results, check essay length, prepare assignments, organize study sessions, and format files for submission right in your browser.',
     get introParagraph() {
       const sCount = TOOLS.filter((t) => t.category === 'student').length;
       const uCount = TOOLS.filter((t) => t.category === 'utility').length;
       const total = TOOLS.filter((t) => t.category === 'student' || t.category === 'utility' || t.category === 'student-utility').length;
-      return `Writing an essay, finishing a lab report, or planning exam week often blends calculations, text editing, time management, and data formatting. The Student & Productivity Hub brings together all ${sCount} academic solvers and ${uCount} text or developer utilities (${total} tools total) with instant sub-tabs so you can move smoothly between GPA calculations, word counters, reading-time estimates, JSON validation, and Pomodoro study blocks.`;
+      return `Coursework rarely fits into one box. Whether you are calculating semester results, preparing assignments, checking an essay’s word and sentence count, organizing focused study sessions, or formatting lab submissions, this hub brings ${sCount} academic calculators and ${uCount} everyday text and formatting utilities (${total} tools total) into one filterable workspace.`;
     },
     get highlights() {
       const sCount = TOOLS.filter((t) => t.category === 'student').length;
       const uCount = TOOLS.filter((t) => t.category === 'utility').length;
       const total = TOOLS.filter((t) => t.category === 'student' || t.category === 'utility' || t.category === 'student-utility').length;
       return [
-        `Unified ${total}-tool directory with instant tab switching between Academic Solvers (${sCount}) and Daily Utilities (${uCount})`,
-        'Writing & Research Suite: Word Counter, Character Counter, Sentence Counter, Reading Time, and Text Cleaner',
-        'Computer Science & Data Lab Suite: JSON Formatter, Base64/URL Encoders, UUIDs, Timestamps, and Scientific Calculator',
-        'Coursework & Exam Planning Suite: GPA, CGPA, Weighted Grade, Marks Percentage, Fractions, Ratios, and Study Timers',
+        `Unified ${total}-tool student workspace combining Academic Solvers (${sCount}) and Daily Utilities (${uCount})`,
+        'Calculating Semester Results: GPA, CGPA, Weighted Final Grade Targets, and Marks Percentage',
+        'Checking Essay Length & Assignment Drafts: Word Counter, Character Counter, Sentence Counter, Reading Time, and Text Cleaner',
+        'Organizing Study Sessions & Submission Prep: Pomodoro & Study Timers, Exam Countdowns, Unit Converter, and JSON Formatting',
       ];
     },
     toolTypes: [
       {
-        title: 'Writing, Essay & Presentation Preparation',
-        description: 'Draft, clean, and time written essays, reports, and spoken presentations.',
+        title: 'Calculating Semester Results & Grade Projections',
+        description: 'Track credit-weighted GPA, multi-term CGPA, marks percentages, and the final exam score needed to hit a target grade.',
+        whenToChoose: 'Use GPA Calculator, CGPA Calculator, Grade Calculator, and Marks Percentage Calculator before midterm or final exams.',
+        toolSlugs: ['gpa-calculator', 'cgpa-calculator', 'grade-calculator', 'marks-percentage-calculator'],
+      },
+      {
+        title: 'Checking Essay Length & Cleaning Drafts',
+        description: 'Verify essay word and character limits, inspect sentence lengths, estimate presentation speaking time, and clean copied formatting.',
         whenToChoose: 'Use Word Counter, Character Counter, Sentence Counter, Reading Time Calculator, Text Cleaner, and Text Case Converter together.',
         toolSlugs: ['word-counter', 'character-counter', 'sentence-counter', 'reading-time-calculator', 'text-cleaner', 'text-case-converter', 'remove-duplicate-lines'],
       },
       {
-        title: 'Computer Science, Web Dev & Technical Labs',
-        description: 'Validate JSON payloads, encode strings, generate test IDs, and convert timestamps during coursework labs.',
-        whenToChoose: 'Use JSON Formatter, Base64 Encoder/Decoder, URL Encoder/Decoder, UUID Generator, Timestamp Converter, Random String Generator, and Color Converter.',
-        toolSlugs: ['json-formatter', 'base64-encoder-decoder', 'url-encoder-decoder', 'uuid-generator', 'timestamp-converter', 'random-string-generator', 'password-generator', 'color-converter'],
+        title: 'Preparing Assignments & Problem Sets',
+        description: 'Work through step-by-step fractions, ratios, percentage changes, averages, physical unit conversions, and scientific equations.',
+        whenToChoose: 'Use Fraction Calculator, Ratio Calculator, Percentage calculators, Average Calculator, Unit Converter, and Scientific Calculator.',
+        toolSlugs: ['fraction-calculator', 'ratio-calculator', 'percentage-calculator', 'percentage-increase-calculator', 'percentage-decrease-calculator', 'average-calculator', 'unit-converter', 'scientific-calculator'],
       },
       {
-        title: 'Quantitative Math, Statistics & Measurement',
-        description: 'Check fractions, ratios, percentage changes, averages, physical units, and scientific formulas.',
-        whenToChoose: 'Use Scientific Calculator, Fraction Calculator, Ratio Calculator, Percentage tools, Average Calculator, and Unit Converter.',
-        toolSlugs: ['scientific-calculator', 'fraction-calculator', 'ratio-calculator', 'percentage-calculator', 'percentage-increase-calculator', 'percentage-decrease-calculator', 'average-calculator', 'random-number-generator', 'unit-converter'],
-      },
-      {
-        title: 'Academic Standing, Schedules & Study Focus',
-        description: 'Project GPA/CGPA and final exam scores while managing study blocks and deadlines.',
-        whenToChoose: 'Use GPA, CGPA, Grade, and Marks Percentage calculators alongside Pomodoro Timer, Study Timer, Date Difference Calculator, and QR Code Generator.',
-        toolSlugs: ['gpa-calculator', 'cgpa-calculator', 'grade-calculator', 'marks-percentage-calculator', 'pomodoro-timer', 'study-timer', 'date-difference-calculator', 'age-calculator', 'qr-code-generator'],
+        title: 'Organizing Study Sessions & Preparing Submissions',
+        description: 'Pace revision blocks, count days to exam deadlines, and format technical or lab files cleanly before submission.',
+        whenToChoose: 'Use Pomodoro Timer, Study Timer, Date Difference Calculator, JSON Formatter, Base64/URL Encoders, UUIDs, and QR Code Generator.',
+        toolSlugs: ['pomodoro-timer', 'study-timer', 'date-difference-calculator', 'age-calculator', 'json-formatter', 'base64-encoder-decoder', 'url-encoder-decoder', 'uuid-generator', 'timestamp-converter', 'qr-code-generator'],
       },
     ],
     comparisonTable: [
       {
+        recommendedTool: 'GPA Calculator',
+        toolSlug: 'gpa-calculator',
+        task: 'Calculate semester results across credit hours and grading scales',
+        whyChoose: 'Supports 4.0, 4.33, and 5.0 scales with course credit weighting.',
+        outputFormat: 'Credit-weighted GPA',
+      },
+      {
         recommendedTool: 'Word Counter',
         toolSlug: 'word-counter',
-        task: 'Track essay word targets, readability, and length limits',
-        whyChoose: 'Pairs live word and paragraph totals with reading-time context.',
+        task: 'Check essay length, reading time, and paragraph totals',
+        whyChoose: 'Pairs live word goals and readability with presentation speaking times.',
         outputFormat: 'Live text stats',
       },
       {
         recommendedTool: 'Grade Calculator',
         toolSlug: 'grade-calculator',
-        task: 'Find needed final exam score from current weights',
-        whyChoose: 'Solves weighted course targets clearly before finals week.',
+        task: 'Find needed final exam score from current coursework weights',
+        whyChoose: 'Shows whether a target grade is still mathematically achievable.',
         outputFormat: 'Percentage target',
-      },
-      {
-        recommendedTool: 'JSON Formatter',
-        toolSlug: 'json-formatter',
-        task: 'Debug and format JSON data for computer science labs',
-        whyChoose: 'Validates structure locally and highlights syntax mistakes.',
-        outputFormat: 'Formatted JSON',
       },
       {
         recommendedTool: 'Pomodoro Timer',
         toolSlug: 'pomodoro-timer',
-        task: 'Run structured 25-minute focus and 5-minute break intervals',
-        whyChoose: 'Built for consistent study pacing right inside your browser tab.',
+        task: 'Organize structured 25-minute focus and 5-minute break blocks',
+        whyChoose: 'Keeps study sessions paced directly inside your browser tab.',
         outputFormat: 'Countdown timer',
       },
     ],
     workflows: [
       {
-        title: 'Essay & Research Paper Workflow',
-        scenario: 'Clean research excerpts, verify length caps, and pace an oral presentation.',
+        title: 'Essay Checking & Presentation Prep Workflow',
+        scenario: 'Clean research notes, confirm assignment length limits, and time an oral summary.',
         steps: [
-          'Clean pasted quotes and spacing using Text Cleaner.',
-          'Check exact word and sentence counts in Word Counter and Sentence Counter.',
-          'Estimate speaking time for presentation slides via Reading Time Calculator.',
+          'Remove stray spacing from copied quotes in Text Cleaner.',
+          'Verify word, character, and sentence counts in Word Counter and Sentence Counter.',
+          'Estimate oral presentation pacing with Reading Time Calculator.',
         ],
         toolSlugs: ['text-cleaner', 'word-counter', 'reading-time-calculator'],
       },
       {
-        title: 'Lab Report & Technical Assignment Workflow',
-        scenario: 'Convert experimental units, validate data files, and cite calculations.',
+        title: 'Exam Prep, Results & Lab Submission Workflow',
+        scenario: 'Schedule study blocks, verify target exam scores, and format lab data for turn-in.',
         steps: [
-          'Convert metric/imperial lab units via Unit Converter.',
-          'Check averages and percentage changes with Average & Percentage Calculators.',
-          'Validate structured JSON output in JSON Formatter before submission.',
+          'Run timed revision intervals using Pomodoro Timer or Study Timer.',
+          'Calculate target final exam scores in Grade Calculator and term standings in GPA Calculator.',
+          'Check experimental units in Unit Converter and validate structured lab data in JSON Formatter.',
         ],
-        toolSlugs: ['unit-converter', 'average-calculator', 'json-formatter'],
+        toolSlugs: ['pomodoro-timer', 'grade-calculator', 'gpa-calculator', 'unit-converter', 'json-formatter'],
       },
     ],
     get count() {
@@ -733,7 +733,7 @@ export const TOOLS: ToolItem[] = [
       processDetail: '50% quick scale · Ratio Locked: Height = Math.round(2000 ÷ (4000 / 3000)) = 1500 px.',
       outputLabel: 'Resized Output',
       outputValue: '2000 × 1500 px (3.0 MP)',
-      outputDetail: 'Exported as `{name}-2000x1500.jpg` · Zero stretching or distortion.',
+      outputDetail: 'Exported as {name}-2000x1500.jpg · Zero stretching or distortion.',
       metrics: [
         { label: 'Original Pixels', value: '4000 × 3000', subtext: '12,000,000 pixels' },
         { label: 'Scale Preset', value: '50% (Ratio Locked)', subtext: '25%, 50%, 75%, 200%' },
@@ -772,12 +772,12 @@ export const TOOLS: ToolItem[] = [
     metaDescription: 'Convert JPG and JPEG photos into lossless PNG files in your browser while preserving the exact pixel width and height without extra loss.',
     icon: 'FileImage',
     isPopular: true,
-    usageGuide: 'Select a `.jpg` or `.jpeg` image to decode it onto an HTML5 Canvas and save a lossless `.png` copy at the same pixel width and height. Converting a JPEG to PNG prevents fresh JPEG generation loss during graphic edits, though it does not sharpen prior compression artifacts or automatically erase a solid background. Compare Original File Size and Converted PNG Size, then click Download PNG Image. Learn more in [JPG vs PNG vs WebP Format Guide](/guides/jpg-vs-png-vs-webp).',
+    usageGuide: 'Select a .jpg or .jpeg image to decode it onto an HTML5 Canvas and save a lossless .png copy at the same pixel width and height. Converting a JPEG to PNG prevents fresh JPEG generation loss during graphic edits, though it does not sharpen prior compression artifacts or automatically erase a solid background. Compare Original File Size and Converted PNG Size, then click Download PNG Image. Learn more in [JPG vs PNG vs WebP Format Guide](/guides/jpg-vs-png-vs-webp).',
     howToUse: [
       {
         step: 1,
         title: 'Select a JPG or JPEG File',
-        description: 'Drop any `.jpg` or `.jpeg` image from your device into the browser dropzone.',
+        description: 'Drop any .jpg or .jpeg image from your device into the browser dropzone.',
       },
       {
         step: 2,
@@ -792,7 +792,7 @@ export const TOOLS: ToolItem[] = [
       {
         step: 4,
         title: 'Download Converted PNG',
-        description: 'Click Download PNG Image to save `{filename}-converted.png` to your device.',
+        description: 'Click Download PNG Image to save {filename}-converted.png to your device.',
       },
     ],
     visualExample: {
@@ -829,12 +829,12 @@ export const TOOLS: ToolItem[] = [
     metaDescription: 'Convert PNG images to JPEG online. Choose white, black, or a custom fill color for transparent areas and adjust the JPEG output quality.',
     icon: 'ArrowRightLeft',
     isPopular: true,
-    usageGuide: 'Upload a `.png` file, choose a Background Color for Transparent Areas (White `#ffffff`, Black `#000000`, or a custom color picker/hex value), and adjust the Output Quality slider from 10% to 100% (default 90%). Transparent regions composite cleanly onto your chosen background color before encoding, and you can compare Original File Size and Converted JPG Size before downloading.',
+    usageGuide: 'Upload a .png file, choose a Background Color for Transparent Areas (White `#ffffff`, Black `#000000`, or a custom color picker/hex value), and adjust the Output Quality slider from 10% to 100% (default 90%). Transparent regions composite cleanly onto your chosen background color before encoding, and you can compare Original File Size and Converted JPG Size before downloading.',
     howToUse: [
       {
         step: 1,
         title: 'Select Your PNG Image',
-        description: 'Drop an opaque or transparent `.png` photo, screenshot, or cutout into the converter.',
+        description: 'Drop an opaque or transparent .png photo, screenshot, or cutout into the converter.',
       },
       {
         step: 2,
@@ -887,12 +887,12 @@ export const TOOLS: ToolItem[] = [
     icon: 'Zap',
     isFeatured: true,
     badge: 'Next-Gen',
-    usageGuide: 'Select a `.jpg` or `.jpeg` photo and adjust the Output Quality slider (10% to 100% in 5% steps, defaulting to 90%) to balance visual clarity and byte weight. Actual file size changes depend on how heavily the original JPEG was compressed and your chosen quality setting, so review the live Original File Size vs. Converted WEBP Size comparison before downloading.',
+    usageGuide: 'Select a .jpg or .jpeg photo and adjust the Output Quality slider (10% to 100% in 5% steps, defaulting to 90%) to balance visual clarity and byte weight. Actual file size changes depend on how heavily the original JPEG was compressed and your chosen quality setting, so review the live Original File Size vs. Converted WEBP Size comparison before downloading.',
     howToUse: [
       {
         step: 1,
         title: 'Select a JPG or JPEG Image',
-        description: 'Upload a `.jpg` or `.jpeg` photo from your device into the browser workspace.',
+        description: 'Upload a .jpg or .jpeg photo from your device into the browser workspace.',
       },
       {
         step: 2,
@@ -907,7 +907,7 @@ export const TOOLS: ToolItem[] = [
       {
         step: 4,
         title: 'Download Converted WebP',
-        description: 'Click Download WEBP Image to save `{filename}-converted.webp` at its original pixel dimensions.',
+        description: 'Click Download WEBP Image to save {filename}-converted.webp at its original pixel dimensions.',
       },
     ],
     visualExample: {
@@ -943,12 +943,12 @@ export const TOOLS: ToolItem[] = [
     metaTitle: 'Convert PNG to WebP with Transparency | Tooleora',
     metaDescription: 'Convert opaque or transparent PNG graphics to WebP online. Preserve alpha channels, adjust quality from 10% to 100%, and check file size.',
     icon: 'Layers',
-    usageGuide: 'Select a `.png` file and set the Output Quality slider between 10% and 100% (default 90%) to export `.webp` while keeping transparent regions intact. Inspect the preview on a dotted canvas alongside Original File Size and Converted WEBP Size, then click Download WEBP Image. For merchants preparing transparent product cutouts and managing online catalog workflows, you can also explore e-commerce seller utilities on [SellersKit](https://sellerskit.online).',
+    usageGuide: 'Select a .png file and set the Output Quality slider between 10% and 100% (default 90%) to export .webp while keeping transparent regions intact. Inspect the preview on a dotted canvas alongside Original File Size and Converted WEBP Size, then click Download WEBP Image. For merchants preparing transparent product cutouts and managing online catalog workflows, you can also explore e-commerce seller utilities on [SellersKit](https://sellerskit.online).',
     howToUse: [
       {
         step: 1,
         title: 'Select a PNG Graphic or Photo',
-        description: 'Upload any opaque or transparent `.png` file into the conversion workspace.',
+        description: 'Upload any opaque or transparent .png file into the conversion workspace.',
       },
       {
         step: 2,
@@ -963,7 +963,7 @@ export const TOOLS: ToolItem[] = [
       {
         step: 4,
         title: 'Download WebP Image',
-        description: 'Click Download WEBP Image to save `{filename}-converted.webp` with transparency intact.',
+        description: 'Click Download WEBP Image to save {filename}-converted.webp with transparency intact.',
       },
     ],
     visualExample: {
@@ -999,12 +999,12 @@ export const TOOLS: ToolItem[] = [
     metaTitle: 'Convert WebP to JPG Online | Tooleora',
     metaDescription: 'Convert downloaded WebP images to widely supported JPG format online. Fill transparent regions with solid color and tune output quality.',
     icon: 'Repeat',
-    usageGuide: 'Select a `.webp` image, pick a Background Color for Transparent Areas (`#ffffff`, `#000000`, or any custom hex color) in case your WebP file contains transparent margins, and set Output Quality from 10% to 100% (default 90%). Check Original File Size against Converted JPG Size, then click Download JPG Image.',
+    usageGuide: 'Select a .webp image, pick a Background Color for Transparent Areas (`#ffffff`, `#000000`, or any custom hex color) in case your WebP file contains transparent margins, and set Output Quality from 10% to 100% (default 90%). Check Original File Size against Converted JPG Size, then click Download JPG Image.',
     howToUse: [
       {
         step: 1,
         title: 'Select a WebP File',
-        description: 'Upload any `.webp` photo or graphic saved from a website or app.',
+        description: 'Upload any .webp photo or graphic saved from a website or app.',
       },
       {
         step: 2,
@@ -1019,7 +1019,7 @@ export const TOOLS: ToolItem[] = [
       {
         step: 4,
         title: 'Download Standard JPG',
-        description: 'Click Download JPG Image to save `{filename}-converted.jpg` at full native pixel dimensions.',
+        description: 'Click Download JPG Image to save {filename}-converted.jpg at full native pixel dimensions.',
       },
     ],
     visualExample: {
@@ -1055,12 +1055,12 @@ export const TOOLS: ToolItem[] = [
     metaTitle: 'Convert WebP to PNG Online | Tooleora',
     metaDescription: 'Convert WebP graphics, stickers, and photos to lossless PNG files in your browser while preserving full RGBA transparency and pixels.',
     icon: 'RefreshCw',
-    usageGuide: 'Upload a `.webp` image to decode its RGBA pixel grid at original resolution and save a lossless `.png` copy with transparent areas intact. Compare Original File Size against Converted PNG Size in the summary bar and click Download PNG Image.',
+    usageGuide: 'Upload a .webp image to decode its RGBA pixel grid at original resolution and save a lossless .png copy with transparent areas intact. Compare Original File Size against Converted PNG Size in the summary bar and click Download PNG Image.',
     howToUse: [
       {
         step: 1,
         title: 'Select a WebP Image',
-        description: 'Drop any opaque or transparent `.webp` graphic, sticker, or photo into the converter.',
+        description: 'Drop any opaque or transparent .webp graphic, sticker, or photo into the converter.',
       },
       {
         step: 2,
@@ -1075,7 +1075,7 @@ export const TOOLS: ToolItem[] = [
       {
         step: 4,
         title: 'Download Lossless PNG',
-        description: 'Click Download PNG Image to save `{filename}-converted.png` at 100% original resolution.',
+        description: 'Click Download PNG Image to save {filename}-converted.png at 100% original resolution.',
       },
     ],
     visualExample: {
@@ -1191,12 +1191,12 @@ export const TOOLS: ToolItem[] = [
       {
         step: 4,
         title: 'Crop & Download PNG',
-        description: 'Click Crop & Download PNG to extract the selected region as a lossless `.png` file.',
+        description: 'Click Crop & Download PNG to extract the selected region as a lossless .png file.',
       },
     ],
     visualExample: {
       title: 'Extracting a Centered 1:1 Square Avatar from a 1920×1080 Photo',
-      caption: 'Cropping extracts the exact rectangular pixel sub-grid `(Offset X, Offset Y, Crop Width, Crop Height)` without resampling.',
+      caption: 'Cropping extracts the exact rectangular pixel sub-grid (Offset X, Offset Y, Crop Width, Crop Height) without resampling.',
       inputLabel: 'Original Canvas',
       inputValue: '1920 × 1080 px (16:9)',
       inputDetail: 'Landscape photo with extra horizontal background on left and right.',
@@ -1227,7 +1227,7 @@ export const TOOLS: ToolItem[] = [
     metaTitle: 'Rotate and Flip Images in One Tool | Tooleora',
     metaDescription: 'Rotate images 90° left or right and mirror horizontally or vertically in one browser workspace. Export a lossless PNG in a single pass.',
     icon: 'RotateCw',
-    usageGuide: 'Upload a JPG, PNG, WebP, GIF, or BMP file and combine 90° Left, 90° Right, Flip Horizontal, and Flip Vertical controls in any sequence. The workspace tracks cumulative rotation (`0°`, `90°`, `180°`, `270°`) and active mirror states, transposes dimensions on 90°/270° rotations so no corners are clipped, and exports a single-pass lossless PNG.',
+    usageGuide: 'Upload a JPG, PNG, WebP, GIF, or BMP file and combine 90° Left, 90° Right, Flip Horizontal, and Flip Vertical controls in any sequence. The workspace tracks cumulative rotation (`0°`, 90°, 180°, 270°) and active mirror states, transposes dimensions on 90°/270° rotations so no corners are clipped, and exports a single-pass lossless PNG.',
     howToUse: [
       {
         step: 1,
@@ -1361,7 +1361,7 @@ export const TOOLS: ToolItem[] = [
       {
         step: 4,
         title: 'Download Platform-Ready JPG',
-        description: 'Click Download Resized Image to export `{filename}-{W}x{H}.jpg` at 92% JPEG quality.',
+        description: 'Click Download Resized Image to export {filename}-{W}x{H}.jpg at 92% JPEG quality.',
       },
     ],
     visualExample: {
@@ -1400,22 +1400,22 @@ export const TOOLS: ToolItem[] = [
     isFeatured: true,
     isPopular: true,
     badge: 'Popular',
-    usageGuide: 'Percentage questions generally involve finding a part of a whole, expressing a part as a percentage, or comparing two values over time. Choose one of the three calculation modes to match your question: (1) **What is X% of Y?** (`(X ÷ 100) × Y`, such as 15% of 240 = `36`); (2) **X is what % of Y?** (`(X ÷ Y) × 100`, such as 45 out of 180 = `25%`); and (3) **% Increase / Decrease** for directional changes between starting and ending values (`((Final − Initial) ÷ Initial) × 100`). Note that percentage change compares relative differences, whereas percentage points measure the arithmetic difference between two percentages. For dedicated growth or reduction breakdowns, use our [Percentage Increase Calculator](/tools/percentage-increase-calculator) or [Percentage Decrease Calculator](/tools/percentage-decrease-calculator).',
+    usageGuide: 'Percentage questions generally involve finding a part of a whole, expressing a part as a percentage, or comparing two values over time. Choose one of the three calculation modes to match your question: (1) **What is X% of Y?** (`(X ÷ 100) × Y`, such as 15% of 240 = 36); (2) **X is what % of Y?** (`(X ÷ Y) × 100`, such as 45 out of 180 = 25%); and (3) **% Increase / Decrease** for directional changes between starting and ending values (`((Final − Initial) ÷ Initial) × 100`). Note that percentage change compares relative differences, whereas percentage points measure the arithmetic difference between two percentages. For dedicated growth or reduction breakdowns, use our [Percentage Increase Calculator](/tools/percentage-increase-calculator) or [Percentage Decrease Calculator](/tools/percentage-decrease-calculator).',
     howToUse: [
       {
         step: 1,
         title: 'Mode 1: Find X% of Y',
-        description: 'Enter Percentage (X) and Of Value (Y) to compute `(X ÷ 100) × Y` (e.g., 15% of 240 = 36).',
+        description: 'Enter Percentage (X) and Of Value (Y) to compute (X ÷ 100) × Y (e.g., 15% of 240 = 36).',
       },
       {
         step: 2,
         title: 'Mode 2: Find What % X Is of Y',
-        description: 'Enter Part Value (X) and Total / Whole (Y) to compute `(X ÷ Y) × 100` (e.g., 45 of 180 = 25%).',
+        description: 'Enter Part Value (X) and Total / Whole (Y) to compute (X ÷ Y) × 100 (e.g., 45 of 180 = 25%).',
       },
       {
         step: 3,
         title: 'Mode 3: Calculate Directional % Change',
-        description: 'Enter Initial Value (From) and Final Value (To) to measure `((To − From) ÷ From) × 100`.',
+        description: 'Enter Initial Value (From) and Final Value (To) to measure ((To − From) ÷ From) × 100.',
       },
       {
         step: 4,
@@ -1533,7 +1533,7 @@ export const TOOLS: ToolItem[] = [
     isFeatured: true,
     isPopular: true,
     badge: 'Academic',
-    usageGuide: 'Grade Point Average measures academic performance using grade points and course credit hours, where higher-credit courses carry more weight. Select your grading scale—Standard 4.0 Scale (`A+/A = 4.0`), Honors 4.33 Scale (`A+ = 4.33`), or 5.0 Scale (`A+/A = 5.0`)—enter each course with its credit hours (`0.5` to `12`) and letter grade (`A+` through `F`), and review total credits, quality points, and your credit-weighted GPA (`∑(Credits × Grade Points) ÷ Total Credits`). You can also enter Prior Total Credits Completed and Prior Cumulative GPA to view an updated cumulative result, or compare multi-term averages in our [CGPA Calculator](/tools/cgpa-calculator) and single-course weights in [Grade Calculator](/tools/grade-calculator). Use the grade-point equivalents published by your actual institution.',
+    usageGuide: 'Grade Point Average measures academic performance using grade points and course credit hours, where higher-credit courses carry more weight. Select your grading scale—Standard 4.0 Scale (`A+/A = 4.0`), Honors 4.33 Scale (`A+ = 4.33`), or 5.0 Scale (`A+/A = 5.0`)—enter each course with its credit hours (`0.5` to 12) and letter grade (`A+` through F), and review total credits, quality points, and your credit-weighted GPA (`∑(Credits × Grade Points) ÷ Total Credits`). You can also enter Prior Total Credits Completed and Prior Cumulative GPA to view an updated cumulative result, or compare multi-term averages in our [CGPA Calculator](/tools/cgpa-calculator) and single-course weights in [Grade Calculator](/tools/grade-calculator). Use the grade-point equivalents published by your actual institution.',
     howToUse: [
       {
         step: 1,
@@ -1610,7 +1610,7 @@ export const TOOLS: ToolItem[] = [
     icon: 'AlignLeft',
     isPopular: true,
     badge: 'Essential',
-    usageGuide: 'Paste your text or click **Import .txt** (supported `.txt` files up to 5 MB) to track **Words**, **Characters** (with and without spaces), **Sentences**, **Paragraphs**, **Read Time**, **Target Word Goal**, **Word Frequency**, and estimated **Flesch Reading Ease**. Word counting uses whitespace-delimited splitting, so hyphenated expressions and unusual formatting may be counted differently by other word processors. If enabled, optional browser autosave preserves drafts locally across refreshes, and readability scores serve as general estimates rather than grammar checks. For strict character limits or sentence averages, try [Character Counter](/tools/character-counter), [Sentence Counter](/tools/sentence-counter), or [Reading Time Calculator](/tools/reading-time-calculator).',
+    usageGuide: 'Paste your text or click **Import .txt** (supported .txt files up to 5 MB) to track **Words**, **Characters** (with and without spaces), **Sentences**, **Paragraphs**, **Read Time**, **Target Word Goal**, **Word Frequency**, and estimated **Flesch Reading Ease**. Word counting uses whitespace-delimited splitting, so hyphenated expressions and unusual formatting may be counted differently by other word processors. If enabled, optional browser autosave preserves drafts locally across refreshes, and readability scores serve as general estimates rather than grammar checks. For strict character limits or sentence averages, try [Character Counter](/tools/character-counter), [Sentence Counter](/tools/sentence-counter), or [Reading Time Calculator](/tools/reading-time-calculator).',
     howToUse: [
       {
         step: 1,
@@ -1759,7 +1759,7 @@ export const TOOLS: ToolItem[] = [
     metaDescription: 'Convert supported length, weight, temperature, area, volume, time, data, and speed units using category-specific conversion controls.',
     icon: 'ArrowRightLeft',
     isPopular: true,
-    usageGuide: 'Choose one of the 8 compatible measurement categories—**Length**, **Weight**, **Temperature**, **Area**, **Volume**, **Time**, **Data**, or **Speed**—enter the source value, and select your starting and target units (or click **Swap Units** to reverse). Length, weight, and time scale via fixed multipliers (e.g., `100 cm = 1 m`, `60 min = 1 hr`), whereas **Temperature** applies offset equations because Fahrenheit, Celsius, and Kelvin have different zero points (e.g., `32 °F = 0 °C`). Note that you cannot convert weight directly to volume without material density, and fixed time units like months or years use fixed approximations rather than variable calendar lengths. Try [Ratio Calculator](/tools/ratio-calculator) or [Scientific Calculator](/tools/scientific-calculator) for general math.',
+    usageGuide: 'Choose one of the 8 compatible measurement categories—**Length**, **Weight**, **Temperature**, **Area**, **Volume**, **Time**, **Data**, or **Speed**—enter the source value, and select your starting and target units (or click **Swap Units** to reverse). Length, weight, and time scale via fixed multipliers (e.g., 100 cm = 1 m, 60 min = 1 hr), whereas **Temperature** applies offset equations because Fahrenheit, Celsius, and Kelvin have different zero points (e.g., 32 °F = 0 °C). Note that you cannot convert weight directly to volume without material density, and fixed time units like months or years use fixed approximations rather than variable calendar lengths. Try [Ratio Calculator](/tools/ratio-calculator) or [Scientific Calculator](/tools/scientific-calculator) for general math.',
     howToUse: [
       {
         step: 1,
@@ -1876,7 +1876,7 @@ export const TOOLS: ToolItem[] = [
     isFeatured: true,
     isPopular: true,
     badge: 'Popular',
-    usageGuide: 'Select one of the five supported content tabs—**Website URL**, **Plain Text**, **Wi-Fi Network**, **Email**, or **Phone Number**—enter your details, and pick contrasting **Foreground Color** and **Background Color** swatches. Download or copy the `400 × 400` px **static PNG** and test it with a compatible scanner app before publishing or printing, keeping high contrast and clean whitespace around the edges. Static codes embed their payload directly into the printed pattern (so a printed code’s destination cannot be changed later), and Wi-Fi QR codes allow anyone who scans them to read the encoded network password. Use [URL Encoder & Decoder](/tools/url-encoder-decoder) or [Password Generator](/tools/password-generator) beforehand if needed.',
+    usageGuide: 'Select one of the five supported content tabs—**Website URL**, **Plain Text**, **Wi-Fi Network**, **Email**, or **Phone Number**—enter your details, and pick contrasting **Foreground Color** and **Background Color** swatches. Download or copy the 400 × 400 px **static PNG** and test it with a compatible scanner app before publishing or printing, keeping high contrast and clean whitespace around the edges. Static codes embed their payload directly into the printed pattern (so a printed code’s destination cannot be changed later), and Wi-Fi QR codes allow anyone who scans them to read the encoded network password. Use [URL Encoder & Decoder](/tools/url-encoder-decoder) or [Password Generator](/tools/password-generator) beforehand if needed.',
     howToUse: [
       {
         step: 1,

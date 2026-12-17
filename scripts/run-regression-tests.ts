@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { execFileSync } from 'child_process';
 import React from 'react';
 import { renderToString } from 'react-dom/server';
 import App from '../src/App.tsx';
@@ -81,12 +82,19 @@ assert('Build Output', 'apple-touch-icon.png, favicon-48x48.png, and all 6 categ
 const sitemapContent = fs.readFileSync(path.join(distDir, 'sitemap.xml'), 'utf8');
 const publicSitemapContent = fs.readFileSync(path.join('public', 'sitemap.xml'), 'utf8');
 const sitemapUrls = Array.from(sitemapContent.matchAll(/<loc>(.*?)<\/loc>/g)).map((m) => m[1]);
-const sitemapLastmods = Array.from(sitemapContent.matchAll(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/g)).map((m) => m[1]);
+const allLastmodTags = Array.from(sitemapContent.matchAll(/<lastmod>(.*?)<\/lastmod>/g)).map((m) => m[1]);
+const validIsoLastmods = allLastmodTags.every((d) => /^\d{4}-\d{2}-\d{2}$/.test(d));
+const expectedGuideLastmodsCount = GUIDES.filter((g) => Boolean(g.dateModified)).length;
 
 assert('Sitemap', 'Sitemap contains exactly 82 URLs', sitemapUrls.length === 82, `Found ${sitemapUrls.length}`);
 const uniqueUrls = new Set(sitemapUrls);
 assert('Sitemap', 'All sitemap URLs are unique', uniqueUrls.size === sitemapUrls.length, `Duplicates found`);
-assert('Sitemap', 'All 82 sitemap entries contain genuine YYYY-MM-DD lastmod dates', sitemapLastmods.length === 82);
+assert(
+  'Sitemap',
+  'All emitted sitemap <lastmod> tags match strict YYYY-MM-DD format and omit unverified fallback dates',
+  validIsoLastmods && allLastmodTags.length >= expectedGuideLastmodsCount && allLastmodTags.length < 82,
+  `Found ${allLastmodTags.length} lastmod tags`
+);
 
 let invalidCanonicalSitemap = 0;
 for (const u of sitemapUrls) {
@@ -943,6 +951,92 @@ assert(
   'Asset Optimization',
   'Decorative sample photos are compressed (<250 KB each) while sample-alpine-lake.jpg retains exact 1,086,930 byte weight',
   sampleSizesValid
+);
+
+// -------------------------------------------------------------
+// Suite 13: Hydration Determinism, Formatting & Bundle Isolation
+// -------------------------------------------------------------
+let backtickHtmlCount = 0;
+for (const r of expectedRoutes) {
+  const filePath = r === '' ? path.join(distDir, 'index.html') : path.join(distDir, r, 'index.html');
+  const html = fs.readFileSync(filePath, 'utf8');
+  const bodyMatch = html.match(/<div id="root">([\s\S]*?)<\/div>\s*<script/);
+  const rootHtml = bodyMatch ? bodyMatch[1] : html;
+  const visibleOnly = rootHtml
+    .replace(/<script[\s\S]*?<\/script>/gi, '')
+    .replace(/<style[\s\S]*?<\/style>/gi, '')
+    .replace(/<code[\s\S]*?<\/code>/gi, '')
+    .replace(/<pre[\s\S]*?<\/pre>/gi, '')
+    .replace(/<[^>]+>/g, ' ');
+  if (visibleOnly.includes('`')) {
+    backtickHtmlCount++;
+  }
+}
+assert(
+  'Formatting & Content Quality',
+  'Zero raw Markdown backticks appear in visible rendered text across all 82 routes',
+  backtickHtmlCount === 0,
+  `${backtickHtmlCount} routes contain literal backticks`
+);
+
+const pdfMergeHtml = fs.readFileSync(path.join(distDir, 'tools', 'merge-pdf', 'index.html'), 'utf8');
+const pdfSplitHtml = fs.readFileSync(path.join(distDir, 'tools', 'split-pdf', 'index.html'), 'utf8');
+const pngToPdfHtml = fs.readFileSync(path.join(distDir, 'tools', 'png-to-pdf', 'index.html'), 'utf8');
+assert(
+  'UX & Quality Polish',
+  'PDF tool hero showcases display distinct input labels (JPG / JPEG, PNG, 2+ PDF Files, Single PDF)',
+  jpgToPdfHtml.includes('JPG / JPEG') &&
+    pngToPdfHtml.includes('>PNG<') &&
+    pdfMergeHtml.includes('2+ PDF Files') &&
+    pdfSplitHtml.includes('Single PDF')
+);
+
+const distAssets = fs.readdirSync(path.join(distDir, 'assets'));
+const hasMonolithToolChunk = distAssets.some((f) => /^tools-(image|pdf|student|utility)-/.test(f));
+const hasToolExtendedChunk = distAssets.some((f) => /^app-tool-extended-/.test(f));
+const homeHasHeavyPreloads =
+  distIndex.includes('vendor-pdf') ||
+  distIndex.includes('vendor-zip') ||
+  distIndex.includes('vendor-qrcode') ||
+  distIndex.includes('vendor-upng') ||
+  distIndex.includes('app-tool-extended');
+assert(
+  'Bundle Optimization',
+  'Homepage HTML excludes heavy vendor/tool-extended preloads and monolithic category tool bundles are eliminated',
+  !hasMonolithToolChunk && hasToolExtendedChunk && !homeHasHeavyPreloads
+);
+
+const tzScript = `
+  import React from 'react';
+  import { renderToString } from 'react-dom/server';
+  import App from './src/App.tsx';
+  import { ToolPageWrapper } from './src/pages/ToolPageWrapper.tsx';
+  import { getSyncToolWorkspace } from './src/utils/toolWorkspaceSsr.tsx';
+  const routes = ['/', '/tools/date-difference-calculator', '/tools/age-calculator', '/tools/uuid-generator', '/tools/timestamp-converter', '/tools/gpa-calculator'];
+  const out = {};
+  for (const r of routes) {
+    const slug = r.startsWith('/tools/') ? r.replace('/tools/', '') : undefined;
+    out[r] = renderToString(React.createElement(App, {
+      initialPath: r,
+      ToolPageComponent: slug ? ToolPageWrapper : undefined,
+      initialToolSlug: slug,
+      InitialToolWorkspace: slug ? getSyncToolWorkspace(slug) : undefined,
+    }));
+  }
+  process.stdout.write(JSON.stringify(out));
+`;
+const tzOutputs = ['UTC', 'America/New_York', 'Asia/Tokyo'].map((tz) =>
+  execFileSync('npx', ['tsx', '--input-type=module', '-e', tzScript], {
+    env: { ...process.env, TZ: tz },
+    encoding: 'utf8',
+    maxBuffer: 20 * 1024 * 1024,
+  })
+);
+const tzDeterministic = tzOutputs[0] === tzOutputs[1] && tzOutputs[1] === tzOutputs[2];
+assert(
+  'Hydration Determinism',
+  'SSR output is byte-for-byte identical across TZ=UTC, TZ=America/New_York, and TZ=Asia/Tokyo on all time/random/storage-sensitive routes',
+  tzDeterministic
 );
 
 // -------------------------------------------------------------

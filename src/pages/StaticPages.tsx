@@ -81,7 +81,7 @@ export function AboutPage() {
 
               <rect x="232" y="12" width="176" height="96" rx="14" fill="#EFF5FF" stroke="#0866FF" strokeWidth="1.5" />
               <text x="320" y="46" textAnchor="middle" fill="#0866FF" fontSize="11" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">2. BROWSER ENGINE</text>
-              <text x="320" y="68" textAnchor="middle" fill="#111111" fontSize="12" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">Canvas · pdf-lib · WebCrypto</text>
+              <text x="320" y="68" textAnchor="middle" fill="#111111" fontSize="12" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">Canvas · PDF Engine · WebCrypto</text>
               <text x="320" y="88" textAnchor="middle" fill="#374151" fontSize="10" fontFamily="JetBrains Mono, monospace">Local device processing</text>
 
               <path d="M418 60H458M452 54L459 60L452 66" stroke="#16A34A" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />

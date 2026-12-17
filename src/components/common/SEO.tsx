@@ -23,6 +23,24 @@ function resolveDefaultOgImage(canonicalPath: string): string {
   return DEFAULT_OG_IMAGE;
 }
 
+function serializeSchemaJson(schema?: Record<string, any> | Array<Record<string, any>>): string {
+  if (!schema) return '';
+  const schemas = Array.isArray(schema) ? schema : [schema];
+  if (schemas.length === 0) return '';
+  if (schemas.length === 1) {
+    return JSON.stringify(schemas[0], null, 2);
+  }
+  const cleanSchemas = schemas.map((s) => {
+    const { '@context': _, ...rest } = s;
+    return rest;
+  });
+  return JSON.stringify(
+    { '@context': 'https://schema.org', '@graph': cleanSchemas },
+    null,
+    2
+  );
+}
+
 export function SEO({
   title,
   description,
@@ -32,6 +50,8 @@ export function SEO({
   noindex = false,
   schema,
 }: SEOProps) {
+  const serializedSchema = serializeSchemaJson(schema);
+
   useEffect(() => {
     // 1. Document title
     document.title = title;
@@ -89,56 +109,25 @@ export function SEO({
     setMeta('name', 'twitter:image', socialImage);
 
     // 5. Schema.org Structured Data
-    const schemas: Array<Record<string, any>> = [];
-
-    if (schema) {
-      if (Array.isArray(schema)) {
-        schemas.push(...schema);
-      } else {
-        schemas.push(schema);
-      }
-    }
-
-    // Upsert Schema script tag
     let scriptTag = document.getElementById('seo-structured-data') as HTMLScriptElement | null;
-    if (!scriptTag) {
-      scriptTag = document.createElement('script');
-      scriptTag.id = 'seo-structured-data';
-      scriptTag.type = 'application/ld+json';
-      document.head.appendChild(scriptTag);
-    }
-
-    if (schemas.length > 0) {
-      if (schemas.length === 1) {
-        scriptTag.textContent = JSON.stringify(schemas[0], null, 2);
-      } else {
-        const cleanSchemas = schemas.map((s) => {
-          const { '@context': _, ...rest } = s;
-          return rest;
-        });
-        scriptTag.textContent = JSON.stringify(
-          { '@context': 'https://schema.org', '@graph': cleanSchemas },
-          null,
-          2
-        );
+    if (serializedSchema) {
+      if (!scriptTag) {
+        scriptTag = document.createElement('script');
+        scriptTag.id = 'seo-structured-data';
+        scriptTag.type = 'application/ld+json';
+        document.head.appendChild(scriptTag);
       }
-    } else {
-      scriptTag.textContent = '';
+      scriptTag.textContent = serializedSchema;
+    } else if (scriptTag) {
+      scriptTag.remove();
     }
 
     return () => {
-      // Clean up script content on unmount
-      if (scriptTag) {
-        scriptTag.textContent = '';
-      }
       if (noindex) {
-        const robotsEl = document.querySelector('meta[name="robots"]');
-        if (robotsEl) {
-          robotsEl.remove();
-        }
+        setMeta('name', 'robots', 'index, follow');
       }
     };
-  }, [title, description, canonicalPath, ogType, ogImage, noindex, schema]);
+  }, [title, description, canonicalPath, ogType, ogImage, noindex, serializedSchema]);
 
   return null;
 }

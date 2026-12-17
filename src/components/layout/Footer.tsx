@@ -1,11 +1,15 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { ShieldCheck, Zap, Lock } from 'lucide-react';
 import { Link } from '../../context/RouterContext';
 import { TooloraLogo } from '../common/Logo';
 import { TOOLS, IMAGE_TOOLS, PDF_TOOLS, STUDENT_TOOLS, UTILITY_TOOLS } from '../../data/tools';
 
 export function Footer() {
-  const currentYear = new Date().getFullYear();
+  const [currentYear, setCurrentYear] = useState<number>(2026);
+
+  useEffect(() => {
+    setCurrentYear(new Date().getFullYear());
+  }, []);
 
   return (
     <footer className="mt-20 bg-[#FFFFFF] text-[#374151] border-t border-[#E5E7EB]">

@@ -46,6 +46,12 @@ function parseLocalDateParts(str: string): { year: number; month: number; day: n
   return { year, month, day };
 }
 
+function getUtcDayOfWeek(isoStr: string): number | null {
+  const p = parseLocalDateParts(isoStr);
+  if (!p) return null;
+  return new Date(Date.UTC(p.year, p.month - 1, p.day)).getUTCDay();
+}
+
 function formatDateDisplay(isoStr: string, format: DateFormat): string {
   const p = parseLocalDateParts(isoStr);
   if (!p) return isoStr;
@@ -58,13 +64,10 @@ function formatDateDisplay(isoStr: string, format: DateFormat): string {
 }
 
 export function DateDifferenceCalc() {
-  const now = new Date();
-  const defaultToday = toLocalDateString(now);
-
-  // States
+  // Deterministic initial dates for SSR/hydration parity; updated to client today in useEffect
   const [dateFormat, setDateFormat] = useState<DateFormat>('ISO');
   const [startDateStr, setStartDateStr] = useState<string>('2026-01-01');
-  const [endDateStr, setEndDateStr] = useState<string>(defaultToday);
+  const [endDateStr, setEndDateStr] = useState<string>('2026-01-31');
   const [includeEndDay, setIncludeEndDay] = useState<boolean>(true);
   const [workingDays, setWorkingDays] = useState<number[]>([1, 2, 3, 4, 5]); // Mon-Fri default
   const [customHolidays, setCustomHolidays] = useState<string[]>([]);
@@ -75,30 +78,32 @@ export function DateDifferenceCalc() {
 
   const printRef = useRef<HTMLDivElement>(null);
 
-  // Read URL query parameters on mount
+  // Read URL query parameters on mount and set client local today when no ?end= param is present
   useEffect(() => {
     if (typeof window === 'undefined') return;
+    let hasEndParam = false;
     try {
       const search = window.location.search;
-      if (!search) return;
-      const params = new URLSearchParams(search);
+      if (search) {
+        const params = new URLSearchParams(search);
 
-      const startParam = params.get('start');
-      const endParam = params.get('end');
-      const incParam = params.get('inc');
-      const workParam = params.get('work');
-      const fmtParam = params.get('fmt') as DateFormat | null;
-      const holParam = params.get('hol');
+        const startParam = params.get('start');
+        const endParam = params.get('end');
+        const incParam = params.get('inc');
+        const workParam = params.get('work');
+        const fmtParam = params.get('fmt') as DateFormat | null;
+        const holParam = params.get('hol');
 
-      if (startParam && /^\d{4}-\d{2}-\d{2}$/.test(startParam)) {
-        setStartDateStr(startParam);
-      }
-      if (endParam && /^\d{4}-\d{2}-\d{2}$/.test(endParam)) {
-        setEndDateStr(endParam);
-      }
-      if (incParam !== null) {
-        setIncludeEndDay(incParam === '1' || incParam === 'true');
-      }
+        if (startParam && /^\d{4}-\d{2}-\d{2}$/.test(startParam)) {
+          setStartDateStr(startParam);
+        }
+        if (endParam && /^\d{4}-\d{2}-\d{2}$/.test(endParam)) {
+          setEndDateStr(endParam);
+          hasEndParam = true;
+        }
+        if (incParam !== null) {
+          setIncludeEndDay(incParam === '1' || incParam === 'true');
+        }
       if (workParam) {
         const days = workParam
           .split(',')
@@ -108,20 +113,24 @@ export function DateDifferenceCalc() {
           setWorkingDays(days);
         }
       }
-      if (fmtParam && (fmtParam === 'US' || fmtParam === 'EU' || fmtParam === 'ISO')) {
-        setDateFormat(fmtParam);
-      }
-      if (holParam) {
-        const hols = holParam
-          .split(',')
-          .filter((h) => /^\d{4}-\d{2}-\d{2}$/.test(h));
-        if (hols.length > 0) {
-          setCustomHolidays(Array.from(new Set(hols)).sort());
-          setShowCustomHolidays(true);
+        if (fmtParam && (fmtParam === 'US' || fmtParam === 'EU' || fmtParam === 'ISO')) {
+          setDateFormat(fmtParam);
+        }
+        if (holParam) {
+          const hols = holParam
+            .split(',')
+            .filter((h) => /^\d{4}-\d{2}-\d{2}$/.test(h));
+          if (hols.length > 0) {
+            setCustomHolidays(Array.from(new Set(hols)).sort());
+            setShowCustomHolidays(true);
+          }
         }
       }
     } catch {
       // Ignore URL parsing errors
+    }
+    if (!hasEndParam) {
+      setEndDateStr(toLocalDateString(new Date()));
     }
   }, []);
 
@@ -412,13 +421,13 @@ export function DateDifferenceCalc() {
       `Calculation Mode: ${includeEndDay ? 'Inclusive (+1 day)' : 'Exclusive'}`,
       `Working Week: ${workingDays.map((d) => DAY_SHORT_NAMES[d]).join(', ')}`,
       '',
-      `Total Calendar Days: ${calculation.totalCalendarDays.toLocaleString()} days`,
+      `Total Calendar Days: ${calculation.totalCalendarDays.toLocaleString('en-US')} days`,
       `Duration Breakdown: ${calculation.years} years, ${calculation.months} months, ${calculation.days} days`,
       `Duration in Weeks: ${calculation.decimalWeeks} weeks (${calculation.exactWeeksText})`,
-      `Total Elapsed Hours: ${calculation.totalHours.toLocaleString()} hours (24 hours per calendar day)`,
+      `Total Elapsed Hours: ${calculation.totalHours.toLocaleString('en-US')} hours (24 hours per calendar day)`,
       '',
-      `Business Working Days: ${calculation.workingDaysCount.toLocaleString()} days`,
-      `Weekend / Off Days: ${calculation.weekendDaysCount.toLocaleString()} days`,
+      `Business Working Days: ${calculation.workingDaysCount.toLocaleString('en-US')} days`,
+      `Weekend / Off Days: ${calculation.weekendDaysCount.toLocaleString('en-US')} days`,
       `Custom Holidays Deducted: ${calculation.deductedHolidaysCount}`,
       calculation.alreadyOffHolidaysCount > 0
         ? `Holidays on Scheduled Off-Days (no double-deduction): ${calculation.alreadyOffHolidaysCount}`
@@ -456,15 +465,15 @@ export function DateDifferenceCalc() {
       {/* Top Controls: Date Format Selector & Quick Action Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-slate-100 print:hidden">
         {/* Date Format Toggle */}
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Date Format:</span>
-          <div className="inline-flex rounded-lg bg-slate-100 p-0.5" role="radiogroup" aria-label="Date display format">
+        <div className="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
+          <span className="text-xs font-semibold text-slate-500 uppercase tracking-wide shrink-0">Date Format:</span>
+          <div className="inline-flex flex-wrap gap-0.5 rounded-lg bg-slate-100 p-0.5 max-w-full" role="radiogroup" aria-label="Date display format">
             {(['ISO', 'US', 'EU'] as DateFormat[]).map((fmt) => (
               <button
                 key={fmt}
                 type="button"
                 onClick={() => setDateFormat(fmt)}
-                className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-colors ${
+                className={`px-2 sm:px-2.5 py-1 text-xs font-semibold rounded-md transition-colors ${
                   dateFormat === fmt
                     ? 'bg-white text-blue-700 shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'
@@ -595,7 +604,7 @@ export function DateDifferenceCalc() {
       {/* Interactive Date Inputs Section */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5 print:grid-cols-2">
         {/* Start Date Input */}
-        <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
+        <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2 min-w-0">
           <label htmlFor="date-calc-start" className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
             Start Date
           </label>
@@ -605,21 +614,21 @@ export function DateDifferenceCalc() {
               type="date"
               value={startDateStr}
               onChange={(e) => setStartDateStr(e.target.value)}
-              className="w-full pl-3 pr-3 py-2.5 bg-white border border-slate-300 rounded-lg text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 shadow-2xs"
+              className="w-full min-w-0 pl-3 pr-3 py-2.5 bg-white border border-slate-300 rounded-lg text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 shadow-2xs"
             />
           </div>
-          <div className="flex items-center justify-between text-xs text-slate-500 pt-0.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 pt-0.5">
             <span>Formatted: <strong className="text-slate-700">{formatDateDisplay(startDateStr, dateFormat)}</strong></span>
-            {parseLocalDateParts(startDateStr) && (
+            {getUtcDayOfWeek(startDateStr) !== null && (
               <span className="text-slate-400">
-                {DAY_NAMES[new Date(startDateStr + 'T00:00:00').getDay()]}
+                {DAY_NAMES[getUtcDayOfWeek(startDateStr)!]}
               </span>
             )}
           </div>
         </div>
 
         {/* End Date Input */}
-        <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
+        <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2 min-w-0">
           <label htmlFor="date-calc-end" className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
             End Date
           </label>
@@ -629,14 +638,14 @@ export function DateDifferenceCalc() {
               type="date"
               value={endDateStr}
               onChange={(e) => setEndDateStr(e.target.value)}
-              className="w-full pl-3 pr-3 py-2.5 bg-white border border-slate-300 rounded-lg text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 shadow-2xs"
+              className="w-full min-w-0 pl-3 pr-3 py-2.5 bg-white border border-slate-300 rounded-lg text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 shadow-2xs"
             />
           </div>
-          <div className="flex items-center justify-between text-xs text-slate-500 pt-0.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 pt-0.5">
             <span>Formatted: <strong className="text-slate-700">{formatDateDisplay(endDateStr, dateFormat)}</strong></span>
-            {parseLocalDateParts(endDateStr) && (
+            {getUtcDayOfWeek(endDateStr) !== null && (
               <span className="text-slate-400">
-                {DAY_NAMES[new Date(endDateStr + 'T00:00:00').getDay()]}
+                {DAY_NAMES[getUtcDayOfWeek(endDateStr)!]}
               </span>
             )}
           </div>
@@ -741,14 +750,14 @@ export function DateDifferenceCalc() {
 
       {/* User-Supplied Custom Holidays Section */}
       <div className="space-y-3 p-4 rounded-xl bg-slate-50 border border-slate-200/80 print:hidden">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <button
             type="button"
             onClick={() => setShowCustomHolidays(!showCustomHolidays)}
-            className="flex items-center gap-2 text-xs font-bold text-slate-700 uppercase tracking-wider hover:text-blue-600 transition-colors"
+            className="flex flex-wrap items-center gap-2 text-left text-xs font-bold text-slate-700 uppercase tracking-wider hover:text-blue-600 transition-colors"
           >
-            <CalendarDays className="w-3.5 h-3.5 text-blue-600" />
-            <span>Custom Public Holidays & Off-Days ({customHolidays.length} configured)</span>
+            <CalendarDays className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+            <span>Custom Public Holidays &amp; Off-Days ({customHolidays.length} configured)</span>
             <span className="text-2xs font-normal normal-case text-blue-600 underline">
               {showCustomHolidays ? 'Hide Section' : 'Configure Holidays'}
             </span>
@@ -834,7 +843,7 @@ export function DateDifferenceCalc() {
               </div>
               <div className="flex items-baseline gap-2">
                 <span className="text-3xl sm:text-4xl font-extrabold text-blue-950 tracking-tight">
-                  {calculation.totalCalendarDays.toLocaleString()}
+                  {calculation.totalCalendarDays.toLocaleString('en-US')}
                 </span>
                 <span className="text-sm font-semibold text-blue-700">calendar days</span>
               </div>
@@ -862,7 +871,7 @@ export function DateDifferenceCalc() {
               </div>
               <div className="flex items-baseline gap-2">
                 <span className="text-3xl sm:text-4xl font-extrabold text-emerald-950 tracking-tight">
-                  {calculation.workingDaysCount.toLocaleString()}
+                  {calculation.workingDaysCount.toLocaleString('en-US')}
                 </span>
                 <span className="text-sm font-semibold text-emerald-800">working days</span>
               </div>
@@ -909,7 +918,7 @@ export function DateDifferenceCalc() {
               </span>
               <div className="text-xl font-bold text-slate-900 flex items-center gap-1.5">
                 <Clock className="w-4 h-4 text-slate-500" />
-                <span>{calculation.totalHours.toLocaleString()} hrs</span>
+                <span>{calculation.totalHours.toLocaleString('en-US')} hrs</span>
               </div>
               <p className="text-xs text-slate-500">
                 24 hours per calendar day
@@ -922,7 +931,7 @@ export function DateDifferenceCalc() {
                 Weekend / Off Days
               </span>
               <div className="text-xl font-bold text-slate-900">
-                {calculation.weekendDaysCount.toLocaleString()} days
+                {calculation.weekendDaysCount.toLocaleString('en-US')} days
               </div>
               <p className="text-xs text-slate-500">
                 {7 - workingDays.length} non-working days per week

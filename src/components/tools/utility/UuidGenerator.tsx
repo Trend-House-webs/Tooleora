@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Copy, Check, RefreshCw, ShieldCheck } from 'lucide-react';
 
 function generateRandomUuid(): string {
@@ -25,11 +25,14 @@ export function UuidGenerator() {
   const [quantity, setQuantity] = useState<number>(5);
   const [uppercase, setUppercase] = useState<boolean>(false);
   const [includeHyphens, setIncludeHyphens] = useState<boolean>(true);
-  const [uuids, setUuids] = useState<string[]>(() => {
-    return Array.from({ length: 5 }, () => generateRandomUuid());
-  });
+  const [uuids, setUuids] = useState<string[]>([]);
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
   const [copiedAll, setCopiedAll] = useState<boolean>(false);
+
+  useEffect(() => {
+    const initial = Array.from({ length: 5 }, () => generateRandomUuid());
+    setUuids(initial);
+  }, []);
 
   const regenerate = (withHyphens = includeHyphens) => {
     const list = Array.from({ length: quantity }, () => {
@@ -152,25 +155,31 @@ export function UuidGenerator() {
         </div>
 
         <div className="divide-y divide-slate-100 max-h-80 overflow-y-auto">
-          {uuids.map((uuid, idx) => (
-            <div
-              key={idx}
-              className="flex items-center justify-between px-4 py-3 hover:bg-slate-50/70 font-mono text-xs sm:text-sm text-slate-800"
-            >
-              <span className="truncate pr-4">{uuid}</span>
-              <button
-                onClick={() => copySingle(uuid, idx)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 cursor-pointer shrink-0 transition-colors"
-                title="Copy UUID"
-              >
-                {copiedIndex === idx ? (
-                  <Check className="w-4 h-4 text-emerald-600" />
-                ) : (
-                  <Copy className="w-4 h-4" />
-                )}
-              </button>
+          {uuids.length === 0 ? (
+            <div className="px-4 py-6 text-center text-xs text-slate-500 font-mono">
+              Generating RFC 4122 v4 UUIDs...
             </div>
-          ))}
+          ) : (
+            uuids.map((uuid, idx) => (
+              <div
+                key={idx}
+                className="flex items-center justify-between px-4 py-3 hover:bg-slate-50/70 font-mono text-xs sm:text-sm text-slate-800"
+              >
+                <span className="truncate pr-4">{uuid}</span>
+                <button
+                  onClick={() => copySingle(uuid, idx)}
+                  className="p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 cursor-pointer shrink-0 transition-colors"
+                  title="Copy UUID"
+                >
+                  {copiedIndex === idx ? (
+                    <Check className="w-4 h-4 text-emerald-600" />
+                  ) : (
+                    <Copy className="w-4 h-4" />
+                  )}
+                </button>
+              </div>
+            ))
+          )}
         </div>
       </div>
 

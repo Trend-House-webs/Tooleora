@@ -11,12 +11,7 @@ import { Link } from '../context/RouterContext';
 
 export function AllToolsPage() {
   const [filter, setFilter] = useState<'all' | 'image' | 'pdf' | 'student' | 'utility'>('all');
-  const [search, setSearch] = useState<string>(() => {
-    if (typeof window !== 'undefined') {
-      return new URLSearchParams(window.location.search).get('q') || '';
-    }
-    return '';
-  });
+  const [search, setSearch] = useState<string>('');
 
   useEffect(() => {
     if (typeof window !== 'undefined') {

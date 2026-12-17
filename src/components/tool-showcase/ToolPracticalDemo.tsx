@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { CheckCircle2, ArrowRight, Layers, Sparkles } from 'lucide-react';
 import { ToolItem } from '../../types';
 import { ToolExtendedContent } from '../../data/toolExtendedContentTypes';
+import { renderFormattedText } from '../../utils/formatRichText';
 
 interface ToolPracticalDemoProps {
   tool: ToolItem;
@@ -43,7 +44,7 @@ export function ToolPracticalDemo({
           </h2>
           {ve?.caption && (
             <p className="text-xs sm:text-sm text-[#374151] mt-1 max-w-2xl leading-relaxed">
-              {ve.caption}
+              {renderFormattedText(ve.caption)}
             </p>
           )}
         </div>
@@ -64,8 +65,8 @@ export function ToolPracticalDemo({
       {/* 3-Stage Input -> Process -> Output Breakdown (Preserves structured worked math/specs) */}
       {ve && (
         <div className="grid grid-cols-1 lg:grid-cols-11 gap-3.5 items-stretch">
-          <div className="lg:col-span-4 rounded-2xl bg-[#F7F9FC] border border-[#E5E7EB] p-4 flex flex-col justify-between">
-            <div>
+          <div className="lg:col-span-4 rounded-2xl bg-[#F7F9FC] border border-[#E5E7EB] p-4 flex flex-col justify-between min-w-0">
+            <div className="min-w-0">
               <div className="text-[11px] font-bold uppercase tracking-wider text-[#374151] mb-2">
                 1. {ve.inputLabel}
               </div>
@@ -73,24 +74,24 @@ export function ToolPracticalDemo({
                 {ve.inputValue}
               </div>
             </div>
-            <p className="text-xs text-[#374151] leading-relaxed">{ve.inputDetail}</p>
+            <p className="text-xs text-[#374151] leading-relaxed">{renderFormattedText(ve.inputDetail)}</p>
           </div>
 
           <div className="hidden lg:flex lg:col-span-1 items-center justify-center text-[#0866FF]" aria-hidden="true">
             <ArrowRight className="w-5 h-5" />
           </div>
 
-          <div className="lg:col-span-2 rounded-2xl bg-[#EFF5FF]/70 border border-[#0866FF]/25 p-4 flex flex-col justify-between">
-            <div>
+          <div className="lg:col-span-2 rounded-2xl bg-[#EFF5FF]/70 border border-[#0866FF]/25 p-4 flex flex-col justify-between min-w-0">
+            <div className="min-w-0">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#0866FF] block mb-2">
                 2. {ve.processLabel}
               </span>
               <p className="text-xs font-semibold text-[#111111] leading-relaxed">
-                {ve.processDetail}
+                {renderFormattedText(ve.processDetail)}
               </p>
             </div>
             <div className="mt-3 pt-2 border-t border-[#0866FF]/20 text-[11px] font-semibold text-[#0866FF]">
-              Client-side engine
+              Local browser processing
             </div>
           </div>
 
@@ -98,19 +99,19 @@ export function ToolPracticalDemo({
             <ArrowRight className="w-5 h-5" />
           </div>
 
-          <div className="lg:col-span-3 rounded-2xl bg-emerald-50/70 border border-[#16A34A]/40 p-4 flex flex-col justify-between">
-            <div>
+          <div className="lg:col-span-3 rounded-2xl bg-emerald-50/70 border border-[#16A34A]/40 p-4 flex flex-col justify-between min-w-0">
+            <div className="min-w-0">
               <div className="flex items-center justify-between gap-2 mb-2">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-[#16A34A]">
                   3. {ve.outputLabel}
                 </span>
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#16A34A]" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#16A34A] shrink-0" />
               </div>
               <div className="font-mono text-xs sm:text-sm font-bold text-[#111111] bg-[#FFFFFF] rounded-xl border border-[#16A34A]/35 px-3 py-2.5 mb-2.5 break-words tabular-nums">
                 {ve.outputValue}
               </div>
             </div>
-            <p className="text-xs text-[#374151] leading-relaxed">{ve.outputDetail}</p>
+            <p className="text-xs text-[#374151] leading-relaxed">{renderFormattedText(ve.outputDetail)}</p>
           </div>
         </div>
       )}
@@ -616,7 +617,7 @@ export function ToolPracticalDemo({
               </div>
             </div>
           </div>
-          <span className="font-mono text-xs font-bold text-[#16A34A] shrink-0">pdf-lib Browser Native</span>
+          <span className="font-mono text-xs font-bold text-[#16A34A] shrink-0">Browser-Native PDF Processing</span>
         </div>
       );
     }

@@ -1,32 +1,58 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Calendar as CalendarIcon, Clock, Sparkles, AlertCircle } from 'lucide-react';
 
+function getLocalTodayIso(): string {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function parseIsoDateUtc(str: string): { year: number; month: number; day: number; utcMs: number } | null {
+  const parts = str.split('-');
+  if (parts.length !== 3) return null;
+  const year = parseInt(parts[0], 10);
+  const month = parseInt(parts[1], 10);
+  const day = parseInt(parts[2], 10);
+  if (isNaN(year) || isNaN(month) || isNaN(day)) return null;
+  const utcMs = Date.UTC(year, month - 1, day);
+  if (isNaN(utcMs)) return null;
+  return { year, month, day, utcMs };
+}
+
 export function AgeCalculator() {
-  const todayStr = new Date().toISOString().split('T')[0];
+  const [todayStr, setTodayStr] = useState<string>('2026-12-01');
   const [birthDateStr, setBirthDateStr] = useState<string>('2000-01-15');
-  const [targetDateStr, setTargetDateStr] = useState<string>(todayStr);
+  const [targetDateStr, setTargetDateStr] = useState<string>('2026-12-01');
+
+  useEffect(() => {
+    const localToday = getLocalTodayIso();
+    setTodayStr(localToday);
+    setTargetDateStr(localToday);
+  }, []);
 
   const calculateAge = () => {
     if (!birthDateStr || !targetDateStr) return null;
 
-    const birth = new Date(birthDateStr + 'T00:00:00');
-    const target = new Date(targetDateStr + 'T00:00:00');
+    const birth = parseIsoDateUtc(birthDateStr);
+    const target = parseIsoDateUtc(targetDateStr);
 
-    if (isNaN(birth.getTime()) || isNaN(target.getTime())) {
+    if (!birth || !target) {
       return null;
     }
 
-    if (birth > target) {
+    if (birth.utcMs > target.utcMs) {
       return { isFuture: true };
     }
 
-    let years = target.getFullYear() - birth.getFullYear();
-    let months = target.getMonth() - birth.getMonth();
-    let days = target.getDate() - birth.getDate();
+    let years = target.year - birth.year;
+    let months = target.month - birth.month;
+    let days = target.day - birth.day;
 
     if (days < 0) {
       months -= 1;
-      const prevMonthLastDay = new Date(target.getFullYear(), target.getMonth(), 0).getDate();
+      const prevMonthLastDay = new Date(Date.UTC(target.year, target.month - 1, 0)).getUTCDate();
       days += prevMonthLastDay;
     }
 
@@ -35,23 +61,23 @@ export function AgeCalculator() {
       months += 12;
     }
 
-    const diffTime = target.getTime() - birth.getTime();
+    const diffTime = target.utcMs - birth.utcMs;
     const totalDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
     const totalWeeks = Math.floor(totalDays / 7);
     const totalHours = totalDays * 24;
     const totalMinutes = totalHours * 60;
 
     const daysOfWeek = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-    const bornDayName = daysOfWeek[birth.getDay()];
+    const bornDayName = daysOfWeek[new Date(birth.utcMs).getUTCDay()];
 
-    let nextBday = new Date(target.getFullYear(), birth.getMonth(), birth.getDate());
-    if (nextBday < target) {
-      nextBday = new Date(target.getFullYear() + 1, birth.getMonth(), birth.getDate());
+    let nextBdayUtc = Date.UTC(target.year, birth.month - 1, birth.day);
+    if (nextBdayUtc < target.utcMs) {
+      nextBdayUtc = Date.UTC(target.year + 1, birth.month - 1, birth.day);
     }
-    const daysToNextBday = Math.ceil((nextBday.getTime() - target.getTime()) / (1000 * 60 * 60 * 24));
+    const daysToNextBday = Math.ceil((nextBdayUtc - target.utcMs) / (1000 * 60 * 60 * 24));
 
-    const m = birth.getMonth() + 1;
-    const d = birth.getDate();
+    const m = birth.month;
+    const d = birth.day;
     let zodiac = 'Aries';
     if ((m === 1 && d >= 20) || (m === 2 && d <= 18)) zodiac = 'Aquarius ♒';
     else if ((m === 2 && d >= 19) || (m === 3 && d <= 20)) zodiac = 'Pisces ♓';
@@ -167,21 +193,21 @@ export function AgeCalculator() {
               <div className="p-4 bg-slate-50 rounded-xl border border-slate-200">
                 <span className="text-[11px] text-slate-500">Total Days</span>
                 <p className="text-lg font-bold font-mono text-slate-800 mt-1">
-                  {results.totalDays?.toLocaleString()}
+                  {results.totalDays?.toLocaleString('en-US')}
                 </p>
               </div>
 
               <div className="p-4 bg-slate-50 rounded-xl border border-slate-200">
                 <span className="text-[11px] text-slate-500">Total Weeks</span>
                 <p className="text-lg font-bold font-mono text-slate-800 mt-1">
-                  {results.totalWeeks?.toLocaleString()}
+                  {results.totalWeeks?.toLocaleString('en-US')}
                 </p>
               </div>
 
               <div className="p-4 bg-slate-50 rounded-xl border border-slate-200">
                 <span className="text-[11px] text-slate-500">Total Hours</span>
                 <p className="text-lg font-bold font-mono text-slate-800 mt-1">
-                  {results.totalHours?.toLocaleString()}
+                  {results.totalHours?.toLocaleString('en-US')}
                 </p>
               </div>
             </div>

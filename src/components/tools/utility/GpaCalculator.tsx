@@ -76,38 +76,39 @@ const DEFAULT_COURSES: Course[] = [
 
 export function GpaCalculator() {
   const [scaleKey, setScaleKey] = useState<GradingScaleType>('standard4');
-  const [courses, setCourses] = useState<Course[]>(() => {
-    try {
-      if (typeof window !== 'undefined' && window.localStorage) {
-        const saved = window.localStorage.getItem('toolora_gpa_courses');
-        if (saved) return JSON.parse(saved);
-      }
-    } catch (e) {
-      // ignore
-    }
-    return DEFAULT_COURSES;
-  });
-
+  const [courses, setCourses] = useState<Course[]>(DEFAULT_COURSES);
   const [priorCredits, setPriorCredits] = useState<string>('30');
   const [priorGpa, setPriorGpa] = useState<string>('3.50');
   const [showExplanation, setShowExplanation] = useState<boolean>(false);
-  const [isSampleData, setIsSampleData] = useState<boolean>(() => {
-    try {
-      if (typeof window !== 'undefined' && window.localStorage) {
-        return !window.localStorage.getItem('toolora_gpa_courses');
-      }
-    } catch {
-      // ignore
-    }
-    return true;
-  });
+  const [isSampleData, setIsSampleData] = useState<boolean>(true);
+  const hasLoadedStorageRef = React.useRef<boolean>(false);
 
   const currentScale = SCALES[scaleKey];
 
   useEffect(() => {
     try {
+      if (typeof window !== 'undefined' && window.localStorage) {
+        const saved = window.localStorage.getItem('toolora_gpa_courses');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            setCourses(parsed);
+            setIsSampleData(false);
+          }
+        }
+      }
+    } catch {
+      // ignore storage errors
+    } finally {
+      hasLoadedStorageRef.current = true;
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!hasLoadedStorageRef.current) return;
+    try {
       localStorage.setItem('toolora_gpa_courses', JSON.stringify(courses));
-    } catch (e) {
+    } catch {
       // ignore
     }
   }, [courses]);

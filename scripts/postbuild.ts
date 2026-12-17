@@ -14,14 +14,14 @@ if (!fs.existsSync(distDir)) {
 
 let baseHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
 
-// Inline the built main CSS stylesheet into <head> to eliminate render-blocking CSS network requests
+// Preserve external hashed /assets/*.css link so browsers cache styles across all 82 routes without 81 KB HTML duplication per page
 const cssLinkRegex = /<link\s+[^>]*rel="stylesheet"[^>]*href="\/?(assets\/[^"]+\.css)"[^>]*>/i;
 const cssMatch = baseHtml.match(cssLinkRegex);
 if (cssMatch && cssMatch[1]) {
   const cssFullPath = path.join(distDir, cssMatch[1]);
   if (fs.existsSync(cssFullPath)) {
-    const cssContent = fs.readFileSync(cssFullPath, 'utf8');
-    baseHtml = baseHtml.replace(cssMatch[0], () => `<style id="inlined-main-css">${cssContent}</style>`);
+    const cssSize = fs.statSync(cssFullPath).size;
+    console.log(`Using external immutable stylesheet /${cssMatch[1]} (${(cssSize / 1024).toFixed(1)} KB uncompressed).`);
   }
 }
 
@@ -29,9 +29,11 @@ import React from 'react';
 import { renderToString } from 'react-dom/server';
 import App from '../src/App.tsx';
 import { ToolPageWrapper } from '../src/pages/ToolPageWrapper.tsx';
+import { ImageCompressorPage } from '../src/pages/ImageCompressorPage.tsx';
+import { getSyncToolWorkspace } from '../src/utils/toolWorkspaceSsr.tsx';
 import { TOOLS, CATEGORIES } from '../src/data/tools.ts';
 import { GUIDES } from '../src/data/guides.ts';
-import { SITE_URL, OG_IMAGES, getCategoryOgImage, BRAND_SAME_AS, FOUNDER_PERSON_SCHEMA } from '../src/config/site.ts';
+import { SITE_URL, SITE_DESCRIPTION, OG_IMAGES, getCategoryOgImage, BRAND_SAME_AS, FOUNDER_PERSON_SCHEMA } from '../src/config/site.ts';
 
 interface PageMetadata {
   path: string;
@@ -54,7 +56,6 @@ const staticPages: PageMetadata[] = [
     ogImage: OG_IMAGES.default,
     priority: '0.9',
     changefreq: 'daily',
-    lastmod: '2026-12-07',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -71,7 +72,6 @@ const staticPages: PageMetadata[] = [
     ogImage: OG_IMAGES.default,
     priority: '0.6',
     changefreq: 'monthly',
-    lastmod: '2026-12-13',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -88,7 +88,6 @@ const staticPages: PageMetadata[] = [
     ogImage: OG_IMAGES.default,
     priority: '0.5',
     changefreq: 'monthly',
-    lastmod: '2026-12-13',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -105,7 +104,6 @@ const staticPages: PageMetadata[] = [
     ogImage: OG_IMAGES.default,
     priority: '0.4',
     changefreq: 'monthly',
-    lastmod: '2026-12-13',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -122,7 +120,6 @@ const staticPages: PageMetadata[] = [
     ogImage: OG_IMAGES.default,
     priority: '0.4',
     changefreq: 'monthly',
-    lastmod: '2026-12-13',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -139,7 +136,6 @@ const staticPages: PageMetadata[] = [
     ogImage: OG_IMAGES.default,
     priority: '0.4',
     changefreq: 'monthly',
-    lastmod: '2026-12-13',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -165,7 +161,7 @@ const categoryPages: PageMetadata[] = CATEGORIES.map((cat) => {
     ogImage: getCategoryOgImage(cat.slug),
     priority: '0.85',
     changefreq: 'weekly',
-    lastmod: cat.lastModified || '2026-12-07',
+    lastmod: cat.lastModified,
     schema: [
       {
         '@context': 'https://schema.org',
@@ -207,7 +203,7 @@ const getToolFeatureList = (tool: (typeof TOOLS)[number]): string[] => {
   }
   return [
     ...unique,
-    `Client-side ${tool.name} execution in your browser`,
+    `Browser-local ${tool.name} execution`,
     'No server file uploads and no account required',
     'Direct calculation and local download support',
   ].slice(0, 5);
@@ -273,15 +269,6 @@ const toolPages: PageMetadata[] = TOOLS.map((tool) => {
     },
   ];
 
-  const defaultCategoryLastmod =
-    tool.category === 'image'
-      ? '2026-12-02'
-      : tool.category === 'pdf'
-      ? '2026-12-03'
-      : tool.category === 'student'
-      ? '2026-12-04'
-      : '2026-12-05';
-
   return {
     path: `tools/${tool.slug}`,
     title: tool.metaTitle || `${tool.name} | Tooleora`,
@@ -289,7 +276,7 @@ const toolPages: PageMetadata[] = TOOLS.map((tool) => {
     ogImage: getCategoryOgImage(tool.category),
     priority: tool.isPopular || tool.isFeatured ? '0.8' : '0.75',
     changefreq: 'weekly',
-    lastmod: tool.lastModified || defaultCategoryLastmod,
+    lastmod: tool.lastModified,
     schema: schemas,
   };
 });
@@ -302,7 +289,6 @@ const guidesHubPage: PageMetadata = {
   ogImage: OG_IMAGES.guides,
   priority: '0.85',
   changefreq: 'weekly',
-  lastmod: '2026-12-05',
   schema: [
     {
       '@context': 'https://schema.org',
@@ -330,7 +316,7 @@ const guidePages: PageMetadata[] = GUIDES.map((guide) => ({
   ogImage: OG_IMAGES.guides,
   priority: '0.8',
   changefreq: 'monthly',
-  lastmod: guide.dateModified || '2026-11-28',
+  lastmod: guide.dateModified,
   schema: [
     {
       '@context': 'https://schema.org',
@@ -523,11 +509,16 @@ for (const page of allPages) {
   fs.mkdirSync(targetDir, { recursive: true });
 
   let prerenderedBody = '';
+  const isToolRoute = page.path.startsWith('tools/');
+  const toolSlug = isToolRoute ? page.path.replace('tools/', '') : undefined;
   try {
     prerenderedBody = renderToString(
       React.createElement(App, {
         initialPath: `/${page.path}`,
-        ToolPageComponent: ToolPageWrapper,
+        ToolPageComponent: isToolRoute ? ToolPageWrapper : undefined,
+        initialToolSlug: toolSlug,
+        InitialToolWorkspace: toolSlug ? getSyncToolWorkspace(toolSlug) : undefined,
+        InitialCompressorPage: toolSlug === 'image-compressor' ? ImageCompressorPage : undefined,
       })
     );
   } catch (err: any) {
@@ -547,7 +538,7 @@ const homepageSchemas = [
     '@id': `${SITE_URL}/#website`,
     name: 'Tooleora',
     url: `${SITE_URL}/`,
-    description: "Edit images, organize PDFs, calculate grades, and work with text using Tooleora's free browser-based tools. Find the right utility for your everyday task.",
+    description: SITE_DESCRIPTION,
     publisher: {
       '@id': `${SITE_URL}/#organization`,
     },
@@ -620,12 +611,12 @@ try {
 const notFoundHtml = customizeHtml(baseHtml, notFoundPage, notFoundBody);
 fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml);
 
-// Generate valid XML Sitemap directly from the registry
-const sitemapUrls: Array<{ loc: string; lastmod: string; changefreq: string; priority: string }> = [
-  { loc: `${SITE_URL}/`, lastmod: '2026-12-07', changefreq: 'daily', priority: '1.0' },
+// Generate valid XML Sitemap directly from the registry (emit <lastmod> only where an explicit date exists)
+const sitemapUrls: Array<{ loc: string; lastmod?: string; changefreq: string; priority: string }> = [
+  { loc: `${SITE_URL}/`, changefreq: 'daily', priority: '1.0' },
   ...allPages.map((p) => ({
     loc: `${SITE_URL}/${p.path}`,
-    lastmod: p.lastmod || '2026-12-05',
+    lastmod: p.lastmod,
     changefreq: p.changefreq || 'weekly',
     priority: p.priority || '0.7',
   })),
@@ -636,8 +627,7 @@ const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 ${sitemapUrls
   .map(
     (u) => `  <url>
-    <loc>${u.loc}</loc>
-    <lastmod>${u.lastmod}</lastmod>
+    <loc>${u.loc}</loc>${u.lastmod ? `\n    <lastmod>${u.lastmod}</lastmod>` : ''}
     <changefreq>${u.changefreq}</changefreq>
     <priority>${u.priority}</priority>
   </url>`

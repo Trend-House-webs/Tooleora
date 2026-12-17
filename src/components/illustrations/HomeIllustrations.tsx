@@ -17,7 +17,7 @@ export function HeroWorkflowIllustration() {
             tooleora.online · browser workspace
           </span>
           <span className="text-[11px] font-semibold text-[#16A34A] flex items-center gap-1">
-            <Check className="w-3 h-3" /> Client-side
+            <Check className="w-3 h-3" /> Browser Local
           </span>
         </div>
 
@@ -128,7 +128,7 @@ export function HeroWorkflowIllustration() {
             <Sparkles className="w-3.5 h-3.5 text-[#0866FF]" />
             Instant launch · Zero file uploads
           </span>
-          <span className="font-mono">HTML5 · pdf-lib · Web Crypto</span>
+          <span className="font-mono">HTML5 · PDF · Web Crypto</span>
         </div>
       </div>
     </div>

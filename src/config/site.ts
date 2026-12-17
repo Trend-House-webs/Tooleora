@@ -7,7 +7,7 @@ export const SITE_URL = 'https://www.tooleora.online';
 export const SITE_NAME = 'Tooleora';
 export const SITE_TAGLINE = 'Everyday tools, made simple.';
 export const SITE_DESCRIPTION =
-  "Edit images, organize PDFs, calculate grades, and work with text using Tooleora's free browser-based tools. Find the right utility for your everyday task.";
+  'Use 63 free online tools to compress images, combine PDFs, calculate grades and edit text. Process files in your browser without creating an account.';
 
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
 
