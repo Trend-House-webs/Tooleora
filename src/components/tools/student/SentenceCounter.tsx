@@ -3,7 +3,7 @@ import { Copy, Check, RotateCcw, AlignLeft, BookOpen, Clock, FileText } from 'lu
 
 export function SentenceCounter() {
   const [text, setText] = useState<string>(
-    'Tooleora provides private, fast, client-side tools for everyday tasks. Everything runs directly in your browser without uploading files to remote servers. This helps keep your documents, photos, and calculations under your control.'
+    'Clear writing helps readers follow complex ideas quickly. Short sentences keep key points easy to scan, while varied phrasing maintains natural rhythm. Use this analyzer to inspect sentence count, word length, and readability.'
   );
   const [copied, setCopied] = useState<boolean>(false);
 

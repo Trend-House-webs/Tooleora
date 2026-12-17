@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Copy, Check, AlertCircle } from 'lucide-react';
 
 export function CharacterCounter() {
-  const [text, setText] = useState<string>('Simple, fast, free tools for everyday tasks. Designed to run completely client-side in your modern web browser.');
+  const [text, setText] = useState<string>('Type or paste text here to measure characters, words, lines, and UTF-8 byte size.');
   const [copied, setCopied] = useState<boolean>(false);
   const [customLimit, setCustomLimit] = useState<string>('280');
   const [enableLimit, setEnableLimit] = useState<boolean>(true);

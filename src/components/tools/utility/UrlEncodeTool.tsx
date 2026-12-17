@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
-import { Copy, Check, ArrowRightLeft, ShieldCheck, AlertCircle } from 'lucide-react';
-import { SITE_URL } from '../../../config/site';
+import { Copy, Check, ArrowRightLeft, AlertCircle } from 'lucide-react';
 
 export function UrlEncodeTool() {
   const [mode, setMode] = useState<'encode' | 'decode'>('encode');
   const [encodeType, setEncodeType] = useState<'component' | 'full'>('component');
-  const [inputVal, setInputVal] = useState<string>(`${SITE_URL}/search?q=free tools & mode=client-side`);
+  const [inputVal, setInputVal] = useState<string>('https://example.com/search?q=hello world&page=1');
   const [outputVal, setOutputVal] = useState<string>('');
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState<boolean>(false);
@@ -152,11 +151,6 @@ export function UrlEncodeTool() {
             className="w-full p-3.5 bg-slate-50/50 border border-slate-200 rounded-xl text-sm font-mono text-slate-800 focus:outline-hidden leading-relaxed select-all"
           />
         </div>
-      </div>
-
-      <div className="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-slate-500">
-        <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-        <span>Client-Side Processing. URL queries and strings are processed locally in your web browser.</span>
       </div>
     </div>
   );

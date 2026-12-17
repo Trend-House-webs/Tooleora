@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { UploadCloud, AlertCircle, ShieldCheck } from 'lucide-react';
+import { UploadCloud, AlertCircle } from 'lucide-react';
 import { validateImageFile } from '../../../utils/fileHelpers';
 
 interface ImageDropzoneProps {
@@ -145,12 +145,6 @@ export function ImageDropzone({
           <span>{errorMessage}</span>
         </div>
       )}
-
-      {/* Explicit Privacy Banner */}
-      <div className="p-3 bg-[#F7F9FC] border border-[#E5E7EB] rounded-xl flex items-center justify-center gap-2 text-xs text-[#374151] text-center">
-        <ShieldCheck className="w-4 h-4 text-[#16A34A] shrink-0" />
-        <span>Your files are processed in your browser and are not uploaded to our server.</span>
-      </div>
     </div>
   );
 }

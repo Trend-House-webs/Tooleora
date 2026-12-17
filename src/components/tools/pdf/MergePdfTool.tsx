@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Download, Trash2, ArrowUp, ArrowDown, Plus, ShieldCheck, AlertCircle, FileText, CheckCircle2 } from 'lucide-react';
+import { Download, Trash2, ArrowUp, ArrowDown, Plus, AlertCircle, FileText, CheckCircle2 } from 'lucide-react';
 import { formatBytes, validatePdfFile } from '../../../utils/fileHelpers';
 
 interface PdfFileItem {
@@ -243,12 +243,7 @@ export function MergePdfTool() {
       )}
 
       {/* Action Bar */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-slate-200">
-        <div className="flex items-center gap-2 text-xs text-slate-500">
-          <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-          <span>Documents are processed directly in your browser without server uploads.</span>
-        </div>
-
+      <div className="flex items-center justify-end gap-4 pt-4 border-t border-slate-200">
         <button
           onClick={handleMerge}
           disabled={pdfFiles.length < 2 || isProcessing}

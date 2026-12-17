@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Download, RefreshCw, ShieldCheck, AlertCircle, Check, Info, ExternalLink } from 'lucide-react';
+import { Download, RefreshCw, AlertCircle, Check, Info, ExternalLink } from 'lucide-react';
 import { ImageDropzone } from './ImageDropzone';
 import { validateImageFile, downloadBlob, formatBytes } from '../../../utils/fileHelpers';
 import { loadImageFromFile } from '../../../utils/imageCompression';
@@ -335,11 +335,6 @@ export function PassportPhotoResizer() {
             <strong>Pixel dimensions vs. DPI metadata:</strong> This tool exports a JPEG at the exact pixel dimensions shown above (calculated for common 300 PPI print ratios). Standard browser canvas export does not write custom DPI metadata headers into the JPEG file.
           </p>
         </div>
-      </div>
-
-      <div className="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-slate-500">
-        <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-        <span>Client-side processing: your photo is formatted locally in your browser memory without server uploads.</span>
       </div>
     </div>
   );

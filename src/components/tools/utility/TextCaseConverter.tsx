@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Copy, Check } from 'lucide-react';
 
 export function TextCaseConverter() {
-  const [text, setText] = useState<string>('Tooleora provides fast, free, client-side everyday utilities.');
+  const [text, setText] = useState<string>('Sample text ready for uppercase, lowercase, title case, or sentence case formatting.');
   const [copied, setCopied] = useState<boolean>(false);
 
   const toUppercase = () => setText(text.toUpperCase());

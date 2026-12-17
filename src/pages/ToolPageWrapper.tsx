@@ -2,36 +2,20 @@ import React from 'react';
 import { ToolItem } from '../types';
 import { getToolBySlug, TOOLS } from '../data/tools';
 import { getGuidesForTool } from '../data/guides';
-import { getToolExtendedContent } from '../data/toolExtendedContent';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { ToolCard } from '../components/common/ToolCard';
 import { SEO } from '../components/common/SEO';
-import { ArrowRight, BookOpen, ShieldCheck, Sliders, Zap } from 'lucide-react';
+import { ArrowRight, BookOpen } from 'lucide-react';
 import { Link } from '../context/RouterContext';
 import { SITE_URL, getCategoryOgImage, BRAND_SAME_AS, FOUNDER_PERSON_SCHEMA } from '../config/site';
 import { AdSenseBanner } from '../components/common/AdSenseBanner';
-import { renderFormattedText } from '../utils/formatRichText';
-import { ToolHeroIllustration } from '../components/tool-showcase/ToolHeroIllustration';
-import { ToolWorkflowSection } from '../components/tool-showcase/ToolWorkflowSection';
-import { ToolPracticalDemo } from '../components/tool-showcase/ToolPracticalDemo';
-import { ToolInsightsAndFaq } from '../components/tool-showcase/ToolInsightsAndFaq';
 
 function getToolFeatureList(tool: ToolItem): string[] {
-  const derived: string[] = [
-    ...(tool.features || []),
-    ...(tool.howToUse ? tool.howToUse.map((s) => s.title) : []),
-    ...(tool.methodologySection ? tool.methodologySection.items.map((i) => i.title) : []),
-  ].filter(Boolean);
-  const unique = Array.from(new Set(derived));
-  if (unique.length >= 3) {
-    return unique.slice(0, 5);
-  }
   return [
-    ...unique,
-    `Browser-local ${tool.name} execution`,
-    'No server file uploads and no account required',
+    `Browser-based ${tool.name} interface`,
     'Direct calculation and local download support',
-  ].slice(0, 5);
+    'No account or software installation required',
+  ];
 }
 
 interface ToolPageWrapperProps {
@@ -74,7 +58,6 @@ export function ToolPageWrapper({
     );
   };
 
-
   const explicitRelated = (tool.relatedSlugs || [])
     .map((s) => getToolBySlug(s))
     .filter((t): t is ToolItem => Boolean(t));
@@ -86,13 +69,6 @@ export function ToolPageWrapper({
 
   const relatedTools = [...explicitRelated, ...fallbackRelated].slice(0, 4);
   const relatedGuides = getGuidesForTool(tool.slug);
-  const extended = getToolExtendedContent(tool);
-
-  const scrollToWorkspace = () => {
-    if (typeof document !== 'undefined') {
-      document.getElementById('tool-workspace')?.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   // Schema.org WebApplication + SoftwareApplication specification
   const softwareAppSchema = {
@@ -100,7 +76,7 @@ export function ToolPageWrapper({
     '@type': ['WebApplication', 'SoftwareApplication'],
     name: tool.name,
     url: `${SITE_URL}/tools/${tool.slug}`,
-    description: tool.detailedDescription || tool.description,
+    description: tool.metaDescription || tool.description,
     applicationCategory:
       tool.category === 'image'
         ? 'MultimediaApplication'
@@ -185,10 +161,10 @@ export function ToolPageWrapper({
         schema={[softwareAppSchema, breadcrumbSchema]}
       />
 
-      {/* Section 1: Pure-White Two-Column Tool Hero (compact above-the-fold flow on mobile) */}
-      <section className="pt-4 sm:pt-8 lg:pt-10 pb-5 sm:pb-8 lg:pb-12 border-b border-[#E5E7EB]">
+      {/* Compact Tool Header */}
+      <section className="pt-4 sm:pt-7 pb-4 sm:pb-5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-3 sm:mb-5">
+          <div className="mb-3">
             <Breadcrumbs
               items={[
                 { label: categoryName, href: categoryHref },
@@ -197,83 +173,14 @@ export function ToolPageWrapper({
             />
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
-            <div className="lg:col-span-6 space-y-3 sm:space-y-4 min-w-0">
-              <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-[#0866FF]">
-                <Link to={categoryHref} className="hover:underline">
-                  {categoryName}
-                </Link>
-                <span aria-hidden="true" className="text-slate-300">·</span>
-                <span className="text-[#374151] font-semibold">{extended.heroTag}</span>
-              </div>
-
-              <h1 className="text-2xl sm:text-4xl lg:text-[42px] font-extrabold text-[#111111] tracking-tight leading-[1.12]">
-                {tool.h1 || tool.name}
-              </h1>
-
-              <p className="text-sm sm:text-base text-[#374151] leading-relaxed max-w-xl">
-                {renderFormattedText(tool.detailedDescription || tool.description)}
-              </p>
-
-              {/* 3 Concise Capability Indicators (shown on tablet/desktop to keep mobile workspace above the fold) */}
-              <div className="hidden sm:grid sm:grid-cols-3 gap-3.5 pt-2">
-                <div className="flex items-start gap-2.5">
-                  <span className="w-8 h-8 rounded-xl bg-[#EFF5FF] text-[#0866FF] flex items-center justify-center shrink-0">
-                    <Zap className="w-4 h-4" />
-                  </span>
-                  <div>
-                    <div className="text-xs font-bold text-[#111111]">
-                      {extended.heroBenefits[0].title}
-                    </div>
-                    <div className="text-[11px] text-[#374151]">
-                      {extended.heroBenefits[0].subtitle}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-2.5">
-                  <span className="w-8 h-8 rounded-xl bg-emerald-50 text-[#16A34A] flex items-center justify-center shrink-0">
-                    <ShieldCheck className="w-4 h-4" />
-                  </span>
-                  <div>
-                    <div className="text-xs font-bold text-[#111111]">
-                      {extended.heroBenefits[1].title}
-                    </div>
-                    <div className="text-[11px] text-[#374151]">
-                      {extended.heroBenefits[1].subtitle}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-2.5">
-                  <span className="w-8 h-8 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center shrink-0">
-                    <Sliders className="w-4 h-4" />
-                  </span>
-                  <div>
-                    <div className="text-xs font-bold text-[#111111]">
-                      {extended.heroBenefits[2].title}
-                    </div>
-                    <div className="text-[11px] text-[#374151]">
-                      {extended.heroBenefits[2].subtitle}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="hidden lg:block lg:col-span-6 min-w-0">
-              <ToolHeroIllustration
-                tool={tool}
-                extended={extended}
-                onJumpToWorkspace={scrollToWorkspace}
-              />
-            </div>
-          </div>
+          <h1 className="text-2xl sm:text-3xl lg:text-[40px] font-extrabold text-[#111111] tracking-tight leading-[1.15]">
+            {tool.h1 || tool.name}
+          </h1>
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 space-y-10 sm:space-y-14">
-        {/* Section 2: Primary Tool Workspace (Preserves exact aria-label invariants) */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        {/* Primary Tool Workspace (Preserves exact aria-label invariants) */}
         <section
           id="tool-workspace"
           className="min-w-0"
@@ -286,42 +193,17 @@ export function ToolPageWrapper({
           {renderWorkspace()}
         </section>
 
-        {/* Section 3: Visual 4-Step Workflow + Compact Tool Preview Card */}
-        <ToolWorkflowSection
-          tool={tool}
-          extended={extended}
-          renderedUsageGuide={renderFormattedText(
-            tool.usageGuide || tool.detailedDescription || tool.description
-          )}
-          renderStepText={renderFormattedText}
-          onJumpToWorkspace={scrollToWorkspace}
-        />
-
-        {/* Section 4: Tailored Practical Visual Demonstration */}
-        <ToolPracticalDemo
-          tool={tool}
-          extended={extended}
-          onJumpToWorkspace={scrollToWorkspace}
-        />
-
-        {/* Sections 5–7: Best Settings, Perfect For, Methodology, Limitations, Quick Fixes & <details> FAQs */}
-        <ToolInsightsAndFaq
-          tool={tool}
-          extended={extended}
-          renderFormattedText={renderFormattedText}
-        />
-
-        {/* Non-intrusive Ad Placement strictly AFTER How to Use, Methodology & FAQs */}
+        {/* AdSense Placement Below Tool Workspace */}
         <AdSenseBanner className="my-6" />
 
-        {/* Contextual Tutorial Guides Link Block */}
+        {/* Related Guides */}
         {relatedGuides.length > 0 && (
           <section className="bg-[#FFFFFF] rounded-3xl border border-[#E5E7EB] p-6 sm:p-7">
             <div className="flex items-center justify-between gap-4 mb-4">
               <div className="flex items-center gap-2">
                 <BookOpen className="w-4 h-4 text-[#0866FF] shrink-0" />
                 <h2 className="text-base sm:text-lg font-extrabold text-[#111111]">
-                  Step-by-Step Guides for {tool.name}
+                  Related Guides
                 </h2>
               </div>
               <Link
@@ -356,32 +238,13 @@ export function ToolPageWrapper({
           </section>
         )}
 
-        {/* Related Free Tools */}
+        {/* Related Tools Navigation */}
         {relatedTools.length > 0 && (
           <section className="pt-6 border-t border-[#E5E7EB]">
             <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-              <div>
-                <h2 className="text-xl font-extrabold text-[#111111] tracking-tight sm:text-2xl">
-                  Related Free Tools
-                </h2>
-                <p className="text-xs sm:text-sm text-[#374151] mt-1">
-                  Explore more browser-based tools in{' '}
-                  <Link
-                    to={categoryHref}
-                    className="font-semibold text-[#0866FF] hover:underline"
-                  >
-                    {categoryName}
-                  </Link>{' '}
-                  or browse all {TOOLS.length}{' '}
-                  <Link
-                    to="/tools"
-                    className="font-semibold text-[#0866FF] hover:underline"
-                  >
-                    browser tools
-                  </Link>
-                  .
-                </p>
-              </div>
+              <h2 className="text-xl font-extrabold text-[#111111] tracking-tight sm:text-2xl">
+                Related Tools
+              </h2>
               <div className="flex items-center gap-4">
                 <Link
                   to={categoryHref}
@@ -410,5 +273,3 @@ export function ToolPageWrapper({
     </div>
   );
 }
-
-
