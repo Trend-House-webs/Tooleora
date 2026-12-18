@@ -210,7 +210,7 @@ export function FractionCalculator() {
         {/* Header and Mode Navigation */}
       <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
         <div>
-          <h2 className="text-xl font-bold text-slate-900">Fraction Calculator with Steps</h2>
+          <p className="text-lg font-bold text-slate-900">Fraction Calculator with Steps</p>
           <p className="text-sm text-slate-500 mt-1">
             Add, subtract, multiply, divide, simplify, and compare fractions with step-by-step solutions.
           </p>
@@ -487,9 +487,9 @@ export function FractionCalculator() {
 
               {/* Step by Step Explanation */}
               <div className="p-5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm space-y-2.5">
-                <h4 className="font-bold text-slate-800 uppercase tracking-wide text-xs flex items-center gap-1.5">
+                <p className="font-bold text-slate-800 uppercase tracking-wide text-xs flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5 text-blue-600" /> Step-by-Step Mathematical Working
-                </h4>
+                </p>
                 <p className="text-slate-700 leading-relaxed font-mono bg-white p-3 rounded-lg border border-slate-200">
                   {stepText}
                 </p>
@@ -676,9 +676,9 @@ export function FractionCalculator() {
 
               {/* Step by step reduction */}
               <div className="p-5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm space-y-2">
-                <h4 className="font-bold text-slate-800 uppercase tracking-wide text-xs">
+                <p className="font-bold text-slate-800 uppercase tracking-wide text-xs">
                   How This Fraction Was Simplified Step-by-Step
-                </h4>
+                </p>
                 <div className="font-mono text-xs bg-white p-3 rounded-lg border border-slate-200 space-y-1 text-slate-800">
                   <p>1. Find GCD: The Greatest Common Divisor of {Math.abs(singleNum)} and {Math.abs(singleDen)} is <strong>{singleGcd}</strong>.</p>
                   <p>2. Divide numerator: {singleNum} ÷ {singleGcd} = <strong>{reducedSingleNum}</strong>.</p>
@@ -817,9 +817,9 @@ export function FractionCalculator() {
 
               {/* Comparison Step Breakdown */}
               <div className="p-5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm space-y-3">
-                <h4 className="font-bold text-slate-800 uppercase tracking-wide text-xs">
+                <p className="font-bold text-slate-800 uppercase tracking-wide text-xs">
                   Two Ways to Verify This Comparison
-                </h4>
+                </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {/* Method 1: Cross Multiplication */}

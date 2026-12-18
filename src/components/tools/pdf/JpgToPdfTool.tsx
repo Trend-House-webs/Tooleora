@@ -98,9 +98,9 @@ export function JpgToPdfTool() {
     <div className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-xs space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-100">
         <div>
-          <h2 className="text-base font-semibold text-slate-900">
+          <p className="text-base font-semibold text-slate-900">
             Convert JPG Photos to High-Quality PDF
-          </h2>
+          </p>
           <p className="text-xs text-slate-500 mt-0.5">
             {images.length} {images.length === 1 ? 'image' : 'images'} queued · Client-side PDF 1.4 compilation
           </p>
@@ -134,9 +134,9 @@ export function JpgToPdfTool() {
       {/* Document Layout Options */}
       {images.length > 0 && (
         <div className="p-4 bg-slate-50 rounded-xl border border-slate-200/80 space-y-4">
-          <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+          <p className="text-xs font-bold text-slate-900 uppercase tracking-wider">
             Page Layout Settings
-          </h3>
+          </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
             <div>
               <label htmlFor="jpg-page-size" className="block font-semibold text-slate-700 mb-1">Standard Page Size</label>

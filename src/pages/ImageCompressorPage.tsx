@@ -1,22 +1,14 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
-  Zap,
   ShieldCheck,
-  Maximize2,
   ArrowRight,
   CheckCircle2,
-  Monitor,
   Sliders,
   Download,
   UploadCloud,
-  Globe,
-  Share2,
-  Mail,
-  FileCheck2,
   AlertTriangle,
   HelpCircle,
   BookOpen,
-  Lightbulb,
   ChevronDown,
   RefreshCw,
 } from 'lucide-react';
@@ -70,61 +62,52 @@ export function ImageCompressorPage({
   const [demoResult, setDemoResult] = useState<CompressionResult | null>(null);
   const [demoPreviewUrl, setDemoPreviewUrl] = useState<string>('');
   const [demoError, setDemoError] = useState<string | null>(null);
+  const activeObjectUrlRef = useRef<string>('');
 
-  // Execute the real browser compression engine live against our original sample asset
+  // Revoke any generated demo preview URL cleanly on unmount (no eager fetch on mount)
   useEffect(() => {
-    let cancelled = false;
-    let objectUrlToCleanup = '';
-
-    async function runLiveSampleDemo() {
-      if (typeof window === 'undefined') return;
-      setDemoLoading(true);
-      setDemoError(null);
-
-      try {
-        const response = await fetch(SAMPLE_IMAGE_URL);
-        if (!response.ok) {
-          throw new Error('Could not load sample photo');
-        }
-        const rawBlob = await response.blob();
-        const sampleFile = new File([rawBlob], 'sample-alpine-lake.jpg', {
-          type: 'image/jpeg',
-        });
-
-        const res = await compressImageClientSide(
-          sampleFile,
-          selectedDemoPreset.quality,
-          selectedDemoPreset.format
-        );
-
-        if (cancelled) return;
-
-        objectUrlToCleanup = URL.createObjectURL(res.blob);
-        setDemoPreviewUrl((prev) => {
-          if (prev) URL.revokeObjectURL(prev);
-          return objectUrlToCleanup;
-        });
-        setDemoResult(res);
-      } catch (err: any) {
-        if (!cancelled) {
-          setDemoError(err?.message || 'Browser demo unavailable');
-        }
-      } finally {
-        if (!cancelled) {
-          setDemoLoading(false);
-        }
-      }
-    }
-
-    runLiveSampleDemo();
-
     return () => {
-      cancelled = true;
-      if (objectUrlToCleanup) {
-        URL.revokeObjectURL(objectUrlToCleanup);
+      if (activeObjectUrlRef.current) {
+        URL.revokeObjectURL(activeObjectUrlRef.current);
       }
     };
-  }, [selectedDemoPreset]);
+  }, []);
+
+  const runLiveSampleDemo = async (preset: DemoPreset) => {
+    setSelectedDemoPreset(preset);
+    if (typeof window === 'undefined') return;
+    setDemoLoading(true);
+    setDemoError(null);
+
+    try {
+      const response = await fetch(SAMPLE_IMAGE_URL);
+      if (!response.ok) {
+        throw new Error('Could not load sample photo');
+      }
+      const rawBlob = await response.blob();
+      const sampleFile = new File([rawBlob], 'sample-alpine-lake.jpg', {
+        type: 'image/jpeg',
+      });
+
+      const res = await compressImageClientSide(
+        sampleFile,
+        preset.quality,
+        preset.format
+      );
+
+      const nextObjectUrl = URL.createObjectURL(res.blob);
+      if (activeObjectUrlRef.current) {
+        URL.revokeObjectURL(activeObjectUrlRef.current);
+      }
+      activeObjectUrlRef.current = nextObjectUrl;
+      setDemoPreviewUrl(nextObjectUrl);
+      setDemoResult(res);
+    } catch (err: any) {
+      setDemoError(err?.message || 'Browser demo unavailable');
+    } finally {
+      setDemoLoading(false);
+    }
+  };
 
   const scrollToWorkspace = () => {
     if (typeof document !== 'undefined') {
@@ -154,9 +137,40 @@ export function ImageCompressorPage({
         'Use Image Compressor when you want manual control over quality (10%–100%) at full pixel resolution. Use Photo Size Reducer when an upload portal enforces a strict kilobyte cap such as 20 KB, 50 KB, or 100 KB.',
     },
     {
-      question: 'Are my photos uploaded to an external server during compression?',
+      question: 'Does Image Compressor preserve transparent PNG backgrounds?',
       answer:
-        'No. Decoding, Canvas/UPNG compression, and preview comparison all run locally inside your browser tab.',
+        'Yes. Compressing a PNG keeps its alpha transparency intact unless you manually enable a WebP or other format option unsupported by the source alpha channel.',
+    },
+  ];
+
+  const comparisonRows = [
+    {
+      slug: 'image-compressor',
+      name: 'Image Compressor',
+      bestFor: 'General web optimization at original width and height',
+      primaryControl: 'Quality slider (10%–100%)',
+      outputFormat: 'JPG, PNG, or WebP',
+    },
+    {
+      slug: 'photo-size-reducer',
+      name: 'Photo Size Reducer',
+      bestFor: 'Strict KB upload limits on portals and forms (20–500 KB)',
+      primaryControl: 'Exact target KB input',
+      outputFormat: 'JPG or WebP',
+    },
+    {
+      slug: 'image-resizer',
+      name: 'Image Resizer',
+      bestFor: 'Changing exact pixel width, height, or percentage scale',
+      primaryControl: 'Width × Height pixels',
+      outputFormat: 'JPG, PNG, or WebP',
+    },
+    {
+      slug: 'jpg-to-webp',
+      name: 'JPG to WebP',
+      bestFor: 'Modern WebP web assets with smaller file weights',
+      primaryControl: 'Batch WebP quality',
+      outputFormat: 'WebP / ZIP bundle',
     },
   ];
 
@@ -170,10 +184,10 @@ export function ImageCompressorPage({
         schema={schemas}
       />
 
-      {/* Section 1: Two-Column Hero on Pure White Canvas (compact above-the-fold flow on mobile) */}
-      <section className="pt-4 sm:pt-8 lg:pt-10 pb-5 sm:pb-8 lg:pb-12 border-b border-[#E5E7EB]">
+      {/* Compact Tool Header: Breadcrumbs -> H1 -> Concise 1-Line Intro */}
+      <section className="pt-4 sm:pt-6 pb-4 sm:pb-5 border-b border-[#E5E7EB]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-3 sm:mb-5">
+          <div className="mb-2.5 sm:mb-3">
             <Breadcrumbs
               items={[
                 { label: 'Image Tools', href: '/category/image-tools' },
@@ -182,291 +196,135 @@ export function ImageCompressorPage({
             />
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
-            {/* Hero Copy */}
-            <div className="lg:col-span-6 space-y-3 sm:space-y-4 min-w-0">
-              <div className="inline-flex items-center gap-2 text-xs font-bold text-[#0866FF]">
-                <Zap className="w-3.5 h-3.5" />
-                <span>Image Optimization · Local Browser Processing</span>
-              </div>
+          <h1 className="text-2xl sm:text-3xl lg:text-[36px] font-extrabold text-[#111111] tracking-tight leading-[1.15]">
+            Free Online <span className="text-[#0866FF]">Image Compressor</span>
+          </h1>
 
-              <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[#111111] tracking-tight leading-[1.1]">
-                Free Online{' '}
-                <span className="text-[#0866FF]">Image Compressor</span>
-              </h1>
-
-              <p className="text-sm sm:text-base lg:text-[17px] text-[#374151] leading-relaxed max-w-xl">
-                Large image files can slow down websites and make attachments difficult to share. Reduce the size of JPG, PNG, WebP, and BMP images in your browser while keeping the original width and height.
-              </p>
-
-              {/* 3 Concise Benefit Indicators */}
-              <div className="hidden sm:grid sm:grid-cols-3 gap-3.5 pt-2">
-                <div className="flex items-start gap-2.5">
-                  <span className="w-8 h-8 rounded-xl bg-[#EFF5FF] text-[#0866FF] flex items-center justify-center shrink-0">
-                    <Zap className="w-4 h-4" />
-                  </span>
-                  <div>
-                    <div className="text-xs font-bold text-[#111111]">Fast Processing</div>
-                    <div className="text-[11px] text-[#374151]">Instant preview &amp; export</div>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-2.5">
-                  <span className="w-8 h-8 rounded-xl bg-emerald-50 text-[#16A34A] flex items-center justify-center shrink-0">
-                    <ShieldCheck className="w-4 h-4" />
-                  </span>
-                  <div>
-                    <div className="text-xs font-bold text-[#111111]">No Server Uploads</div>
-                    <div className="text-[11px] text-[#374151]">Runs directly in browser</div>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-2.5">
-                  <span className="w-8 h-8 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center shrink-0">
-                    <Maximize2 className="w-4 h-4" />
-                  </span>
-                  <div>
-                    <div className="text-xs font-bold text-[#111111]">Same Pixels</div>
-                    <div className="text-[11px] text-[#374151]">No dimension crop</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Hero Compression Visual (Desktop 2-col hero; on mobile interactive workspace leads above the fold) */}
-            <div className="hidden lg:block lg:col-span-6 min-w-0">
-              <div className="relative mx-auto max-w-[540px] rounded-3xl bg-[#FFFFFF] border border-[#E5E7EB] shadow-[0_20px_48px_rgba(17,17,17,0.06)] p-4 sm:p-5">
-                <div className="grid grid-cols-12 gap-3 items-center">
-                  {/* Source Card */}
-                  <div className="col-span-6 rounded-2xl bg-[#F7F9FC] border border-[#E5E7EB] p-2.5 space-y-2">
-                    <div className="flex items-center justify-between text-[11px] font-bold text-[#374151] px-1">
-                      <span>Source Photo</span>
-                      <span className="font-mono text-[#111111] tabular-nums">
-                        {formatBytes(SAMPLE_ORIGINAL_BYTES)}
-                      </span>
-                    </div>
-                    <div className="aspect-[16/10] rounded-xl overflow-hidden bg-slate-200">
-                      <img
-                        src={SAMPLE_IMAGE_URL}
-                        alt="Sample alpine landscape prior to browser compression"
-                        decoding="async"
-                        width={1376}
-                        height={768}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <div className="text-[10px] font-mono text-[#374151] px-1 tabular-nums">
-                      1376 × 768 px · JPEG
-                    </div>
-                  </div>
-
-                  {/* Output Card */}
-                  <div className="col-span-6 rounded-2xl bg-emerald-50/60 border border-[#16A34A]/40 p-2.5 space-y-2">
-                    <div className="flex items-center justify-between text-[11px] font-bold text-[#16A34A] px-1">
-                      <span>Optimized</span>
-                      <span className="font-mono tabular-nums">
-                        {demoResult ? formatBytes(demoResult.outputSize) : 'Live in tab'}
-                      </span>
-                    </div>
-                    <div className="aspect-[16/10] rounded-xl overflow-hidden bg-slate-200 relative">
-                      <img
-                        src={demoPreviewUrl || SAMPLE_IMAGE_URL}
-                        alt="Browser-compressed output preview"
-                        decoding="async"
-                        width={1376}
-                        height={768}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <div className="flex items-center justify-between text-[10px] font-mono px-1 tabular-nums">
-                      <span className="text-[#374151]">
-                        {selectedDemoPreset.quality}% setting
-                      </span>
-                      <span className="font-bold text-[#16A34A]">
-                        {demoResult
-                          ? demoResult.savingsPercent > 0
-                            ? `-${demoResult.savingsPercent}%`
-                            : 'Optimal'
-                          : '1376 × 768'}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Workflow footer caption */}
-                <div className="mt-3 pt-2.5 border-t border-[#E5E7EB] flex items-center justify-between text-[11px] text-[#374151] px-1">
-                  <span>10%–100% Quality Slider · PNG Alpha Safe</span>
-                  <button
-                    type="button"
-                    onClick={scrollToWorkspace}
-                    className="font-bold text-[#0866FF] hover:underline cursor-pointer"
-                  >
-                    See live test below ↓
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
+          <p className="mt-1.5 text-sm sm:text-base text-[#374151] leading-relaxed max-w-3xl">
+            Reduce the file size of JPG, PNG, WebP, and BMP images in your browser while preserving original pixel width and height.
+          </p>
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 space-y-10 sm:space-y-14">
-        {/* Section 2: Primary Compression Workspace (MUST retain exact aria-label) */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-7 space-y-10 sm:space-y-12">
+        {/* Primary Compression Workspace + Single Compact Privacy Notice */}
         <section id="compressor-workspace" aria-label="Image Compressor Workspace" className="min-w-0">
           {workspaceNode}
+          <p className="mt-3 flex items-center justify-center sm:justify-start gap-2 text-xs text-[#374151]">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#16A34A] shrink-0" aria-hidden="true" />
+            <span>Your files are processed locally in your browser.</span>
+          </p>
         </section>
 
-        {/* Section 3: How to Use + Compact Tool Preview */}
+        {/* AEO Direct Answer */}
+        <section
+          aria-labelledby="direct-answer-heading"
+          className="bg-[#F7F9FC] rounded-3xl border border-[#E5E7EB] p-6 sm:p-8"
+        >
+          <h2 id="direct-answer-heading" className="text-lg sm:text-xl font-extrabold text-[#111111]">
+            How does Image Compressor shrink image files without changing dimensions?
+          </h2>
+          <p className="mt-2.5 text-sm sm:text-base text-[#374151] leading-relaxed max-w-4xl">
+            Image Compressor keeps exact pixel width and height unchanged while reducing byte weight through lossy JPEG or WebP quality settings (10%–100%) and 8-bit PNG palette quantization. Choosing 75% Balanced gives typical web savings with clear detail, and already-compact files keep their smaller original size automatically.
+          </p>
+        </section>
+
+        {/* How to Use (4 Simple Steps) */}
         <section
           aria-labelledby="how-to-use-heading"
-          className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch"
+          className="bg-[#FFFFFF] rounded-3xl border border-[#E5E7EB] p-6 sm:p-8 space-y-6"
         >
-          <div className="lg:col-span-8 bg-[#FFFFFF] rounded-3xl border border-[#E5E7EB] p-6 sm:p-8 flex flex-col justify-between">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-[#0866FF] block mb-1">
-                4 Simple Steps
-              </span>
-              <h2 id="how-to-use-heading" className="text-xl sm:text-2xl font-extrabold text-[#111111]">
-                How to Compress an Image
-              </h2>
-              <p className="text-xs sm:text-sm text-[#374151] mt-1.5 leading-relaxed">
-                The compression controls let you decide how much visual detail to retain rather than applying the same setting to every photograph.
-              </p>
-            </div>
-
-            <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
-              {[
-                {
-                  step: 1,
-                  title: 'Select your image',
-                  desc: 'Choose a JPG, PNG, WebP, or BMP file up to 50 MB directly from your device.',
-                  icon: UploadCloud,
-                },
-                {
-                  step: 2,
-                  title: 'Start at Balanced 75%',
-                  desc: 'Use the Balanced 75% quality setting or adjust the 10%–100% slider to taste.',
-                  icon: Sliders,
-                },
-                {
-                  step: 3,
-                  title: 'Compare previews',
-                  desc: 'Toggle between the compressed preview and original view to inspect detail and size.',
-                  icon: CheckCircle2,
-                },
-                {
-                  step: 4,
-                  title: 'Download the result',
-                  desc: 'Save your reduced file locally once file size and clarity meet your needs.',
-                  icon: Download,
-                },
-              ].map((item) => {
-                const Icon = item.icon;
-                return (
-                  <li
-                    key={item.step}
-                    className="rounded-2xl bg-[#F7F9FC] border border-[#E5E7EB] p-4 space-y-2.5"
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="w-7 h-7 rounded-full bg-[#0866FF] text-white text-xs font-bold flex items-center justify-center tabular-nums">
-                        {item.step}
-                      </span>
-                      <Icon className="w-4 h-4 text-[#0866FF]" />
-                    </div>
-                    <h3 className="text-xs sm:text-sm font-bold text-[#111111]">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs text-[#374151] leading-relaxed">
-                      {item.desc}
-                    </p>
-                  </li>
-                );
-              })}
-            </ol>
+          <div>
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0866FF] block mb-1">
+              4 Simple Steps
+            </span>
+            <h2 id="how-to-use-heading" className="text-xl sm:text-2xl font-extrabold text-[#111111]">
+              How to Compress an Image
+            </h2>
+            <p className="text-xs sm:text-sm text-[#374151] mt-1.5 leading-relaxed max-w-3xl">
+              Quality controls let you decide how much visual detail to keep rather than forcing the same setting on every image.
+            </p>
           </div>
 
-          {/* Compact Tool Preview Card */}
-          <div className="lg:col-span-4 bg-[#FFFFFF] rounded-3xl border border-[#E5E7EB] p-6 sm:p-7 flex flex-col justify-between">
-            <div className="flex items-center gap-2 text-sm font-bold text-[#111111] mb-4">
-              <span className="w-8 h-8 rounded-xl bg-[#EFF5FF] text-[#0866FF] flex items-center justify-center">
-                <Monitor className="w-4 h-4" />
-              </span>
-              <span>Tool Preview</span>
-            </div>
-
-            <div className="rounded-2xl bg-[#F7F9FC] border border-[#E5E7EB] p-4 space-y-3.5">
-              <div className="flex items-center gap-3">
-                <img
-                  src={SAMPLE_IMAGE_URL}
-                  alt="Preview thumbnail"
-                  loading="lazy"
-                  decoding="async"
-                  width={64}
-                  height={48}
-                  className="w-16 h-12 rounded-xl object-cover shrink-0 border border-[#E5E7EB]"
-                />
-                <div className="min-w-0">
-                  <div className="text-xs font-bold text-[#111111] truncate">
-                    Quality: {selectedDemoPreset.quality}%
+          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              {
+                step: 1,
+                title: 'Select your image',
+                desc: 'Choose a JPG, PNG, WebP, or BMP file up to 50 MB directly from your device.',
+                icon: UploadCloud,
+              },
+              {
+                step: 2,
+                title: 'Start at Balanced 75%',
+                desc: 'Use the Balanced 75% preset or adjust the 10%–100% quality slider.',
+                icon: Sliders,
+              },
+              {
+                step: 3,
+                title: 'Compare previews',
+                desc: 'Inspect output byte weight and visual clarity side by side before saving.',
+                icon: CheckCircle2,
+              },
+              {
+                step: 4,
+                title: 'Download the result',
+                desc: 'Save your compressed image file locally once size and detail look right.',
+                icon: Download,
+              },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <li
+                  key={item.step}
+                  className="rounded-2xl bg-[#F7F9FC] border border-[#E5E7EB] p-4 space-y-2.5"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="w-7 h-7 rounded-full bg-[#0866FF] text-white text-xs font-bold flex items-center justify-center tabular-nums">
+                      {item.step}
+                    </span>
+                    <Icon className="w-4 h-4 text-[#0866FF]" aria-hidden="true" />
                   </div>
-                  <div className="text-[11px] font-mono text-[#374151] tabular-nums">
-                    {demoResult ? `Output: ${formatBytes(demoResult.outputSize)}` : '1376 × 768 px'}
-                  </div>
-                </div>
-              </div>
-
-              <div className="space-y-1.5">
-                <div className="flex justify-between text-[11px] font-semibold text-[#374151]">
-                  <span>Engine Mode</span>
-                  <span>{selectedDemoPreset.format === 'image/webp' ? 'WebP Export' : 'Original Format'}</span>
-                </div>
-                <div className="h-2 rounded-full bg-slate-200 overflow-hidden">
-                  <div
-                    className="h-full bg-[#0866FF] rounded-full transition-all"
-                    style={{ width: `${selectedDemoPreset.quality}%` }}
-                  />
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={scrollToWorkspace}
-                className="w-full py-2.5 px-4 rounded-xl bg-[#0866FF] hover:bg-[#0654D4] text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-              >
-                <UploadCloud className="w-3.5 h-3.5" />
-                <span>Compress Your Image</span>
-              </button>
-            </div>
-          </div>
+                  <h3 className="text-xs sm:text-sm font-bold text-[#111111]">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-[#374151] leading-relaxed">
+                    {item.desc}
+                  </p>
+                </li>
+              );
+            })}
+          </ol>
         </section>
 
-        {/* Section 4: Real Compression Demonstration (100% Real Browser Engine) */}
+        {/* Real Compression Demonstration (On-Demand Browser Engine Benchmark — Zero Eager Fetch on Load) */}
         <section
+          id="real-compression-demo"
           aria-labelledby="real-demo-heading"
-          className="bg-[#FFFFFF] rounded-3xl border border-[#E5E7EB] p-6 sm:p-8 lg:p-10 space-y-6"
+          className="bg-[#FFFFFF] rounded-3xl border border-[#E5E7EB] p-6 sm:p-8 space-y-6"
         >
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-[#0866FF] block mb-1">
-                Live Browser Benchmark
+                Interactive Browser Benchmark
               </span>
               <h2 id="real-demo-heading" className="text-xl sm:text-2xl font-extrabold text-[#111111]">
                 Real Compression Demonstration
               </h2>
               <p className="text-xs sm:text-sm text-[#374151] mt-1 max-w-2xl leading-relaxed">
-                This side-by-side preview runs Tooleora&apos;s actual browser compression engine on our {formatBytes(SAMPLE_ORIGINAL_BYTES)} sample photograph (1376 × 768 px). Switch presets to compare real measured output bytes in your browser.
+                Click any preset below to run Tooleora&apos;s browser compression engine on our {formatBytes(SAMPLE_ORIGINAL_BYTES)} sample photograph (1376 × 768 px) and inspect real output savings.
               </p>
             </div>
 
             {/* Interactive Preset Selector */}
             <div className="flex flex-wrap gap-1.5" role="group" aria-label="Demo compression presets">
               {DEMO_PRESETS.map((preset) => {
-                const active = selectedDemoPreset.id === preset.id;
+                const active = selectedDemoPreset.id === preset.id && Boolean(demoResult);
                 return (
                   <button
                     key={preset.id}
                     type="button"
-                    onClick={() => setSelectedDemoPreset(preset)}
+                    onClick={() => runLiveSampleDemo(preset)}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
                       active
                         ? 'bg-[#0866FF] text-white border-[#0866FF]'
@@ -482,7 +340,6 @@ export function ImageCompressorPage({
 
           {/* 3-Column Comparison Showcase */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-            {/* Original Photo Frame */}
             <div className="lg:col-span-4 rounded-2xl bg-[#F7F9FC] border border-[#E5E7EB] p-3.5 space-y-2.5 flex flex-col justify-between">
               <div className="flex items-center justify-between text-xs font-bold text-[#111111]">
                 <span>Original Image</span>
@@ -507,7 +364,6 @@ export function ImageCompressorPage({
               </div>
             </div>
 
-            {/* Compressed Live Browser Output Frame */}
             <div className="lg:col-span-4 rounded-2xl bg-[#F7F9FC] border border-[#0866FF]/40 p-3.5 space-y-2.5 flex flex-col justify-between">
               <div className="flex items-center justify-between text-xs font-bold text-[#111111]">
                 <span>Compressed Output</span>
@@ -516,7 +372,7 @@ export function ImageCompressorPage({
                     ? 'Measuring...'
                     : demoResult
                     ? formatBytes(demoResult.outputSize)
-                    : 'Run in browser'}
+                    : 'Click preset to test'}
                 </span>
               </div>
               <div className="relative rounded-xl overflow-hidden aspect-[16/10] bg-slate-200">
@@ -531,8 +387,8 @@ export function ImageCompressorPage({
                 />
                 {demoLoading && (
                   <div className="absolute inset-0 bg-[#111111]/40 flex items-center justify-center text-white text-xs font-bold gap-1.5">
-                    <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-                    <span>Running Canvas Engine...</span>
+                    <RefreshCw className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
+                    <span>Compressing in Browser...</span>
                   </div>
                 )}
               </div>
@@ -542,12 +398,11 @@ export function ImageCompressorPage({
               </div>
             </div>
 
-            {/* Real Measured Results Summary Card */}
             <div className="lg:col-span-4 rounded-2xl bg-emerald-50/70 border border-[#16A34A]/40 p-5 flex flex-col justify-between space-y-4">
               <div>
                 <div className="flex items-center gap-2 text-xs font-bold text-[#16A34A] uppercase tracking-wider">
-                  <CheckCircle2 className="w-4 h-4" />
-                  <span>Measured Output</span>
+                  <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
+                  <span>Measured Result</span>
                 </div>
                 <div className="mt-2 text-2xl sm:text-3xl font-extrabold text-[#111111] font-mono tabular-nums">
                   {demoError
@@ -558,12 +413,12 @@ export function ImageCompressorPage({
                     ? demoResult.savingsPercent > 0
                       ? `${demoResult.savingsPercent}% Smaller`
                       : 'Original Kept'
-                    : 'Browser Live Demo'}
+                    : 'Ready to Run'}
                 </div>
                 <p className="text-xs text-[#374151] mt-1 leading-relaxed">
                   {demoError
-                    ? 'Upload an image in the workspace above to measure real compression savings on your own files.'
-                    : `${selectedDemoPreset.caption}. Exact pixel dimensions (1376 × 768 px) remain unchanged.`}
+                    ? 'Upload an image in the workspace above to measure compression savings on your own files.'
+                    : `${selectedDemoPreset.caption}. Exact pixel dimensions (1376 × 768 px) stay unchanged.`}
                 </p>
               </div>
 
@@ -577,29 +432,89 @@ export function ImageCompressorPage({
                 <div>
                   <dt className="text-[11px] text-[#374151]">Output Weight</dt>
                   <dd className="font-mono font-bold text-[#0866FF] tabular-nums">
-                    {demoResult ? formatBytes(demoResult.outputSize) : 'Pending JS'}
+                    {demoResult ? formatBytes(demoResult.outputSize) : 'On click'}
                   </dd>
                 </div>
               </dl>
 
-              <button
-                type="button"
-                onClick={scrollToWorkspace}
-                className="w-full py-2.5 px-4 rounded-xl bg-[#FFFFFF] border border-[#16A34A]/40 text-xs font-bold text-[#111111] hover:border-[#0866FF] transition-colors cursor-pointer"
-              >
-                Test With Your Own Photo ↑
-              </button>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => runLiveSampleDemo(selectedDemoPreset)}
+                  className="py-2.5 px-3 rounded-xl bg-[#0866FF] hover:bg-[#0654D4] text-white text-xs font-bold transition-colors cursor-pointer"
+                >
+                  {demoResult ? 'Re-Run Test' : 'Run Live Browser Test'}
+                </button>
+                <button
+                  type="button"
+                  onClick={scrollToWorkspace}
+                  className="py-2.5 px-3 rounded-xl bg-[#FFFFFF] border border-[#16A34A]/40 text-xs font-bold text-[#111111] hover:border-[#0866FF] transition-colors cursor-pointer"
+                >
+                  Use Your Photo ↑
+                </button>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* Section 5: Best Settings, Use Cases & Comparison */}
-        <section aria-labelledby="best-settings-heading" className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Best Settings List */}
+        {/* Sister-Tool Comparison Table */}
+        <section
+          aria-labelledby="tool-comparison-heading"
+          className="bg-[#FFFFFF] rounded-3xl border border-[#E5E7EB] p-6 sm:p-8 space-y-4"
+        >
+          <div>
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0866FF] block mb-1">
+              Tool Comparison
+            </span>
+            <h2 id="tool-comparison-heading" className="text-xl font-extrabold text-[#111111]">
+              Image Compressor vs. Size Reducer vs. Image Resizer
+            </h2>
+            <p className="text-xs sm:text-sm text-[#374151] mt-1.5 leading-relaxed max-w-3xl">
+              Pick the image optimization workflow that matches whether you need quality slider control, a strict kilobyte upload limit, or new pixel dimensions.
+            </p>
+          </div>
+
+          <div className="overflow-x-auto rounded-2xl border border-[#E5E7EB]">
+            <table className="w-full min-w-[560px] text-left text-xs sm:text-sm border-collapse">
+              <thead>
+                <tr className="bg-[#F7F9FC] border-b border-[#E5E7EB] text-[#111111]">
+                  <th scope="col" className="py-3 px-4 font-bold">Tool</th>
+                  <th scope="col" className="py-3 px-4 font-bold">Best For</th>
+                  <th scope="col" className="py-3 px-4 font-bold">Primary Control</th>
+                  <th scope="col" className="py-3 px-4 font-bold">Output Format</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#E5E7EB]">
+                {comparisonRows.map((row) => {
+                  const isCurrent = row.slug === 'image-compressor';
+                  return (
+                    <tr key={row.slug} className={isCurrent ? 'bg-[#EFF5FF]/60' : 'bg-[#FFFFFF]'}>
+                      <td className="py-3 px-4 font-bold text-[#111111] whitespace-nowrap">
+                        {isCurrent ? (
+                          <span>{row.name} (Current)</span>
+                        ) : (
+                          <Link to={`/tools/${row.slug}`} className="text-[#0866FF] hover:underline">
+                            {row.name}
+                          </Link>
+                        )}
+                      </td>
+                      <td className="py-3 px-4 text-[#374151]">{row.bestFor}</td>
+                      <td className="py-3 px-4 text-[#374151]">{row.primaryControl}</td>
+                      <td className="py-3 px-4 text-[#374151]">{row.outputFormat}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        {/* Practical Compression Settings & Supported Limits */}
+        <section aria-labelledby="best-settings-heading" className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           <div className="lg:col-span-6 bg-[#FFFFFF] rounded-3xl border border-[#E5E7EB] p-6 sm:p-8 space-y-5">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-[#0866FF] block mb-1">
-                Understanding Compression Results
+                Image Quality &amp; File Size
               </span>
               <h2 id="best-settings-heading" className="text-xl font-extrabold text-[#111111]">
                 Understanding Compression Results
@@ -608,109 +523,40 @@ export function ImageCompressorPage({
 
             <ul className="space-y-3 text-xs sm:text-sm text-[#374151]">
               <li className="flex items-start gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-[#0866FF] shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-4 h-4 text-[#0866FF] shrink-0 mt-0.5" aria-hidden="true" />
                 <span>
                   <strong className="text-[#111111]">Balanced 75% (Default):</strong>{' '}
                   Strong starting point for web photos and blog images where visual detail and fast downloads both matter.
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-[#0866FF] shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-4 h-4 text-[#0866FF] shrink-0 mt-0.5" aria-hidden="true" />
                 <span>
                   <strong className="text-[#111111]">Lossy JPEG &amp; WebP Encoding:</strong>{' '}
-                  Discards subtle visual information to shrink byte size—photographs with smooth backgrounds often compress dramatically more than fine textures.
+                  Discards subtle visual information to shrink byte size—photographs with smooth backgrounds often compress more than fine textures.
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-[#0866FF] shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-4 h-4 text-[#0866FF] shrink-0 mt-0.5" aria-hidden="true" />
                 <span>
                   <strong className="text-[#111111]">PNG Palette Quantization &amp; WebP:</strong>{' '}
-                  At 100%, PNG stays lossless; lower slider settings reduce the available color palette while keeping transparency, or you can toggle WebP export.
+                  At 100%, PNG stays lossless; lower slider settings reduce palette colors while keeping transparency, or you can toggle WebP export.
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-[#0866FF] shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-4 h-4 text-[#0866FF] shrink-0 mt-0.5" aria-hidden="true" />
                 <span>
                   <strong className="text-[#111111]">Size-Increase Protection:</strong>{' '}
-                  Files that are already heavily compressed may keep their original byte weight if re-encoding at a high quality setting would inflate the file.
+                  Files that are already heavily compressed keep their original byte weight if re-encoding at a high quality setting would inflate the file.
                 </span>
               </li>
             </ul>
           </div>
 
-          {/* Right Column: Perfect For 4-Tile Strip + Compression vs Resizing */}
-          <div className="lg:col-span-6 space-y-6">
-            <div className="bg-[#FFFFFF] rounded-3xl border border-[#E5E7EB] p-6 sm:p-7 space-y-4">
-              <h3 className="text-base font-extrabold text-[#111111]">Common Compression Use Cases</h3>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                {[
-                  { icon: Globe, label: 'Websites & Blogs' },
-                  { icon: Share2, label: 'Social Media' },
-                  { icon: Mail, label: 'Email Attachments' },
-                  { icon: FileCheck2, label: 'Forms & Portals' },
-                ].map((useCase) => {
-                  const Icon = useCase.icon;
-                  return (
-                    <div
-                      key={useCase.label}
-                      className="p-3.5 rounded-2xl bg-[#F7F9FC] border border-[#E5E7EB] text-center space-y-2"
-                    >
-                      <span className="w-9 h-9 rounded-xl bg-[#EFF5FF] text-[#0866FF] flex items-center justify-center mx-auto">
-                        <Icon className="w-4 h-4" />
-                      </span>
-                      <div className="text-xs font-bold text-[#111111] leading-snug">
-                        {useCase.label}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Methodology: Compression vs Resizing vs Exact KB Target */}
-            <div className="bg-[#FFFFFF] rounded-3xl border border-[#E5E7EB] p-6 sm:p-7 space-y-3">
-              <h3 id="methodology-heading" className="text-base font-extrabold text-[#111111]">
-                Compression vs. Resizing vs. Target KB Cap
-              </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                <div className="p-3 rounded-xl bg-[#EFF5FF] border border-blue-200">
-                  <div className="font-bold text-[#0866FF] mb-1">Image Compressor</div>
-                  <p className="text-[#374151] leading-relaxed">
-                    Reduces byte weight via quality/palette encoding while keeping original pixel dimensions.
-                  </p>
-                </div>
-                <Link
-                  to="/tools/image-resizer"
-                  className="p-3 rounded-xl bg-[#F7F9FC] border border-[#E5E7EB] hover:border-[#0866FF] transition-colors"
-                >
-                  <div className="font-bold text-[#111111] mb-1">Image Resizer →</div>
-                  <p className="text-[#374151] leading-relaxed">
-                    Changes actual pixel width and height or applies percentage scales.
-                  </p>
-                </Link>
-                <Link
-                  to="/tools/photo-size-reducer"
-                  className="p-3 rounded-xl bg-[#F7F9FC] border border-[#E5E7EB] hover:border-[#0866FF] transition-colors"
-                >
-                  <div className="font-bold text-[#111111] mb-1">Photo Size Reducer →</div>
-                  <p className="text-[#374151] leading-relaxed">
-                    Adjusts quality steps to meet strict kilobyte portal caps such as 50 KB or 100 KB.
-                  </p>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Section 6: Practical Limits & Troubleshooting */}
-        <section
-          aria-labelledby="limitations-heading"
-          className="grid grid-cols-1 lg:grid-cols-12 gap-6"
-        >
-          <div className="lg:col-span-7 bg-[#FFFFFF] rounded-3xl border border-[#E5E7EB] p-6 sm:p-8 space-y-4">
+          <div className="lg:col-span-6 bg-[#FFFFFF] rounded-3xl border border-[#E5E7EB] p-6 sm:p-8 space-y-5">
             <div className="flex items-center gap-2.5">
               <span className="w-8 h-8 rounded-xl bg-amber-50 text-[#D97706] flex items-center justify-center shrink-0">
-                <AlertTriangle className="w-4 h-4" />
+                <AlertTriangle className="w-4 h-4" aria-hidden="true" />
               </span>
               <h2 id="limitations-heading" className="text-lg sm:text-xl font-extrabold text-[#111111]">
                 Supported Formats &amp; Practical Limits
@@ -732,49 +578,61 @@ export function ImageCompressorPage({
               </li>
             </ul>
           </div>
+        </section>
 
-          <div className="lg:col-span-5 bg-[#FFFFFF] rounded-3xl border border-[#E5E7EB] p-6 sm:p-8 flex flex-col justify-between space-y-4">
-            <div className="space-y-3">
-              <div className="flex items-center gap-2.5">
-                <span className="w-8 h-8 rounded-xl bg-[#EFF5FF] text-[#0866FF] flex items-center justify-center shrink-0">
-                  <Lightbulb className="w-4 h-4" />
-                </span>
-                <h3 className="text-base font-extrabold text-[#111111]">Troubleshooting Compression Results</h3>
-              </div>
+        {/* Technical Methodology Overview */}
+        <section
+          aria-labelledby="methodology-heading"
+          className="bg-[#FFFFFF] rounded-3xl border border-[#E5E7EB] p-6 sm:p-8 space-y-5"
+        >
+          <div>
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0866FF] block mb-1">
+              Technical Overview
+            </span>
+            <h2 id="methodology-heading" className="text-xl font-extrabold text-[#111111]">
+              Compression vs. Resizing vs. Target KB Cap
+            </h2>
+            <p className="text-xs sm:text-sm text-[#374151] mt-1.5 leading-relaxed max-w-3xl">
+              Tooleora combines HTML5 Canvas encoding for JPEG/WebP with adaptive UPNG quantization so image compression stays accurate inside your browser.
+            </p>
+          </div>
 
-              <div className="p-3.5 rounded-2xl bg-[#F7F9FC] border border-[#E5E7EB] space-y-2 text-xs text-[#374151]">
-                <p>
-                  <strong className="text-[#111111]">File still too large?</strong> Lower the slider to 50%–65%, toggle WebP for PNGs, or downscale oversized pixel dimensions in{' '}
-                  <Link to="/tools/image-resizer" className="text-[#0866FF] font-semibold hover:underline">
-                    Image Resizer
-                  </Link>
-                  .
-                </p>
-                <p>
-                  <strong className="text-[#111111]">Need an exact KB cap?</strong> Use{' '}
-                  <Link to="/tools/photo-size-reducer" className="text-[#0866FF] font-semibold hover:underline">
-                    Photo Size Reducer
-                  </Link>{' '}
-                  for 20 KB, 50 KB, or 100 KB portal presets.
-                </p>
-              </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs sm:text-sm">
+            <div className="p-4 rounded-2xl bg-[#EFF5FF] border border-blue-200 space-y-1">
+              <h3 className="font-bold text-[#0866FF]">Image Compressor</h3>
+              <p className="text-[#374151] leading-relaxed text-xs">
+                Reduces byte weight via quality/palette encoding while keeping original pixel dimensions.
+              </p>
             </div>
-
-            <div className="text-[11px] text-[#374151] flex items-center gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#16A34A]" />
-              <span>Local browser processing · No external server uploads</span>
-            </div>
+            <Link
+              to="/tools/image-resizer"
+              className="p-4 rounded-2xl bg-[#F7F9FC] border border-[#E5E7EB] hover:border-[#0866FF] transition-colors space-y-1"
+            >
+              <h3 className="font-bold text-[#111111]">Image Resizer →</h3>
+              <p className="text-[#374151] leading-relaxed text-xs">
+                Changes actual pixel width and height or applies percentage scales.
+              </p>
+            </Link>
+            <Link
+              to="/tools/photo-size-reducer"
+              className="p-4 rounded-2xl bg-[#F7F9FC] border border-[#E5E7EB] hover:border-[#0866FF] transition-colors space-y-1"
+            >
+              <h3 className="font-bold text-[#111111]">Photo Size Reducer →</h3>
+              <p className="text-[#374151] leading-relaxed text-xs">
+                Adjusts quality steps to meet strict kilobyte portal caps such as 50 KB or 100 KB.
+              </p>
+            </Link>
           </div>
         </section>
 
-        {/* Section 7: Frequently Asked Questions (<details> semantic HTML) */}
+        {/* Frequently Asked Questions (<details> semantic HTML) */}
         <section
           aria-labelledby="tool-faq-heading"
           className="bg-[#FFFFFF] rounded-3xl border border-[#E5E7EB] p-6 sm:p-8 space-y-5"
         >
           <div className="flex items-center gap-2.5">
             <span className="w-8 h-8 rounded-xl bg-[#EFF5FF] text-[#0866FF] flex items-center justify-center shrink-0">
-              <HelpCircle className="w-4 h-4" />
+              <HelpCircle className="w-4 h-4" aria-hidden="true" />
             </span>
             <h2 id="tool-faq-heading" className="text-xl font-extrabold text-[#111111]">
               Frequently Asked Questions
@@ -789,7 +647,7 @@ export function ImageCompressorPage({
               >
                 <summary className="flex items-center justify-between gap-3 cursor-pointer list-none text-xs sm:text-sm font-bold text-[#111111]">
                   <span>{item.question}</span>
-                  <ChevronDown className="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform shrink-0" />
+                  <ChevronDown className="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform shrink-0" aria-hidden="true" />
                 </summary>
                 <p className="mt-2.5 text-xs sm:text-sm text-[#374151] leading-relaxed">
                   {item.answer}
@@ -799,15 +657,15 @@ export function ImageCompressorPage({
           </div>
         </section>
 
-        {/* Restrained AdSense Unit (well away from upload/download controls & before related links) */}
-        <AdSenseBanner className="my-6" />
+        {/* Non-intrusive AdSense Placement strictly AFTER FAQs */}
+        <AdSenseBanner key="image-compressor" className="my-6" />
 
         {/* Related Guides */}
         {relatedGuides.length > 0 && (
           <section className="bg-[#FFFFFF] rounded-3xl border border-[#E5E7EB] p-6 sm:p-7">
             <div className="flex items-center justify-between gap-4 mb-4">
               <div className="flex items-center gap-2">
-                <BookOpen className="w-4 h-4 text-[#0866FF] shrink-0" />
+                <BookOpen className="w-4 h-4 text-[#0866FF] shrink-0" aria-hidden="true" />
                 <h2 className="text-base sm:text-lg font-extrabold text-[#111111]">
                   Related Guides for Image Compression
                 </h2>
@@ -817,7 +675,7 @@ export function ImageCompressorPage({
                 className="text-xs font-bold text-[#0866FF] hover:underline flex items-center gap-1"
               >
                 <span>All Guides</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </Link>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -872,7 +730,7 @@ export function ImageCompressorPage({
                 className="text-xs sm:text-sm font-bold text-[#0866FF] hover:underline flex items-center gap-1 group"
               >
                 <span>All Image Tools</span>
-                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
               </Link>
             </div>
 

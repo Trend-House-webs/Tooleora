@@ -12,7 +12,6 @@ import {
   Sparkles,
   BookOpen,
   Info,
-  ShieldCheck,
   Search,
   CheckCircle2,
   AlertCircle,

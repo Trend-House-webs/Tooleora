@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Play, Pause, RotateCcw, Volume2, VolumeX, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import { Play, Pause, RotateCcw, Volume2, VolumeX, CheckCircle2 } from 'lucide-react';
 
 export function PomodoroTimerTool() {
   const [phase, setPhase] = useState<'work' | 'shortBreak' | 'longBreak'>('work');

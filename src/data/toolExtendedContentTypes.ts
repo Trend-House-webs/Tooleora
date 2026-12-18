@@ -36,16 +36,30 @@ export interface ToolFaqItem {
   answer: string;
 }
 
+export interface DirectAnswerBlock {
+  question: string;
+  answer: string;
+}
+
+export interface ToolComparisonRow {
+  toolSlug?: string;
+  label: string;
+  values: string[];
+}
+
+export interface ToolComparisonTable {
+  heading: string;
+  intro?: string;
+  columns: string[];
+  rows: ToolComparisonRow[];
+}
+
 export interface ToolExtendedContent {
-  heroTag: string;
-  heroBenefits: [
-    { title: string; subtitle: string },
-    { title: string; subtitle: string },
-    { title: string; subtitle: string }
-  ];
+  heroTag?: string;
+  heroBenefits?: Array<{ title: string; subtitle: string }>;
   sampleImage?: string;
   sampleCaption?: string;
-  preview: {
+  preview?: {
     title: string;
     controlLabel: string;
     controlValue: string;
@@ -54,10 +68,12 @@ export interface ToolExtendedContent {
     progressPercent: number;
     ctaLabel: string;
   };
+  directAnswer?: DirectAnswerBlock;
+  comparisonTable?: ToolComparisonTable;
   tips: ToolTipItem[];
-  useCases: [ToolUseCaseTile, ToolUseCaseTile, ToolUseCaseTile, ToolUseCaseTile];
+  useCases?: ToolUseCaseTile[];
   limitations: string[];
-  quickFixes: [ToolQuickFixItem, ToolQuickFixItem];
+  quickFixes?: ToolQuickFixItem[];
   methodologyFallback?: {
     heading: string;
     intro: string;
@@ -66,3 +82,4 @@ export interface ToolExtendedContent {
   };
   faqs: ToolFaqItem[];
 }
+

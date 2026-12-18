@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Download, RefreshCw, ShieldCheck, AlertCircle } from 'lucide-react';
+import { Download, RefreshCw, AlertCircle } from 'lucide-react';
 import { ImageDropzone } from './ImageDropzone';
 import { validateImageFile, downloadBlob, formatBytes } from '../../../utils/fileHelpers';
 import { loadImageFromFile } from '../../../utils/imageCompression';
@@ -116,7 +116,7 @@ export function BmpToJpgTool() {
     <div className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-xs space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-100">
         <div>
-          <h2 className="text-base font-semibold text-slate-900 truncate max-w-sm">{file.name}</h2>
+          <p className="text-base font-semibold text-slate-900 truncate max-w-sm">{file.name}</p>
           <p className="text-xs text-slate-500 mt-0.5">Original BMP size: {formatBytes(file.size)}</p>
         </div>
         <button
@@ -170,10 +170,6 @@ export function BmpToJpgTool() {
         </button>
       </div>
 
-      <div className="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-slate-500">
-        <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-        <span>Your files are processed in your browser and are not uploaded to our server.</span>
-      </div>
     </div>
   );
 }

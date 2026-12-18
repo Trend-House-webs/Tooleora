@@ -31,6 +31,8 @@ export function renderFormattedText(text: string): React.ReactNode {
           <a
             key={`${linkHref}-${match.index}`}
             href={linkHref}
+            target="_blank"
+            rel="noopener noreferrer"
             className="font-semibold text-[#0866FF] hover:underline underline-offset-2 transition-colors"
           >
             {linkText}

@@ -47,9 +47,9 @@ export function Footer() {
 
           {/* Tools Navigation */}
           <div>
-            <h3 className="text-xs font-bold text-[#111111] uppercase tracking-wider mb-4">
+            <p className="text-xs font-bold text-[#111111] uppercase tracking-wider mb-4">
               Tools Catalog (4 Core Suites)
-            </h3>
+            </p>
             <ul className="space-y-2.5 text-xs sm:text-sm text-[#374151]">
               <li>
                 <Link
@@ -107,9 +107,9 @@ export function Footer() {
 
           {/* Practical Guides */}
           <div>
-            <h3 className="text-xs font-bold text-[#111111] uppercase tracking-wider mb-4">
+            <p className="text-xs font-bold text-[#111111] uppercase tracking-wider mb-4">
               Helpful Guides
-            </h3>
+            </p>
             <ul className="space-y-2.5 text-xs sm:text-sm text-[#374151]">
               <li>
                 <Link
@@ -172,9 +172,9 @@ export function Footer() {
 
           {/* Legal & Company */}
           <div>
-            <h3 className="text-xs font-bold text-[#111111] uppercase tracking-wider mb-4">
+            <p className="text-xs font-bold text-[#111111] uppercase tracking-wider mb-4">
               Information &amp; Legal
-            </h3>
+            </p>
             <ul className="space-y-2.5 text-xs sm:text-sm text-[#374151]">
               <li>
                 <Link

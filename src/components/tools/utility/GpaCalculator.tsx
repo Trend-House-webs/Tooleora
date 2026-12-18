@@ -271,7 +271,7 @@ export function GpaCalculator() {
       {/* Courses List */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="text-sm font-semibold text-slate-900">Current Semester Courses</h3>
+          <p className="text-sm font-semibold text-slate-900">Current Semester Courses</p>
           <div className="flex items-center gap-2">
             <button
               type="button"
@@ -372,9 +372,9 @@ export function GpaCalculator() {
 
       {/* Cumulative CGPA Controls */}
       <div className="pt-6 border-t border-slate-200">
-        <h4 className="text-xs font-semibold text-slate-700 uppercase tracking-wider mb-3">
+        <p className="text-xs font-semibold text-slate-700 uppercase tracking-wider mb-3">
           Prior Academic History (Optional for Cumulative CGPA)
-        </h4>
+        </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-md">
           <div>
             <label className="block text-xs text-slate-500 mb-1">Prior Total Credits Completed</label>

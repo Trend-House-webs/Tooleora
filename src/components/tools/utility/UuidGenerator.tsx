@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Copy, Check, RefreshCw, ShieldCheck } from 'lucide-react';
+import { Copy, Check, RefreshCw } from 'lucide-react';
 
 function generateRandomUuid(): string {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
@@ -77,7 +77,7 @@ export function UuidGenerator() {
     <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs">
       <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
         <div>
-          <h2 className="text-xl font-bold text-slate-900">UUID / GUID Generator (Version 4)</h2>
+          <p className="text-lg font-bold text-slate-900">UUID / GUID Generator (Version 4)</p>
           <p className="text-sm text-slate-500 mt-1">
             Generate cryptographically secure RFC 4122 compliant version 4 UUIDs instantly in your browser.
           </p>
@@ -181,11 +181,6 @@ export function UuidGenerator() {
             ))
           )}
         </div>
-      </div>
-
-      <div className="flex items-center gap-2 text-xs text-slate-500">
-        <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-        <span>Generated client-side with Cryptographically Secure Pseudo-Random Number Generation (CSPRNG).</span>
       </div>
     </div>
   );

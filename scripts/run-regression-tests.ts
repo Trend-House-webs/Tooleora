@@ -797,10 +797,9 @@ assert('Calculator Logic', 'Aspect Ratio Calculator reduces 1920x1080 to 16:9 wi
 // -------------------------------------------------------------
 const readingTimeSource = fs.readFileSync('src/components/tools/student/ReadingTimeCalc.tsx', 'utf8');
 const readingTimeHtml = fs.readFileSync(path.join(distDir, 'tools', 'reading-time-calculator', 'index.html'), 'utf8');
-const rtWorkspaceSlice = readingTimeHtml.slice(
-  readingTimeHtml.indexOf('aria-label="Reading Time'),
-  readingTimeHtml.indexOf('id="how-to-use-heading"')
-);
+const rtStart = readingTimeHtml.indexOf('aria-label="Reading Time');
+const rtEnd = readingTimeHtml.indexOf('</section>', rtStart);
+const rtWorkspaceSlice = readingTimeHtml.slice(rtStart, rtEnd);
 assert(
   'UX & Quality Polish',
   'Reading Time Calculator starts empty with explicit Load Sample Text control and no pre-calculated durations',
@@ -845,11 +844,16 @@ assert(
 
 const jpgToPdfSource = fs.readFileSync('src/components/tools/pdf/JpgToPdfTool.tsx', 'utf8');
 const jpgToPdfHtml = fs.readFileSync(path.join(distDir, 'tools', 'jpg-to-pdf', 'index.html'), 'utf8');
-const jpgPrivacyMatches = jpgToPdfHtml.match(/Your files are processed in your browser and are not uploaded to our server\./g) || [];
+const jpgPrivacyMatches = jpgToPdfHtml.match(/Your files are processed locally in your browser\./g) || [];
+const legacyPrivacyCount = TOOLS.filter((t) =>
+  fs.readFileSync(path.join(distDir, 'tools', t.slug, 'index.html'), 'utf8').includes('not uploaded to our server')
+).length;
 assert(
   'UX & Quality Polish',
-  'JPG to PDF renders a single privacy notice without duplicate bottom notice bar',
-  jpgPrivacyMatches.length === 1 && !jpgToPdfSource.includes('compiled directly in browser memory without server uploads')
+  'Tools render a single compact privacy notice under the workspace without duplicate notices',
+  jpgPrivacyMatches.length === 1 &&
+    legacyPrivacyCount === 0 &&
+    !jpgToPdfSource.includes('compiled directly in browser memory without server uploads')
 );
 
 const samplePhotoExists =
@@ -895,7 +899,9 @@ assert(
 const toolsMissingShowcase = TOOLS.filter((t) => {
   const html = fs.readFileSync(path.join(distDir, 'tools', t.slug, 'index.html'), 'utf8');
   return (
+    !html.includes('id="direct-answer-heading"') ||
     !html.includes('id="how-to-use-heading"') ||
+    !html.includes('id="limitations-heading"') ||
     !html.includes('id="methodology-heading"') ||
     !html.includes('id="tool-faq-heading"') ||
     !html.includes('<details')
@@ -903,7 +909,7 @@ const toolsMissingShowcase = TOOLS.filter((t) => {
 }).map((t) => t.slug);
 assert(
   'Redesign Verification',
-  'All 63 tool pages render How-to-Use, Methodology, and semantic <details> FAQs cleanly',
+  'All 63 tool pages render AEO Direct Answer, How-to-Use, Limits, Methodology, and semantic <details> FAQs cleanly',
   toolsMissingShowcase.length === 0,
   `Missing: ${toolsMissingShowcase.join(', ')}`
 );
@@ -984,12 +990,79 @@ const pdfSplitHtml = fs.readFileSync(path.join(distDir, 'tools', 'split-pdf', 'i
 const pngToPdfHtml = fs.readFileSync(path.join(distDir, 'tools', 'png-to-pdf', 'index.html'), 'utf8');
 assert(
   'UX & Quality Polish',
-  'PDF tool hero showcases display distinct input labels (JPG / JPEG, PNG, 2+ PDF Files, Single PDF)',
-  jpgToPdfHtml.includes('JPG / JPEG') &&
-    pngToPdfHtml.includes('>PNG<') &&
-    pdfMergeHtml.includes('2+ PDF Files') &&
-    pdfSplitHtml.includes('Single PDF')
+  'PDF sibling tools render distinct intents, AEO answers, and comparison tables cleanly',
+  jpgToPdfHtml.includes('id="tool-comparison-heading"') &&
+    pngToPdfHtml.includes('id="tool-comparison-heading"') &&
+    pdfMergeHtml.includes('id="tool-comparison-heading"') &&
+    pdfSplitHtml.includes('id="tool-comparison-heading"')
 );
+
+// Heading hierarchy, workspace heading absence, FAQ quality, and on-demand ImageCompressor checks
+let headingOrderErrors = 0;
+let workspaceHeadingLeaks = 0;
+let boilerplateFaqHits = 0;
+const boilerplateFaqRegex = /is it free without accounts|stored on remote servers|uploaded to a server|logged on any server|transmitted remotely|stored anywhere/i;
+
+for (const r of expectedRoutes) {
+  const filePath = r === '' ? path.join(distDir, 'index.html') : path.join(distDir, r, 'index.html');
+  const html = fs.readFileSync(filePath, 'utf8');
+  const mainMatch = html.match(/<main[^>]*>([\s\S]*?)<\/main>/i);
+  const mainHtml = mainMatch ? mainMatch[1] : html;
+  const headingLevels = Array.from(mainHtml.matchAll(/<h([1-6])\b/gi)).map((m) => Number(m[1]));
+  if (headingLevels.length === 0 || headingLevels[0] !== 1) {
+    headingOrderErrors++;
+  } else {
+    for (let i = 1; i < headingLevels.length; i++) {
+      if (headingLevels[i] > headingLevels[i - 1] + 1) {
+        headingOrderErrors++;
+        break;
+      }
+    }
+  }
+
+  if (r.startsWith('tools/')) {
+    const wsStart = html.search(/id="(tool|compressor)-workspace"/);
+    const wsEnd = wsStart !== -1 ? html.indexOf('</section>', wsStart) : -1;
+    const wsHtml = wsStart !== -1 && wsEnd !== -1 ? html.slice(wsStart, wsEnd) : '';
+    if (/<h[1-6]\b/i.test(wsHtml)) {
+      workspaceHeadingLeaks++;
+    }
+    const faqStart = html.indexOf('id="tool-faq-heading"');
+    const faqSection = faqStart !== -1 ? html.slice(faqStart, html.indexOf('</section>', faqStart)) : '';
+    if (boilerplateFaqRegex.test(faqSection)) {
+      boilerplateFaqHits++;
+    }
+  }
+}
+
+assert('Accessibility & Headings', 'All 82 routes maintain strict H1->H2->H3 heading hierarchy with zero skipped levels', headingOrderErrors === 0, `${headingOrderErrors} routes failed`);
+assert('Accessibility & Headings', 'Zero internal h1-h6 tags exist inside any of the 63 interactive tool workspaces', workspaceHeadingLeaks === 0, `${workspaceHeadingLeaks} workspace leaks`);
+assert('Content Quality', 'Zero generic boilerplate server/account FAQs exist across all 63 tool pages', boilerplateFaqHits === 0, `${boilerplateFaqHits} pages matched`);
+
+const comparisonRequiredSlugs = [
+  'image-compressor',
+  'photo-size-reducer',
+  'image-resizer',
+  'gpa-calculator',
+  'cgpa-calculator',
+  'word-counter',
+  'character-counter',
+  'merge-pdf',
+  'split-pdf',
+  'base64-encoder-decoder',
+  'url-encoder-decoder',
+];
+const missingComparisons = comparisonRequiredSlugs.filter(
+  (s) => !fs.readFileSync(path.join(distDir, 'tools', s, 'index.html'), 'utf8').includes('id="tool-comparison-heading"')
+);
+assert('AEO & Comparison', 'Competing sister-tool pages render selective comparison tables', missingComparisons.length === 0, missingComparisons.join(', '));
+
+const imgCompPageSrc = fs.readFileSync('src/pages/ImageCompressorPage.tsx', 'utf8');
+const imgEffectStart = imgCompPageSrc.indexOf('useEffect(');
+const imgEffectEnd = imgEffectStart !== -1 ? imgCompPageSrc.indexOf('}, []);', imgEffectStart) : -1;
+const imgEffectBody = imgEffectStart !== -1 && imgEffectEnd !== -1 ? imgCompPageSrc.slice(imgEffectStart, imgEffectEnd) : '';
+const hasEagerFetchEffect = imgEffectBody.includes('fetch(') || imgEffectBody.includes('compressImageClientSide');
+assert('Performance', 'ImageCompressorPage does not fetch or compress the 1.04 MB sample image on initial page load', !hasEagerFetchEffect);
 
 const distAssets = fs.readdirSync(path.join(distDir, 'assets'));
 const hasMonolithToolChunk = distAssets.some((f) => /^tools-(image|pdf|student|utility)-/.test(f));

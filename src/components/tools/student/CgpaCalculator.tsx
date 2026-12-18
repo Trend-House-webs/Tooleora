@@ -128,10 +128,10 @@ export function CgpaCalculator() {
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs">
+    <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-8 shadow-xs min-w-0 max-w-full overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
         <div>
-          <h2 className="text-xl font-bold text-slate-900">Cumulative GPA (CGPA) Calculator</h2>
+          <p className="text-lg font-bold text-slate-900">Cumulative GPA (CGPA) Calculator</p>
           <p className="text-sm text-slate-500 mt-1">
             Calculate your cumulative grade point average across all college or university semesters.
           </p>
@@ -240,9 +240,9 @@ export function CgpaCalculator() {
       {/* Semesters Table */}
       <div className="mb-6">
         <div className="flex items-center justify-between mb-3 px-1">
-          <h3 className="text-sm font-bold text-slate-800 uppercase tracking-wide">
+          <p className="text-sm font-bold text-slate-800 uppercase tracking-wide">
             Semester Breakdown
-          </h3>
+          </p>
           <div className="flex items-center gap-3">
             <button
               type="button"

@@ -3,7 +3,7 @@ import { Copy, Check, RotateCcw, AlignLeft, BookOpen, Clock, FileText } from 'lu
 
 export function SentenceCounter() {
   const [text, setText] = useState<string>(
-    'Tooleora provides private, fast, client-side tools for everyday tasks. Everything runs directly in your browser without uploading files to remote servers. This helps keep your documents, photos, and calculations under your control.'
+    'Clear writing helps readers follow complex ideas quickly. Short sentences keep paragraphs focused and easier to scan. Reviewing average sentence length before submitting an essay improves overall readability.'
   );
   const [copied, setCopied] = useState<boolean>(false);
 
@@ -98,7 +98,7 @@ export function SentenceCounter() {
     <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs">
       <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
         <div>
-          <h2 className="text-xl font-bold text-slate-900">Sentence Counter & Text Analyzer</h2>
+          <p className="text-lg font-bold text-slate-900">Sentence Counter & Text Analyzer</p>
           <p className="text-sm text-slate-500 mt-1">
             Count sentences, paragraphs, average length, and analyze reading readability level in real time.
           </p>

@@ -223,8 +223,8 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
               </button>
             </div>
 
-            <div className="flex items-center gap-3 text-xs text-[#374151]">
-              <span>Dedicated sections:</span>
+            <div className="flex flex-wrap items-center gap-3 text-xs text-[#374151]">
+              <span>Combined assignment, grade &amp; text hub · Narrow views:</span>
               <Link
                 to="/category/student-tools"
                 className="text-[#0866FF] hover:underline font-bold flex items-center gap-1"
@@ -244,24 +244,29 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
       </div>
 
       {/* Tools Grid (Prominent right below header & filter) */}
-      {filteredTools.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredTools.map((tool) => (
-            <ToolCard key={tool.id} tool={tool} />
-          ))}
-        </div>
-      ) : (
-        <div className="py-16 text-center text-[#374151] bg-[#F7F9FC] rounded-3xl border border-[#E5E7EB] p-8">
-          <p className="text-base font-bold text-[#111111]">No tools found matching "{filterQuery}"</p>
-          <p className="text-xs text-[#374151] mt-1">Try another search keyword or clear your filter.</p>
-          <button
-            onClick={() => setFilterQuery('')}
-            className="mt-4 px-4 py-2 text-xs font-bold text-white bg-[#0866FF] hover:bg-[#0654D4] rounded-xl transition-colors cursor-pointer"
-          >
-            Clear Filter
-          </button>
-        </div>
-      )}
+      <section aria-labelledby="category-tools-heading">
+        <h2 id="category-tools-heading" className="sr-only">
+          {category.title} Tools
+        </h2>
+        {filteredTools.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredTools.map((tool) => (
+              <ToolCard key={tool.id} tool={tool} />
+            ))}
+          </div>
+        ) : (
+          <div className="py-16 text-center text-[#374151] bg-[#F7F9FC] rounded-3xl border border-[#E5E7EB] p-8">
+            <p className="text-base font-bold text-[#111111]">No tools found matching "{filterQuery}"</p>
+            <p className="text-xs text-[#374151] mt-1">Try another search keyword or clear your filter.</p>
+            <button
+              onClick={() => setFilterQuery('')}
+              className="mt-4 px-4 py-2 text-xs font-bold text-white bg-[#0866FF] hover:bg-[#0654D4] rounded-xl transition-colors cursor-pointer"
+            >
+              Clear Filter
+            </button>
+          </div>
+        )}
+      </section>
 
       {/* Visible Category Introduction & Capabilities */}
       {(category.introParagraph || (category.highlights && category.highlights.length > 0)) && (
@@ -366,7 +371,7 @@ export function CategoryPage({ categorySlug }: CategoryPageProps) {
           </div>
 
           <div className="overflow-x-auto rounded-2xl border border-[#E5E7EB]">
-            <table className="w-full text-left text-xs sm:text-sm border-collapse tabular-nums">
+            <table className="w-full min-w-[560px] text-left text-xs sm:text-sm border-collapse tabular-nums">
               <thead className="bg-[#F7F9FC] border-b border-[#E5E7EB] text-[#111111] font-bold">
                 <tr>
                   <th className="py-3 px-4 whitespace-nowrap">Recommended Tool</th>

@@ -294,62 +294,6 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
         </div>
       </section>
 
-      {/* What Would You Like to Do? Task Guidance Strip */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-2 border-b border-[#E5E7EB]">
-          <div>
-            <span className="text-xs font-bold text-[#0866FF] uppercase tracking-wider">
-              Task Workflows
-            </span>
-            <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] tracking-tight mt-0.5">
-              What Would You Like to Do?
-            </h2>
-          </div>
-          <p className="text-xs sm:text-sm text-[#374151]">
-            Choose the right category for your file, formula, or text workflow.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <Link
-            to="/category/image-tools"
-            className="p-5 rounded-2xl bg-[#F7F9FC] border border-[#E5E7EB] hover:bg-[#FFFFFF] hover:border-[#0866FF] transition-all space-y-1.5"
-          >
-            <h3 className="text-sm font-bold text-[#111111]">Work with images</h3>
-            <p className="text-xs text-[#374151] leading-relaxed">
-              Prepare photographs for application forms, adjust image dimensions, change file formats, or check whether a graphic contains transparent pixels.
-            </p>
-          </Link>
-          <Link
-            to="/category/pdf-tools"
-            className="p-5 rounded-2xl bg-[#F7F9FC] border border-[#E5E7EB] hover:bg-[#FFFFFF] hover:border-rose-500 transition-all space-y-1.5"
-          >
-            <h3 className="text-sm font-bold text-[#111111]">Organize documents</h3>
-            <p className="text-xs text-[#374151] leading-relaxed">
-              Combine separate PDFs, extract the pages you need, correct sideways scans, or turn photographs into a single document.
-            </p>
-          </Link>
-          <Link
-            to="/category/student-tools"
-            className="p-5 rounded-2xl bg-[#F7F9FC] border border-[#E5E7EB] hover:bg-[#FFFFFF] hover:border-violet-500 transition-all space-y-1.5"
-          >
-            <h3 className="text-sm font-bold text-[#111111]">Check your calculations</h3>
-            <p className="text-xs text-[#374151] leading-relaxed">
-              Work out semester grades, calculate needed exam scores, reduce ratios, simplify fractions, or solve percentage changes.
-            </p>
-          </Link>
-          <Link
-            to="/category/utility-tools"
-            className="p-5 rounded-2xl bg-[#F7F9FC] border border-[#E5E7EB] hover:bg-[#FFFFFF] hover:border-teal-500 transition-all space-y-1.5"
-          >
-            <h3 className="text-sm font-bold text-[#111111]">Clean and format text</h3>
-            <p className="text-xs text-[#374151] leading-relaxed">
-              Count words and reading time, clean pasted text, format JSON data, or convert Unix timestamps and units.
-            </p>
-          </Link>
-        </div>
-      </section>
-
       {/* 2. 4 Core Tool Category Showcases + Combined Productivity Hub */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-2">

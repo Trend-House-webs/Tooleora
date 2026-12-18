@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import {
   Download,
   RefreshCw,
-  ShieldCheck,
   CheckCircle2,
   AlertCircle,
   Sliders,
@@ -153,9 +152,9 @@ export function ImageCompressor() {
             {/* Top File Summary & Reset */}
             <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#E5E7EB]">
               <div className="min-w-0">
-                <h2 className="text-base font-bold text-[#111111] truncate max-w-sm">
+                <p className="text-base font-bold text-[#111111] truncate max-w-sm">
                   {file.name}
-                </h2>
+                </p>
                 <p className="text-xs text-[#374151] mt-0.5 tabular-nums">
                   {result ? `${result.width} × ${result.height} px` : 'Decoding dimensions...'} · Format:{' '}
                   {file.type.replace('image/', '').toUpperCase() || 'IMAGE'}
@@ -395,11 +394,6 @@ export function ImageCompressor() {
               </button>
             </div>
 
-            {/* Privacy note */}
-            <div className="pt-4 border-t border-[#E5E7EB] flex items-center gap-2 text-xs text-[#374151]">
-              <ShieldCheck className="w-4 h-4 text-[#16A34A] shrink-0" />
-              <span>Processed locally in your browser memory. No images are uploaded to external servers.</span>
-            </div>
           </>
         )}
       </div>

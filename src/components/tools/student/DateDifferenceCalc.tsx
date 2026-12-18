@@ -460,7 +460,7 @@ export function DateDifferenceCalc() {
   return (
     <div
       ref={printRef}
-      className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-7 lg:p-8 shadow-xs space-y-7 print:border-none print:shadow-none print:p-0"
+      className="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-7 lg:p-8 shadow-xs space-y-7 print:border-none print:shadow-none print:p-0 min-w-0 max-w-full overflow-hidden"
     >
       {/* Top Controls: Date Format Selector & Quick Action Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-slate-100 print:hidden">
@@ -608,13 +608,13 @@ export function DateDifferenceCalc() {
           <label htmlFor="date-calc-start" className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
             Start Date
           </label>
-          <div className="relative">
+          <div className="relative min-w-0 max-w-full">
             <input
               id="date-calc-start"
               type="date"
               value={startDateStr}
               onChange={(e) => setStartDateStr(e.target.value)}
-              className="w-full min-w-0 pl-3 pr-3 py-2.5 bg-white border border-slate-300 rounded-lg text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 shadow-2xs"
+              className="w-full min-w-0 max-w-full box-border pl-3 pr-3 py-2.5 bg-white border border-slate-300 rounded-lg text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 shadow-2xs"
             />
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 pt-0.5">
@@ -632,13 +632,13 @@ export function DateDifferenceCalc() {
           <label htmlFor="date-calc-end" className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
             End Date
           </label>
-          <div className="relative">
+          <div className="relative min-w-0 max-w-full">
             <input
               id="date-calc-end"
               type="date"
               value={endDateStr}
               onChange={(e) => setEndDateStr(e.target.value)}
-              className="w-full min-w-0 pl-3 pr-3 py-2.5 bg-white border border-slate-300 rounded-lg text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 shadow-2xs"
+              className="w-full min-w-0 max-w-full box-border pl-3 pr-3 py-2.5 bg-white border border-slate-300 rounded-lg text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 shadow-2xs"
             />
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 pt-0.5">
@@ -719,7 +719,7 @@ export function DateDifferenceCalc() {
         </div>
 
         {/* 7-Day Toggle Buttons */}
-        <div className="grid grid-cols-7 gap-1.5">
+        <div className="grid grid-cols-7 gap-1 sm:gap-1.5 min-w-0">
           {ORDERED_DAYS.map((dayIdx) => {
             const isWorking = workingDays.includes(dayIdx);
             return (
@@ -727,7 +727,7 @@ export function DateDifferenceCalc() {
                 key={dayIdx}
                 type="button"
                 onClick={() => toggleWorkingDay(dayIdx)}
-                className={`py-2 px-1 rounded-lg text-xs font-bold transition-all text-center border ${
+                className={`py-2 px-0.5 sm:px-1 min-w-0 rounded-lg text-[11px] sm:text-xs font-bold transition-all text-center border ${
                   isWorking
                     ? 'bg-blue-600 border-blue-600 text-white shadow-2xs'
                     : 'bg-white border-slate-200 text-slate-400 hover:border-slate-300 hover:text-slate-600'

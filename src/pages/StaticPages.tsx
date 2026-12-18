@@ -112,17 +112,17 @@ export function AboutPage() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
           <div className="p-5 bg-[#F7F9FC] rounded-2xl border border-[#E5E7EB] text-center">
             <ShieldCheck className="w-6 h-6 text-[#16A34A] mx-auto mb-2" />
-            <h3 className="font-bold text-[#111111] text-sm">Local Tool Execution</h3>
+            <p className="font-bold text-[#111111] text-sm">Local Tool Execution</p>
             <p className="text-xs text-[#374151] mt-1">Image and PDF operations run locally in browser memory without remote file uploads.</p>
           </div>
           <div className="p-5 bg-[#F7F9FC] rounded-2xl border border-[#E5E7EB] text-center">
             <Zap className="w-6 h-6 text-[#D97706] mx-auto mb-2" />
-            <h3 className="font-bold text-[#111111] text-sm">Direct Browser Controls</h3>
+            <p className="font-bold text-[#111111] text-sm">Direct Browser Controls</p>
             <p className="text-xs text-[#374151] mt-1">Task-focused controls with immediate previews and worked explanations.</p>
           </div>
           <div className="p-5 bg-[#F7F9FC] rounded-2xl border border-[#E5E7EB] text-center">
             <Lock className="w-6 h-6 text-[#0866FF] mx-auto mb-2" />
-            <h3 className="font-bold text-[#111111] text-sm">No Account Required</h3>
+            <p className="font-bold text-[#111111] text-sm">No Account Required</p>
             <p className="text-xs text-[#374151] mt-1">Use every available calculator, converter, and editor without signing up.</p>
           </div>
         </div>
@@ -892,9 +892,9 @@ export function ContactPage() {
           </div>
 
           <div className="p-5 bg-[#F7F9FC] rounded-2xl border border-[#E5E7EB] space-y-2.5">
-            <h3 className="font-semibold text-[#374151] text-xs uppercase tracking-wider">
+            <h2 className="font-semibold text-[#374151] text-xs uppercase tracking-wider">
               Quick Navigation
-            </h3>
+            </h2>
             <div className="flex flex-col gap-1.5 text-xs">
               <Link
                 to="/about"

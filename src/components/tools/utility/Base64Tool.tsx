@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Copy, Check, ArrowRightLeft, ShieldCheck, AlertCircle } from 'lucide-react';
+import { Copy, Check, ArrowRightLeft, AlertCircle } from 'lucide-react';
 
 export function Base64Tool() {
   const [mode, setMode] = useState<'encode' | 'decode'>('encode');
@@ -151,11 +151,6 @@ export function Base64Tool() {
             className="w-full p-3.5 bg-slate-50/50 border border-slate-200 rounded-xl text-sm font-mono text-slate-800 focus:outline-hidden leading-relaxed select-all"
           />
         </div>
-      </div>
-
-      <div className="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-slate-500">
-        <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-        <span>Client-Side Processing. Strings are encoded and decoded locally using browser Web APIs.</span>
       </div>
     </div>
   );

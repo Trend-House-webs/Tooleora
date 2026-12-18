@@ -21,59 +21,7 @@ import { AdSenseBanner } from '../components/common/AdSenseBanner';
 import { GuideThumbnail } from '../components/illustrations/HomeIllustrations';
 import { SITE_URL, OG_IMAGES, BRAND_SAME_AS, FOUNDER_PERSON_SCHEMA } from '../config/site';
 import { Link } from '../context/RouterContext';
-
-function renderFormattedText(text: string) {
-  const regex = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*/g;
-  const parts: (string | React.ReactNode)[] = [];
-  let lastIndex = 0;
-  let match: RegExpExecArray | null;
-
-  while ((match = regex.exec(text)) !== null) {
-    if (match.index > lastIndex) {
-      parts.push(text.substring(lastIndex, match.index));
-    }
-    if (match[1] !== undefined && match[2] !== undefined) {
-      const label = match[1].replace(/\*\*([^*]+)\*\*/g, '$1');
-      const url = match[2];
-      if (url.startsWith('/')) {
-        parts.push(
-          <Link
-            key={`${match.index}-${url}`}
-            to={url}
-            className="text-[#0866FF] hover:underline font-semibold transition-colors"
-          >
-            {label}
-          </Link>
-        );
-      } else {
-        parts.push(
-          <a
-            key={`${match.index}-${url}`}
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[#0866FF] hover:underline font-semibold transition-colors"
-          >
-            {label}
-          </a>
-        );
-      }
-    } else if (match[3] !== undefined) {
-      parts.push(
-        <strong key={`bold-${match.index}`} className="font-semibold text-[#111111]">
-          {match[3]}
-        </strong>
-      );
-    }
-    lastIndex = regex.lastIndex;
-  }
-
-  if (lastIndex < text.length) {
-    parts.push(text.substring(lastIndex));
-  }
-
-  return parts.length > 0 ? parts : text;
-}
+import { renderFormattedText } from '../utils/formatRichText';
 
 interface GuideDetailPageProps {
   guide: GuideItem;
@@ -197,7 +145,7 @@ export function GuideDetailPage({ guide }: GuideDetailPageProps) {
               to="/about"
               className="font-bold text-[#0866FF] hover:underline transition-colors"
             >
-              By Abdullah · Tooleora
+              By Abdullah Tunio · Tooleora
             </Link>
           </span>
           <span aria-hidden="true" className="text-slate-300 hidden sm:inline">·</span>
@@ -483,19 +431,19 @@ export function GuideDetailPage({ guide }: GuideDetailPageProps) {
         >
           <div className="flex items-start gap-4">
             <div className="w-11 h-11 rounded-2xl bg-[#0866FF] text-white font-extrabold text-base flex items-center justify-center shrink-0">
-              A
+              AT
             </div>
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-sm sm:text-base font-extrabold text-[#111111]">
-                  Abdullah
+                  Abdullah Tunio
                 </span>
                 <span className="text-xs font-bold uppercase tracking-wider text-[#0866FF]">
                   · Founder &amp; Developer of Tooleora
                 </span>
               </div>
               <p className="text-xs sm:text-sm text-[#374151] leading-relaxed font-normal">
-                Abdullah builds and maintains Tooleora’s catalog of {TOOLS.length} browser-based utilities and technical tutorials, focusing on client-side execution via HTML5 Canvas, Web Crypto, and local JavaScript so everyday file and calculation tasks run without server file uploads.
+                Abdullah Tunio builds and maintains Tooleora’s catalog of {TOOLS.length} browser-based utilities and technical tutorials, focusing on client-side execution via HTML5 Canvas, Web Crypto, and local JavaScript so everyday file and calculation tasks run without server file uploads.
               </p>
             </div>
           </div>
@@ -517,7 +465,7 @@ export function GuideDetailPage({ guide }: GuideDetailPageProps) {
         </section>
 
         {/* AdSense Placement (After editorial article content & author bio, separated from tool cards) */}
-        <AdSenseBanner className="my-10" />
+        <AdSenseBanner key={guide.slug} className="my-10" />
 
         {/* Related Tools Internal Linking Cluster */}
         <section className="pt-10 border-t border-[#E5E7EB]">
@@ -556,9 +504,9 @@ export function GuideDetailPage({ guide }: GuideDetailPageProps) {
         {/* Category Connection Banner */}
         <section className="p-6 sm:p-8 rounded-3xl bg-[#F7F9FC] border border-[#E5E7EB] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h3 className="text-base font-extrabold text-[#111111]">
+            <h2 className="text-base font-extrabold text-[#111111]">
               Browse More in {guide.categoryName}
-            </h3>
+            </h2>
             <p className="text-xs sm:text-sm text-[#374151] mt-1 font-normal">
               Explore the entire collection of browser-based utilities without file uploads.
             </p>

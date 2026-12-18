@@ -1676,16 +1676,6 @@ export const TOOLS: ToolItem[] = [
       ],
       privacyNote: 'Your text runs locally in your browser; toggling "Autosave in Browser" stores drafts only in your local browser storage until you clear them.',
     },
-    faq: [
-      {
-        question: 'Can I recover a draft after refreshing the page?',
-        answer: 'Yes, when the optional Autosave feature is enabled, it stores drafts locally in your browser so you can recover text across page reloads.',
-      },
-      {
-        question: 'Does the readability score check grammatical correctness?',
-        answer: 'No. Readability measurements are formula-based estimates of sentence and syllable density, not comprehensive grammar assessments.',
-      },
-    ],
     relatedSlugs: ['character-counter', 'sentence-counter', 'reading-time-calculator', 'text-cleaner', 'remove-duplicate-lines'],
   },
 

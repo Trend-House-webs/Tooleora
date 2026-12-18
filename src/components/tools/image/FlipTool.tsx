@@ -4,7 +4,6 @@ import {
   FlipVertical,
   Download,
   RefreshCw,
-  ShieldCheck,
   AlertCircle,
   Trash2,
   Plus,
@@ -281,12 +280,12 @@ export function FlipTool() {
             {/* Batch Controls Toolbar */}
             <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-100">
               <div>
-                <h2 className="text-base font-semibold text-slate-900 flex items-center gap-2">
+                <p className="text-base font-semibold text-slate-900 flex items-center gap-2">
                   <span>Selected Images:</span>
                   <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-xs font-mono font-bold border border-blue-200">
                     {items.length} {items.length === 1 ? 'file' : 'files'}
                   </span>
-                </h2>
+                </p>
                 <p className="text-xs text-slate-500 mt-0.5">
                   Apply horizontal or vertical mirroring to individual images or to all files simultaneously.
                 </p>
@@ -538,11 +537,6 @@ export function FlipTool() {
               </div>
             )}
 
-            {/* Privacy Guarantee */}
-            <div className="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-slate-500">
-              <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-              <span>All flipping and transformations run locally in your browser memory. No images are uploaded to external servers.</span>
-            </div>
           </>
         )}
       </div>

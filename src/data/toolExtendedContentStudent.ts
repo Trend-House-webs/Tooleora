@@ -451,8 +451,8 @@ export const STUDENT_EXTENDED_CONTENT: Record<string, ToolExtendedContent> = {
         answer: 'The calculator automatically computes (V₂ ÷ V₁) × 100—for example, reducing $120 to $90 leaves 75.0% of the original price.',
       },
       {
-        question: 'Are price or budget entries stored?',
-        answer: 'No, all calculations execute locally in your browser.',
+        question: 'How is a second discount applied after a first markdown?',
+        answer: 'Successive discounts apply sequentially rather than adding together—for example, 20% off followed by another 10% off equals a 28% total reduction.',
       },
     ],
   },
@@ -703,8 +703,8 @@ export const STUDENT_EXTENDED_CONTENT: Record<string, ToolExtendedContent> = {
         answer: 'Unfamiliar terminology, visual slide transitions, emphasis pauses, and audience questions all add time beyond steady WPM reading.',
       },
       {
-        question: 'Are unpublished articles or scripts stored anywhere?',
-        answer: 'No. All counting and pacing math runs locally inside your browser tab.',
+        question: 'Which WPM preset matches silent reading versus speeches?',
+        answer: 'Silent article reading defaults around 225 WPM (with fast skimming near 300 WPM), while spoken presentations and voiceovers typically run slower at 130–160 WPM.',
       },
     ],
   },

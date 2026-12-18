@@ -84,10 +84,10 @@ export function ScientificCalculator() {
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs max-w-3xl mx-auto">
+    <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-8 shadow-xs max-w-3xl mx-auto min-w-0 overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
         <div>
-          <h2 className="text-xl font-bold text-slate-900">Scientific Calculator</h2>
+          <p className="text-lg font-bold text-slate-900">Scientific Calculator</p>
           <p className="text-xs text-slate-500 mt-0.5">
             Full scientific computation with trigonometry, logarithms, powers, and roots.
           </p>
@@ -133,56 +133,56 @@ export function ScientificCalculator() {
       </div>
 
       {/* Calculator Keypad */}
-      <div className="grid grid-cols-5 gap-2 text-sm font-semibold select-none">
+      <div className="grid grid-cols-5 gap-1.5 sm:gap-2 text-xs sm:text-sm font-semibold select-none">
         {/* Row 1: Sci functions */}
-        <button onClick={() => appendChar('sin(')} className="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">sin</button>
-        <button onClick={() => appendChar('cos(')} className="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">cos</button>
-        <button onClick={() => appendChar('tan(')} className="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">tan</button>
-        <button onClick={() => appendChar('log(')} className="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">log</button>
-        <button onClick={() => appendChar('ln(')} className="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">ln</button>
+        <button onClick={() => appendChar('sin(')} className="p-2 sm:p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer min-w-0">sin</button>
+        <button onClick={() => appendChar('cos(')} className="p-2 sm:p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer min-w-0">cos</button>
+        <button onClick={() => appendChar('tan(')} className="p-2 sm:p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer min-w-0">tan</button>
+        <button onClick={() => appendChar('log(')} className="p-2 sm:p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer min-w-0">log</button>
+        <button onClick={() => appendChar('ln(')} className="p-2 sm:p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer min-w-0">ln</button>
 
         {/* Row 2: Powers and roots */}
-        <button onClick={() => appendChar('π')} className="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">π</button>
-        <button onClick={() => appendChar('e')} className="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">e</button>
-        <button onClick={() => appendChar('^')} className="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">xʸ</button>
-        <button onClick={() => applyUnary('sqr')} className="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">x²</button>
-        <button onClick={() => appendChar('sqrt(')} className="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">√</button>
+        <button onClick={() => appendChar('π')} className="p-2 sm:p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer min-w-0">π</button>
+        <button onClick={() => appendChar('e')} className="p-2 sm:p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer min-w-0">e</button>
+        <button onClick={() => appendChar('^')} className="p-2 sm:p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer min-w-0">xʸ</button>
+        <button onClick={() => applyUnary('sqr')} className="p-2 sm:p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer min-w-0">x²</button>
+        <button onClick={() => appendChar('sqrt(')} className="p-2 sm:p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer min-w-0">√</button>
 
         {/* Row 3: Parentheses & Clears */}
-        <button onClick={() => appendChar('(')} className="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">(</button>
-        <button onClick={() => appendChar(')')} className="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">)</button>
-        <button onClick={() => applyUnary('fact')} className="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">n!</button>
-        <button onClick={clearAll} className="p-2.5 rounded-xl bg-red-100 hover:bg-red-200 text-red-700 font-bold cursor-pointer">AC</button>
-        <button onClick={backspace} className="p-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 flex items-center justify-center cursor-pointer">
+        <button onClick={() => appendChar('(')} className="p-2 sm:p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer min-w-0">(</button>
+        <button onClick={() => appendChar(')')} className="p-2 sm:p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer min-w-0">)</button>
+        <button onClick={() => applyUnary('fact')} className="p-2 sm:p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer min-w-0">n!</button>
+        <button onClick={clearAll} className="p-2 sm:p-2.5 rounded-xl bg-red-100 hover:bg-red-200 text-red-700 font-bold cursor-pointer min-w-0">AC</button>
+        <button onClick={backspace} className="p-2 sm:p-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 flex items-center justify-center cursor-pointer min-w-0">
           <Delete className="w-4 h-4" />
         </button>
 
         {/* Row 4: Digits 7,8,9, Divide, Inv */}
-        <button onClick={() => appendChar('7')} className="p-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-900 font-bold text-base cursor-pointer">7</button>
-        <button onClick={() => appendChar('8')} className="p-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-900 font-bold text-base cursor-pointer">8</button>
-        <button onClick={() => appendChar('9')} className="p-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-900 font-bold text-base cursor-pointer">9</button>
-        <button onClick={() => appendChar('÷')} className="p-3 rounded-xl bg-blue-100 hover:bg-blue-200 text-blue-800 font-bold text-lg cursor-pointer">÷</button>
-        <button onClick={() => applyUnary('inv')} className="p-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">1/x</button>
+        <button onClick={() => appendChar('7')} className="p-2.5 sm:p-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-900 font-bold text-base cursor-pointer min-w-0">7</button>
+        <button onClick={() => appendChar('8')} className="p-2.5 sm:p-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-900 font-bold text-base cursor-pointer min-w-0">8</button>
+        <button onClick={() => appendChar('9')} className="p-2.5 sm:p-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-900 font-bold text-base cursor-pointer min-w-0">9</button>
+        <button onClick={() => appendChar('÷')} className="p-2.5 sm:p-3 rounded-xl bg-blue-100 hover:bg-blue-200 text-blue-800 font-bold text-lg cursor-pointer min-w-0">÷</button>
+        <button onClick={() => applyUnary('inv')} className="p-2.5 sm:p-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer min-w-0">1/x</button>
 
         {/* Row 5: Digits 4,5,6, Multiply, Neg */}
-        <button onClick={() => appendChar('4')} className="p-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-900 font-bold text-base cursor-pointer">4</button>
-        <button onClick={() => appendChar('5')} className="p-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-900 font-bold text-base cursor-pointer">5</button>
-        <button onClick={() => appendChar('6')} className="p-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-900 font-bold text-base cursor-pointer">6</button>
-        <button onClick={() => appendChar('×')} className="p-3 rounded-xl bg-blue-100 hover:bg-blue-200 text-blue-800 font-bold text-lg cursor-pointer">×</button>
-        <button onClick={() => applyUnary('neg')} className="p-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">±</button>
+        <button onClick={() => appendChar('4')} className="p-2.5 sm:p-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-900 font-bold text-base cursor-pointer min-w-0">4</button>
+        <button onClick={() => appendChar('5')} className="p-2.5 sm:p-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-900 font-bold text-base cursor-pointer min-w-0">5</button>
+        <button onClick={() => appendChar('6')} className="p-2.5 sm:p-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-900 font-bold text-base cursor-pointer min-w-0">6</button>
+        <button onClick={() => appendChar('×')} className="p-2.5 sm:p-3 rounded-xl bg-blue-100 hover:bg-blue-200 text-blue-800 font-bold text-lg cursor-pointer min-w-0">×</button>
+        <button onClick={() => applyUnary('neg')} className="p-2.5 sm:p-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer min-w-0">±</button>
 
         {/* Row 6: Digits 1,2,3, Subtract */}
-        <button onClick={() => appendChar('1')} className="p-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-900 font-bold text-base cursor-pointer">1</button>
-        <button onClick={() => appendChar('2')} className="p-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-900 font-bold text-base cursor-pointer">2</button>
-        <button onClick={() => appendChar('3')} className="p-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-900 font-bold text-base cursor-pointer">3</button>
-        <button onClick={() => appendChar('-')} className="p-3 rounded-xl bg-blue-100 hover:bg-blue-200 text-blue-800 font-bold text-lg cursor-pointer">−</button>
-        <button onClick={() => appendChar('%')} className="p-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">%</button>
+        <button onClick={() => appendChar('1')} className="p-2.5 sm:p-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-900 font-bold text-base cursor-pointer min-w-0">1</button>
+        <button onClick={() => appendChar('2')} className="p-2.5 sm:p-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-900 font-bold text-base cursor-pointer min-w-0">2</button>
+        <button onClick={() => appendChar('3')} className="p-2.5 sm:p-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-900 font-bold text-base cursor-pointer min-w-0">3</button>
+        <button onClick={() => appendChar('-')} className="p-2.5 sm:p-3 rounded-xl bg-blue-100 hover:bg-blue-200 text-blue-800 font-bold text-lg cursor-pointer min-w-0">−</button>
+        <button onClick={() => appendChar('%')} className="p-2.5 sm:p-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer min-w-0">%</button>
 
         {/* Row 7: 0, Dot, Add, Equals (spans 2) */}
-        <button onClick={() => appendChar('0')} className="p-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-900 font-bold text-base cursor-pointer">0</button>
-        <button onClick={() => appendChar('.')} className="p-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-900 font-bold text-base cursor-pointer">.</button>
-        <button onClick={() => appendChar('+')} className="p-3 rounded-xl bg-blue-100 hover:bg-blue-200 text-blue-800 font-bold text-lg cursor-pointer">+</button>
-        <button onClick={calculate} className="col-span-2 p-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-lg transition-colors cursor-pointer shadow-xs">=</button>
+        <button onClick={() => appendChar('0')} className="p-2.5 sm:p-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-900 font-bold text-base cursor-pointer min-w-0">0</button>
+        <button onClick={() => appendChar('.')} className="p-2.5 sm:p-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-900 font-bold text-base cursor-pointer min-w-0">.</button>
+        <button onClick={() => appendChar('+')} className="p-2.5 sm:p-3 rounded-xl bg-blue-100 hover:bg-blue-200 text-blue-800 font-bold text-lg cursor-pointer min-w-0">+</button>
+        <button onClick={calculate} className="col-span-2 p-2.5 sm:p-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-lg transition-colors cursor-pointer shadow-xs min-w-0">=</button>
       </div>
 
       {/* History Log */}

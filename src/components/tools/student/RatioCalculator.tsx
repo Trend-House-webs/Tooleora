@@ -91,7 +91,7 @@ export function RatioCalculator() {
     <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs">
       <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
         <div>
-          <h2 className="text-xl font-bold text-slate-900">Ratio & Proportion Calculator</h2>
+          <p className="text-lg font-bold text-slate-900">Ratio & Proportion Calculator</p>
           <p className="text-sm text-slate-500 mt-1">
             Solve for unknown values in proportions (A : B = C : D) or simplify ratios to their lowest terms.
           </p>

@@ -115,11 +115,11 @@ export function GradeCalculator() {
   });
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs">
+    <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-8 shadow-xs min-w-0 max-w-full overflow-hidden">
       {/* Top Banner and Navigation */}
       <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
         <div>
-          <h2 className="text-xl font-bold text-slate-900">Weighted Grade & Final Exam Calculator</h2>
+          <p className="text-lg font-bold text-slate-900">Weighted Grade & Final Exam Calculator</p>
           <p className="text-sm text-slate-500 mt-1">
             Calculate your weighted class grade, find required final exam scores, or predict outcomes with what-if simulations.
           </p>
@@ -314,10 +314,10 @@ export function GradeCalculator() {
           {/* Section 1: Target Needed Score */}
           <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-6">
             <div className="flex items-center justify-between flex-wrap gap-2">
-              <h3 className="text-sm font-bold text-slate-800 uppercase tracking-wide flex items-center gap-1.5">
+              <p className="text-sm font-bold text-slate-800 uppercase tracking-wide flex items-center gap-1.5">
                 <Target className="w-4 h-4 text-blue-600" />
                 Mode A: Calculate Required Final Exam Score
-              </h3>
+              </p>
               <span className="text-2xs text-slate-500">Formula: Needed = [Target − Current × (1 − Weight)] ÷ Weight</span>
             </div>
 
@@ -459,10 +459,10 @@ export function GradeCalculator() {
 
           {/* Section 2: Predict Final Grade from Expected Exam Score */}
           <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
-            <h3 className="text-sm font-bold text-slate-800 uppercase tracking-wide flex items-center gap-1.5">
+            <p className="text-sm font-bold text-slate-800 uppercase tracking-wide flex items-center gap-1.5">
               <TrendingUp className="w-4 h-4 text-blue-600" />
               Mode B: Predict Final Grade from Expected Exam Score
-            </h3>
+            </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
               <div>
@@ -501,9 +501,9 @@ export function GradeCalculator() {
 
           {/* Section 3: What-If Comparison Matrix */}
           <div className="p-6 rounded-2xl bg-white border border-slate-200 space-y-3">
-            <h3 className="text-sm font-bold text-slate-800 uppercase tracking-wide">
+            <p className="text-sm font-bold text-slate-800 uppercase tracking-wide">
               What-If Exam Score Comparison Matrix
-            </h3>
+            </p>
             <p className="text-xs text-slate-500">
               See what your overall final course grade will be depending on how well you perform on the upcoming final exam:
             </p>

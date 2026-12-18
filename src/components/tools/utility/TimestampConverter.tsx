@@ -75,11 +75,11 @@ export function TimestampConverter() {
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-6">
+    <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-8 shadow-xs space-y-6 min-w-0 max-w-full overflow-hidden">
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold text-slate-900">Unix Timestamp Converter</h2>
+          <p className="text-lg font-bold text-slate-900">Unix Timestamp Converter</p>
           <p className="text-sm text-slate-500 mt-1">
             Convert Unix epoch timestamps (seconds & milliseconds) to human-readable dates and vice-versa.
           </p>
@@ -124,9 +124,9 @@ export function TimestampConverter() {
         {/* Left: Timestamp to Human Date */}
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-bold text-slate-800 uppercase tracking-wide flex items-center gap-2">
+            <p className="text-sm font-bold text-slate-800 uppercase tracking-wide flex items-center gap-2">
               <Clock className="w-4 h-4 text-blue-600" /> Convert Timestamp to Date
-            </h3>
+            </p>
             {isValidDate && (
               <span className={`px-2 py-0.5 rounded text-3xs font-bold uppercase tracking-wider ${
                 isMs ? 'bg-purple-50 text-purple-700 border border-purple-200' : 'bg-blue-50 text-blue-700 border border-blue-200'
@@ -239,9 +239,9 @@ export function TimestampConverter() {
 
         {/* Right: Date to Timestamp */}
         <div className="space-y-4">
-          <h3 className="text-sm font-bold text-slate-800 uppercase tracking-wide flex items-center gap-2">
+          <p className="text-sm font-bold text-slate-800 uppercase tracking-wide flex items-center gap-2">
             <Calendar className="w-4 h-4 text-blue-600" /> Convert Date to Timestamp
-          </h3>
+          </p>
 
           <div>
             <label className="block text-xs font-semibold text-slate-700 mb-1">
@@ -251,7 +251,7 @@ export function TimestampConverter() {
               type="datetime-local"
               value={inputDate}
               onChange={(e) => setInputDate(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 focus:outline-hidden focus:border-blue-500 bg-white"
+              className="w-full min-w-0 max-w-full box-border px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 focus:outline-hidden focus:border-blue-500 bg-white"
             />
           </div>
 

@@ -1227,8 +1227,8 @@ export const IMAGE_PDF_EXTENDED_CONTENT: Record<string, ToolExtendedContent> = {
         answer: 'Yes, transparency is preserved completely.',
       },
       {
-        question: 'Is there any server delay?',
-        answer: 'No—rotation runs instantly inside your browser tab.',
+        question: 'Can I rotate multiple photos and export them together?',
+        answer: 'Yes. Select multiple images, apply clockwise, counter-clockwise, or 180-degree rotation, and download individual files or a bundled ZIP archive.',
       },
     ],
   },
@@ -1707,8 +1707,8 @@ export const IMAGE_PDF_EXTENDED_CONTENT: Record<string, ToolExtendedContent> = {
         answer: 'The converter encodes at 90% JPEG quality (and lets you adjust quality) over a clean white canvas.',
       },
       {
-        question: 'Does this run locally in my browser?',
-        answer: 'Yes—your browser decodes the BMP and writes the JPEG directly inside local memory.',
+        question: 'Why are original BMP files so much larger than JPGs?',
+        answer: 'Standard BMP bitmaps store raw uncompressed pixel grids, whereas JPEG uses perceptual compression to shrink photo file size dramatically for email and web uploads.',
       },
     ],
   },
@@ -2185,8 +2185,8 @@ export const IMAGE_PDF_EXTENDED_CONTENT: Record<string, ToolExtendedContent> = {
         answer: 'Landscape (Horizontal) usually fits wide desktop screenshots with less empty space above and below the graphic.',
       },
       {
-        question: 'Are screenshots uploaded to a server?',
-        answer: 'No. Page ordering and PDF packaging execute locally in browser memory.',
+        question: 'Can I reorder screenshots before exporting the PDF?',
+        answer: 'Yes. Use the page-order controls after uploading screenshots so slides, receipts, and UI captures appear in exact reading sequence.',
       },
     ],
   },

@@ -1987,16 +1987,6 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
       ],
       privacyNote: 'All fraction working executes locally inside browser memory.',
     },
-    faq: [
-      {
-        question: 'Why can a denominator not be zero?',
-        answer: 'Division by zero is mathematically undefined, so every fraction denominator must be a non-zero integer.',
-      },
-      {
-        question: 'Can the tool simplify improper fractions?',
-        answer: 'Yes. It reduces both proper and improper fractions using GCD and displays a mixed-number form where appropriate.',
-      },
-    ],
     relatedSlugs: ['ratio-calculator', 'percentage-calculator', 'scientific-calculator', 'average-calculator'],
   },
 

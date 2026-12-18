@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Copy, Check, RefreshCw, ShieldCheck } from 'lucide-react';
+import { Copy, Check, RefreshCw } from 'lucide-react';
 
 export function RandomStringGenerator() {
   const [length, setLength] = useState<number>(32);
@@ -75,7 +75,7 @@ export function RandomStringGenerator() {
     <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs">
       <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
         <div>
-          <h2 className="text-xl font-bold text-slate-900">Random String & Token Generator</h2>
+          <p className="text-lg font-bold text-slate-900">Random String & Token Generator</p>
           <p className="text-sm text-slate-500 mt-1">
             Generate cryptographically secure random alphanumeric strings, API tokens, and secret keys.
           </p>
@@ -202,11 +202,6 @@ export function RandomStringGenerator() {
             </div>
           ))}
         </div>
-      </div>
-
-      <div className="flex items-center gap-2 text-xs text-slate-500">
-        <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-        <span>Generated client-side with Cryptographically Secure Pseudo-Random Number Generation (CSPRNG).</span>
       </div>
     </div>
   );

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FileText, RefreshCw, ShieldCheck, AlertCircle, Copy, Check } from 'lucide-react';
+import { FileText, RefreshCw, AlertCircle, Copy, Check } from 'lucide-react';
 import { formatBytes, validatePdfFile } from '../../../utils/fileHelpers';
 
 interface PdfInfo {
@@ -157,9 +157,9 @@ export function PdfMetadataViewer() {
         )}
         <div className="border-2 border-dashed border-slate-300 hover:border-blue-500 rounded-2xl p-8 sm:p-12 text-center transition-colors bg-white">
           <FileText className="w-10 h-10 text-slate-400 mx-auto mb-3" />
-          <h3 className="text-base font-semibold text-slate-900">
+          <p className="text-base font-semibold text-slate-900">
             {isLoading ? 'Reading PDF metadata locally...' : 'Select PDF document to inspect'}
-          </h3>
+          </p>
           <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
             Inspect document title, author, subject, creator, producer, timestamps, PDF version, and encryption status up to 100 MB client-side.
           </p>
@@ -176,7 +176,7 @@ export function PdfMetadataViewer() {
     <div className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-xs space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-100">
         <div>
-          <h2 className="text-base font-semibold text-slate-900 truncate max-w-sm">{pdfInfo.name}</h2>
+          <p className="text-base font-semibold text-slate-900 truncate max-w-sm">{pdfInfo.name}</p>
           <p className="text-xs text-slate-500 mt-0.5">{pdfInfo.sizeFormatted} · {pdfInfo.pdfVersion}</p>
         </div>
         <div className="flex items-center gap-2">
@@ -223,7 +223,7 @@ export function PdfMetadataViewer() {
 
       {/* Metadata Table */}
       <div className="space-y-3">
-        <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">Internal Metadata Attributes</h3>
+        <p className="text-xs font-bold text-slate-900 uppercase tracking-wider">Internal Metadata Attributes</p>
         <div className="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden text-xs">
           <div className="flex justify-between gap-4 p-3 bg-white">
             <span className="text-slate-500 shrink-0">File Name</span>
@@ -270,11 +270,6 @@ export function PdfMetadataViewer() {
             </div>
           )}
         </div>
-      </div>
-
-      <div className="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-slate-500">
-        <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-        <span>Inspected locally in your browser memory without server file uploads.</span>
       </div>
     </div>
   );

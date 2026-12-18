@@ -29,7 +29,7 @@
 
 ## Popular Tools
 
-- [Image Compressor](https://www.tooleora.online/tools/image-compressor): Reduce JPG, PNG, and WebP file sizes in your browser with adjustable quality and dimension scaling.
+- [Image Compressor](https://www.tooleora.online/tools/image-compressor): Reduce JPG, PNG, WebP, and BMP file sizes in your browser with 10%–100% quality control while preserving pixel dimensions.
 - [Image Resizer](https://www.tooleora.online/tools/image-resizer): Resize images to exact pixel widths and heights with aspect ratio lock and social presets.
 - [Merge PDF](https://www.tooleora.online/tools/merge-pdf): Combine multiple PDF documents into a single PDF file in your chosen order locally in your browser.
 - [Split PDF](https://www.tooleora.online/tools/split-pdf): Extract custom page ranges or split a PDF into individual page files client-side.

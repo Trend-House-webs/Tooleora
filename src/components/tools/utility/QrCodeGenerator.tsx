@@ -279,7 +279,7 @@ export function QrCodeGenerator() {
 
           {/* Color Settings */}
           <div className="pt-4 border-t border-slate-200">
-            <h4 className="text-xs font-semibold text-slate-700 mb-2">QR Code Colors</h4>
+            <p className="text-xs font-semibold text-slate-700 mb-2">QR Code Colors</p>
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <label className="block text-[11px] text-slate-500 mb-1">Foreground Color</label>

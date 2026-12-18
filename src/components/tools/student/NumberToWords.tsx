@@ -155,11 +155,11 @@ export function NumberToWords() {
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-8 shadow-xs space-y-6 min-w-0 max-w-full">
+    <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-8 shadow-xs space-y-6 min-w-0 max-w-full overflow-hidden">
       {/* Top Banner */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="min-w-0">
-          <h2 className="text-xl font-bold text-slate-900">Number to Words Converter</h2>
+          <p className="text-lg font-bold text-slate-900">Number to Words Converter</p>
           <p className="text-sm text-slate-500 mt-1">
             Convert numbers into words for international documents, bank checks, and Indian lakhs/crores.
           </p>
@@ -328,9 +328,9 @@ export function NumberToWords() {
 
       {/* Western vs Indian Numbering System Comparison Guide */}
       <div className="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-3 text-xs">
-        <h4 className="font-bold text-slate-800 uppercase tracking-wide text-xs flex items-center gap-1.5">
+        <p className="font-bold text-slate-800 uppercase tracking-wide text-xs flex items-center gap-1.5">
           <Info className="w-3.5 h-3.5 text-blue-600" /> Western vs. Indian Numbering System Reference
-        </h4>
+        </p>
         <div className="overflow-x-auto">
           <table className="w-full text-left font-mono text-2xs">
             <thead className="border-b border-slate-200 text-slate-500 uppercase">

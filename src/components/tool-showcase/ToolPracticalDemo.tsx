@@ -501,6 +501,10 @@ export function ToolPracticalDemo({
     }
 
     // Default clean Before/After visual banner for resize / convert / KB reducer / metadata tools
+    const controlText = extended.preview
+      ? `${extended.preview.controlLabel.toLowerCase()} (${extended.preview.controlValue})`
+      : `${tool.name.toLowerCase()} settings`;
+
     return (
       <div className="rounded-2xl bg-[#F7F9FC] border border-[#E5E7EB] p-4 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
         <div className="md:col-span-4 rounded-xl bg-[#FFFFFF] border border-[#E5E7EB] p-2.5">
@@ -511,10 +515,10 @@ export function ToolPracticalDemo({
         <div className="md:col-span-8 space-y-2">
           <div className="flex items-center gap-2 text-xs font-bold text-[#0866FF]">
             <Sparkles className="w-4 h-4" />
-            <span>{extended.sampleCaption || 'Real Browser Engine'}</span>
+            <span>{extended.sampleCaption || 'Browser Processing Example'}</span>
           </div>
           <p className="text-xs sm:text-sm text-[#374151] leading-relaxed">
-            Upload your photo in the workspace above to process {extended.preview.controlLabel.toLowerCase()} ({extended.preview.controlValue}) directly in browser memory—without waiting for server queues.
+            Upload your photo in the workspace above to test {controlText} directly in your browser.
           </p>
         </div>
       </div>
@@ -613,11 +617,12 @@ export function ToolPracticalDemo({
                   : 'Client-Side Structural PDF Pipeline'}
               </div>
               <div className="text-xs text-[#374151]">
-                {extended.preview.controlLabel}: {extended.preview.controlValue} · Up to 100 MB per PDF locally
+                {extended.preview
+                  ? `${extended.preview.controlLabel}: ${extended.preview.controlValue}`
+                  : 'Up to 100 MB per PDF directly in browser memory'}
               </div>
             </div>
           </div>
-          <span className="font-mono text-xs font-bold text-[#16A34A] shrink-0">Browser-Native PDF Processing</span>
         </div>
       );
     }

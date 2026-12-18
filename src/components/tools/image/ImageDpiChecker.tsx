@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ImageDropzone } from './ImageDropzone';
 import { formatBytes, validateImageFile } from '../../../utils/fileHelpers';
-import { ShieldCheck, Printer, CheckCircle2, AlertCircle, RefreshCw } from 'lucide-react';
+import { Printer, CheckCircle2, AlertCircle, RefreshCw } from 'lucide-react';
 
 interface DpiResult {
   fileName: string;
@@ -85,7 +85,7 @@ export function ImageDpiChecker() {
   return (
     <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs">
       <div className="mb-6">
-        <h2 className="text-xl font-bold text-slate-900">Image DPI & Print Dimension Checker</h2>
+        <p className="text-xl font-bold text-slate-900">Image DPI & Print Dimension Checker</p>
         <p className="text-sm text-slate-500 mt-1">
           Inspect exact pixel dimensions, megapixels, and calculated physical print sizes at 300, 150, and 72 DPI.
         </p>
@@ -179,10 +179,6 @@ export function ImageDpiChecker() {
         </div>
       )}
 
-      <div className="flex items-center gap-2 pt-4 border-t border-slate-200 text-xs text-slate-500">
-        <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-        <span>Client-Side Processing. Image files are analyzed in local browser memory without server uploads.</span>
-      </div>
     </div>
   );
 }

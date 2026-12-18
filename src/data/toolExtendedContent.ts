@@ -3,89 +3,76 @@ import { ToolExtendedContent } from './toolExtendedContentTypes';
 import { IMAGE_PDF_EXTENDED_CONTENT } from './toolExtendedContentImagePdf';
 import { STUDENT_EXTENDED_CONTENT } from './toolExtendedContentStudent';
 import { UTILITY_EXTENDED_CONTENT } from './toolExtendedContentUtility';
+import { TOOL_DIRECT_ANSWERS, TOOL_COMPARISON_TABLES } from './toolExtendedContentAeo';
 
 export * from './toolExtendedContentTypes';
 
-export const TOOL_EXTENDED_CONTENT: Record<string, ToolExtendedContent> = {
+const RAW_EXTENDED_CONTENT: Record<string, ToolExtendedContent> = {
   ...IMAGE_PDF_EXTENDED_CONTENT,
   ...STUDENT_EXTENDED_CONTENT,
   ...UTILITY_EXTENDED_CONTENT,
 };
+
+export const TOOL_EXTENDED_CONTENT: Record<string, ToolExtendedContent> = Object.fromEntries(
+  Object.entries(RAW_EXTENDED_CONTENT).map(([slug, content]) => [
+    slug,
+    {
+      ...content,
+      directAnswer: content.directAnswer || TOOL_DIRECT_ANSWERS[slug],
+      comparisonTable: content.comparisonTable || TOOL_COMPARISON_TABLES[slug],
+    },
+  ])
+);
 
 export function getToolExtendedContent(tool: ToolItem): ToolExtendedContent {
   const entry = TOOL_EXTENDED_CONTENT[tool.slug];
   if (entry) return entry;
 
   return {
-    heroTag: `${tool.category.toUpperCase()} · Browser Utility`,
-    heroBenefits: [
-      { title: 'Browser Engine', subtitle: 'Runs inside your tab' },
-      { title: 'No Server Uploads', subtitle: 'Local memory only' },
-      { title: 'Free Access', subtitle: 'No signup needed' },
-    ],
-    preview: {
-      title: 'Workspace Preview',
-      controlLabel: 'Tool Mode',
-      controlValue: tool.name,
-      secondaryLabel: 'Execution',
-      secondaryValue: 'Client-Side Browser',
-      progressPercent: 85,
-      ctaLabel: `Launch ${tool.name}`,
+    directAnswer: TOOL_DIRECT_ANSWERS[tool.slug] || {
+      question: `How does ${tool.name} work in your browser?`,
+      answer: tool.detailedDescription || tool.description,
     },
+    comparisonTable: TOOL_COMPARISON_TABLES[tool.slug],
     tips: [
       {
         label: 'Run Directly in Browser',
-        detail: 'All adjustments calculate directly in local browser state without waiting in remote queues.',
+        detail: 'All adjustments calculate in browser memory without waiting in external queues.',
       },
       {
-        label: 'Inspect Preview Before Saving',
-        detail: 'Verify calculated metrics or processed previews before copying or downloading.',
+        label: 'Inspect Output Before Saving',
+        detail: 'Verify calculated values or previews before copying or downloading.',
       },
-    ],
-    useCases: [
-      { icon: 'globe', label: 'Daily Web Work' },
-      { icon: 'graduation', label: 'Study Tasks' },
-      { icon: 'file', label: 'Documents' },
-      { icon: 'sliders', label: 'Quick Checks' },
     ],
     limitations: [
-      'Processes inputs strictly inside current browser tab memory without persistent cloud storage.',
-      'Large inputs depend on local browser tab RAM.',
-    ],
-    quickFixes: [
-      {
-        symptom: 'Unexpected output?',
-        solution: 'Verify input formatting and reset workspace inputs cleanly.',
-      },
-      {
-        symptom: 'Need a companion tool?',
-        solution: 'Explore sibling utilities listed in Related Tools below.',
-      },
+      'Processes inputs inside current browser tab memory.',
+      'Large files depend on available device memory.',
     ],
     methodologyFallback: {
-      heading: `How ${tool.name} Processes Inputs Locally`,
-      intro: 'Built with standard Web APIs and deterministic TypeScript formulas executing entirely inside your browser.',
+      heading: `How ${tool.name} Works`,
+      intro: 'Built with standard browser APIs and deterministic TypeScript logic executing inside your active tab.',
       cards: [
         {
-          title: 'Client-Side Parsing',
-          body: 'Inputs stay within browser RAM and never travel to remote processing queues.',
+          title: 'Browser-Side Execution',
+          body: 'Inputs are processed directly in browser memory using HTML5 Canvas or Web APIs.',
         },
         {
-          title: 'Instant Export',
+          title: 'Direct Export',
           body: 'Copy formatted results or download finished outputs cleanly in one step.',
         },
       ],
-      privacyNote: 'Executes locally in browser memory without external file storage.',
+      privacyNote: 'Your files are processed locally in your browser.',
     },
     faqs: [
       {
-        question: `Is ${tool.name} free without accounts?`,
-        answer: 'Yes. Every Tooleora tool runs free inside your browser without registration.',
+        question: `What inputs does ${tool.name} support?`,
+        answer: tool.description,
       },
       {
-        question: 'Are files or inputs stored on remote servers?',
-        answer: 'No. Calculations and local file handling run inside browser memory.',
+        question: `How should I verify results from ${tool.name}?`,
+        answer: 'Compare the on-screen preview or calculated summary against your target formatting rules before downloading or copying.',
       },
     ],
   };
 }
+

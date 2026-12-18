@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { RefreshCw, ShieldCheck, AlertCircle, Copy, Check, Hash } from 'lucide-react';
+import { RefreshCw, AlertCircle, Copy, Check, Hash } from 'lucide-react';
 import { formatBytes, validatePdfFile } from '../../../utils/fileHelpers';
 
 interface PageDimension {
@@ -106,7 +106,7 @@ export function PdfPageCounter() {
   return (
     <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs">
       <div className="mb-6">
-        <h2 className="text-xl font-bold text-slate-900">PDF Page Counter &amp; Size Inspector</h2>
+        <p className="text-lg font-bold text-slate-900">PDF Page Counter &amp; Size Inspector</p>
         <p className="text-sm text-slate-500 mt-1">
           Count total PDF pages, check file size and average KB per page, and inspect page dimensions in mm, inches, and points.
         </p>
@@ -242,11 +242,6 @@ export function PdfPageCounter() {
         </div>
       )}
 
-      {/* Security Guarantee */}
-      <div className="flex items-center gap-2 pt-4 border-t border-slate-200 text-xs text-slate-500">
-        <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-        <span>Client-Side Processing. The file is read locally using your browser JavaScript engine without server file upload.</span>
-      </div>
     </div>
   );
 }

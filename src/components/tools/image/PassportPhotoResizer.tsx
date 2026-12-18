@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Download, RefreshCw, ShieldCheck, AlertCircle, Check, Info, ExternalLink } from 'lucide-react';
+import { Download, RefreshCw, AlertCircle, Check, Info, ExternalLink } from 'lucide-react';
 import { ImageDropzone } from './ImageDropzone';
 import { validateImageFile, downloadBlob, formatBytes } from '../../../utils/fileHelpers';
 import { loadImageFromFile } from '../../../utils/imageCompression';
@@ -200,7 +200,7 @@ export function PassportPhotoResizer() {
     <div className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-xs space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-100">
         <div>
-          <h2 className="text-base font-semibold text-slate-900 truncate max-w-sm">{file.name}</h2>
+          <p className="text-base font-semibold text-slate-900 truncate max-w-sm">{file.name}</p>
           <p className="text-xs text-slate-500 mt-0.5">Original size: {formatBytes(file.size)}</p>
         </div>
         <button
@@ -337,10 +337,6 @@ export function PassportPhotoResizer() {
         </div>
       </div>
 
-      <div className="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-slate-500">
-        <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-        <span>Client-side processing: your photo is formatted locally in your browser memory without server uploads.</span>
-      </div>
     </div>
   );
 }

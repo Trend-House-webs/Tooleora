@@ -146,25 +146,30 @@ export function AllToolsPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search all tools..."
-              className="w-full pl-9 pr-3 py-2 bg-[#FFFFFF] border border-[#E5E7EB] rounded-xl text-xs sm:text-sm text-[#111111] placeholder:text-slate-400 focus:outline-hidden focus:border-[#0866FF] focus:ring-2 focus:ring-[#0866FF]/15 transition-all"
+              className="w-full min-h-[42px] pl-9 pr-3 py-2 bg-[#FFFFFF] border border-[#E5E7EB] rounded-xl text-xs sm:text-sm text-[#111111] placeholder:text-slate-400 focus:outline-hidden focus:border-[#0866FF] focus:ring-2 focus:ring-[#0866FF]/15 transition-all"
               aria-label="Search all tools directory"
             />
           </div>
         </div>
       </div>
 
-      {filtered.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filtered.map((tool) => (
-            <ToolCard key={tool.id} tool={tool} />
-          ))}
-        </div>
-      ) : (
-        <div className="py-16 text-center text-[#374151] bg-[#FFFFFF] rounded-3xl border border-[#E5E7EB] p-8">
-          <p className="text-base font-bold text-[#111111]">No tools found matching your criteria</p>
-          <p className="text-xs text-[#374151] mt-1">Try resetting the search or category filter.</p>
-        </div>
-      )}
+      <section aria-labelledby="directory-tools-heading">
+        <h2 id="directory-tools-heading" className="sr-only">
+          Available Browser Utilities
+        </h2>
+        {filtered.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filtered.map((tool) => (
+              <ToolCard key={tool.id} tool={tool} />
+            ))}
+          </div>
+        ) : (
+          <div className="py-16 text-center text-[#374151] bg-[#FFFFFF] rounded-3xl border border-[#E5E7EB] p-8">
+            <p className="text-base font-bold text-[#111111]">No tools found matching your criteria</p>
+            <p className="text-xs text-[#374151] mt-1">Try resetting the search or category filter.</p>
+          </div>
+        )}
+      </section>
 
       {/* Browse by Task Type */}
       <section className="bg-[#F7F9FC] rounded-3xl border border-[#E5E7EB] p-6 sm:p-8 space-y-4">
