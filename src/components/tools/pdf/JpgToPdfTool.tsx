@@ -102,7 +102,7 @@ export function JpgToPdfTool() {
             Convert JPG Photos to High-Quality PDF
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
-            {images.length} {images.length === 1 ? 'image' : 'images'} queued
+            {images.length} {images.length === 1 ? 'image' : 'images'} queued · Client-side PDF 1.4 compilation
           </p>
         </div>
         {images.length > 0 && (

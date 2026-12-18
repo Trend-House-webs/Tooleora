@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Download, RefreshCw, AlertCircle, FileText, CheckCircle2, Scissors } from 'lucide-react';
+import { Download, RefreshCw, ShieldCheck, AlertCircle, FileText, CheckCircle2, Scissors } from 'lucide-react';
 import { formatBytes, validatePdfFile } from '../../../utils/fileHelpers';
 
 export function SplitPdfTool() {
@@ -131,7 +131,7 @@ export function SplitPdfTool() {
       <div className="mb-6">
         <h2 className="text-xl font-bold text-slate-900">Split & Extract PDF Pages</h2>
         <p className="text-sm text-slate-500 mt-1">
-          Extract specific pages or page ranges from a PDF file.
+          Extract specific pages or page ranges from a PDF file. Fast, client-side, with in-browser processing.
         </p>
       </div>
 
@@ -289,7 +289,12 @@ export function SplitPdfTool() {
       )}
 
       {/* Action Bar */}
-      <div className="flex items-center justify-end gap-4 pt-4 border-t border-slate-200">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-slate-200">
+        <div className="flex items-center gap-2 text-xs text-slate-500">
+          <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+          <span>Files processed locally in browser. No data ever leaves your computer.</span>
+        </div>
+
         <button
           onClick={handleSplit}
           disabled={!selectedFile || !totalPages || isProcessing}

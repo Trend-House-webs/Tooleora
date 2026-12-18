@@ -11,6 +11,8 @@ import {
   Sliders,
   Sparkles,
   BookOpen,
+  Info,
+  ShieldCheck,
   Search,
   CheckCircle2,
   AlertCircle,
@@ -450,6 +452,13 @@ export function WordCounter() {
             aria-label="Text to count and analyze"
             className="w-full p-4 text-base text-slate-800 bg-slate-50/60 border border-slate-300 rounded-2xl focus:bg-white focus:outline-hidden focus:border-blue-500 focus:ring-2 focus:ring-blue-100 leading-relaxed font-sans transition-all placeholder:text-slate-400"
           />
+
+          {/* Quick empty-state hint when text is empty */}
+          {words === 0 && (
+            <div className="pointer-events-none absolute inset-x-0 bottom-4 text-center text-xs text-slate-400">
+              Client-side execution · Local in-browser counting
+            </div>
+          )}
         </div>
 
         {/* Active Word Goal & Character Limit Live Progress Banners */}
@@ -850,6 +859,22 @@ export function WordCounter() {
               </div>
             </div>
 
+            {/* Readability Explanation Box */}
+            <div className="p-3.5 rounded-xl bg-white border border-slate-200/90 text-xs space-y-2">
+              <div className="font-bold text-slate-900 flex items-center gap-1.5">
+                <Info className="w-4 h-4 text-blue-600" />
+                About Flesch Reading Ease
+              </div>
+              <p className="text-slate-600 leading-relaxed">
+                Flesch Reading Ease is a standard benchmark measuring how easily an adult reader can understand English prose. Scores between <strong>60 and 70</strong> represent plain, accessible English (equivalent to 8th–9th grade level). Scores above <strong>80</strong> are easily understood by younger readers, while scores below <strong>50</strong> generally indicate academic, technical, or legal prose.
+              </p>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 text-2xs text-slate-600">
+                <div className="p-2 bg-slate-50 rounded-lg"><strong>90–100:</strong> Very Easy (5th gr)</div>
+                <div className="p-2 bg-slate-50 rounded-lg"><strong>60–70:</strong> Standard (8th–9th gr)</div>
+                <div className="p-2 bg-slate-50 rounded-lg"><strong>50–60:</strong> Fairly Difficult (10th–12th)</div>
+                <div className="p-2 bg-slate-50 rounded-lg"><strong>0–30:</strong> Academic / Legal</div>
+              </div>
+            </div>
           </div>
         )}
 
@@ -937,6 +962,10 @@ export function WordCounter() {
                 {trimmed ? 'No matching words found for the current filter.' : 'Enter text above to view document word frequency distribution.'}
               </p>
             )}
+
+            <p className="text-2xs text-slate-400">
+              * Note: Document text statistics are calculated client-side by splitting on whitespace and word boundary punctuation. Languages that do not use whitespace (such as Chinese or Japanese) require language-specific morphological segmentation.
+            </p>
           </div>
         )}
       </div>

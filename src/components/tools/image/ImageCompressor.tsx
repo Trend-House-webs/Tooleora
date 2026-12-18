@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import {
   Download,
   RefreshCw,
+  ShieldCheck,
   CheckCircle2,
   AlertCircle,
   Sliders,
@@ -392,6 +393,12 @@ export function ImageCompressor() {
               >
                 Reset
               </button>
+            </div>
+
+            {/* Privacy note */}
+            <div className="pt-4 border-t border-[#E5E7EB] flex items-center gap-2 text-xs text-[#374151]">
+              <ShieldCheck className="w-4 h-4 text-[#16A34A] shrink-0" />
+              <span>Processed locally in your browser memory. No images are uploaded to external servers.</span>
             </div>
           </>
         )}

@@ -19,7 +19,8 @@ export default defineConfig(() => {
               !dep.includes('vendor-pdf') &&
               !dep.includes('vendor-zip') &&
               !dep.includes('vendor-qrcode') &&
-              !dep.includes('vendor-upng')
+              !dep.includes('vendor-upng') &&
+              !dep.includes('app-tool-extended')
           );
         },
       },
@@ -60,6 +61,9 @@ export default defineConfig(() => {
               id.includes('node_modules/scheduler/')
             ) {
               return 'vendor-react';
+            }
+            if (id.includes('/src/data/toolExtendedContent')) {
+              return 'app-tool-extended';
             }
             if (id.includes('/src/data/')) {
               return 'app-data';

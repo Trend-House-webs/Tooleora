@@ -608,6 +608,10 @@ let broadHits = 0;
 for (const f of [
   'src/data/tools.ts',
   'src/data/additionalTools.ts',
+  'src/data/toolExtendedContent.ts',
+  'src/data/toolExtendedContentImagePdf.ts',
+  'src/data/toolExtendedContentStudent.ts',
+  'src/data/toolExtendedContentUtility.ts',
   'src/pages/StaticPages.tsx',
   'public/llms.txt',
 ]) {
@@ -628,12 +632,18 @@ assert('AdSense Integration', 'Google AdSense script is present in dist/index.ht
 const toolPageHtml = fs.readFileSync(path.join(distDir, 'tools', 'word-counter', 'index.html'), 'utf8');
 const hasAdUnitInTool = toolPageHtml.includes('class="adsbygoogle"') && toolPageHtml.includes('data-ad-slot="8603656892"');
 const toolAdIdx = toolPageHtml.indexOf('class="adsbygoogle"');
-const toolWorkspaceIdx = toolPageHtml.indexOf('id="tool-workspace"');
-const toolAdBelowWorkspace = toolAdIdx !== -1 && toolWorkspaceIdx !== -1 && toolAdIdx > toolWorkspaceIdx;
+const toolHowToIdx = toolPageHtml.indexOf('id="how-to-use-heading"');
+const toolMethodologyIdx = toolPageHtml.indexOf('id="methodology-heading"');
+const toolAdBelowEditorial =
+  toolAdIdx !== -1 &&
+  toolHowToIdx !== -1 &&
+  toolMethodologyIdx !== -1 &&
+  toolAdIdx > toolHowToIdx &&
+  toolAdIdx > toolMethodologyIdx;
 assert(
   'AdSense Integration',
-  'AdSense ad units on tool pages are placed cleanly below the functional tool workspace',
-  hasAdUnitInTool && toolAdBelowWorkspace
+  'AdSense ad units on tool pages are placed below How to Use, Methodology & Q&A sections',
+  hasAdUnitInTool && toolAdBelowEditorial
 );
 
 const adFreeRoutes = [
@@ -789,7 +799,7 @@ const readingTimeSource = fs.readFileSync('src/components/tools/student/ReadingT
 const readingTimeHtml = fs.readFileSync(path.join(distDir, 'tools', 'reading-time-calculator', 'index.html'), 'utf8');
 const rtWorkspaceSlice = readingTimeHtml.slice(
   readingTimeHtml.indexOf('aria-label="Reading Time'),
-  readingTimeHtml.indexOf('class="adsbygoogle"')
+  readingTimeHtml.indexOf('id="how-to-use-heading"')
 );
 assert(
   'UX & Quality Polish',
@@ -835,55 +845,67 @@ assert(
 
 const jpgToPdfSource = fs.readFileSync('src/components/tools/pdf/JpgToPdfTool.tsx', 'utf8');
 const jpgToPdfHtml = fs.readFileSync(path.join(distDir, 'tools', 'jpg-to-pdf', 'index.html'), 'utf8');
+const jpgPrivacyMatches = jpgToPdfHtml.match(/Your files are processed in your browser and are not uploaded to our server\./g) || [];
 assert(
   'UX & Quality Polish',
-  'JPG to PDF renders without repeated browser privacy notice bars',
-  !jpgToPdfHtml.includes('not uploaded to our server') &&
-    !jpgToPdfSource.includes('compiled directly in browser memory without server uploads')
+  'JPG to PDF renders a single privacy notice without duplicate bottom notice bar',
+  jpgPrivacyMatches.length === 1 && !jpgToPdfSource.includes('compiled directly in browser memory without server uploads')
+);
+
+const samplePhotoExists =
+  fs.existsSync(path.join('public', 'assets', 'sample-alpine-lake.jpg')) &&
+  fs.existsSync(path.join(distDir, 'assets', 'sample-alpine-lake.jpg'));
+assert(
+  'Redesign Verification',
+  'Real sample photo /assets/sample-alpine-lake.jpg exists in public/ and dist/',
+  samplePhotoExists
 );
 
 const imgCompHtml = fs.readFileSync(path.join(distDir, 'tools', 'image-compressor', 'index.html'), 'utf8');
 const imgCompAdIdx = imgCompHtml.indexOf('class="adsbygoogle"');
-const imgCompWsIdx = imgCompHtml.indexOf('id="compressor-workspace"');
+const imgCompFaqIdx = imgCompHtml.indexOf('id="tool-faq-heading"');
 assert(
-  'Tool SEO Cleanup',
-  'Image Compressor renders workspace immediately under H1, AdSense below workspace, and zero FAQ/demo/SEO sections',
-  imgCompWsIdx !== -1 &&
-    imgCompAdIdx > imgCompWsIdx &&
-    !imgCompHtml.includes('Real Compression Demonstration') &&
-    !imgCompHtml.includes('id="how-to-use-heading"') &&
-    !imgCompHtml.includes('id="tool-faq-heading"') &&
-    !imgCompHtml.includes('<details')
+  'Redesign Verification',
+  'Image Compressor landing page renders real sample demonstration, <details> FAQs, and AdSense below FAQs',
+  imgCompHtml.includes('Real Compression Demonstration') &&
+    imgCompHtml.includes('/assets/sample-alpine-lake.jpg') &&
+    imgCompHtml.includes('<details') &&
+    imgCompFaqIdx !== -1 &&
+    imgCompAdIdx > imgCompFaqIdx
 );
 
-const toolsWithResidualSeo = TOOLS.filter((t) => {
+const sampleAssetsExist = [
+  'sample-coastal-arch.jpg',
+  'sample-botanical-cafe.jpg',
+  'sample-wildlife-heron.jpg',
+  'sample-studio-portrait.jpg',
+  'sample-product-watch.jpg',
+  'sample-architectural-facade.jpg',
+].every(
+  (name) =>
+    fs.existsSync(path.join('public', 'assets', 'samples', name)) &&
+    fs.existsSync(path.join(distDir, 'assets', 'samples', name))
+);
+assert(
+  'Redesign Verification',
+  'All 6 generated distinct sample photos exist in public/assets/samples/ and dist/assets/samples/',
+  sampleAssetsExist
+);
+
+const toolsMissingShowcase = TOOLS.filter((t) => {
   const html = fs.readFileSync(path.join(distDir, 'tools', t.slug, 'index.html'), 'utf8');
-  const h1Idx = html.indexOf('<h1');
-  const wsIdx = t.slug === 'image-compressor' ? html.indexOf('id="compressor-workspace"') : html.indexOf('id="tool-workspace"');
-  const adIdx = html.indexOf('class="adsbygoogle"');
-  const h2Matches = Array.from(html.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g));
-  const hasEmptyHeading = h2Matches.some((m) => m[1].replace(/<[^>]+>/g, '').trim().length === 0);
   return (
-    h1Idx === -1 ||
-    wsIdx === -1 ||
-    wsIdx < h1Idx ||
-    adIdx === -1 ||
-    adIdx < wsIdx ||
-    hasEmptyHeading ||
-    html.includes('id="how-to-use-heading"') ||
-    html.includes('id="methodology-heading"') ||
-    html.includes('id="tool-faq-heading"') ||
-    html.includes('<details') ||
-    html.includes('not uploaded to our server') ||
-    html.includes('uploaded to external servers') ||
-    html.includes('Client-Side Processing.')
+    !html.includes('id="how-to-use-heading"') ||
+    !html.includes('id="methodology-heading"') ||
+    !html.includes('id="tool-faq-heading"') ||
+    !html.includes('<details')
   );
 }).map((t) => t.slug);
 assert(
-  'Tool SEO Cleanup',
-  'All 63 tool pages place tool workspace directly below H1 with zero FAQ/HowTo/SEO prose or repeated privacy bars',
-  toolsWithResidualSeo.length === 0,
-  `Issues in: ${toolsWithResidualSeo.join(', ')}`
+  'Redesign Verification',
+  'All 63 tool pages render How-to-Use, Methodology, and semantic <details> FAQs cleanly',
+  toolsMissingShowcase.length === 0,
+  `Missing: ${toolsMissingShowcase.join(', ')}`
 );
 
 assert(
@@ -895,11 +917,24 @@ assert(
     !distIndex.includes('Switch to dark theme')
 );
 
+const qrHtml = fs.readFileSync(path.join(distDir, 'tools', 'qr-code-generator', 'index.html'), 'utf8');
+const colorHtml = fs.readFileSync(path.join(distDir, 'tools', 'color-converter', 'index.html'), 'utf8');
+const watermarkHtml = fs.readFileSync(path.join(distDir, 'tools', 'add-watermark', 'index.html'), 'utf8');
+const gpaHtml = fs.readFileSync(path.join(distDir, 'tools', 'gpa-calculator', 'index.html'), 'utf8');
 const gpaGuideHtml = fs.readFileSync(path.join(distDir, 'guides', 'how-to-calculate-gpa-and-cgpa', 'index.html'), 'utf8');
+
 assert(
   'Audit Accuracy',
-  'Guide content remains intact (GPA worked example 3.58)',
-  gpaGuideHtml.includes('3.58')
+  'Showcase cards and copy accurately match actual tool outputs (QR PNG, Color CSS Var, Watermark 9-Anchor Text, PDF Image Assembly)',
+  !qrHtml.includes('Crisp SVG') &&
+    !qrHtml.includes('No Tracking') &&
+    colorHtml.includes('--brand-color') &&
+    !colorHtml.includes('>CMYK<') &&
+    !watermarkHtml.includes('Full Tiled Grid') &&
+    !watermarkHtml.includes('Logo Overlays') &&
+    !jpgToPdfHtml.includes('Zero-Raster Vector PDF Pipeline') &&
+    gpaHtml.includes('3.58') &&
+    gpaGuideHtml.includes('3.58')
 );
 
 const sampleSizesValid =
@@ -949,11 +984,11 @@ const pdfSplitHtml = fs.readFileSync(path.join(distDir, 'tools', 'split-pdf', 'i
 const pngToPdfHtml = fs.readFileSync(path.join(distDir, 'tools', 'png-to-pdf', 'index.html'), 'utf8');
 assert(
   'UX & Quality Polish',
-  'Core PDF tools render distinct dedicated workspaces cleanly',
-  jpgToPdfHtml.includes('JPG to PDF Converter Workspace') &&
-    pngToPdfHtml.includes('PNG to PDF Converter Workspace') &&
-    pdfMergeHtml.includes('Merge PDF Workspace') &&
-    pdfSplitHtml.includes('Split PDF (Extract Pages) Workspace')
+  'PDF tool hero showcases display distinct input labels (JPG / JPEG, PNG, 2+ PDF Files, Single PDF)',
+  jpgToPdfHtml.includes('JPG / JPEG') &&
+    pngToPdfHtml.includes('>PNG<') &&
+    pdfMergeHtml.includes('2+ PDF Files') &&
+    pdfSplitHtml.includes('Single PDF')
 );
 
 const distAssets = fs.readdirSync(path.join(distDir, 'assets'));
@@ -967,8 +1002,8 @@ const homeHasHeavyPreloads =
   distIndex.includes('app-tool-extended');
 assert(
   'Bundle Optimization',
-  'Homepage HTML excludes heavy vendor preloads, monolithic category bundles, and removed tool-extended chunk',
-  !hasMonolithToolChunk && !hasToolExtendedChunk && !homeHasHeavyPreloads
+  'Homepage HTML excludes heavy vendor/tool-extended preloads and monolithic category tool bundles are eliminated',
+  !hasMonolithToolChunk && hasToolExtendedChunk && !homeHasHeavyPreloads
 );
 
 const tzScript = `

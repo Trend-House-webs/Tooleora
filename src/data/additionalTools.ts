@@ -9,12 +9,55 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     slug: 'rotate-image',
     category: 'image',
     description: 'Rotate JPG, PNG, WebP, and BMP images 90° left, 90° right, or 180° in your browser with automatic width/height swapping.',
+    detailedDescription: 'Turn sideways or upside-down JPG, PNG, WebP, and BMP photos by 90° counter-clockwise, 90° clockwise, or 180° directly in your browser. Automatically transposes width and height on 90° and 270° turns so edges are never cropped, and exports PNG or high-clarity JPG.',
     metaTitle: 'Rotate Image 90° or 180° Online | Tooleora',
     metaDescription: 'Rotate JPG, PNG, WebP, and BMP images 90° left, 90° right, or 180° in your browser. Canvas width and height swap without clipping edges.',
     icon: 'RotateCw',
     badge: 'Essential',
+    usageGuide: 'Select a JPG, PNG, WebP, or BMP image and click Rotate Left 90°, Rotate Right 90°, or 180° Flip (or Reset Angle to return to 0°). At 90° or 270°, canvas width and height swap cleanly so the full frame stays intact, and clicking Download Rotated Image exports PNG or 92% JPG.',
+    howToUse: [
+      {
+        step: 1,
+        title: 'Select a JPG, PNG, WebP, or BMP',
+        description: 'Drop your sideways or upside-down image into the rotation workspace.',
+      },
+      {
+        step: 2,
+        title: 'Click Rotate Left 90°, Right 90°, or 180°',
+        description: 'Apply 90-degree counter-clockwise, 90-degree clockwise, or 180-degree turns (or click Reset Angle).',
+      },
+      {
+        step: 3,
+        title: 'Confirm Swapped Output Dimensions',
+        description: 'Check the live canvas preview and updated Current Output: W × H px · Rotation: X° readout.',
+      },
+      {
+        step: 4,
+        title: 'Download Rotated Image',
+        description: 'Click Download Rotated Image to save {filename}-rotated-{angle}deg with zero cropped edges.',
+      },
+    ],
+    visualExample: {
+      title: 'Rotating a Portrait Photo 90° Counter-Clockwise (Rotate Left 90°)',
+      caption: 'A 90° or 270° turn swaps the horizontal width and vertical height axes so 100% of original image pixels are retained.',
+      inputLabel: 'Original Image',
+      inputValue: '1080 × 1920 px (Rotation: 0°)',
+      inputDetail: 'Horizontal scene captured vertically on a mobile camera.',
+      processLabel: 'Rotate Left 90°',
+      processDetail: 'Angle updated to 270° · Canvas width and height transposed (W ↔ H).',
+      outputLabel: 'Rotated Output',
+      outputValue: 'photo-rotated-270deg.jpg (1920 × 1080 px)',
+      outputDetail: '16:9 widescreen orientation · Zero pixels cropped.',
+      metrics: [
+        { label: 'Original Canvas', value: '1080 × 1920 px', subtext: '0° starting angle' },
+        { label: 'Rotation Steps', value: 'Left 90° / Right 90°', subtext: 'Plus 180° Flip & Reset' },
+        { label: 'Rotated Canvas', value: '1920 × 1080 px', subtext: 'W & H swapped at 90°/270°' },
+        { label: 'Export Format', value: 'PNG or 92% JPG', subtext: 'Matches PNG or JPG out' },
+      ],
+    },
     relatedSlugs: ['flip-image', 'rotate-flip-image', 'crop-image', 'image-resizer', 'image-compressor'],
   },
+
   // 23. FLIP IMAGE
   {
     id: 'flip-image',
@@ -23,13 +66,56 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     slug: 'flip-image',
     category: 'image',
     description: 'Flip single or multiple JPG, PNG, WebP, and BMP images horizontally or vertically online and export single files or a batch ZIP.',
+    detailedDescription: 'Mirror single or multiple photos horizontally (left-to-right) or vertically (top-to-bottom) in your browser. Fix reversed front-camera selfies, toggle H or V flips per card or across all queued images at once, and download individual files or one combined ZIP archive.',
     metaTitle: 'Flip and Mirror Images Horizontally or Vertically | Tooleora',
     metaDescription: 'Flip single or multiple JPG, PNG, WebP, and BMP images horizontally or vertically online. Export individual images or a combined ZIP file.',
     icon: 'FlipHorizontal',
     badge: 'Popular',
+    usageGuide: 'Select one or multiple JPG, PNG, WebP, or BMP photos and click Flip All Horizontally, Flip All Vertically, or toggle individual H and V switches per card. Inspect the mirrored live previews and download single files or click Download All as ZIP for batch exports.',
+    howToUse: [
+      {
+        step: 1,
+        title: 'Select Single or Multiple Images',
+        description: 'Drop one or multiple JPG, PNG, WebP, or BMP photos into the workspace (or click Add More Images).',
+      },
+      {
+        step: 2,
+        title: 'Apply Batch or Per-Image H / V Flips',
+        description: 'Click Flip All Horizontally (Mirror Selfie) or Flip All Vertically, or toggle H and V on individual cards.',
+      },
+      {
+        step: 3,
+        title: 'Verify Live Mirrored Previews',
+        description: 'Check each card preview and status badge (`Flipped H`, Flipped V, or Flipped H+V) to confirm orientation.',
+      },
+      {
+        step: 4,
+        title: 'Download Image or Batch ZIP',
+        description: 'Click Download Flipped Image for a single file, or Download All as ZIP for multi-image batches.',
+      },
+    ],
+    visualExample: {
+      title: 'Un-Mirroring Front-Camera Selfies Across the Horizontal Axis',
+      caption: 'Horizontal reflection (`scale(-1, 1)`) reverses left and right coordinates without altering pixel width or height.',
+      inputLabel: 'Mirrored Selfie Batch',
+      inputValue: '3× Front-Camera Photos (2316 × 3088 px)',
+      inputDetail: 'Background signs and shirt lettering appear backwards.',
+      processLabel: 'Horizontal Mirror (H)',
+      processDetail: 'Flip All Horizontally (`scale(-1, 1)`) applied · Individual H & V toggles available.',
+      outputLabel: 'Mirrored Output',
+      outputValue: 'tooleora-flipped-images-3-files.zip',
+      outputDetail: '2316 × 3088 px preserved · Text reads naturally left-to-right.',
+      metrics: [
+        { label: 'Horizontal Flip', value: 'Left ↔ Right (H)', subtext: 'Un-mirrors selfies' },
+        { label: 'Vertical Flip', value: 'Top ↕ Bottom (V)', subtext: 'Inverts vertical axis' },
+        { label: 'Pixel Dimensions', value: '100% Unchanged', subtext: 'Same W × H resolution' },
+        { label: 'Multi-File Export', value: 'Single or .ZIP', subtext: 'Batch JSZip archive' },
+      ],
+    },
     relatedSlugs: ['rotate-image', 'rotate-flip-image', 'crop-image', 'image-compressor', 'image-resizer'],
   },
-  // 24. IMAGE METADATA & PROPERTY VIEWER
+
+  // 24. IMAGE METADATA VIEWER
   {
     id: 'image-metadata-viewer',
     name: 'Image Metadata & Property Viewer',
@@ -37,11 +123,54 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     slug: 'image-metadata-viewer',
     category: 'image',
     description: 'Inspect pixel dimensions, megapixels, aspect ratio, orientation, exact byte size, MIME type, color depth, and modified date locally.',
+    detailedDescription: 'Inspect browser-readable image and file properties without uploading files. Displays exact pixel dimensions (W × H), total resolution in megapixels, simplified aspect ratio and orientation, exact byte count, MIME media type, estimated bit depth (24-bit sRGB / 32-bit RGBA), and last-modified timestamp. Does not read camera EXIF/GPS tags or modify metadata.',
     metaTitle: 'View Image Metadata & File Properties | Tooleora',
     metaDescription: 'Inspect pixel dimensions, megapixels, aspect ratio, orientation, exact byte size, MIME type, color depth, and last-modified date locally.',
     icon: 'FileText',
+    usageGuide: 'Select any JPG, PNG, WebP, GIF, BMP, or SVG image to inspect its browser-readable file and bitmap properties locally: pixel Dimensions (`W × H`), Total Resolution (`MP`), Aspect Ratio and Orientation, Exact File Size in bytes, MIME Type, Estimated Depth (`24-bit sRGB` or 32-bit RGBA), and Last Modified timestamp, with one-click Copy Data. Note: this tool reads file and image properties directly in your browser and does not show GPS coordinates or camera EXIF tags, nor does it edit or strip metadata.',
+    howToUse: [
+      {
+        step: 1,
+        title: 'Select Any Image File',
+        description: 'Drop a JPG, PNG, WebP, GIF, BMP, or SVG file into the browser inspection dropzone.',
+      },
+      {
+        step: 2,
+        title: 'Inspect Dimensions, MP & Aspect Ratio',
+        description: 'Read exact Width × Height pixels, total Megapixels (MP), simplified aspect ratio, and orientation.',
+      },
+      {
+        step: 3,
+        title: 'Review File Size, MIME & Color Depth',
+        description: 'Check exact byte size, MIME media type, estimated bit depth (24-bit sRGB / 32-bit RGBA), and modified date.',
+      },
+      {
+        step: 4,
+        title: 'Copy Specification Report',
+        description: 'Click Copy Data to copy the formatted property summary to your clipboard.',
+      },
+    ],
+    visualExample: {
+      title: 'Technical Property Report for a High-Resolution Photograph',
+      caption: 'Reads intrinsic bitmap dimensions (`naturalWidth × naturalHeight`) and local File object attributes without uploading.',
+      inputLabel: 'Selected Image File',
+      inputValue: 'DSC_0482.JPG (4,825,600 bytes)',
+      inputDetail: 'Loaded locally in browser memory via HTMLImageElement & File API.',
+      processLabel: 'Property Extraction',
+      processDetail: 'Computes W × H, total pixels, GCD aspect ratio, orientation, MIME type, and lastModified.',
+      outputLabel: '7-Point Spec Table',
+      outputValue: '6000 × 4000 px · 24.00 MP · 3:2 (Landscape)',
+      outputDetail: 'MIME: image/jpeg · Depth: 24-bit sRGB · Size: 4.6 MB (4,825,600 bytes).',
+      metrics: [
+        { label: 'Dimensions & MP', value: '6000 × 4000 px', subtext: '24.00 MP (24,000,000 px)' },
+        { label: 'Aspect & Orient.', value: '3:2 (Landscape)', subtext: 'GCD simplified ratio' },
+        { label: 'Exact File Size', value: '4.6 MB', subtext: '4,825,600 exact bytes' },
+        { label: 'MIME & Bit Depth', value: 'image/jpeg', subtext: '24-bit sRGB / 32-bit RGBA' },
+      ],
+    },
     relatedSlugs: ['image-dpi-checker', 'transparent-background-checker', 'aspect-ratio-calculator', 'image-resizer'],
   },
+
   // 25. PASSPORT PHOTO RESIZER
   {
     id: 'passport-photo-resizer',
@@ -50,14 +179,57 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     slug: 'passport-photo-resizer',
     category: 'image',
     description: 'Resize and center-crop portrait photos to common passport and visa pixel presets (600×600, 413×531, 590×826, and 390×567 px) in your browser.',
+    detailedDescription: 'Resize front-facing portrait photos to common passport and visa pixel presets in your browser using centered cropping and Pure White or Off-White canvas fill. Presets map common physical print ratios at 300 PPI (including US 2×2 in at 600×600 px, 35×45 mm at 413×531 px, Canada 50×70 mm at 590×826 px, and common templates), while reminding applicants to verify framing, head height, background, and file size rules with their issuing agency.',
     metaTitle: 'Passport Photo Resizer & Dimension Presets | Tooleora',
     metaDescription: 'Resize portrait photos to common passport and visa pixel presets (600×600, 413×531, 590×826 px). Always verify agency rules before submission.',
     icon: 'Maximize2',
     isFeatured: true,
     badge: 'Popular',
+    usageGuide: 'Upload a well-lit, front-facing JPG, PNG, or WebP portrait and select a dimension preset: US Square Format (`600 × 600 px`, 2×2 in print / digital minimum per [travel.state.gov](https://travel.state.gov/content/travel/en/passports/how-apply/photos.html)), 35×45 mm Print Ratio for UK/EU (`413 × 531 px` at 300 PPI; note [gov.uk](https://www.gov.uk/photos-for-passports) online uploads require at least 600 × 750 px), Canada Print Ratio (`590 × 826 px` for 50×70 mm at 300 PPI per [canada.ca](https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html)), Australia Print Ratio (`413 × 531 px` for 35×45 mm at 300 PPI per [passports.gov.au](https://www.passports.gov.au/help/passport-photos)), or two common example presets (`600 × 600 px` and 390 × 567 px). Select Pure White (`#FFFFFF`) or Off-White (`#F8FAFC`) canvas fill and export a 95% quality JPEG. Note that browser canvas export writes exact pixel dimensions without embedded EXIF/JFIF DPI headers, and resizing alone does not guarantee acceptance—always verify head size, lighting, background, and KB limits with your passport agency.',
+    howToUse: [
+      {
+        step: 1,
+        title: 'Upload a Front-Facing Portrait',
+        description: 'Select a centered JPG, PNG, or WebP portrait taken against a plain, evenly lit background.',
+      },
+      {
+        step: 2,
+        title: 'Choose a Pixel Dimension Preset',
+        description: 'Pick a preset (such as 600×600 px, 413×531 px, 590×826 px, or 390×567 px) matching your print or portal target.',
+      },
+      {
+        step: 3,
+        title: 'Select Canvas Background Fill',
+        description: 'Choose Pure White (#FFFFFF) or Off-White / Light Gray (#F8FAFC) and inspect the centered crop preview.',
+      },
+      {
+        step: 4,
+        title: 'Download & Check Authority Rules',
+        description: 'Download the resized JPEG and verify official head-size, background, DPI, and KB rules with the passport office.',
+      },
+    ],
+    visualExample: {
+      title: 'Centered Proportional Crop-Fit to Common Passport Pixel Presets',
+      caption: 'Canvas output sets exact pixel dimensions matching 300 PPI print ratios; standard canvas export does not modify embedded JPEG DPI headers.',
+      inputLabel: 'Centered Portrait',
+      inputValue: 'portrait-photo.jpg (3024 × 4032 px)',
+      inputDetail: 'Front-facing portrait with centered framing.',
+      processLabel: 'Center Cover Crop-Fit',
+      processDetail: 'Scales proportionally to cover target pixel dimensions and centers on selected fill color.',
+      outputLabel: 'Resized JPEG (95%)',
+      outputValue: '600×600 px · 413×531 px · 590×826 px',
+      outputDetail: 'Pixel sizes match 300 PPI print ratios · Verify authority rules before filing.',
+      metrics: [
+        { label: 'US Square (2×2 in)', value: '600 × 600 px', subtext: 'Digital min & 300 PPI ratio' },
+        { label: '35×45 mm Print Ratio', value: '413 × 531 px', subtext: 'UK/EU/AU print @ 300 PPI' },
+        { label: 'Canada Print Ratio', value: '590 × 826 px', subtext: '50×70 mm print @ 300 PPI' },
+        { label: 'Common Examples', value: '600×600 · 390×567', subtext: 'Verify consular portal rules' },
+      ],
+    },
     relatedSlugs: ['photo-size-reducer', 'crop-image', 'image-resizer', 'image-dpi-checker', 'image-compressor'],
   },
-  // 26. PHOTO SIZE REDUCER (KB LIMIT)
+
+  // 26. PHOTO SIZE REDUCER (KB)
   {
     id: 'photo-size-reducer',
     name: 'Photo Size Reducer (KB Limit)',
@@ -65,14 +237,57 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     slug: 'photo-size-reducer',
     category: 'image',
     description: 'Reduce photo file size to Under 20 KB, 50 KB, 100 KB, 200 KB, 500 KB, or a custom KB ceiling directly in your browser.',
+    detailedDescription: 'Many exam forms, job applications, and government portals reject images above a strict kilobyte cap. Photo Size Reducer steps down JPEG quality and pixel dimensions when needed to reach Under 20 KB, 50 KB, 100 KB, 200 KB, 500 KB, or custom limits from 5 to 10,000 KB, and clearly reports whether the cap was achieved.',
     metaTitle: 'Reduce Photo Size in KB — Target File Size | Tooleora',
     metaDescription: 'Reduce photo file size to Under 20 KB, 50 KB, 100 KB, 200 KB, 500 KB, or a custom KB limit in your browser for forms and upload portals.',
     icon: 'Sliders',
     isPopular: true,
     badge: 'Essential',
+    usageGuide: 'Upload a JPG, PNG, WebP, BMP, or GIF photo and choose a preset target (Under 20 KB, Under 50 KB, Under 100 KB, Under 200 KB, or Under 500 KB) or enter a custom limit between 5 and 10,000 KB. The tool runs a binary search over JPEG quality at full size first, and steps down pixel dimensions progressively only if required to fit under strict caps. Always review the Actual Output KB size, resulting dimensions, and visual preview—especially on small targets like 20 KB—before downloading.',
+    howToUse: [
+      {
+        step: 1,
+        title: 'Select Your Photo or Signature Scan',
+        description: 'Upload a JPG, PNG, WebP, BMP, or GIF image that needs to meet a strict portal upload limit.',
+      },
+      {
+        step: 2,
+        title: 'Choose a Target KB Preset or Custom Cap',
+        description: 'Click Under 20 KB, 50 KB, 100 KB, 200 KB, or 500 KB, or enter any custom limit from 5 to 10,000 KB.',
+      },
+      {
+        step: 3,
+        title: 'Check Target Status, Size & Dimensions',
+        description: 'Verify the green Target Ceiling Achieved banner (or best-effort notice), Actual Output KB, and pixel dimensions.',
+      },
+      {
+        step: 4,
+        title: 'Inspect Preview & Download JPG',
+        description: 'Confirm text and facial features remain clear in the preview, then click Download Photo.',
+      },
+    ],
+    visualExample: {
+      title: 'Reducing a 640 KB Applicant Photo Under a 100 KB & 50 KB Portal Limit',
+      caption: 'Binary-search quality stepping tests full-resolution JPEG encoding first and scales dimensions down only if needed to meet tight KB caps.',
+      inputLabel: 'Original Upload',
+      inputValue: 'applicant-photo.jpg (640 KB · 1200 × 1500 px)',
+      inputDetail: 'Exceeds portal maximum file size limit.',
+      processLabel: 'Adaptive Binary Search',
+      processDetail: 'Tests 6 JPEG quality steps (0.05–0.95) across progressive scale tiers (100%, 85%, 70%... min 60px).',
+      outputLabel: 'Verified Output',
+      outputValue: 'applicant-photo-under-100kb.jpg (88.4 KB)',
+      outputDetail: 'Strictly ≤ 100 KB target achieved · Reports exact output bytes & final W × H.',
+      metrics: [
+        { label: 'Preset Targets', value: '20, 50, 100 KB', subtext: 'Plus 200 KB & 500 KB' },
+        { label: 'Custom Ceiling', value: '5 to 10,000 KB', subtext: 'Exact byte verification' },
+        { label: 'Search Method', value: 'Quality + Scale', subtext: '6-step binary search' },
+        { label: 'Honest Status', value: 'Verified ≤ Target', subtext: 'Warns if limit unreachable' },
+      ],
+    },
     relatedSlugs: ['image-compressor', 'passport-photo-resizer', 'image-resizer', 'crop-image'],
   },
-  // 27. BMP TO JPG CONVERTER
+
+  // 27. BMP TO JPG
   {
     id: 'bmp-to-jpg',
     name: 'BMP to JPG Converter',
@@ -80,12 +295,55 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     slug: 'bmp-to-jpg',
     category: 'image',
     description: 'Convert uncompressed Windows BMP bitmap images to lightweight JPEG files online at their original pixel dimensions.',
+    detailedDescription: 'Convert Windows Bitmap (.bmp) files into compact JPG images in your browser. Preserves original pixel width and height, composites onto a white canvas at 90% JPEG quality, and shows the original BMP size alongside the new JPEG output size before downloading.',
     metaTitle: 'Convert BMP Bitmap to JPG | Tooleora',
     metaDescription: 'Convert Windows bitmap images to JPEG online at their original pixel dimensions. Compare the BMP and JPG file sizes before downloading.',
     icon: 'FileImage',
     badge: 'Converter',
+    usageGuide: 'Select a Windows Bitmap (`.bmp`) image to decode it in your browser and encode a 90% quality .jpg file at the same pixel width and height. Review the Original BMP size, JPEG Output size, and live percentage savings before clicking Download JPG Image.',
+    howToUse: [
+      {
+        step: 1,
+        title: 'Select a .BMP Bitmap File',
+        description: 'Drop or choose a .bmp (`image/bmp` or `image/x-ms-bmp`) file from your computer or scanner.',
+      },
+      {
+        step: 2,
+        title: 'Automatic 90% JPEG Canvas Encoding',
+        description: 'The browser decodes the raw bitmap at native resolution onto a `#ffffff` canvas and encodes `image/jpeg` at 90% quality.',
+      },
+      {
+        step: 3,
+        title: 'Compare Original BMP & JPEG Sizes',
+        description: 'Review the Original BMP size, JPEG Output size, and percentage reduction in the summary bar.',
+      },
+      {
+        step: 4,
+        title: 'Download Converted JPG',
+        description: 'Click Download JPG Image to save {filename}.jpg for web, email, or document use.',
+      },
+    ],
+    visualExample: {
+      title: 'Transcoding an Uncompressed 24-Bit Windows Bitmap (.BMP) to JPEG',
+      caption: 'Raw BMP files store uncompressed RGB bytes for every pixel; re-encoding to 90% quality JPEG shrinks file size while preserving full pixel dimensions.',
+      inputLabel: 'Original BMP',
+      inputValue: 'scanner-output.bmp (6.22 MB)',
+      inputDetail: '1920 × 1080 px · Uncompressed 24-bit RGB bitmap.',
+      processLabel: 'Canvas JPEG Export',
+      processDetail: 'Rendered at 1920 × 1080 px with #ffffff backing · Encoded via image/jpeg at 90% quality.',
+      outputLabel: 'JPEG Output',
+      outputValue: 'scanner-output.jpg (340 KB)',
+      outputDetail: '1920 × 1080 px preserved · -95% file size reduction.',
+      metrics: [
+        { label: 'Accepted Input', value: '.BMP Bitmap', subtext: 'image/bmp & x-ms-bmp' },
+        { label: 'Encoding Quality', value: '90% JPEG', subtext: 'High visual clarity' },
+        { label: 'Resolution', value: '1920 × 1080 px', subtext: '100% preserved' },
+        { label: 'Size Comparison', value: '6.22 MB → 340 KB', subtext: 'Live % reduction shown' },
+      ],
+    },
     relatedSlugs: ['png-to-jpg', 'image-compressor', 'jpg-to-png', 'image-resizer'],
   },
+
   // 28. TRANSPARENT BACKGROUND CHECKER
   {
     id: 'transparent-background-checker',
@@ -94,12 +352,55 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     slug: 'transparent-background-checker',
     category: 'image',
     description: 'Check whether a PNG, WebP, SVG, or GIF has genuine alpha transparency or a baked checkerboard over white, black, or custom hues.',
+    detailedDescription: 'Verify real alpha-channel transparency in PNG, WebP, SVG, and GIF graphics directly in your browser. Scans RGBA pixel alpha values, reports transparent pixel coverage, and lets you test edges against Checkerboard, Solid Black, Solid White, and Custom Color backdrops.',
     metaTitle: 'Check Image Background Transparency | Tooleora',
     metaDescription: 'Check whether a PNG, WebP, SVG, or GIF has genuine alpha transparency or a baked checkerboard. Test edges over white, black, or custom hues.',
     icon: 'CheckCircle2',
     badge: 'Utility',
+    usageGuide: 'Select a PNG, WebP, SVG, or GIF file to scan its RGBA pixels (`alpha < 250`) and see whether it has genuine transparent pixels or is opaque (for example, a flat image with a baked checkerboard pattern). Toggle Preview Against Background across Checkerboard, Solid Black (`#000000`), Solid White (`#ffffff`), and Custom Color to spot faint fringes before publishing product graphics or managing seller workflows with [SellersKit e-commerce tools](https://sellerskit.online).',
+    howToUse: [
+      {
+        step: 1,
+        title: 'Select a PNG, WebP, SVG, or GIF',
+        description: 'Drop your logo, icon, or cutout image into the browser transparency inspector.',
+      },
+      {
+        step: 2,
+        title: 'Read the Alpha Detection Banner',
+        description: 'Check whether Real Transparent Background Detected! (with % transparent pixels) or No Transparency Detected appears.',
+      },
+      {
+        step: 3,
+        title: 'Switch Preview Backdrops',
+        description: 'Toggle between Checkerboard, Solid Black, Solid White, and Custom Color to inspect edge quality.',
+      },
+      {
+        step: 4,
+        title: 'Verify Cutout Halo & Edge Cleanliness',
+        description: 'Use dark and bright solid background colors to spot any leftover opaque fringes around your subject.',
+      },
+    ],
+    visualExample: {
+      title: 'Distinguishing a Real Alpha Cutout from a Fake Checkerboard Image',
+      caption: 'Inspecting the 4th byte (Alpha channel) of sampled RGBA pixels verifies whether background regions are genuinely clear.',
+      inputLabel: 'Inspected Graphic',
+      inputValue: 'company-logo.png (800 × 400 px)',
+      inputDetail: 'Uploaded PNG, WebP, SVG, or GIF cutout.',
+      processLabel: 'RGBA Alpha Scan',
+      processDetail: 'Samples canvas ImageData buffer for pixels with alpha < 250 vs. opaque pixels (alpha ≥ 250).',
+      outputLabel: 'Detection Verdict',
+      outputValue: 'Real Transparent Background (68% Alpha)',
+      outputDetail: 'Previewed live across Checkerboard, Solid Black, Solid White, and Custom Color backdrops.',
+      metrics: [
+        { label: 'Supported Formats', value: 'PNG, WebP, SVG', subtext: 'Plus GIF graphics' },
+        { label: 'Alpha Threshold', value: 'Alpha < 250', subtext: 'Reports % transparent' },
+        { label: 'Fake PNG Detection', value: '100% Opaque Alert', subtext: 'Flags flat checkerboards' },
+        { label: 'Backdrop Modes', value: '4 Preview Modes', subtext: 'Checker, Black, White, Custom' },
+      ],
+    },
     relatedSlugs: ['png-to-webp', 'webp-to-png', 'png-to-jpg', 'image-metadata-viewer'],
   },
+
   // 29. ASPECT RATIO CALCULATOR
   {
     id: 'aspect-ratio-calculator',
@@ -108,14 +409,57 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     slug: 'aspect-ratio-calculator',
     category: 'image',
     description: 'Calculate missing pixel width or height for 16:9, 9:16, 4:3, 1:1, 21:9, and 3:2 ratios, or find the simplified ratio from W × H pixels.',
+    detailedDescription: 'Solve proportional image and video dimensions without guessing. Use Mode 1 to calculate a missing width or height from presets like 16:9, 9:16, 4:3, 1:1, 21:9, or 3:2 (or custom ratios), or switch to Mode 2 to reduce any pixel resolution to its simplified GCD aspect ratio and decimal ratio.',
     metaTitle: 'Image Aspect Ratio Calculator | Tooleora',
     metaDescription: 'Calculate missing width or height from 16:9, 9:16, 4:3, 1:1, 21:9, or 3:2 aspect ratios, or find simplified GCD ratios from pixel sizes.',
     icon: 'Scaling',
     isPopular: true,
     badge: 'Popular',
+    usageGuide: 'Select Calculate Missing Dimension (Width or Height) to pick a preset ratio (`16:9`, 9:16, 4:3, 1:1, 21:9, 3:2) or enter custom ratio values, then type either Width or Height to compute the matching pixel size. Switch to Find Aspect Ratio from Pixels (`W × H`) to pick a resolution preset or enter custom dimensions and read the simplified integer ratio, decimal X:1 ratio, and Greatest Common Divisor (`GCD factor`).',
+    howToUse: [
+      {
+        step: 1,
+        title: 'Select Dimension or Ratio Mode',
+        description: 'Choose Calculate Missing Dimension (Width or Height) or Find Aspect Ratio from Pixels (W × H).',
+      },
+      {
+        step: 2,
+        title: 'Pick a Preset or Enter Custom Values',
+        description: 'Click a ratio preset (16:9, 9:16, 4:3, 1:1, 21:9, 3:2) or resolution preset (1080p, 4K, 720p), or enter custom numbers.',
+      },
+      {
+        step: 3,
+        title: 'Solve for Width, Height, or GCD Ratio',
+        description: 'Toggle Enter Width → Get Height (or vice versa) in Mode 1, or view the simplified W:H ratio and GCD factor in Mode 2.',
+      },
+      {
+        step: 4,
+        title: 'Copy Dimensions or Aspect Ratio',
+        description: 'Click Copy Dimensions (`WxH`) or Copy Aspect Ratio (`W:H`) to paste directly into your editor.',
+      },
+    ],
+    visualExample: {
+      title: 'Calculating Proportional 16:9 Dimensions & Simplifying 1920×1080 via GCD',
+      caption: 'Mode 1 solves `Height = Math.round((Width × RatioH) / RatioW)`, while Mode 2 divides pixel dimensions by their Greatest Common Divisor.',
+      inputLabel: 'Mode 1 & Mode 2 Inputs',
+      inputValue: '16:9 @ 2560 px W | 1920 × 1080 px',
+      inputDetail: 'Solving missing height for 2560 px width and reducing 1920 × 1080.',
+      processLabel: 'Proportional & GCD Math',
+      processDetail: 'Mode 1: (2560 × 9) ÷ 16 = 1440 px · Mode 2: GCD(1920, 1080) = 120 → 16:9.',
+      outputLabel: 'Calculated Results',
+      outputValue: '2560 × 1440 px | 16:9 (1.778:1 · GCD 120)',
+      outputDetail: 'One-click Copy Dimensions (`2560x1440`) or Copy Aspect Ratio (`16:9`).',
+      metrics: [
+        { label: '16:9 Widescreen', value: '1920 × 1080 px', subtext: '1.778:1 (GCD 120)' },
+        { label: '9:16 Vertical', value: '1080 × 1920 px', subtext: '0.563:1 Reels / Shorts' },
+        { label: '4:3 & 3:2 Photo', value: '1024×768 / 3:2', subtext: '1.333:1 & 1.500:1' },
+        { label: '1:1 & 21:9 Presets', value: '1080×1080 / 21:9', subtext: 'Square & Ultrawide' },
+      ],
+    },
     relatedSlugs: ['image-resizer', 'social-media-resizer', 'crop-image', 'ratio-calculator', 'image-dpi-checker'],
   },
-  // 30. JPG TO PDF CONVERTER
+
+  // 30. JPG TO PDF
   {
     id: 'jpg-to-pdf',
     name: 'JPG to PDF Converter',
@@ -123,15 +467,58 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     slug: 'jpg-to-pdf',
     category: 'pdf',
     description: 'Convert one or multiple JPG and JPEG photos into an ordered PDF document online with A4 or US Letter paper, Portrait or Landscape layout, and custom margins.',
+    detailedDescription: 'Combine one or multiple JPG and JPEG photos, scanned paperwork, and receipts into an ordered PDF 1.4 document directly in your browser. Arrange page sequence with Move up and Move down controls, select A4 (210 × 297 mm) or US Letter (8.5 × 11 in) paper, pick Portrait or Landscape orientation, and apply 0, 5, 10, or 20 mm margins.',
     metaTitle: 'Convert JPG Photos to PDF Documents | Tooleora',
     metaDescription: 'Turn JPG and JPEG photos into an ordered PDF document. Choose A4 or US Letter paper, page orientation, and margins before conversion.',
     icon: 'FileText',
-    isPopular: true,
     isFeatured: true,
+    isPopular: true,
     badge: 'Popular',
+    usageGuide: 'Multiple photo attachments can be inconvenient to review on a phone or computer, so converting .jpg or .jpeg files (up to 50 MB each) into one PDF keeps scanned forms, receipts, and notes together. Add your photos into the dropzone, arrange their sequence in the Document Pages list using Move up (`↑`), Move down (`↓`), and Remove, then select Standard Page Size (`A4 210 × 297 mm` or US Letter 8.5 × 11 in), Orientation (`Portrait (Vertical)` or Landscape (Horizontal)), and Margin (`0 mm`, 5 mm, 10 mm, or 20 mm) before downloading `converted-document.pdf`. Each image is scaled proportionally onto clean white pages, and if your batch also includes PNG or WebP images or sideways phone scans, check [Image to PDF](/tools/image-to-pdf), [Rotate Image](/tools/rotate-image), or our [How to Convert Images to PDF](/guides/how-to-convert-images-to-pdf) guide.',
+    howToUse: [
+      {
+        step: 1,
+        title: 'Add One or Multiple JPG Photos',
+        description: 'Select or drop .jpg or .jpeg files (up to 50 MB per photo) into the Document Pages queue.',
+      },
+      {
+        step: 2,
+        title: 'Arrange Page Order',
+        description: 'Use Move up (↑), Move down (↓), or Remove controls to place photos in the exact reading sequence.',
+      },
+      {
+        step: 3,
+        title: 'Select Page Size, Orientation & Margins',
+        description: 'Choose A4 (210 × 297 mm) or US Letter (8.5 × 11 in), Portrait or Landscape, and 0, 5, 10, or 20 mm margins.',
+      },
+      {
+        step: 4,
+        title: 'Compile & Download PDF',
+        description: 'Click Download PDF to generate and save `converted-document.pdf` directly in your browser.',
+      },
+    ],
+    visualExample: {
+      title: 'Compiling 3 Scanned JPG Forms into an Ordered A4 Portrait PDF',
+      caption: 'Each JPG scales proportionally inside the printable A4 or US Letter margin box without clipping.',
+      inputLabel: '3 Ordered JPG Files',
+      inputValue: 'form-p1.jpg, form-p2.jpg, id-copy.jpg',
+      inputDetail: 'Arranged 1 → 2 → 3 using Move up (↑) and Move down (↓) controls.',
+      processLabel: 'Page Layout Settings',
+      processDetail: 'Size: A4 (210 × 297 mm) · Orientation: Portrait (Vertical) · Margin: Standard (10 mm).',
+      outputLabel: 'Compiled PDF Output',
+      outputValue: 'converted-document.pdf (3 Pages)',
+      outputDetail: 'Each photo centered proportionally inside clean 10 mm white margins.',
+      metrics: [
+        { label: 'Accepted Input', value: '.JPG / .JPEG', subtext: 'Up to 50 MB per image' },
+        { label: 'Standard Paper', value: 'A4 & US Letter', subtext: '210×297 mm / 8.5×11 in' },
+        { label: 'Orientation', value: 'Portrait / Land.', subtext: 'Vertical or Horizontal' },
+        { label: 'Margin Presets', value: '0, 5, 10, 20 mm', subtext: 'Edge-to-Edge to Wide' },
+      ],
+    },
     relatedSlugs: ['png-to-pdf', 'image-to-pdf', 'merge-pdf', 'split-pdf', 'rotate-pdf'],
   },
-  // 31. PNG TO PDF CONVERTER
+
+  // 31. PNG TO PDF
   {
     id: 'png-to-pdf',
     name: 'PNG to PDF Converter',
@@ -139,12 +526,55 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     slug: 'png-to-pdf',
     category: 'pdf',
     description: 'Organize PNG screenshots, diagrams, and graphics into a single ordered PDF with clean white background backing, A4 or US Letter sizing, and margin controls.',
+    detailedDescription: 'Convert one or multiple PNG screenshots, charts, and transparent graphics into an ordered PDF 1.4 document in your browser. Automatically places transparent PNG pixels over a solid white (#FFFFFF) page backing to prevent dark rendering artifacts, with Move up/down ordering, A4 or US Letter paper, Portrait or Landscape layout, and 0–20 mm margins.',
     metaTitle: 'Convert PNG Screenshots & Graphics to PDF | Tooleora',
     metaDescription: 'Organize PNG screenshots, diagrams, and graphics into a single PDF. Set page order, paper dimensions, orientation, and margins in browser.',
     icon: 'FileText',
     badge: 'Essential',
+    usageGuide: 'PNG files are widely used for interface screenshots, diagrams, and exports with transparent backgrounds, making PDF packaging ideal when sharing clean documentation. Add one or more .png files (up to 50 MB each), arrange their order in the Pages Queue using Move up (`↑`) and Move down (`↓`), and configure Standard Page Size (`A4 210 × 297 mm` or US Letter 8.5 × 11 in), Orientation (`Portrait` or Landscape), and Margin (`0 mm`, 5 mm, 10 mm, or 20 mm). Transparent PNG areas are composited onto solid white (`#ffffff`) before saving `converted-pngs.pdf`, and wide desktop screenshots typically look clearest in Landscape orientation. Need mixed formats or extra document assembly? Use [Image to PDF](/tools/image-to-pdf) or [Merge PDF](/tools/merge-pdf).',
+    howToUse: [
+      {
+        step: 1,
+        title: 'Add One or Multiple PNG Files',
+        description: 'Select or drop .png screenshots, charts, or transparent graphics (up to 50 MB per file).',
+      },
+      {
+        step: 2,
+        title: 'Arrange Pages Queue Order',
+        description: 'Use Move up (↑), Move down (↓), or Remove to put screenshots and diagrams in exact order.',
+      },
+      {
+        step: 3,
+        title: 'Set Paper Size, Orientation & Margin',
+        description: 'Pick A4 (210 × 297 mm) or US Letter (8.5 × 11 in), Portrait or Landscape, and 0, 5, 10, or 20 mm margins.',
+      },
+      {
+        step: 4,
+        title: 'Download White-Backed PDF',
+        description: 'Click Download PDF to generate `converted-pngs.pdf` with clean white page backing.',
+      },
+    ],
+    visualExample: {
+      title: 'Packaging 4 Transparent UI Diagrams into a Landscape A4 PDF',
+      caption: 'Transparent PNG layers composite onto a #FFFFFF canvas before proportional placement on each A4 or US Letter sheet.',
+      inputLabel: '4 Queued PNG Files',
+      inputValue: 'wireframe-1.png … wireframe-4.png',
+      inputDetail: 'Wide UI screenshots and transparent charts ordered 1 → 4.',
+      processLabel: 'White Backing & Layout',
+      processDetail: '#FFFFFF white fill · A4 Landscape (297 × 210 mm) · Compact (5 mm) margin.',
+      outputLabel: 'Compiled PDF Document',
+      outputValue: 'converted-pngs.pdf (4 Pages)',
+      outputDetail: 'Sharp 4-page PDF 1.4 document free of dark transparency boxes.',
+      metrics: [
+        { label: 'Accepted Input', value: '.PNG Files', subtext: 'Up to 50 MB per file' },
+        { label: 'Alpha Backing', value: '#FFFFFF White', subtext: 'Solid page background' },
+        { label: 'Standard Paper', value: 'A4 & US Letter', subtext: 'Portrait or Landscape' },
+        { label: 'Margin Options', value: '0, 5, 10, 20 mm', subtext: 'Move Up/Down ordering' },
+      ],
+    },
     relatedSlugs: ['jpg-to-pdf', 'image-to-pdf', 'merge-pdf', 'split-pdf', 'pdf-page-counter'],
   },
+
   // 32. PDF METADATA VIEWER
   {
     id: 'pdf-metadata-viewer',
@@ -153,12 +583,55 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     slug: 'pdf-metadata-viewer',
     category: 'pdf',
     description: 'Inspect available PDF metadata and document properties online: title, author, subject, creator, producer, creation dates, PDF version, and encryption status.',
+    detailedDescription: 'Read-only browser-local PDF metadata inspector for files up to 100 MB. Checks the PDF header signature and reads PDF Standard Version, Encryption status, Document Title, Author, Subject, Creator Application, Producer, Created/Modified timestamps, exact File Size, and Page Count locally without altering the document.',
     metaTitle: 'PDF Metadata and Document Properties Viewer | Tooleora',
     metaDescription: 'Inspect available PDF title, author, creator, producer, version, timestamps, encryption status, and file properties without editing the document.',
     icon: 'FileCheck',
     badge: 'Utility',
+    usageGuide: 'A PDF can store internal document properties alongside visible page content, including Title, Author, Subject, Creator Application, Producer software, creation and modification dates, PDF Standard version, and encryption status. Select a PDF file (up to 100 MB) to inspect embedded metadata fields locally in your browser without modifying the original document, and use Copy Data to copy a clean text summary. When fields such as Title or Author were never embedded by the exporting app, the table notes Not embedded, and password-encrypted files may prevent reading protected attributes. Need physical page dimensions or average KB per page instead? Open [PDF Page Counter](/tools/pdf-page-counter).',
+    howToUse: [
+      {
+        step: 1,
+        title: 'Select a PDF Document',
+        description: 'Click Browse PDF File to load any .pdf document up to 100 MB locally in browser memory.',
+      },
+      {
+        step: 2,
+        title: 'Review PDF Version & Encryption Status',
+        description: 'Check the summary cards for PDF Standard (such as PDF 1.7), Encryption status, File Size, and Pages.',
+      },
+      {
+        step: 3,
+        title: 'Inspect Embedded Info Dictionary Fields',
+        description: 'Read Title, Author, Subject, Creator Application, Producer / Software, byte size, and Created/Modified dates.',
+      },
+      {
+        step: 4,
+        title: 'Copy Report or Load Another PDF',
+        description: 'Click Copy Data to copy all detected properties, or click Inspect Another to check a different file.',
+      },
+    ],
+    visualExample: {
+      title: 'Sample PDF Document Properties & Metadata Inspection Report',
+      caption: 'Reads the %PDF-x.y header signature and Info dictionary attributes locally without editing the file.',
+      inputLabel: 'Selected PDF File',
+      inputValue: 'annual-report-2026.pdf (1.84 MB)',
+      inputDetail: '1,929,380 bytes · Inspected locally up to 100 MB limit.',
+      processLabel: 'Header & Metadata Parse',
+      processDetail: 'Checks %PDF-x.y signature, encryption status, and embedded info dictionary fields.',
+      outputLabel: 'Displayed Properties',
+      outputValue: 'PDF 1.7 · Unencrypted · Title, Author & Dates',
+      outputDetail: 'Title: Annual Report 2026 · Author: Finance Team · Producer: Acrobat PDF Library · 24 Pages.',
+      metrics: [
+        { label: 'Version & Lock', value: 'PDF 1.7 · Clear', subtext: 'Header & encryption check' },
+        { label: 'Authorship Tags', value: 'Title, Author, Subj.', subtext: 'Or "Not embedded"' },
+        { label: 'Software Origin', value: 'Creator & Producer', subtext: 'Generating application' },
+        { label: 'Timestamps & Size', value: 'Created & Modified', subtext: 'Plus bytes & pages' },
+      ],
+    },
     relatedSlugs: ['pdf-page-counter', 'merge-pdf', 'split-pdf', 'rotate-pdf'],
   },
+
   // 33. PERCENTAGE INCREASE CALCULATOR
   {
     id: 'percentage-increase-calculator',
@@ -167,12 +640,55 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     slug: 'percentage-increase-calculator',
     category: 'student',
     description: 'Find how much a value has increased relative to its starting baseline. Inspect numerical difference, percentage growth, and growth multiplier.',
+    detailedDescription: 'Percentage increase describes growth relative to the original value rather than the final amount. Enter starting (V₁) and ending (V₂) values to review net difference (V₂ − V₁), percentage growth ((V₂ − V₁) ÷ |V₁| × 100), multiplier (V₂ ÷ V₁), and step-by-step formula math.',
     metaTitle: 'Percentage Increase Calculator | Tooleora',
     metaDescription: 'Find how much a value has increased relative to its starting amount. Review the numerical difference, percentage growth, and multiplier.',
     icon: 'TrendingUp',
     isPopular: true,
+    usageGuide: 'Percentage increase describes growth relative to the original value rather than the final amount, helping compare changes in prices, quantities, or measurements. Enter your **Initial / Starting Value (V₁)** and **Final / New Value (V₂)** (or test a preset from **Common Scenarios**) to calculate the numerical difference (`V₂ − V₁`), percentage increase (`(New − Original) ÷ |Original| × 100`), and growth multiplier (`V₂ ÷ V₁`). A zero starting baseline (`V₁ = 0`) cannot produce a conventional percentage increase because division by zero is undefined, and negative starting baselines require careful interpretation because standard positive-baseline growth intuitions may not apply. For price drops or multi-mode calculations, open our [Percentage Decrease Calculator](/tools/percentage-decrease-calculator) or [Percentage Calculator](/tools/percentage-calculator).',
+    howToUse: [
+      {
+        step: 1,
+        title: 'Enter Starting Value (V₁)',
+        description: 'Type the original starting number or price before growth (must be non-zero).',
+      },
+      {
+        step: 2,
+        title: 'Enter Ending Value (V₂)',
+        description: 'Type the new value after increase, or pick one of the 4 Common Scenarios presets.',
+      },
+      {
+        step: 3,
+        title: 'Inspect Difference & Growth Rate',
+        description: 'Review the numerical difference (V₂ − V₁), percentage growth, and multiplier (V₂ ÷ V₁).',
+      },
+      {
+        step: 4,
+        title: 'Review Formula Breakdown & Copy',
+        description: 'Check the 4-line step-by-step substitution and click Copy Result.',
+      },
+    ],
+    visualExample: {
+      title: 'Example: Calculating Growth From 80 to 100',
+      caption: 'Dividing the net gain (100 − 80 = 20) by the original baseline (80) yields a 25% increase and a 1.25× multiplier.',
+      inputLabel: 'Starting (V₁) & Ending (V₂)',
+      inputValue: 'Original = 80  →  New = 100',
+      inputDetail: 'Standard positive-baseline comparison between starting and ending quantities.',
+      processLabel: 'Growth Formula',
+      processDetail: 'Difference = 100 − 80 = 20 · Percentage increase = 20 ÷ 80 × 100 = 25% · Multiplier = 100 ÷ 80 = 1.25×.',
+      outputLabel: 'Calculated Growth',
+      outputValue: '+25% Increase (+20 Difference · 1.25×)',
+      outputDetail: 'Measured relative to the starting baseline of 80 rather than the ending value of 100.',
+      metrics: [
+        { label: 'Original Value V₁', value: '80', subtext: 'Starting baseline' },
+        { label: 'Net Difference', value: '+20', subtext: '100 − 80' },
+        { label: 'Percent Increase', value: '+25%', subtext: '(20 ÷ 80) × 100' },
+        { label: 'Growth Multiplier', value: '1.25×', subtext: '100 ÷ 80' },
+      ],
+    },
     relatedSlugs: ['percentage-calculator', 'percentage-decrease-calculator', 'marks-percentage-calculator'],
   },
+
   // 34. PERCENTAGE DECREASE CALCULATOR
   {
     id: 'percentage-decrease-calculator',
@@ -181,11 +697,54 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     slug: 'percentage-decrease-calculator',
     category: 'student',
     description: 'Calculate the percentage reduction between an original and reduced value. Review the amount removed, discount rate, and remaining share.',
+    detailedDescription: 'A reduction of 20 units can represent a small or large change depending on the original quantity. Enter original (V₁) and reduced (V₂) values to compute total reduction (V₁ − V₂), percentage decrease ((V₁ − V₂) ÷ |V₁| × 100), and remaining share of the original.',
     metaTitle: 'Percentage Decrease & Reduction Calculator | Tooleora',
     metaDescription: 'Calculate the percentage reduction between an original and reduced value. Check the amount removed and the remaining share of the original.',
     icon: 'TrendingDown',
+    usageGuide: 'A fixed drop of 20 or 30 units means very different things depending on the starting quantity, so expressing the reduction relative to its original value clarifies the true discount. Enter the **Original / Starting Value (V₁)** and **Reduced / Discounted Value (V₂)** to calculate the amount reduced (`V₁ − V₂`), percentage decrease (`(V₁ − V₂) ÷ |V₁| × 100`), and remaining share (`(V₂ ÷ V₁) × 100`). Note that a percentage reduction from zero is undefined, and a 25% decrease is not reversed by a subsequent 25% increase because the second calculation uses a smaller starting value. For upward increases, general percentage math, or broader storefront pricing tools, try [Percentage Increase Calculator](/tools/percentage-increase-calculator), [Percentage Calculator](/tools/percentage-calculator), or [SellersKit online seller utilities](https://sellerskit.online).',
+    howToUse: [
+      {
+        step: 1,
+        title: 'Enter Original Value (V₁)',
+        description: 'Input the starting price, cost, or quantity before any reduction.',
+      },
+      {
+        step: 2,
+        title: 'Enter Reduced Value (V₂)',
+        description: 'Type the discounted or reduced value to compare against the original baseline.',
+      },
+      {
+        step: 3,
+        title: 'Check Reduction & Remaining Share',
+        description: 'Read the percentage decrease, amount removed (V₁ − V₂), and remaining percentage of original.',
+      },
+      {
+        step: 4,
+        title: 'Inspect Formula Steps & Copy',
+        description: 'Review the 3-line formula walkthrough and click Copy Result.',
+      },
+    ],
+    visualExample: {
+      title: 'Worked Discount Example: Price Drop From $120 to $90',
+      caption: 'A $30 reduction from $120 equals a 25% decrease, leaving 75% of the original price.',
+      inputLabel: 'Original (V₁) & Reduced (V₂)',
+      inputValue: 'Original = $120  →  Reduced = $90',
+      inputDetail: 'Compares original retail price against reduced sale price.',
+      processLabel: 'Reduction Formula',
+      processDetail: 'Amount reduced = $120 − $90 = $30 · Percentage decrease = 30 ÷ 120 × 100 = 25% · Remaining = 90 ÷ 120 = 75%.',
+      outputLabel: 'Reduction & Remaining Share',
+      outputValue: '-25% Decrease (75.0% Remaining)',
+      outputDetail: 'Amount reduced: $30 · Remaining value equals 75% of the original $120 price.',
+      metrics: [
+        { label: 'Original Price V₁', value: '$120', subtext: 'Starting baseline' },
+        { label: 'Amount Reduced', value: '$30', subtext: '$120 − $90' },
+        { label: 'Percent Decrease', value: '-25%', subtext: '(30 ÷ 120) × 100' },
+        { label: 'Remaining Share', value: '75.0%', subtext: '($90 ÷ $120) × 100' },
+      ],
+    },
     relatedSlugs: ['percentage-calculator', 'percentage-increase-calculator', 'marks-percentage-calculator'],
   },
+
   // 35. MARKS PERCENTAGE CALCULATOR
   {
     id: 'marks-percentage-calculator',
@@ -194,14 +753,57 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     slug: 'marks-percentage-calculator',
     category: 'student',
     description: 'Calculate exam percentages from obtained and maximum marks using aggregate totals or subject-by-subject scores in your browser.',
+    detailedDescription: 'Exam marks are easier to compare when expressed as a share of the available total. Switch between Total Score Calculation and Subject-by-Subject Marks to compute (Total Obtained ÷ Total Max) × 100 accurately across papers with equal or different maximum marks.',
     metaTitle: 'Exam Marks Percentage Calculator | Tooleora',
     metaDescription: 'Calculate exam percentages from obtained and maximum marks in your browser. Enter a total score or combine marks across individual subjects.',
     icon: 'GraduationCap',
-    isPopular: true,
     isFeatured: true,
+    isPopular: true,
     badge: 'Student',
+    usageGuide: 'Exam marks are much easier to compare across tests when expressed as a percentage of total available marks. Choose **Total Score Calculation** for an aggregate score or **Subject-by-Subject Marks** to enter each exam’s obtained marks and matching maximum marks (for example, 70/100 in English and 120/150 in Mathematics combine to 190 ÷ 250 × 100 = 76%, rather than an unweighted average of 70% and 80%). Note that zero maximum marks are invalid because division by zero is undefined, and the displayed grade tier is a general reference—always check your institution’s passing and grading rules. For syllabus weights or credit-hour GPA, open [Grade Calculator](/tools/grade-calculator) or [GPA Calculator](/tools/gpa-calculator).',
+    howToUse: [
+      {
+        step: 1,
+        title: 'Choose Total or Subject-by-Subject Mode',
+        description: 'Pick Total Score Calculation for one overall total or Subject-by-Subject Marks for separate exams.',
+      },
+      {
+        step: 2,
+        title: 'Enter Obtained & Maximum Marks',
+        description: 'Make sure each maximum mark matches its assessment (non-zero) and add/remove rows as needed.',
+      },
+      {
+        step: 3,
+        title: 'Read Combined Percentage',
+        description: 'Inspect (Total Obtained ÷ Total Maximum) × 100 rounded to 2 decimal places.',
+      },
+      {
+        step: 4,
+        title: 'Check Reference Grade & Copy',
+        description: 'Review the reference grade tier against your institution’s official rules and click Copy Result.',
+      },
+    ],
+    visualExample: {
+      title: 'Worked Example: Combining Subjects With Unequal Maximum Marks',
+      caption: 'Summing marks before dividing properly weights subjects with larger totals (190 ÷ 250 = 76%, not the 75% simple average of 70% and 80%).',
+      inputLabel: '2 Subjects (Unequal Max)',
+      inputValue: 'English: 70 / 100 (70%) · Mathematics: 120 / 150 (80%)',
+      inputDetail: 'Combined total obtained = 190 · Combined maximum marks = 250.',
+      processLabel: 'Aggregate Percentage Formula',
+      processDetail: 'Combined percentage = (70 + 120) ÷ (100 + 150) × 100 = 190 ÷ 250 × 100.',
+      outputLabel: 'Exam Marks Percentage',
+      outputValue: '76% Combined Percentage (190 / 250)',
+      outputDetail: 'Properly accounts for Mathematics carrying 150 maximum marks vs. 100 in English.',
+      metrics: [
+        { label: 'Total Obtained', value: '190 Marks', subtext: '70 + 120 obtained' },
+        { label: 'Total Maximum', value: '250 Marks', subtext: '100 + 150 available' },
+        { label: 'True Percentage', value: '76%', subtext: '190 ÷ 250 × 100' },
+        { label: 'Naive Average Trap', value: 'Not 75%', subtext: 'Avoid averaging 70% & 80%' },
+      ],
+    },
     relatedSlugs: ['grade-calculator', 'gpa-calculator', 'cgpa-calculator', 'percentage-calculator'],
   },
+
   // 36. DATE DIFFERENCE CALCULATOR
   {
     id: 'date-difference-calculator',
@@ -210,12 +812,74 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     slug: 'date-difference-calculator',
     category: 'student',
     description: 'Calculate calendar days, elapsed time, working days, and date differences between two dates. Include end dates or configure custom holiday exclusions.',
+    detailedDescription: 'Counting days manually becomes difficult when a period crosses months, weekends, or leap years. Select start and end dates, choose whether to include the end date (+1 day), configure working weekdays, and exclude specified custom holidays with leap-year-aware UTC arithmetic.',
     metaTitle: 'Date Difference & Days Between Dates Calculator | Tooleora',
     metaDescription: 'Calculate calendar days, elapsed time, working days, and date differences. Include the end date or exclude specified holidays when required.',
     icon: 'Calendar',
     isPopular: true,
+    usageGuide: 'Counting days across varying month lengths, weekends, and leap years is prone to off-by-one errors. Pick a **Start Date** and **End Date** (or load a Quick Range Preset), toggle **Include end date in calculation (+1 day)** depending on whether your deadline counts elapsed days (such as June 1 to June 5 = 4 days) or both dates inclusively (`5` days), and configure your **Working Weekdays Schedule** and **Custom Public Holidays & Off-Days** exclusions. Because public holidays differ by region, do not assume local bank holidays are excluded automatically—add any applicable holiday dates in the exclusions panel. For date-of-birth age breakdowns or Unix timestamps, try [Age Calculator](/tools/age-calculator) or [Timestamp Converter](/tools/timestamp-converter).',
+    howToUse: [
+      {
+        step: 1,
+        title: 'Pick Start & End Dates',
+        description: 'Select start and end calendar dates, pick a Quick Range Preset, or swap reversed dates.',
+      },
+      {
+        step: 2,
+        title: 'Choose Elapsed vs. Inclusive End Date',
+        description: 'Uncheck Include end date for elapsed differences (Jun 1–Jun 5 = 4 days) or check it for inclusive counting (5 days).',
+      },
+      {
+        step: 3,
+        title: 'Set Workweek & Holiday Exclusions',
+        description: 'Select active working weekdays and add applicable custom holidays to exclude from working days.',
+      },
+      {
+        step: 4,
+        title: 'Review Calendar, Business Days & Hours',
+        description: 'Inspect calendar days, working days, weeks, years/months/days breakdown, and elapsed hours.',
+      },
+    ],
+    visualExample: {
+      title: 'Inclusive vs. Elapsed Days: June 1 to June 5',
+      caption: 'From June 1 to June 5, the elapsed difference is 4 days, whereas counting both boundary dates inclusively gives 5 days.',
+      inputLabel: 'June 1 → June 5 Span',
+      inputValue: 'Start: June 1 · End: June 5 (Mon–Fri workweek)',
+      inputDetail: 'Calendar calculations account for varying month lengths and leap years.',
+      processLabel: 'Counting Interpretations',
+      processDetail: 'Elapsed (unchecked): June 5 − June 1 = 4 days · Inclusive (+1 checked): counts June 1, 2, 3, 4, 5 = 5 days.',
+      outputLabel: 'Duration Outputs',
+      outputValue: '4 Elapsed Days  |  5 Inclusive Calendar Days',
+      outputDetail: 'Choose whichever convention matches your contract, lease, or project deadline.',
+      metrics: [
+        { label: 'Elapsed Mode', value: '4 Days', subtext: 'End − Start (Jun 1 → Jun 5)' },
+        { label: 'Inclusive (+1 Day)', value: '5 Days', subtext: 'Counts both boundary dates' },
+        { label: 'Leap Years', value: 'Handled Automatically', subtext: 'UTC Gregorian month logic' },
+        { label: 'Custom Holidays', value: 'User-Configurable', subtext: 'Exclude regional off-days' },
+      ],
+    },
+    methodologySection: {
+      heading: 'How Date Difference, Inclusive Counting & Holiday Exclusions Work',
+      intro: 'Knowing how inclusive flags, leap years, and custom holiday lists operate prevents off-by-one schedule errors:',
+      items: [
+        {
+          title: 'Inclusive (+1 Day) vs. Elapsed Counting',
+          body: 'From June 1 to June 5, elapsed subtraction gives 4 days (End − Start), while inclusive counting adds +1 day so both June 1 and June 5 are counted (5 days).',
+        },
+        {
+          title: 'UTC Calendar Math & Leap Years',
+          body: 'Calculations use UTC midnight (Date.UTC) so Daylight Saving changes never skew day totals, while accurately tracking 28-, 29- (leap year), 30-, and 31-day months.',
+        },
+        {
+          title: 'Workweek & Custom Holiday Exclusions',
+          body: 'Business Working Days follow your selected Working Weekdays Schedule (Mon–Fri, Mon–Sat, Mon–Thu, or custom) and subtract any user-configured holidays falling on active workdays without double-deducting weekend holidays.',
+        },
+      ],
+      privacyNote: 'All date spans and custom holiday entries execute locally inside browser memory.',
+    },
     relatedSlugs: ['age-calculator', 'timestamp-converter', 'study-timer'],
   },
+
   // 37. READING TIME CALCULATOR
   {
     id: 'reading-time-calculator',
@@ -224,12 +888,74 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     slug: 'reading-time-calculator',
     category: 'student',
     description: 'Estimate how long pasted text takes to read, skim, or speak using built-in reading speed benchmarks and a custom words-per-minute setting.',
+    detailedDescription: 'The time required to read an article depends on its word count, complexity, and reader pace. Paste text to calculate live estimates for Average Reading (225 WPM), Speech / Speaking (130 WPM), Fast Skim (300 WPM), or any Custom Reading Speed (50–1,000 WPM).',
     metaTitle: 'Reading and Speaking Time Calculator | Tooleora',
     metaDescription: 'Estimate how long pasted text takes to read, skim, or speak using built-in speed benchmarks and a custom words-per-minute setting.',
     icon: 'BookOpen',
+    usageGuide: 'The time required to read an article depends on its word count, complexity, and reader pace, making a words-per-minute estimate a helpful starting point for planning articles or presentations. Paste your text to compare **Average Reading** (`225 WPM`), **Speech / Speaking** (`130 WPM`), and **Fast Skim** (`300 WPM`) estimates side by side, or enter your own **Custom Reading Speed (WPM)** (`50–1,000 WPM`) when you know your typical pace. Keep in mind that technical terminology, pauses, and personal reading habits affect real-world timing. For detailed word frequency and readability metrics, open [Word Counter](/tools/word-counter) or [Sentence Counter](/tools/sentence-counter).',
+    howToUse: [
+      {
+        step: 1,
+        title: 'Paste or Load Text',
+        description: 'Paste your essay, blog post, or speech script (or click Load Sample Text) to tally words.',
+      },
+      {
+        step: 2,
+        title: 'Compare Read, Speech & Skim Cards',
+        description: 'Check durations for Average Reading (225 WPM), Speech / Speaking (130 WPM), and Fast Skim (300 WPM).',
+      },
+      {
+        step: 3,
+        title: 'Set Custom WPM Speed',
+        description: 'Enter a custom words-per-minute speed (50–1,000 WPM) to test a slower technical or faster presentation pace.',
+      },
+      {
+        step: 4,
+        title: 'Copy Time Summary',
+        description: 'Click Copy Summary to copy the word count, character count, reading duration, and speaking duration.',
+      },
+    ],
+    visualExample: {
+      title: 'Worked Example: Reading vs. Speaking Duration for a 900-Word Article',
+      caption: 'At 225 WPM, 900 words take 4m 0s to read silently, whereas speaking aloud at 130 WPM takes about 6m 55s.',
+      inputLabel: '900-Word Draft',
+      inputValue: '900 Words',
+      inputDetail: 'Converted via totalSeconds = Math.round((wordCount ÷ WPM) × 60).',
+      processLabel: 'WPM Calculation',
+      processDetail: 'Reading (225 WPM): (900 ÷ 225) × 60 = 240s (4m 0s) · Speaking (130 WPM): (900 ÷ 130) × 60 ≈ 415s (6m 55s).',
+      outputLabel: 'Estimated Durations',
+      outputValue: '4m 0s Read (225 WPM) | 6m 55s Speech (130 WPM)',
+      outputDetail: 'Fast Skim at 300 WPM: 3m 0s · Custom WPM box adjusts live.',
+      metrics: [
+        { label: 'Average Reading', value: '4m 0s', subtext: '900 words ÷ 225 WPM' },
+        { label: 'Speech / Speaking', value: '6m 55s', subtext: '900 words ÷ 130 WPM' },
+        { label: 'Fast Skim', value: '3m 0s', subtext: '900 words ÷ 300 WPM' },
+        { label: 'Custom Pace', value: '50–1,000 WPM', subtext: 'User-entered rate' },
+      ],
+    },
+    methodologySection: {
+      heading: 'How WPM Reading & Speaking Time Estimates Work',
+      intro: 'Word-count pacing estimates translate total words into elapsed minutes and seconds across common reading and speaking benchmarks:',
+      items: [
+        {
+          title: 'WPM Duration Formula',
+          body: 'Total Seconds = Math.round((Word Count ÷ WPM) × 60), split into minutes and seconds (e.g., 900 words at 225 WPM = 4m 0s; at 130 WPM = 6m 55s).',
+        },
+        {
+          title: 'Reading (225 WPM) vs. Speaking (130 WPM) vs. Skimming (300 WPM)',
+          body: 'Silent reading averages 225 WPM, fast skimming averages 300 WPM, and spoken delivery averages 130 WPM due to vocal pacing and natural pauses.',
+        },
+        {
+          title: 'Why Actual Duration Can Differ',
+          body: 'Technical complexity, equations, unfamiliar terms, and deliberate speaker pauses affect actual timing—use the Custom WPM input to model your specific pace.',
+        },
+      ],
+      privacyNote: 'All pasted articles and scripts stay locally inside your browser tab.',
+    },
     relatedSlugs: ['word-counter', 'sentence-counter', 'character-counter', 'study-timer', 'pomodoro-timer'],
   },
-  // 38. AVERAGE CALCULATOR (MEAN, MEDIAN, MODE)
+
+  // 38. AVERAGE CALCULATOR
   {
     id: 'average-calculator',
     name: 'Average Calculator (Mean, Median, Mode)',
@@ -237,11 +963,54 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     slug: 'average-calculator',
     category: 'student',
     description: 'Calculate mean, median, mode, range, minimum, maximum, and sum from a list of numbers separated by commas, spaces, or line breaks.',
+    detailedDescription: 'The arithmetic mean summarizes a numerical list, while comparing the mean and median reveals the effect of unusually large or small values. Enter numbers separated by commas, spaces, semicolons, or newlines (including negatives and decimals) to compute mean, median, mode, range, min, max, sum, and count.',
     metaTitle: 'Average, Mean, Median & Mode Calculator | Tooleora',
     metaDescription: 'Calculate the mean, median, mode, range, minimum, maximum, and sum of a list of numbers. Enter values separated by spaces or commas.',
     icon: 'Calculator',
+    usageGuide: 'The arithmetic mean summarizes a group of numbers, though comparing mean and median helps spot when unusually large or small values pull the average away from typical entries. Enter integers, decimals, or negative numbers separated by commas, spaces, semicolons, or line breaks to view the **Count**, **Sum**, **Arithmetic Mean**, **Median** (sorted midpoint), **Mode** (most frequent repeating value, if unique), **Range** (`Max − Min`), and **Min / Max**. Note that this calculator evaluates unweighted descriptive statistics; for weighted course averages or credit-weighted GPAs, use [Grade Calculator](/tools/grade-calculator) or [GPA Calculator](/tools/gpa-calculator).',
+    howToUse: [
+      {
+        step: 1,
+        title: 'Enter a List of Numbers',
+        description: 'Type or paste values (including decimals and negative numbers) separated by commas, spaces, or line breaks.',
+      },
+      {
+        step: 2,
+        title: 'Review Mean, Count & Sum',
+        description: 'Read the Arithmetic Mean (Sum ÷ Count) along with total value Count and Sum.',
+      },
+      {
+        step: 3,
+        title: 'Compare Mean vs. Median & Mode',
+        description: 'Check Median, Mode (or No unique mode), Range (Max − Min), and Min / Max cards.',
+      },
+      {
+        step: 4,
+        title: 'Copy Statistics Report',
+        description: 'Click Copy Statistics to copy all calculated summary metrics at once.',
+      },
+    ],
+    visualExample: {
+      title: 'Worked Example: Dataset 2, 4, 4, 6, 14 Showing Outlier Effect',
+      caption: 'The large final value (14) raises the arithmetic mean to 6 while the median and mode remain 4.',
+      inputLabel: '5-Number Dataset',
+      inputValue: '2, 4, 4, 6, 14',
+      inputDetail: 'Count = 5 values · Total sum = 2 + 4 + 4 + 6 + 14 = 30.',
+      processLabel: 'Descriptive Stats Formulas',
+      processDetail: 'Mean = 30 ÷ 5 = 6 · Median = 3rd sorted value = 4 · Mode = 4 (appears twice) · Range = 14 − 2 = 12.',
+      outputLabel: 'Calculated Statistics',
+      outputValue: 'Mean: 6 · Median: 4 · Mode: 4 · Range: 12',
+      outputDetail: 'Min / Max: 2 / 14 · Sum: 30 · Count: 5.',
+      metrics: [
+        { label: 'Arithmetic Mean', value: '6', subtext: '30 ÷ 5' },
+        { label: 'Median', value: '4', subtext: 'Middle sorted value' },
+        { label: 'Mode', value: '4', subtext: 'Most frequent value' },
+        { label: 'Range (Max − Min)', value: '12', subtext: '14 − 2 (Min 2, Max 14)' },
+      ],
+    },
     relatedSlugs: ['marks-percentage-calculator', 'grade-calculator', 'percentage-calculator', 'gpa-calculator'],
   },
+
   // 39. RANDOM NUMBER GENERATOR
   {
     id: 'random-number-generator',
@@ -250,11 +1019,54 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     slug: 'random-number-generator',
     category: 'student',
     description: 'Pick random integers between inclusive minimum and maximum bounds. Control draw quantity (1–500), duplicate handling, and display order.',
+    detailedDescription: 'Random selection helps assign numbered tasks, pick practice questions, or sample items from a numbered list. Choose inclusive Minimum and Maximum integers, set Quantity to Pick (1–500), toggle Allow Duplicate Numbers, and choose Original Random, Ascending, or Descending display order.',
     metaTitle: 'Random Number Generator with Custom Range | Tooleora',
     metaDescription: 'Pick random integers between selected minimum and maximum values in browser. Control quantity, duplicate handling, and display order.',
     icon: 'Dices',
+    usageGuide: 'Random integer draws are handy for assigning numbered tasks, picking practice problems from a numbered exercise list, or sampling entries without bias. Enter inclusive **Minimum (From)** and **Maximum (To)** integers (both endpoints are included in the draw pool), set **Quantity to Pick** (`1` to 500), leave **Allow Duplicate Numbers** unchecked for unique selections (note: you cannot request more unique numbers than the total integers inside the range), and choose **Original Random**, **Ascending**, or **Descending** output ordering. For UUIDs or random alphanumeric tokens, visit [UUID Generator](/tools/uuid-generator) or [Random String Generator](/tools/random-string-generator).',
+    howToUse: [
+      {
+        step: 1,
+        title: 'Set Inclusive Minimum & Maximum Bounds',
+        description: 'Enter Minimum (From) and Maximum (To) integers—both endpoints are included in the range.',
+      },
+      {
+        step: 2,
+        title: 'Choose Quantity to Pick (1–500)',
+        description: 'Set how many integers to generate (capped at range size when duplicates are disabled).',
+      },
+      {
+        step: 3,
+        title: 'Configure Duplicates & Sort Order',
+        description: 'Disable Allow Duplicate Numbers for unique picks, and choose Random, Ascending, or Descending sort.',
+      },
+      {
+        step: 4,
+        title: 'Generate & Copy Numbers',
+        description: 'Click Generate Again for a fresh Web Crypto selection and click Copy to copy the list.',
+      },
+    ],
+    visualExample: {
+      title: 'Example: Choosing Five Unique Practice Questions From 1 to 40',
+      caption: 'With duplicates disabled over 1–40, five distinct integers are selected so each corresponds to a unique exercise number.',
+      inputLabel: 'Range & Quantity Settings',
+      inputValue: 'Minimum: 1 · Maximum: 40 · Quantity: 5 · Unique Only',
+      inputDetail: 'Allow Duplicate Numbers unchecked · Output varies with every generation.',
+      processLabel: 'Web Crypto Unique Draw',
+      processDetail: 'crypto.getRandomValues() draws 5 distinct integers across inclusive range [1, 40].',
+      outputLabel: 'Sample Output (Illustrative)',
+      outputValue: '4, 13, 21, 29, 37',
+      outputDetail: 'Actual results change randomly on each Generate click.',
+      metrics: [
+        { label: 'Inclusive Range', value: '1 to 40', subtext: 'Endpoints 1 & 40 included' },
+        { label: 'Unique Pool Cap', value: 'Max 40 Unique', subtext: 'Cannot draw 41 unique' },
+        { label: 'Entropy Source', value: 'Web Crypto API', subtext: 'crypto.getRandomValues()' },
+        { label: 'Display Order', value: 'Random / Asc / Desc', subtext: '3 sorting options' },
+      ],
+    },
     relatedSlugs: ['uuid-generator', 'random-string-generator', 'average-calculator', 'study-timer'],
   },
+
   // 40. POMODORO TIMER
   {
     id: 'pomodoro-timer',
@@ -263,14 +1075,57 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     slug: 'pomodoro-timer',
     category: 'student',
     description: 'Work in 25-minute Pomodoro focus intervals with 5-minute short breaks and 15-minute long breaks. Track completed sessions and focus time.',
+    detailedDescription: 'The Pomodoro technique divides work into 25-minute focused intervals separated by 5-minute short breaks and 15-minute long breaks after every four completed focus sessions. Tracks Completed Sessions Today and focus minutes with a muteable Web Audio chime.',
     metaTitle: 'Pomodoro Timer — 25-Minute Focus Sessions | Tooleora',
     metaDescription: 'Work in 25-minute Pomodoro intervals with 5-minute short breaks and 15-minute long breaks. Track completed sessions and focus time.',
     icon: 'Clock',
-    isPopular: true,
     isFeatured: true,
+    isPopular: true,
     badge: 'Popular',
+    usageGuide: 'The Pomodoro technique structures work into 25-minute focused blocks separated by scheduled breaks, making large assignments easier to start. Assign one concrete task—such as solving five practice problems, outlining an essay, or reviewing a specific chapter—start the **25-minute Pomodoro** session, and take a **5-minute Short Break** when the interval finishes; after four completed focus sessions, the timer switches to its **15-minute Long Break** schedule. The session tracker counts completed intervals and focus time rather than measuring learning quality; if you want adjustable focus and break durations, open [Study Timer](/tools/study-timer).',
+    howToUse: [
+      {
+        step: 1,
+        title: 'Assign One Concrete Task',
+        description: 'Pick one focused task for the 25-minute interval and select Pomodoro (25m).',
+      },
+      {
+        step: 2,
+        title: 'Start Focus Session',
+        description: 'Click Start Focus to begin the 25:00 countdown (use Pause, Reset Timer, or mute audio anytime).',
+      },
+      {
+        step: 3,
+        title: 'Follow Short & Long Break Schedule',
+        description: 'Take a 5-minute Short Break after regular rounds and a 15-minute Long Break every 4th Pomodoro.',
+      },
+      {
+        step: 4,
+        title: 'Track Completed Sessions Today',
+        description: 'Monitor completed intervals and total focus minutes (completed sessions × 25 min) in the tracker bar.',
+      },
+    ],
+    visualExample: {
+      title: 'Planning a Realistic 4-Round Pomodoro Study Block (100 Focus Minutes)',
+      caption: 'Assigning one specific task per 25-minute round keeps cycles structured with 5-minute breaks and a 15-minute recovery after round 4.',
+      inputLabel: 'Fixed Cycle Schedule',
+      inputValue: 'Focus: 25m · Short Break: 5m · Long Break (Round 4): 15m',
+      inputDetail: 'Concrete goal per block (e.g., solve 5 math problems or outline 1 section).',
+      processLabel: 'Automatic Transitions',
+      processDetail: 'Sessions 1–3 end → 5m Short Break · Session 4 ends (count % 4 === 0) → 15m Long Break.',
+      outputLabel: 'Tracked Output',
+      outputValue: '4 Completed Sessions · 100 Minutes Focus Time',
+      outputDetail: 'Tracks completed intervals and total focus minutes locally in your browser.',
+      metrics: [
+        { label: 'Focus Session', value: '25 Minutes', subtext: 'Standard Pomodoro block' },
+        { label: 'Short Break', value: '5 Minutes', subtext: 'After sessions 1, 2 & 3' },
+        { label: 'Long Break', value: '15 Minutes', subtext: 'After every 4th session' },
+        { label: 'Custom Duration?', value: 'Use Study Timer', subtext: '1–180 min configurable' },
+      ],
+    },
     relatedSlugs: ['study-timer', 'reading-time-calculator', 'word-counter', 'gpa-calculator'],
   },
+
   // 41. PASSWORD GENERATOR
   {
     id: 'password-generator',
@@ -279,14 +1134,57 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     slug: 'password-generator',
     category: 'utility',
     description: 'Generate random passwords in your browser using length (6–64 chars) and character-set controls with an optional look-alike filter.',
+    detailedDescription: 'Create random character passwords in your browser using the Web Crypto API (`window.crypto.getRandomValues`). Adjust password length from 6 to 64 characters, combine uppercase letters, lowercase letters, numbers, and special symbols, optionally filter out ambiguous look-alike characters (`1`, l, I, 0, O), and copy the result.',
     metaTitle: 'Password Generator with Custom Character Sets | Tooleora',
     metaDescription: 'Generate random passwords in your browser using length and character-set controls. Adjust uppercase, lowercase, numbers, symbols, and look-alikes.',
     icon: 'Key',
-    isPopular: true,
     isFeatured: true,
+    isPopular: true,
     badge: 'Security',
+    usageGuide: 'Choose a **Password Length** between **6 and 64 characters** (`16–32` characters is a practical default) and select which character pools to include: **Uppercase Letters (A-Z)**, **Lowercase Letters (a-z)**, **Numbers (0-9)**, and **Special Symbols (!@#$%)**. Check **Avoid Ambiguous Characters (e.g. 1, l, I, 0, O)** if you plan to type or transcribe the password manually across devices. The generator pulls random values via browser Web Crypto (`window.crypto.getRandomValues`) and includes at least one character from each enabled set before shuffling. Treat the on-screen **Security Strength** bar as a rough length-and-pool indicator rather than a guarantee against compromised services, and remember that generated strings are not saved automatically once the tab closes. Need unique API tokens or RFC 4122 IDs? See [Random String Generator](/tools/random-string-generator) and [UUID Generator](/tools/uuid-generator).',
+    howToUse: [
+      {
+        step: 1,
+        title: 'Choose Password Length (6–64 Characters)',
+        description: 'Move the Password Length slider between 6 and 64 characters (16 to 32 recommended).',
+      },
+      {
+        step: 2,
+        title: 'Enable Character Sets',
+        description: 'Toggle Uppercase Letters (A-Z), Lowercase Letters (a-z), Numbers (0-9), and Special Symbols (!@#$%).',
+      },
+      {
+        step: 3,
+        title: 'Filter Look-Alike Characters (Optional)',
+        description: 'Enable Avoid Ambiguous Characters to exclude confusing glyphs like 1, l, I, 0, and O.',
+      },
+      {
+        step: 4,
+        title: 'Generate & Save Immediately',
+        description: 'Click Refresh for a new random output, click Copy, and save it in a password manager before closing.',
+      },
+    ],
+    visualExample: {
+      title: '16-Character All-Pool Password Configuration & Strength Meter Context',
+      caption: 'At least one character from each active set is included and shuffled via Web Crypto; the strength bar reflects character pool size and length.',
+      inputLabel: 'Example Controls',
+      inputValue: 'Length: 16 · A-Z + a-z + 0-9 + Symbols · Ambiguous filter: Optional',
+      inputDetail: '92-character combined pool when all four sets remain active.',
+      processLabel: 'Web Crypto Sampling & Shuffle',
+      processDetail: 'window.crypto.getRandomValues draws characters from active pools without predictable seeding.',
+      outputLabel: 'On-Screen Strength & Copy',
+      outputValue: 'Security Strength Indicator + 16-Character Output',
+      outputDetail: 'Strength bars indicate approximate pool entropy only—never reuse credentials across accounts.',
+      metrics: [
+        { label: 'Length Slider', value: '6 to 64 Chars', subtext: 'Recommended: 16–32' },
+        { label: 'Character Sets', value: '4 Configurable Pools', subtext: 'Upper, lower, digits, symbols' },
+        { label: 'Look-Alike Filter', value: 'Optional Exclusion', subtext: 'Hides 1, l, I, 0, O, etc.' },
+        { label: 'Storage Behavior', value: 'Session Only', subtext: 'Not saved after closing tab' },
+      ],
+    },
     relatedSlugs: ['uuid-generator', 'random-string-generator', 'random-number-generator', 'qr-code-generator'],
   },
+
   // 42. BASE64 ENCODER & DECODER
   {
     id: 'base64-encoder-decoder',
@@ -295,12 +1193,55 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     slug: 'base64-encoder-decoder',
     category: 'utility',
     description: 'Encode UTF-8 text to Base64 or decode Base64 strings back to readable text in your browser. Inspect encoding results before copying.',
+    detailedDescription: 'Two-way Base64 text encoder and decoder in your browser. Converts plain UTF-8 text (including non-ASCII letters and emojis) into Base64 strings or decodes valid Base64 text payloads back into readable UTF-8 text, with live validation, swap, and copy controls.',
     metaTitle: 'Base64 Text Encoder and Decoder | Tooleora',
     metaDescription: 'Encode UTF-8 text to Base64 or decode Base64 strings back to readable text in your browser. Inspect encoding results before copying.',
     icon: 'Code',
     isPopular: true,
+    usageGuide: 'Select **Encode to Base64** or **Decode from Base64** and enter your text string in the left input panel. Plain UTF-8 text encodes via `TextEncoder` into standard Base64 ASCII characters (`Hello` → `SGVsbG8=`), while valid Base64 strings decode back to readable text—or trigger an **Invalid Base64 string** message if padding or characters are malformed. Click **Swap** to move the current result back into the input box and switch direction. Keep in mind that Base64 is a reversible text representation used for transport compatibility rather than encryption or compression, and decoded payloads do not conceal confidential data. Pair with [URL Encoder & Decoder](/tools/url-encoder-decoder) and [JSON Formatter](/tools/json-formatter).',
+    howToUse: [
+      {
+        step: 1,
+        title: 'Pick Encode or Decode Mode',
+        description: 'Choose Encode to Base64 to convert plain text, or Decode from Base64 to read an encoded string.',
+      },
+      {
+        step: 2,
+        title: 'Paste UTF-8 Text or Base64 String',
+        description: 'Enter text or a Base64 payload in the left editor; character count updates live.',
+      },
+      {
+        step: 3,
+        title: 'Verify Valid Output',
+        description: 'Read the encoded or decoded output on the right, or fix any flagged invalid Base64 characters.',
+      },
+      {
+        step: 4,
+        title: 'Swap Direction or Copy',
+        description: 'Click Swap to verify round-trip conversion, or click Copy to copy the converted string.',
+      },
+    ],
+    visualExample: {
+      title: 'Practical Example: Encoding Plain Text "Hello" to Base64',
+      caption: 'Base64 represents UTF-8 byte sequences with printable ASCII characters (A–Z, a–z, 0–9, +, /, =) and is completely reversible.',
+      inputLabel: 'Plain Text Input (5 chars)',
+      inputValue: 'Hello',
+      inputDetail: '5 ASCII/UTF-8 bytes (0x48 0x65 0x6C 0x6C 0x6F).',
+      processLabel: 'UTF-8 Bytes → Base64 Alphabet',
+      processDetail: 'TextEncoder encodes UTF-8 bytes before btoa() maps 6-bit groups with "=" padding.',
+      outputLabel: 'Base64 Output (8 chars)',
+      outputValue: 'SGVsbG8=',
+      outputDetail: 'Base64 expands byte length slightly and provides transport encoding—not security encryption.',
+      metrics: [
+        { label: 'Example Input', value: 'Hello', subtext: '5 characters (UTF-8)' },
+        { label: 'Encoded Output', value: 'SGVsbG8=', subtext: '8 ASCII Base64 characters' },
+        { label: 'Unicode Support', value: 'UTF-8 TextEncoder', subtext: 'Handles accents & symbols' },
+        { label: 'Security Note', value: 'Not Encryption', subtext: 'Anyone can decode Base64' },
+      ],
+    },
     relatedSlugs: ['url-encoder-decoder', 'json-formatter', 'uuid-generator', 'password-generator'],
   },
+
   // 43. URL ENCODER & DECODER
   {
     id: 'url-encoder-decoder',
@@ -309,13 +1250,56 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     slug: 'url-encoder-decoder',
     category: 'utility',
     description: 'Encode and decode URLs and query parameter text in your browser. Switch between component and full-URI encoding modes before copying.',
+    detailedDescription: 'Convert spaces and reserved URL characters into percent-encoded sequences (`%20`, `%26`, `%3D`) or decode percent-encoded links back into readable text in your browser. Switch between `encodeURIComponent` (for query parameter values) and `Full URI (encodeURI)` modes with Swap and Copy actions.',
     metaTitle: 'URL Percent Encoder and Decoder | Tooleora',
     metaDescription: 'Encode and decode URLs and query parameter text in your browser. Switch between component and full-URI encoding modes before copying.',
     icon: 'Code',
     isPopular: true,
+    usageGuide: 'Choose **URL Encode** or **URL Decode**, then pick either **`encodeURIComponent` (Recommended)** for query parameter values (which escapes &, =, ?, /, :, and spaces—for example turning tea & coffee into `tea%20%26%20coffee`) or **Full URI (`encodeURI`)** for complete links where protocol slashes and ? separators must stay intact. Always inspect decoded URLs carefully before opening unknown destinations, since percent-encoding alters character representation rather than making links safe or encrypted. Pair with [Base64 Encoder & Decoder](/tools/base64-encoder-decoder) or [QR Code Generator](/tools/qr-code-generator).',
+    howToUse: [
+      {
+        step: 1,
+        title: 'Choose URL Encode or URL Decode',
+        description: 'Select URL Encode to escape text or URL Decode to make %XX characters readable.',
+      },
+      {
+        step: 2,
+        title: 'Select Component vs. Full URI Mode',
+        description: 'Pick encodeURIComponent for parameter values or Full URI (encodeURI) for full web addresses.',
+      },
+      {
+        step: 3,
+        title: 'Paste Text or Query String',
+        description: 'Enter your URL or parameter value in the left box to inspect live output or malformed %XX errors.',
+      },
+      {
+        step: 4,
+        title: 'Swap or Copy Encoded Result',
+        description: 'Use Swap to test reverse conversion or Copy to place the output on your clipboard.',
+      },
+    ],
+    visualExample: {
+      title: 'Practical Example: Component Encoding "tea & coffee" for a Query Parameter',
+      caption: 'Escaping spaces (%20) and ampersands (%26) keeps parameter text from breaking query key-value parsing.',
+      inputLabel: 'Query Parameter Value',
+      inputValue: 'tea & coffee',
+      inputDetail: 'Contains spaces and an ampersand (&) reserved as a query separator.',
+      processLabel: 'encodeURIComponent Mode',
+      processDetail: 'Escapes spaces to %20 and & to %26; Full URI mode (encodeURI) would leave & unescaped.',
+      outputLabel: 'Component-Encoded Value',
+      outputValue: 'tea%20%26%20coffee',
+      outputDetail: 'Safe to append inside ?search=tea%20%26%20coffee without splitting parameters.',
+      metrics: [
+        { label: 'Sample Input', value: 'tea & coffee', subtext: 'Spaces + reserved & char' },
+        { label: 'Component Mode', value: 'tea%20%26%20coffee', subtext: 'Escapes & as %26' },
+        { label: 'Full URI Mode', value: 'Keeps Delimiters', subtext: 'Leaves : / ? & intact' },
+        { label: 'Safety Notice', value: 'Text Escaping Only', subtext: 'Verify decoded links carefully' },
+      ],
+    },
     relatedSlugs: ['json-formatter', 'qr-code-generator', 'base64-encoder-decoder', 'text-cleaner'],
   },
-  // 44. JSON FORMATTER & VALIDATOR
+
+  // 44. JSON FORMATTER
   {
     id: 'json-formatter',
     name: 'JSON Formatter & Validator',
@@ -323,15 +1307,58 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     slug: 'json-formatter',
     category: 'utility',
     description: 'Format, validate, indent, and minify JSON in your browser. Check syntax errors, copy cleaned JSON, or download a formatted .json file.',
+    detailedDescription: 'Format, validate, beautify, and minify JSON strings directly in your browser. Inspect Valid JSON Syntax or syntax error messages immediately, switch between 2-space and 4-space indentation, compact payloads into one line, copy output, or download `formatted.json`.',
     metaTitle: 'JSON Formatter, Validator & Minifier | Tooleora',
     metaDescription: 'Format, validate, indent, and minify JSON in your browser. Check syntax errors, copy cleaned JSON, or download a formatted .json file.',
     icon: 'Code',
-    isPopular: true,
     isFeatured: true,
+    isPopular: true,
     badge: 'Popular',
+    usageGuide: 'Paste raw or compact JSON into the editor to verify whether it passes strict `JSON.parse()` syntax rules. Click **Format / Beautify** with **2 Spaces Indent** or **4 Spaces Indent** selected to indent nested objects and arrays clearly, or click **Minify / Compact** to remove extra whitespace into a compact line. If parsing fails—often from trailing commas, unquoted keys, single quotes, or comments—the **JSON Syntax Error** alert surfaces the parser error message so you can fix the offending text. Note that this tool validates JSON syntax rather than business schemas or external API contracts. When valid, click **Copy** or **Download** (`formatted.json`). Pair with [Base64 Encoder & Decoder](/tools/base64-encoder-decoder) and [URL Encoder & Decoder](/tools/url-encoder-decoder).',
+    howToUse: [
+      {
+        step: 1,
+        title: 'Paste JSON or Load Sample',
+        description: 'Paste compact or unformatted JSON into the editor, or click Sample to inspect valid syntax.',
+      },
+      {
+        step: 2,
+        title: 'Review Validation Status',
+        description: 'Look for the Valid JSON Syntax banner, or inspect any JSON Syntax Error message reported by JSON.parse.',
+      },
+      {
+        step: 3,
+        title: 'Format (2 or 4 Spaces) or Minify',
+        description: 'Beautify with 2-space or 4-space indentation, or click Minify / Compact to strip extra whitespace.',
+      },
+      {
+        step: 4,
+        title: 'Copy or Download formatted.json',
+        description: 'Copy the valid JSON string to your clipboard or download it directly as formatted.json.',
+      },
+    ],
+    visualExample: {
+      title: 'Practical Example: Formatting a Compact JSON Object',
+      caption: 'Valid double-quoted JSON beautifies across readable indented lines while preserving exact keys, numbers, and arrays.',
+      inputLabel: 'Compact JSON Input',
+      inputValue: '{"order":42,"items":["pen","book"]}',
+      inputDetail: 'Single-line payload containing an integer property and a 2-element string array.',
+      processLabel: 'Parse & Format (2 Spaces Indent)',
+      processDetail: 'Validates JSON syntax before calling JSON.stringify(parsed, null, 2).',
+      outputLabel: 'Formatted Output',
+      outputValue: '{\n  "order": 42,\n  "items": [\n    "pen",\n    "book"\n  ]\n}',
+      outputDetail: 'Strict JSON forbids trailing commas and single-quoted property names.',
+      metrics: [
+        { label: 'Indentation', value: '2 or 4 Spaces', subtext: 'Configurable dropdown' },
+        { label: 'Minification', value: 'Single-Line Compact', subtext: 'Removes extra whitespace' },
+        { label: 'Syntax Check', value: 'Strict JSON.parse()', subtext: 'Flags invalid quotes/commas' },
+        { label: 'Export File', value: 'formatted.json', subtext: 'Copy or direct download' },
+      ],
+    },
     relatedSlugs: ['url-encoder-decoder', 'base64-encoder-decoder', 'uuid-generator', 'timestamp-converter'],
   },
-  // 45. COLOR CONVERTER (HEX TO RGB & HSL)
+
+  // 45. COLOR CONVERTER
   {
     id: 'color-converter',
     name: 'Color Converter (HEX to RGB & HSL)',
@@ -339,11 +1366,54 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     slug: 'color-converter',
     category: 'utility',
     description: 'Convert three- or six-digit HEX colors into RGB and HSL values in browser. Preview colors and copy their available CSS representations.',
+    detailedDescription: 'Convert valid 3-digit (`#RGB`) or 6-digit (`#RRGGBB`) HEX color codes into RGB, HSL, and CSS variable syntax in your browser. Inspect the contrast-adaptive preview banner, adjust hues with the color picker, and copy ready-to-use CSS strings.',
     metaTitle: 'HEX to RGB and HSL Color Converter | Tooleora',
     metaDescription: 'Convert three- or six-digit HEX colors into RGB and HSL values in browser. Preview colors and copy their available CSS representations.',
     icon: 'Palette',
+    usageGuide: 'Click the color swatch picker or enter a 3-digit shorthand (`#RGB`) or 6-digit (`#RRGGBB`) hexadecimal value into the **HEX Code** field. The converter translates the color into **RGB** (`rgb(r, g, b)`), **HSL** (`hsl(h, s%, l%)`), and **CSS Variable Format** (`--brand-color: #...;`), while updating the live preview banner. Keep in mind that screen color previews and CSS outputs focus on digital sRGB web formats rather than physical print CMYK calibration—always check print color accuracy against physical proofs. Use alongside [Transparent Background Checker](/tools/transparent-background-checker) and [QR Code Generator](/tools/qr-code-generator).',
+    howToUse: [
+      {
+        step: 1,
+        title: 'Enter a 3- or 6-Digit HEX Code',
+        description: 'Type a valid HEX color (like #F00 or #FF0000) or use the visual color picker square.',
+      },
+      {
+        step: 2,
+        title: 'Check the Live Color Banner',
+        description: 'Review the live color preview with contrast-adjusted overlay text.',
+      },
+      {
+        step: 3,
+        title: 'Read Converted RGB, HSL & CSS Variable Rows',
+        description: 'Inspect the matching RGB channel tuple, HSL angle/percentages, and CSS Custom Property string.',
+      },
+      {
+        step: 4,
+        title: 'Copy CSS Representations',
+        description: 'Click Copy beside HEX, RGB, HSL, or CSS Variable Format for direct use in stylesheets.',
+      },
+    ],
+    visualExample: {
+      title: 'Practical Example: Converting #FF0000 Into RGB & HSL',
+      caption: 'Both 6-digit #FF0000 and expanded 3-digit #F00 map to full-intensity red across RGB and HSL notation.',
+      inputLabel: 'HEX Color Input',
+      inputValue: '#FF0000 (or shorthand #F00)',
+      inputDetail: 'Red = FF (255), Green = 00 (0), Blue = 00 (0).',
+      processLabel: 'Digital Web Color Conversion',
+      processDetail: 'Parses hex pairs into 0–255 sRGB channels and cylindrical Hue/Saturation/Lightness coordinates.',
+      outputLabel: 'RGB & HSL Output',
+      outputValue: 'rgb(255, 0, 0)  |  hsl(0, 100%, 50%)',
+      outputDetail: 'Plus copyable CSS variable row (--brand-color: #FF0000;); digital web formats only (no CMYK print conversion).',
+      metrics: [
+        { label: 'HEX Input', value: '#FF0000 / #F00', subtext: 'Supports 3- & 6-digit HEX' },
+        { label: 'RGB Output', value: 'rgb(255, 0, 0)', subtext: '0–255 channel values' },
+        { label: 'HSL Output', value: 'hsl(0, 100%, 50%)', subtext: 'Hue, Sat%, Light%' },
+        { label: 'Scope', value: 'Web Formats Only', subtext: 'No print CMYK conversion' },
+      ],
+    },
     relatedSlugs: ['json-formatter', 'qr-code-generator', 'transparent-background-checker', 'image-metadata-viewer'],
   },
+
   // 46. TEXT CASE CONVERTER
   {
     id: 'text-case-converter',
@@ -352,12 +1422,55 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     slug: 'text-case-converter',
     category: 'utility',
     description: 'Change text between uppercase, lowercase, sentence case, title case, camelCase, snake_case, kebab-case, and PascalCase in your browser.',
+    detailedDescription: 'Convert text in one click across eight capitalization and identifier formats: Sentence case, Title Case, UPPERCASE, lowercase, camelCase, snake_case, kebab-case, and PascalCase, with live word and character counts.',
     metaTitle: 'Text Case Converter for Prose and Code | Tooleora',
     metaDescription: 'Change text between uppercase, lowercase, sentence case, title case, camelCase, snake_case, kebab-case, and PascalCase in your browser.',
     icon: 'Type',
     isPopular: true,
+    usageGuide: 'Paste or type text into the editor and pick one of the eight formatting buttons: **Sentence case**, **Title Case**, **UPPERCASE**, **lowercase**, **`camelCase`**, **`snake_case`**, **`kebab-case`**, or **`PascalCase`**. Note that Title Case capitalizes each word boundary rather than applying editorial style-guide exceptions to short articles or prepositions, and converting programming symbols or code identifiers into prose or identifier formats can strip punctuation or alter case-sensitive variable names—review code and proper nouns after conversion. Pair with [Text Cleaner](/tools/text-cleaner) and [Word Counter](/tools/word-counter).',
+    howToUse: [
+      {
+        step: 1,
+        title: 'Enter or Paste Your Text',
+        description: 'Paste headings, paragraphs, filenames, or multi-word labels into the text editor.',
+      },
+      {
+        step: 2,
+        title: 'Select Editorial or Code Case',
+        description: 'Click Sentence case, Title Case, UPPERCASE, lowercase, camelCase, snake_case, kebab-case, or PascalCase.',
+      },
+      {
+        step: 3,
+        title: 'Inspect Acronyms, Proper Nouns & Word Counts',
+        description: 'Check Words/Characters totals below and verify proper nouns or code syntax if converting technical strings.',
+      },
+      {
+        step: 4,
+        title: 'Copy Converted Text',
+        description: 'Click Copy Text to place the updated output on your clipboard.',
+      },
+    ],
+    visualExample: {
+      title: 'Practical Example: Converting "customer order number" Across Case Styles',
+      caption: 'Prose modes preserve spacing while developer identifier styles remove spaces or connect words with underscores or hyphens.',
+      inputLabel: 'Source Phrase',
+      inputValue: 'customer order number',
+      inputDetail: '3 lowercase words tested across prose and code naming conventions.',
+      processLabel: '8 Toolbar Case Modes',
+      processDetail: 'Applies Sentence/Title/UPPER/lower rules or camelCase/snake_case/kebab-case/PascalCase joining.',
+      outputLabel: 'Example Outputs',
+      outputValue: 'CUSTOMER ORDER NUMBER  |  Customer Order Number',
+      outputDetail: 'camelCase: customerOrderNumber · snake_case: customer_order_number · kebab-case: customer-order-number · PascalCase: CustomerOrderNumber.',
+      metrics: [
+        { label: 'UPPERCASE / Title', value: 'CUSTOMER / Customer', subtext: 'Capitalizes word boundaries' },
+        { label: 'camelCase', value: 'customerOrderNumber', subtext: 'Lower first word + capitals' },
+        { label: 'snake_case', value: 'customer_order_number', subtext: 'Underscore-joined lowercase' },
+        { label: 'kebab / Pascal', value: 'kebab-case / PascalCase', subtext: 'Hyphen slugs & joined caps' },
+      ],
+    },
     relatedSlugs: ['text-cleaner', 'word-counter', 'character-counter', 'remove-duplicate-lines'],
   },
+
   // 47. REMOVE DUPLICATE LINES
   {
     id: 'remove-duplicate-lines',
@@ -366,12 +1479,55 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     slug: 'remove-duplicate-lines',
     category: 'utility',
     description: 'Remove duplicate lines from lists and text blocks in your browser. Configure case sensitivity, trimming, blank-line removal, and sorting.',
+    detailedDescription: 'Clean repeated entries from line-separated lists in your browser. Configure Case Sensitive Comparison, Trim Whitespace, and Remove Empty Lines, then keep first occurrences in original order or sort unique lines A–Z or Z–A.',
     metaTitle: 'Remove Duplicate Lines and Sort Text | Tooleora',
     metaDescription: 'Remove duplicate lines from lists and text blocks in your browser. Configure case sensitivity, trimming, blank-line removal, and sorting.',
     icon: 'ArrowUpDown',
     badge: 'Utility',
+    usageGuide: 'Paste your line-by-line list and choose your cleanup checkboxes: **Case Sensitive Comparison** (off by default so Apple and apple count as duplicates; enable to keep different capitalizations separate), **Trim Whitespace** (strips leading and trailing spaces around each line before comparing), and **Remove Empty Lines**. Click **Remove Duplicates** to keep the first matching line in its original order, or choose **Dedupe & Sort (A-Z)** / **Dedupe & Sort (Z-A)** when alphabetical ordering is helpful—keeping in mind that sorting changes the original sequence of items. Check **Current Lines** below and copy the cleaned list. Pair with [Text Cleaner](/tools/text-cleaner) for extra inline spacing.',
+    howToUse: [
+      {
+        step: 1,
+        title: 'Paste Line-Separated Text',
+        description: 'Paste names, keywords, tags, or rows into the editor (one entry per line).',
+      },
+      {
+        step: 2,
+        title: 'Choose Comparison & Trimming Rules',
+        description: 'Toggle Case Sensitive Comparison, Trim Whitespace, and Remove Empty Lines as needed.',
+      },
+      {
+        step: 3,
+        title: 'Deduplicate in Original Order or Sort',
+        description: 'Click Remove Duplicates to preserve sequence, or Dedupe & Sort (A-Z) / (Z-A) to reorder.',
+      },
+      {
+        step: 4,
+        title: 'Check Line Count & Copy',
+        description: 'Verify Current Lines at the bottom and click Copy to export the cleaned list.',
+      },
+    ],
+    visualExample: {
+      title: 'Practical Example: Removing a Duplicate Line ("apple / pear / apple / plum")',
+      caption: 'Standard deduplication retains the first occurrence of each line; sorting A–Z changes the order alphabetically.',
+      inputLabel: '4-Line Input List',
+      inputValue: 'apple / pear / apple / plum',
+      inputDetail: 'Contains a repeated "apple" entry on line 3.',
+      processLabel: 'Case-Insensitive First-Seen Filter',
+      processDetail: 'Tracks unique line keys in order; optional A–Z sort yields apple, pear, plum.',
+      outputLabel: 'Deduplicated Output (3 Lines)',
+      outputValue: 'apple / pear / plum',
+      outputDetail: 'With Case Sensitive Comparison off, "Apple" and "apple" match as duplicates; enable it to keep both.',
+      metrics: [
+        { label: 'Input Example', value: '4 Lines', subtext: 'apple, pear, apple, plum' },
+        { label: 'Unique Output', value: '3 Lines', subtext: 'First occurrence kept' },
+        { label: 'Case Option', value: 'Apple vs. apple', subtext: 'Case-insensitive by default' },
+        { label: 'Sort Option', value: 'Preserve or A–Z / Z–A', subtext: 'Sorting changes sequence' },
+      ],
+    },
     relatedSlugs: ['text-cleaner', 'word-counter', 'character-counter', 'text-case-converter'],
   },
+
   // 48. MERGE PDF
   {
     id: 'merge-pdf',
@@ -380,15 +1536,58 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     slug: 'merge-pdf',
     category: 'pdf',
     description: 'Merge separate PDF documents into one ordered file directly in your browser. Inspect page counts, arrange file sequence, and combine PDFs up to 100 MB each.',
+    detailedDescription: 'Submitting a report or application with separate attachments makes it harder for recipients to follow the intended order. Combine two or more PDF files (up to 100 MB per file) in your browser, inspect individual page counts, arrange documents with Move up and Move down controls, and download a single ordered PDF preserving original fonts and page dimensions.',
     metaTitle: 'Combine Multiple PDF Files in Order | Tooleora',
     metaDescription: 'Merge separate PDF documents into one ordered file. Review page counts, arrange document sequence, and process your selected files in your browser.',
     icon: 'Layers',
-    isPopular: true,
     isFeatured: true,
+    isPopular: true,
     badge: 'Popular',
+    usageGuide: 'Select at least two .pdf files (up to 100 MB each) to queue them for merging. As each file loads, the browser inspects its size and page count and totals all pages in the queue header. Use Move up (`↑`), Move down (`↓`), or Remove on each row to set the exact sequence, click Merge & Download PDF to compile merged-document-{timestamp}.pdf, and open the downloaded file to verify the first and last pages match your intended order. Need to trim extra appendix pages before combining or convert photos to PDF first? Try [Split PDF](/tools/split-pdf), [JPG to PDF](/tools/jpg-to-pdf), or read [How to Convert Images to PDF](/guides/how-to-convert-images-to-pdf).',
+    howToUse: [
+      {
+        step: 1,
+        title: 'Select at Least Two PDF Files',
+        description: 'Click or drop two or more .pdf documents (up to 100 MB each) into the merge queue.',
+      },
+      {
+        step: 2,
+        title: 'Inspect File Sizes & Page Counts',
+        description: 'Confirm each queued file size and detected page count alongside the combined page total.',
+      },
+      {
+        step: 3,
+        title: 'Move Documents into Sequence',
+        description: 'Use Move up (↑) and Move down (↓) buttons to arrange documents from first to last.',
+      },
+      {
+        step: 4,
+        title: 'Merge & Verify Downloaded PDF',
+        description: 'Click Merge & Download PDF and inspect the saved document to verify page order.',
+      },
+    ],
+    visualExample: {
+      title: 'Combining a Cover Section, Main Report, and Appendix into 13 Pages',
+      caption: 'A report containing a 2-page cover section, 8-page main document, and 3-page appendix produces one 13-page PDF in sequence.',
+      inputLabel: '3 Queued Documents',
+      inputValue: '1. cover.pdf (2p) · 2. report.pdf (8p) · 3. appendix.pdf (3p)',
+      inputDetail: 'Sequence ordered 1 → 2 → 3 using Move up (↑) and Move down (↓) controls.',
+      processLabel: 'Sequential Page Assembly',
+      processDetail: 'Appends pages 1–2, pages 3–10, and pages 11–13 sequentially into one combined PDF.',
+      outputLabel: 'Merged Output PDF',
+      outputValue: 'merged-document.pdf (13 Total Pages)',
+      outputDetail: 'Preserves selectable vector text, fonts, and original page dimensions.',
+      metrics: [
+        { label: 'Minimum Files', value: '2+ PDF Files', subtext: 'Up to 100 MB per file' },
+        { label: 'Order Controls', value: 'Move Up / Down', subtext: 'Plus Remove & Clear all' },
+        { label: 'Example Sequence', value: '2p + 8p + 3p = 13p', subtext: 'Appended in strict order' },
+        { label: 'Text & Layout', value: 'Vector Preserved', subtext: 'No rasterized page blur' },
+      ],
+    },
     relatedSlugs: ['split-pdf', 'rotate-pdf', 'pdf-page-counter', 'pdf-metadata-viewer', 'jpg-to-pdf'],
   },
-  // 49. SPLIT PDF (EXTRACT PAGES)
+
+  // 49. SPLIT PDF
   {
     id: 'split-pdf',
     name: 'Split PDF (Extract Pages)',
@@ -396,13 +1595,56 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     slug: 'split-pdf',
     category: 'pdf',
     description: 'Extract specific pages, custom page ranges (e.g., 1-3, 5, 8), or odd and even pages from a PDF into a separate standalone document in your browser.',
+    detailedDescription: 'Sharing a long PDF when a recipient only needs a single section adds clutter and unnecessary file weight. Select any PDF up to 100 MB, choose Custom Range or Pages (e.g., 1-3, 5, 7) or Even / Odd Pages (odd or even sheets only), and extract selected pages into a clean new PDF without modifying your source document.',
     metaTitle: 'Split PDF and Extract Selected Pages | Tooleora',
     metaDescription: 'Extract specific pages, custom page ranges, or odd and even pages from a PDF online. Save the selected material as a separate document.',
     icon: 'Crop',
     isPopular: true,
     badge: 'Essential',
+    usageGuide: 'Load a .pdf file (up to 100 MB) to detect its total page count (1 to N). Choose **Custom Range or Pages** and enter comma-separated single page numbers or hyphenated ranges (such as 4-7 or 1-3, 5, 8), or choose **Even / Odd Pages** to extract Odd pages only or Even pages only. Note that extraction uses PDF page positions from 1 to N rather than printed footer numbers when front matter uses Roman numerals; clicking Extract & Download PDF saves {filename}-extracted-{count}pages.pdf while leaving your original file unchanged. Combine extracted sections later with [Merge PDF](/tools/merge-pdf) or adjust orientation in [Rotate PDF](/tools/rotate-pdf).',
+    howToUse: [
+      {
+        step: 1,
+        title: 'Load a PDF Document',
+        description: 'Select or drop a .pdf file (up to 100 MB) to inspect its total PDF page count (1 to N).',
+      },
+      {
+        step: 2,
+        title: 'Select Extraction Method',
+        description: 'Pick Custom Range or Pages for specific pages/ranges, or Even / Odd Pages for alternating sheets.',
+      },
+      {
+        step: 3,
+        title: 'Specify Pages or Odd / Even Selection',
+        description: 'Enter comma-separated pages and ranges (such as 4-7 or 1-3, 5) or pick Odd/Even pages.',
+      },
+      {
+        step: 4,
+        title: 'Extract & Save New PDF',
+        description: 'Click Extract & Download PDF to download {filename}-extracted-{count}pages.pdf untouched from source.',
+      },
+    ],
+    visualExample: {
+      title: 'Extracting a 4-Page Signed Section from a 20-Page PDF',
+      caption: 'If a 20-page PDF contains a signed section on PDF pages 4 through 7, extracting range 4-7 creates a clean 4-page PDF.',
+      inputLabel: 'Source PDF (20 Pages)',
+      inputValue: 'agreement-packet.pdf (Pages 1–20)',
+      inputDetail: 'Only the signed pages 4–7 are required for submission.',
+      processLabel: 'Custom Range Extraction',
+      processDetail: 'Input "4-7" → Copies PDF pages [4, 5, 6, 7] (or select Odd / Even Pages mode).',
+      outputLabel: 'Extracted PDF Output',
+      outputValue: 'agreement-packet-extracted-4pages.pdf (4 Pages)',
+      outputDetail: 'Standalone 4-page PDF · Original 20-page document remains completely unchanged.',
+      metrics: [
+        { label: 'Custom Ranges', value: 'e.g. 4-7 or 1, 3-5', subtext: 'Single pages & ranges' },
+        { label: 'Odd / Even Mode', value: 'Alternating Pages', subtext: '1,3,5… or 2,4,6…' },
+        { label: 'Output File', value: 'Standalone PDF', subtext: 'Original stays untouched' },
+        { label: 'Max File Size', value: 'Up to 100 MB', subtext: 'Direct local page copy' },
+      ],
+    },
     relatedSlugs: ['merge-pdf', 'rotate-pdf', 'pdf-page-counter', 'pdf-metadata-viewer'],
   },
+
   // 50. ROTATE PDF
   {
     id: 'rotate-pdf',
@@ -411,12 +1653,55 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     slug: 'rotate-pdf',
     category: 'pdf',
     description: 'Correct sideways or upside-down PDF pages online. Apply 90° clockwise, 180° flip, or 270° (90° left) rotation to all pages or selected pages and save.',
+    detailedDescription: 'Pages scanned sideways or upside down make a document awkward to read on screen and often remain sideways unless saved permanently. Select any PDF up to 100 MB, choose 90° Clockwise, 180° Flip, or 270° (90° Left), apply rotation to all pages or specific page ranges (e.g., 1, 3, 5-7), and download the updated PDF.',
     metaTitle: 'Rotate Selected or All PDF Pages | Tooleora',
     metaDescription: 'Correct sideways and upside-down PDF pages. Apply 90-degree, 180-degree, or 270-degree rotation to selected pages or an entire document.',
     icon: 'RotateCw',
     badge: 'Tool',
+    usageGuide: 'Select a .pdf document (up to 100 MB) to load its page count. Choose **90° Clockwise** (Rotate Right) for pages rotated left, **270° (90° Left)** for pages tilted right, or **180° Flip** for upside-down sheets, then choose whether to apply rotation to **All pages in document** or **Specific pages only** using comma-separated page numbers and ranges (such as 3 or 1, 3, 5-7). Clicking Rotate & Download PDF permanently updates each target page’s rotation metadata without re-compressing text or scans, saving {filename}-rotated-{angle}deg.pdf so it opens upright in any PDF viewer. Need to trim pages afterward or rotate a photo instead of a PDF? Try [Split PDF](/tools/split-pdf) or [Rotate Image](/tools/rotate-image).',
+    howToUse: [
+      {
+        step: 1,
+        title: 'Select a PDF File (Up to 100 MB)',
+        description: 'Click or drop a .pdf document containing sideways or upside-down pages.',
+      },
+      {
+        step: 2,
+        title: 'Pick Rotation Direction (90°, 180°, or 270°)',
+        description: 'Select 90° Clockwise (Right), 180° Flip (Upside Down), or 270° / 90° Left (Counterclockwise).',
+      },
+      {
+        step: 3,
+        title: 'Choose All Pages or Specific Pages',
+        description: 'Apply rotation across All pages in document or target Specific pages only (e.g., 3 or 1, 3, 5-7).',
+      },
+      {
+        step: 4,
+        title: 'Save & Open Rotated PDF',
+        description: 'Click Rotate & Download PDF to permanently save {filename}-rotated-{angle}deg.pdf.',
+      },
+    ],
+    visualExample: {
+      title: 'Rotating Sideways Page 3 by 90° Clockwise Inside a 6-Page PDF',
+      caption: 'Updates page rotation by your chosen angle modulo 360° only on page 3 so pages 1–2 and 4–6 stay upright.',
+      inputLabel: '6-Page Scanned Packet',
+      inputValue: 'application-scan.pdf (6 Pages)',
+      inputDetail: 'Page 3 landscape chart was scanned sideways; pages 1–2 and 4–6 are upright.',
+      processLabel: 'Selective Rotation',
+      processDetail: 'Direction: 90° Clockwise · Apply Rotation To: Specific pages only (3).',
+      outputLabel: 'Saved PDF Output',
+      outputValue: 'application-scan-rotated-90deg.pdf',
+      outputDetail: 'Page 3 rotated +90° upright permanently · Remaining pages untouched.',
+      metrics: [
+        { label: '90° Clockwise', value: 'Rotate Right', subtext: '+90° turn clockwise' },
+        { label: '180° Flip', value: 'Upside Down', subtext: '+180° half rotation' },
+        { label: '270° (90° Left)', value: 'Rotate Left', subtext: '+270° CW (-90° CCW)' },
+        { label: 'Page Scope', value: 'All or Specific', subtext: 'e.g. All or "3, 5-7"' },
+      ],
+    },
     relatedSlugs: ['split-pdf', 'merge-pdf', 'pdf-page-counter', 'pdf-metadata-viewer', 'rotate-image'],
   },
+
   // 51. PDF PAGE COUNTER
   {
     id: 'pdf-page-counter',
@@ -425,12 +1710,55 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     slug: 'pdf-page-counter',
     category: 'pdf',
     description: 'Check a PDF document’s exact total page count, file size, average KB per page, and physical sheet dimensions in mm, inches, and points directly in your browser.',
+    detailedDescription: 'Before printing, binding, or uploading a PDF to a portal with strict page caps, inspect its exact page total and sheet sizes locally without opening a heavy editor. Displays Total Pages across the full file, File Size with average KB per page, Page 1 Dimensions, and a Per-Page Dimensions Preview (first 10 pages) in mm, inches, points, and orientation.',
     metaTitle: 'PDF Page Counter & Page Dimensions | Tooleora',
-    metaDescription: "Check a PDF's total page count, file size, average size per page, and available page dimensions before printing or submitting your document.",
+    metaDescription: 'Check a PDF\'s total page count, file size, average size per page, and available page dimensions before printing or submitting your document.',
     icon: 'FileText',
     badge: 'Utility',
+    usageGuide: 'Drop or choose a .pdf file (up to 100 MB) to inspect its internal page catalog locally in your browser. The summary cards report the **Total Pages** for the entire document, **File Size** alongside average KB per page, and **Page 1 Dimensions** in millimeters, inches, and orientation (Portrait, Landscape, or Square), while the **Per-Page Dimensions Preview** table lists measurements for up to the first 10 pages (mm, in, pt). Note that total PDF pages differ from printed sheet counts when printing double-sided (duplex) or multiple slides per sheet, and files requiring an open password cannot be counted here. Need author/producer metadata or want to extract pages? Open [PDF Metadata Viewer](/tools/pdf-metadata-viewer) or [Split PDF](/tools/split-pdf).',
+    howToUse: [
+      {
+        step: 1,
+        title: 'Choose a PDF File (Up to 100 MB)',
+        description: 'Click Browse PDF File to load one .pdf document locally into the page counter.',
+      },
+      {
+        step: 2,
+        title: 'Review Total Pages & Average Size per Page',
+        description: 'Read Total Pages for the full file along with total File Size and calculated KB per page.',
+      },
+      {
+        step: 3,
+        title: 'Inspect Page 1 & First-10-Page Dimensions',
+        description: 'Check Page 1 dimensions and the Per-Page Dimensions Preview table (pages 1–10 in mm, in, pt).',
+      },
+      {
+        step: 4,
+        title: 'Copy Summary or Check Another File',
+        description: 'Click Copy Summary to copy page totals and dimensions, or click Check another file.',
+      },
+    ],
+    visualExample: {
+      title: 'Inspecting an 18-Page A4 PDF Report Before Printing or Submission',
+      caption: 'Counts all 18 PDF pages, computes average KB per page, and previews physical dimensions in mm, inches, and points.',
+      inputLabel: 'Selected PDF File',
+      inputValue: 'project-proposal.pdf (1.44 MB)',
+      inputDetail: 'Loaded directly in browser memory without modifying the original file.',
+      processLabel: 'Page Tree & Size Inspection',
+      processDetail: 'Counts 18 pages · Divides 1,474.5 KB by 18 (~81.9 KB/page) · Reads Page 1–10 sheet boxes.',
+      outputLabel: 'Inspection Summary',
+      outputValue: '18 Total Pages · 1.44 MB (81.9 KB/page)',
+      outputDetail: 'Page 1 Dimensions: 210 × 297 mm (8.27 × 11.69 in) · Portrait · A4.',
+      metrics: [
+        { label: 'Full Page Count', value: '18 Total Pages', subtext: 'Full PDF page tree count' },
+        { label: 'Average Weight', value: '81.9 KB / Page', subtext: 'File size ÷ total pages' },
+        { label: 'Page 1 Sheet Size', value: '210 × 297 mm', subtext: '8.27 × 11.69 in · Portrait' },
+        { label: 'Dimensions Table', value: 'First 10 Pages', subtext: 'mm, in, pt & orientation' },
+      ],
+    },
     relatedSlugs: ['pdf-metadata-viewer', 'split-pdf', 'merge-pdf', 'rotate-pdf'],
   },
+
   // 52. CGPA CALCULATOR
   {
     id: 'cgpa-calculator',
@@ -439,14 +1767,76 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     slug: 'cgpa-calculator',
     category: 'student',
     description: 'Calculate cumulative GPA from semester GPAs and completed credit hours across 4.0, 5.0, and 10.0 scales with credit-weighted results.',
+    detailedDescription: 'Cumulative Grade Point Average combines academic performance across completed semesters, avoiding the error of averaging uneven credit loads equally. Select 4.0, 5.0, or 10.0 scale, enter each semester’s GPA and credits, and view cumulative CGPA, quality points, total credits, and an estimated percentage.',
     metaTitle: 'CGPA Calculator for Multiple Semesters | Tooleora',
     metaDescription: 'Calculate cumulative GPA from semester GPAs and completed credit hours. Compare weighted academic performance across multiple terms.',
     icon: 'GraduationCap',
-    isPopular: true,
     isFeatured: true,
+    isPopular: true,
     badge: 'Academic',
+    usageGuide: 'Cumulative Grade Point Average combines academic performance across completed semesters, whereas simply averaging semester GPAs can mislead when terms carry different credit loads. Select your institution’s **Grading Scale** (`4.0`, 5.0, or 10.0), enter each term’s **GPA / SGPA** and **Credit Hours**, and add rows for additional semesters (`CGPA = Σ(Semester GPA × Credits) ÷ Total Credits`). Note that the displayed Estimated Percentage (`CGPA × 9.5` on 10.0, (CGPA ÷ Scale) × 100 on 4.0/5.0) is illustrative only—official CGPA-to-percentage conversion always depends on institutional rules. For single-semester course grades, open [GPA Calculator](/tools/gpa-calculator) or [Grade Calculator](/tools/grade-calculator).',
+    howToUse: [
+      {
+        step: 1,
+        title: 'Select Grading Scale (4.0, 5.0, or 10.0)',
+        description: 'Pick your institution’s scale at the top before entering term results.',
+      },
+      {
+        step: 2,
+        title: 'Enter Each Semester’s GPA & Credits',
+        description: 'Input each semester’s GPA and credit hours, clicking + Add Another Semester as needed.',
+      },
+      {
+        step: 3,
+        title: 'Review Weighted Cumulative CGPA',
+        description: 'Inspect Cumulative CGPA, total Quality Points, and Total Credits Earned.',
+      },
+      {
+        step: 4,
+        title: 'Check Estimated Percentage & Copy',
+        description: 'Verify any official percentage conversion with your institution and click Copy Summary Report.',
+      },
+    ],
+    visualExample: {
+      title: 'Worked Example: Credit-Weighted CGPA Across Two Uneven Semesters',
+      caption: 'Multiplying each semester GPA by its credit load gives 116.4 quality points ÷ 33 credits ≈ 3.53 CGPA.',
+      inputLabel: '2 Completed Semesters',
+      inputValue: 'Semester 1: GPA 3.2 (15 credits) · Semester 2: GPA 3.8 (18 credits)',
+      inputDetail: 'Total credits = 15 + 18 = 33 credits (uneven credit loads across terms).',
+      processLabel: 'Weighted CGPA Formula',
+      processDetail: 'CGPA = [(3.2 × 15) + (3.8 × 18)] ÷ 33 = (48.0 + 68.4) ÷ 33 = 116.4 ÷ 33.',
+      outputLabel: 'Cumulative CGPA Output',
+      outputValue: '3.53 CGPA (116.4 Quality Points / 33 Credits)',
+      outputDetail: 'Weights Semester 2 (18 credits) higher than Semester 1 (15 credits).',
+      metrics: [
+        { label: 'Semester 1 (15 cr)', value: '48.0 Quality Pts', subtext: '3.2 × 15 credits' },
+        { label: 'Semester 2 (18 cr)', value: '68.4 Quality Pts', subtext: '3.8 × 18 credits' },
+        { label: 'Total Quality Pts', value: '116.4 Points', subtext: 'Sum across 33 credits' },
+        { label: 'Weighted CGPA', value: '3.53', subtext: '116.4 ÷ 33 ≈ 3.53' },
+      ],
+    },
+    methodologySection: {
+      heading: 'How Multi-Semester Credit-Weighted CGPA Works',
+      intro: 'Credit-weighted CGPA properly accounts for lighter and heavier semester credit loads across your academic record:',
+      items: [
+        {
+          title: 'Credit-Weighted CGPA vs. Direct Average',
+          body: 'You should only average semester GPAs directly when institutional rules permit it—typically when every term carries equal credit hours. Otherwise, CGPA = ∑(Semester GPA × Credits) ÷ ∑(Credits).',
+        },
+        {
+          title: 'Estimated Percentage Rules Are Not Official',
+          body: 'CGPA-to-percentage conversion varies widely across boards and universities (some multiply 10-point CGPA by 9.5, others subtract 0.75 or publish custom tables). Always verify official conversion with your registrar.',
+        },
+        {
+          title: 'CGPA Calculator vs. Semester GPA Calculator',
+          body: 'Use CGPA Calculator with completed semester GPAs across multiple terms; use GPA Calculator when entering individual courses and letter grades for a semester.',
+        },
+      ],
+      privacyNote: 'All semester GPA and credit calculations run locally in your browser memory.',
+    },
     relatedSlugs: ['gpa-calculator', 'grade-calculator', 'marks-percentage-calculator'],
   },
+
   // 53. GRADE CALCULATOR
   {
     id: 'grade-calculator',
@@ -455,14 +1845,76 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     slug: 'grade-calculator',
     category: 'student',
     description: 'Calculate weighted course grades and estimate the final exam score required to reach a target grade using your syllabus percentages.',
+    detailedDescription: 'Assignments, quizzes, projects, and exams often contribute different percentages toward your final course grade. Use Weighted Class Grade to compute your weighted average or Final Exam Target & Predictor to find the required exam score (Mode A) or simulate predicted course totals (Mode B).',
     metaTitle: 'Weighted Grade & Final Exam Calculator | Tooleora',
     metaDescription: 'Calculate weighted course grades and estimate the final exam score required to reach a target grade using your assessment percentages.',
     icon: 'Calculator',
     isPopular: true,
     badge: 'Popular',
+    usageGuide: 'Assignments, quizzes, labs, and exams frequently contribute different percentages toward a course result, so a weighted calculation accounts for each category’s share. Enter each assessment’s earned percentage and syllabus weight in **Weighted Class Grade**, or switch to **Final Exam Target & Predictor** to enter your current grade, desired target grade, and final exam weight (`Needed = [Target − Current × (1 − FinalWeight)] ÷ FinalWeight`). If the calculated required score exceeds 100%, the target may be unreachable under those weights unless extra credit is available, and because letter boundaries differ across courses, always verify syllabus cutoffs. For semester GPA or raw exam marks, visit [GPA Calculator](/tools/gpa-calculator) or [Marks Percentage Calculator](/tools/marks-percentage-calculator).',
+    howToUse: [
+      {
+        step: 1,
+        title: 'Enter Assessment Scores & Weights',
+        description: 'In Weighted Class Grade, enter each assessment’s earned percentage and syllabus weight (%).',
+      },
+      {
+        step: 2,
+        title: 'Review Weighted Class Average',
+        description: 'Inspect your normalized weighted average and reference letter grade before the final exam.',
+      },
+      {
+        step: 3,
+        title: 'Switch to Final Exam Target Mode',
+        description: 'Enter current grade, target grade, and final exam weight to calculate the required final score.',
+      },
+      {
+        step: 4,
+        title: 'Simulate What-If Exam Scores',
+        description: 'Check Mode B and the What-If Exam Score Comparison Matrix (50%–100%) to compare final outcomes.',
+      },
+    ],
+    visualExample: {
+      title: 'Final Exam Example: Reaching 85% With an 80% Current Grade & 40% Final',
+      caption: 'Assuming 80% represents the completed 60% of coursework, reaching 85% overall requires 92.5% on a 40% final exam.',
+      inputLabel: 'Course Standing & Target',
+      inputValue: 'Current Grade: 80% (60% completed) · Final Exam Weight: 40% · Target: 85%',
+      inputDetail: 'Assumes the current 80% grade covers the completed 60% of the syllabus.',
+      processLabel: 'Required Exam Score Formula',
+      processDetail: 'Required exam score = [85 − (80 × 0.60)] ÷ 0.40 = (85 − 48) ÷ 0.40 = 37 ÷ 0.40.',
+      outputLabel: 'Required Final Score',
+      outputValue: '92.5% Needed on the Final Exam',
+      outputDetail: 'Goals requiring >100% are flagged unless extra credit is available.',
+      metrics: [
+        { label: 'Completed 60% Share', value: '48.0 Points', subtext: '80% × 0.60 completed' },
+        { label: 'Points Still Needed', value: '37.0 Points', subtext: '85% target − 48.0 earned' },
+        { label: 'Required Final Exam', value: '92.5%', subtext: '37.0 ÷ 0.40 final weight' },
+        { label: 'Over 100% Check', value: 'Achievable (≤100%)', subtext: 'Flags unreachable goals' },
+      ],
+    },
+    methodologySection: {
+      heading: 'Weighted Average & Required Final Exam Score Formulas',
+      intro: 'When coursework categories carry unequal percentage weights, course standings and final targets work as follows:',
+      items: [
+        {
+          title: 'Weighted Course Grade Formula',
+          body: 'Current Weighted Grade = ∑(Assessment Grade % × Syllabus Weight %) ÷ ∑(Completed Weights %).',
+        },
+        {
+          title: 'Required Final Exam Score Formula',
+          body: 'For current grade C (representing completed share 1 − W), target T, and final exam weight W: Required Exam Score = [T − C × (1 − W)] ÷ W (for example, [85 − 80 × 0.60] ÷ 0.40 = 92.5%).',
+        },
+        {
+          title: 'Reference Letter Cutoffs Are Not Universal',
+          body: 'Always confirm your instructor’s official syllabus grading boundaries and extra-credit policies before relying on letter badges.',
+        },
+      ],
+      privacyNote: 'All assessment weights and exam calculations stay locally inside your browser tab.',
+    },
     relatedSlugs: ['gpa-calculator', 'cgpa-calculator', 'marks-percentage-calculator'],
   },
-  // 54. FREE FRACTION CALCULATOR WITH STEPS
+
+  // 54. FRACTION CALCULATOR
   {
     id: 'fraction-calculator',
     name: 'Free Fraction Calculator With Steps',
@@ -470,12 +1922,84 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     slug: 'fraction-calculator',
     category: 'student',
     description: 'Add, subtract, multiply, divide, compare, and simplify fractions with step-by-step GCD working, reduced results, mixed numbers, and decimals.',
+    detailedDescription: 'Fractions represent parts of a whole, making common denominators essential when combining or comparing them. Select Arithmetic (+, −, ×, ÷), Simplify Fraction, or Compare Fractions, enter integer numerators and nonzero denominators, and review reduced results, mixed numbers, and decimals.',
     metaTitle: 'Fraction Calculator with Step-by-Step Working | Tooleora',
     metaDescription: 'Add, subtract, multiply, divide, compare, and simplify fractions. Review reduced results, mixed numbers, and decimal approximations.',
     icon: 'Scale',
     badge: 'Math',
+    usageGuide: 'Fractions represent parts of a whole, and tracking denominators is critical when adding, subtracting, multiplying, dividing, or comparing them. Choose **Arithmetic (+, −, ×, ÷)**, **Simplify Fraction**, or **Compare Fractions**, enter integer numerators and non-zero denominators (division by zero is undefined), and express mixed numbers as improper fractions first (such as entering 7/4 for 1 3/4). Results display the **Simplest Fraction** (reduced by Euclidean GCD), converted **Mixed Number** when applicable for improper fractions, **Decimal Approximation**, and numbered working steps. For proportions (`A:B = C:D`) or trigonometry, visit [Ratio Calculator](/tools/ratio-calculator) or [Scientific Calculator](/tools/scientific-calculator).',
+    howToUse: [
+      {
+        step: 1,
+        title: 'Select Arithmetic, Simplify, or Compare',
+        description: 'Pick the calculation tab matching addition, subtraction, multiplication, division, reduction, or comparison.',
+      },
+      {
+        step: 2,
+        title: 'Enter Numerators & Non-Zero Denominators',
+        description: 'Type integer numerators and denominators (convert mixed numbers to improper fractions first).',
+      },
+      {
+        step: 3,
+        title: 'Review Simplest, Mixed & Decimal Output',
+        description: 'Inspect the reduced fraction, automatic mixed-number form where applicable, and decimal approximation.',
+      },
+      {
+        step: 4,
+        title: 'Follow Step-by-Step Working & Copy',
+        description: 'Read the common-denominator or cross-multiplication steps and GCD reduction, then click Copy Solution.',
+      },
+    ],
+    visualExample: {
+      title: 'Worked Example: Adding Unlike Fractions (3/4 + 2/5)',
+      caption: 'Scaling 3/4 and 2/5 to the common denominator 20 yields 15/20 + 8/20 = 23/20, or 1 3/20 (1.15).',
+      inputLabel: 'Unlike Fractions',
+      inputValue: '3 / 4  +  2 / 5',
+      inputDetail: 'Denominators 4 and 5 share common denominator 20.',
+      processLabel: 'Common Denominator Steps',
+      processDetail: '3/4 = 15/20 · 2/5 = 8/20 · 15/20 + 8/20 = 23/20 · GCD(23, 20) = 1.',
+      outputLabel: 'Reduced, Mixed & Decimal Results',
+      outputValue: '23/20  =  1 3/20  (Decimal: 1.15)',
+      outputDetail: 'Displays exact improper fraction, mixed number, and decimal approximation together.',
+      metrics: [
+        { label: 'Common Denominator', value: '20', subtext: '15/20 + 8/20' },
+        { label: 'Improper Fraction', value: '23 / 20', subtext: 'Already in simplest form' },
+        { label: 'Mixed Number', value: '1  3/20', subtext: '23 ÷ 20 = 1 remainder 3' },
+        { label: 'Decimal Value', value: '1.15', subtext: 'Up to 4 decimal places' },
+      ],
+    },
+    methodologySection: {
+      heading: 'Fraction Arithmetic, Simplification & Mixed-Number Working',
+      intro: 'Every fraction pairs an integer Numerator over a non-zero Denominator:',
+      items: [
+        {
+          title: 'Adding & Subtracting With Common Denominators',
+          body: '(a/b) ± (c/d) = ((a × d) ± (c × b)) / (b × d). For example, 3/4 + 2/5 = 15/20 + 8/20 = 23/20 = 1 3/20.',
+        },
+        {
+          title: 'Multiplying, Dividing & Zero Denominators',
+          body: '(a/b) × (c/d) = (a × c) / (b × d); division multiplies by the reciprocal d/c (c ≠ 0). Zero denominators are blocked because division by zero is undefined.',
+        },
+        {
+          title: 'GCD Simplification & Mixed Numbers',
+          body: 'Both numerator and denominator are divided by their Greatest Common Divisor (Euclidean GCD). Improper results where |numerator| > denominator also display a mixed number.',
+        },
+      ],
+      privacyNote: 'All fraction working executes locally inside browser memory.',
+    },
+    faq: [
+      {
+        question: 'Why can a denominator not be zero?',
+        answer: 'Division by zero is mathematically undefined, so every fraction denominator must be a non-zero integer.',
+      },
+      {
+        question: 'Can the tool simplify improper fractions?',
+        answer: 'Yes. It reduces both proper and improper fractions using GCD and displays a mixed-number form where appropriate.',
+      },
+    ],
     relatedSlugs: ['ratio-calculator', 'percentage-calculator', 'scientific-calculator', 'average-calculator'],
   },
+
   // 55. RATIO CALCULATOR
   {
     id: 'ratio-calculator',
@@ -484,12 +2008,55 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     slug: 'ratio-calculator',
     category: 'student',
     description: 'Simplify ratios to lowest terms or solve for a missing value in equivalent proportions (A : B = C : D) using cross multiplication.',
+    detailedDescription: 'Ratios compare the relative quantities of two values, while equivalent proportions preserve that relationship across different scales. Switch between Solve Proportion (A:B = C:D) and Simplify Ratio to reduce ratios by greatest common factor or compute any missing term.',
     metaTitle: 'Ratio and Proportion Calculator | Tooleora',
     metaDescription: 'Simplify ratios or calculate a missing value in equivalent proportions. Review the relationship between quantities using worked examples.',
     icon: 'ArrowRightLeft',
     badge: 'Math',
+    usageGuide: 'Ratios compare the relative quantities of two separate values (not necessarily part-to-whole), and equivalent ratios keep the same relationship at different scales. Use **Simplify Ratio** to divide both terms by their greatest common factor (such as 18:24 dividing by 6 to give 3:4), or switch to **Solve Proportion (A:B = C:D)**, select the missing variable (`A`, B, C, or D), and enter the three known values to solve via cross multiplication (such as 2:5 = 8:x giving 2x = 40, so x = 20). For screen and image dimensions specifically, open our [Aspect Ratio Calculator](/tools/aspect-ratio-calculator).',
+    howToUse: [
+      {
+        step: 1,
+        title: 'Choose Proportion or Simplify Mode',
+        description: 'Select Solve Proportion (A:B = C:D) for missing values or Simplify Ratio to reduce A : B.',
+      },
+      {
+        step: 2,
+        title: 'Select Unknown Term (A, B, C, or D)',
+        description: 'In Solve Proportion, choose which variable to solve for and fill in the three known values.',
+      },
+      {
+        step: 3,
+        title: 'Check Cross-Multiplication Solution',
+        description: 'Read the missing value, complete proportion equation, and cross-multiplication formula.',
+      },
+      {
+        step: 4,
+        title: 'Simplify A : B by Greatest Common Factor',
+        description: 'In Simplify Ratio, enter First Term (A) and Second Term (B) to view the reduced ratio and X:1 decimal.',
+      },
+    ],
+    visualExample: {
+      title: 'Worked Examples: Simplifying 18:24 & Solving 2:5 = 8:x',
+      caption: 'Dividing 18:24 by GCF 6 gives 3:4, while cross-multiplying 2:5 = 8:x yields 2x = 40 and x = 20.',
+      inputLabel: 'Ratio & Proportion Examples',
+      inputValue: 'Simplify: 18 : 24  |  Proportion: 2 : 5 = 8 : x',
+      inputDetail: 'Demonstrates reducing an integer ratio and finding missing variable D = x.',
+      processLabel: 'GCD & Cross Multiplication',
+      processDetail: 'GCF(18, 24) = 6 → (18÷6):(24÷6) = 3:4 · Cross multiply: 2x = 5 × 8 = 40 → x = 20.',
+      outputLabel: 'Simplified Ratio & Solved Term',
+      outputValue: '3 : 4  |  x = 20 (2 : 5 = 8 : 20)',
+      outputDetail: 'Unit decimal ratio for 18:24 is 0.750 : 1.',
+      metrics: [
+        { label: 'Simplify 18:24', value: '3 : 4', subtext: 'Divided by GCF = 6' },
+        { label: 'Solve 2:5 = 8:x', value: 'x = 20', subtext: '2x = 40 → 40 ÷ 2 = 20' },
+        { label: '4 Unknown Slots', value: 'A, B, C, or D', subtext: 'Solve any missing position' },
+        { label: 'Media Dimensions?', value: 'Aspect Ratio Tool', subtext: 'Tailored to 16:9 / 4:3' },
+      ],
+    },
     relatedSlugs: ['aspect-ratio-calculator', 'fraction-calculator', 'percentage-calculator', 'unit-converter'],
   },
+
   // 56. SCIENTIFIC CALCULATOR
   {
     id: 'scientific-calculator',
@@ -498,13 +2065,56 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     slug: 'scientific-calculator',
     category: 'student',
     description: 'Evaluate mathematical expressions with trigonometry (DEG/RAD), base-10 log and natural ln logarithms, powers, roots, constants, and factorials.',
+    detailedDescription: 'Evaluate multi-step expressions with DEG or RAD trigonometric modes, base-10 log and natural base-e ln logarithms, powers (xʸ, x²), square roots (√), constants (π, e), factorials (n!), and parenthesized grouping with a Recent Calculations tape.',
     metaTitle: 'Online Scientific Calculator with DEG/RAD | Tooleora',
     metaDescription: 'Evaluate mathematical expressions with trigonometry, logarithms, powers, roots, constants, factorials, and degree or radian angle modes.',
     icon: 'Calculator',
     isPopular: true,
     badge: 'Essential',
+    usageGuide: 'Scientific calculations depend on accurate parenthesis grouping and angle units. Select **DEG** for angles in degrees or **RAD** for angles in radians before calling sin, cos, or tan, build expressions using parentheses, log( (base 10), ln( (natural base e), √ (`sqrt(`), xʸ (`^`), π, and e, or use immediate unary keys (`x²`, n! up to 170!, 1/x, ±). Check the **Recent Calculations** log below the keypad to review your latest results; for exact rational fractions or proportions, visit [Fraction Calculator](/tools/fraction-calculator) or [Ratio Calculator](/tools/ratio-calculator).',
+    howToUse: [
+      {
+        step: 1,
+        title: 'Select DEG or RAD Mode',
+        description: 'Pick DEG for degree inputs or RAD for radian inputs before evaluating trig expressions.',
+      },
+      {
+        step: 2,
+        title: 'Build Expressions With Parentheses',
+        description: 'Use functions, constants (π, e), parentheses (, ), and operators (+, −, ×, ÷, ^) on the keypad.',
+      },
+      {
+        step: 3,
+        title: 'Apply Immediate Unary Operations',
+        description: 'Press x², n! (0–170), 1/x, or ± on the current value, or press = to solve compound expressions.',
+      },
+      {
+        step: 4,
+        title: 'Copy Result & Check History',
+        description: 'Copy answers from the display header or inspect your last 10 evaluations in Recent Calculations.',
+      },
+    ],
+    visualExample: {
+      title: 'Example: Comparing Degree vs. Radian Angle Modes',
+      caption: 'In degree mode sin(30°) = 0.5, matching sin(π/6) = 0.5 in radian mode, whereas sin(30) in RAD evaluates 30 radians.',
+      inputLabel: 'Equivalent Trig Inputs',
+      inputValue: 'DEG Mode: sin(30)  |  RAD Mode: sin(π/6)',
+      inputDetail: '30 degrees equals π/6 radians; entering 30 in RAD measures 30 radians.',
+      processLabel: 'Angle Conversion & Evaluation',
+      processDetail: 'DEG converts 30 × π/180 = π/6 before sin() · RAD passes π/6 directly · log₁₀(100) = 2, ln(e) = 1.',
+      outputLabel: 'Display Output',
+      outputValue: '0.5 (Both DEG sin(30) and RAD sin(π/6))',
+      outputDetail: 'Formatted cleanly to eliminate IEEE-754 rounding noise.',
+      metrics: [
+        { label: 'DEG sin(30)', value: '0.5', subtext: '30 degrees = 1/12 turn' },
+        { label: 'RAD sin(π/6)', value: '0.5', subtext: 'π/6 radians = 30 degrees' },
+        { label: 'log vs. ln', value: 'Base 10 vs. Base e', subtext: 'log₁₀(100)=2, ln(e)=1' },
+        { label: 'Powers & Unary', value: '^, x², √, n!, 1/x', subtext: 'Plus π and e constants' },
+      ],
+    },
     relatedSlugs: ['fraction-calculator', 'ratio-calculator', 'percentage-calculator', 'average-calculator'],
   },
+
   // 57. SENTENCE COUNTER
   {
     id: 'sentence-counter',
@@ -513,13 +2123,56 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     slug: 'sentence-counter',
     category: 'student',
     description: 'Count sentences in pasted text and inspect average words per sentence, paragraphs, characters, and estimated readability in your browser.',
+    detailedDescription: 'Sentence length affects how easily readers follow written material. Paste text to count sentences, words, paragraphs, and characters alongside average words per sentence, average characters per word, and Flesch Reading Ease score.',
     metaTitle: 'Sentence Counter & Sentence Length Analyzer | Tooleora',
     metaDescription: 'Count sentences in pasted text and inspect average sentence length, paragraphs, and estimated readability to review written material.',
     icon: 'AlignLeft',
     badge: 'Writing',
+    usageGuide: 'Sentence length shapes how smoothly readers follow your writing, and checking sentence counts alongside word counts helps spot overly dense passages. Paste your text to inspect **Sentences**, **Words**, **Paragraphs**, **Characters**, **Avg words/sentence**, **Avg chars/word**, and **Flesch Reading Ease**. Keep in mind that abbreviations (`Mr.`, Dr., U.S.), decimal numbers followed by spaces, and unusual punctuation can affect automatic sentence detection, and shorter sentences alone do not guarantee readability without clear structure and varied phrasing. Pair this analyzer with [Word Counter](/tools/word-counter) or [Reading Time Calculator](/tools/reading-time-calculator).',
+    howToUse: [
+      {
+        step: 1,
+        title: 'Paste or Type Your Passage',
+        description: 'Enter your essay, paragraph, or draft into the editor to analyze sentence counts live.',
+      },
+      {
+        step: 2,
+        title: 'Inspect Sentences, Words & Paragraphs',
+        description: 'Review Sentences, Words (~min read), Paragraphs, and Characters (with and without spaces).',
+      },
+      {
+        step: 3,
+        title: 'Check Avg Words/Sentence & Readability',
+        description: 'Inspect Avg words/sentence, Avg chars/word, and the Flesch Reading Ease indicator.',
+      },
+      {
+        step: 4,
+        title: 'Copy Stats or Clear Draft',
+        description: 'Click Copy Stats to copy the sentence and readability summary, or Clear to start fresh.',
+      },
+    ],
+    visualExample: {
+      title: 'Example: Counting Three Short Sentences With Eleven Words',
+      caption: '“Open the document. Check the final page. Is the signature visible?” spans 3 sentences and 11 words (~3.7 words/sentence).',
+      inputLabel: '3-Sentence Sample',
+      inputValue: '"Open the document. Check the final page. Is the signature visible?"',
+      inputDetail: 'Two statements ending in periods plus one question ending in a question mark.',
+      processLabel: 'Sentence & Average Calculation',
+      processDetail: 'Sentences = 3 (. . ?) · Words = 11 · Avg words/sentence = 11 ÷ 3 ≈ 3.7 words/sentence.',
+      outputLabel: 'Analyzer Metrics',
+      outputValue: '3 Sentences · 11 Words · 3.7 Avg Words/Sentence',
+      outputDetail: '1 Paragraph · 67 Characters (57 without spaces).',
+      metrics: [
+        { label: 'Sentences', value: '3', subtext: 'Split on . ! ?' },
+        { label: 'Total Words', value: '11 Words', subtext: '3 + 4 + 4 words' },
+        { label: 'Avg Sentence Length', value: '3.7 Words', subtext: '11 ÷ 3 ≈ 3.7 words' },
+        { label: 'Punctuation Note', value: 'Check Abbrev.', subtext: 'May affect auto-split' },
+      ],
+    },
     relatedSlugs: ['word-counter', 'character-counter', 'reading-time-calculator', 'text-cleaner', 'text-case-converter'],
   },
-  // 58. NUMBER TO WORDS CONVERTER
+
+  // 58. NUMBER TO WORDS
   {
     id: 'number-to-words',
     name: 'Number to Words Converter',
@@ -527,13 +2180,56 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     slug: 'number-to-words',
     category: 'student',
     description: 'Convert integers and decimal numbers into written English using Western numbering, Indian numbering (lakhs and crores), and check currency formats.',
+    detailedDescription: 'Large numbers are easier to read and transcribe accurately when their place-value structure is written out. Enter integers or decimals, pick Title, Upper, or Lower Case, and compare Standard Western International, Indian Numbering (Lakhs & Crores), and Check Currency formats (USD, INR, EUR, GBP, Generic).',
     metaTitle: 'Number to Words & Amount in Words Converter | Tooleora',
     metaDescription: 'Convert integers and decimal amounts into written English using Western and Indian numbering systems and available currency formats.',
     icon: 'Hash',
     badge: 'Utility',
+    usageGuide: 'Writing large figures in words reduces transcription mistakes on invoices, contracts, and formal drafts. Enter an integer or decimal value, pick **Title Case**, **Upper Case**, or **Lower Case**, and inspect all three cards simultaneously: **Standard Western International** (thousands, millions, billions), **Indian Numbering System** (lakhs and crores), and **Amount in Words & Check Writing Currency Format** (`USD`, INR, EUR, GBP, or Generic). Always confirm currency wording and your bank’s required check format before writing a financial instrument. For unit conversions or scientific expressions, open [Unit Converter](/tools/unit-converter) or [Scientific Calculator](/tools/scientific-calculator).',
+    howToUse: [
+      {
+        step: 1,
+        title: 'Enter Integer or Decimal Number',
+        description: 'Type any number (including decimals or negatives) or click one of the 5 quick presets.',
+      },
+      {
+        step: 2,
+        title: 'Pick Letter Case Style',
+        description: 'Toggle Title Case, Upper Case, or Lower Case to update all three output cards at once.',
+      },
+      {
+        step: 3,
+        title: 'Compare Western vs. Indian Words',
+        description: 'Read Standard Western (thousand/million/billion) alongside Indian numbering (lakh/crore).',
+      },
+      {
+        step: 4,
+        title: 'Select Currency Format & Copy',
+        description: 'Pick USD, INR, EUR, GBP, or Generic in Card 3 and copy any card; verify bank format for cheques.',
+      },
+    ],
+    visualExample: {
+      title: 'Numbering System Example: 1,500,000 in Western vs. Indian Words',
+      caption: '1,500,000 represents the exact same quantity written as “one million five hundred thousand” (Western) or “fifteen lakh” (Indian).',
+      inputLabel: 'Numeric Input',
+      inputValue: '1500000 (Lower Case)',
+      inputDetail: 'Demonstrates 10³ Western grouping vs. 3-2-2 Indian lakh/crore grouping.',
+      processLabel: 'Grouping Conventions',
+      processDetail: 'Western: 1,500,000 → 1 Million + 500 Thousand · Indian: 15,00,000 → 15 Lakh.',
+      outputLabel: 'Written English Outputs',
+      outputValue: 'one million five hundred thousand  |  fifteen lakh',
+      outputDetail: 'Card 3 also formats USD, INR Rupees/Paise, EUR, and GBP check amounts.',
+      metrics: [
+        { label: 'Western System', value: '1M 500K', subtext: 'one million five hundred thousand' },
+        { label: 'Indian System', value: '15 Lakh', subtext: 'fifteen lakh' },
+        { label: 'Decimals', value: 'Supported', subtext: 'Spelled as point digits / cents' },
+        { label: 'Check Currency', value: 'USD, INR, EUR, GBP', subtext: 'Verify bank format first' },
+      ],
+    },
     relatedSlugs: ['percentage-calculator', 'grade-calculator', 'scientific-calculator', 'unit-converter'],
   },
-  // 59. UUID / GUID GENERATOR
+
+  // 59. UUID GENERATOR
   {
     id: 'uuid-generator',
     name: 'UUID / GUID Generator',
@@ -541,14 +2237,57 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     slug: 'uuid-generator',
     category: 'utility',
     description: 'Generate Version 4 UUIDs in your browser with uppercase and hyphen controls. Create batches of one to twenty-five IDs ready for copying.',
+    detailedDescription: 'Generate random Version 4 UUIDs (GUIDs) directly in your browser using Web Crypto randomness. Choose batch counts of 1, 5, 10, or 25, toggle UPPERCASE hex letters or hyphenated (36-char) vs. compact (32-char) formatting, and copy individual rows or the entire batch.',
     metaTitle: 'Generate Version 4 UUIDs in Browser | Tooleora',
     metaDescription: 'Generate Version 4 UUIDs in your browser with uppercase and hyphen controls. Create batches of one to twenty-five IDs ready for copying.',
     icon: 'Key',
     isPopular: true,
     badge: 'Developer',
+    usageGuide: 'Select a **Count** preset (**1**, **5**, **10**, or **25**), toggle **UPPERCASE** or **Include Hyphens (Standard)**, and click **Generate New** to create a fresh set of random RFC 4122 Version 4 identifiers (`8-4-4-4-12` hyphenated or 32-character unhyphenated hex). Removing hyphens changes only the text formatting while keeping the exact underlying 128-bit identifier. Keep in mind that while the random bit space makes collisions extraordinarily unlikely in practice, random generation does not provide a global central registry guarantee—and avoid passing sample documentation IDs into production data. Pair with [Random String Generator](/tools/random-string-generator) and [JSON Formatter](/tools/json-formatter).',
+    howToUse: [
+      {
+        step: 1,
+        title: 'Choose Batch Count (1, 5, 10, or 25)',
+        description: 'Select 1, 5, 10, or 25 to decide how many Version 4 UUIDs to generate at once.',
+      },
+      {
+        step: 2,
+        title: 'Toggle UPPERCASE & Hyphens',
+        description: 'Enable UPPERCASE hex digits or uncheck Include Hyphens (Standard) for compact 32-character strings.',
+      },
+      {
+        step: 3,
+        title: 'Click Generate New',
+        description: 'Press Generate New whenever you need a freshly generated batch of identifiers.',
+      },
+      {
+        step: 4,
+        title: 'Copy Single Row or Copy All',
+        description: 'Copy an individual identifier or click Copy All for the complete list.',
+      },
+    ],
+    visualExample: {
+      title: 'Format Example: RFC 4122 Version 4 Structure (Standard vs. Compact)',
+      caption: 'For illustration of the standard hyphenated format: 550e8400-e29b-41d4-a716-446655440000 shows the 8-4-4-4-12 layout; each click generates fresh random IDs.',
+      inputLabel: 'Batch & Format Options',
+      inputValue: 'Count: 1, 5, 10, or 25 · UPPERCASE · Include Hyphens',
+      inputDetail: 'Uses browser Web Crypto randomness with RFC 4122 version/variant bits.',
+      processLabel: 'Hyphenated vs. Unhyphenated Formatting',
+      processDetail: '36 chars (8-4-4-4-12) or 32 hex chars without hyphens—same 128-bit value.',
+      outputLabel: 'Format Reference Sample',
+      outputValue: '550e8400-e29b-41d4-a716-446655440000',
+      outputDetail: 'Illustrative v4 layout sample—live output generates new unique random values each time.',
+      metrics: [
+        { label: 'UUID Standard', value: 'RFC 4122 Version 4', subtext: '122 random bits + markers' },
+        { label: 'Batch Counts', value: '1, 5, 10, or 25', subtext: 'Copy one or Copy All' },
+        { label: 'Format Length', value: '36 or 32 Chars', subtext: 'With or without hyphens' },
+        { label: 'Collision Risk', value: 'Extremely Low Odds', subtext: 'Not a central registry guarantee' },
+      ],
+    },
     relatedSlugs: ['json-formatter', 'timestamp-converter', 'password-generator', 'random-string-generator'],
   },
-  // 60. UNIX TIMESTAMP CONVERTER
+
+  // 60. TIMESTAMP CONVERTER
   {
     id: 'timestamp-converter',
     name: 'Unix Timestamp Converter',
@@ -556,13 +2295,56 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     slug: 'timestamp-converter',
     category: 'utility',
     description: 'Convert Unix timestamps in seconds or milliseconds into UTC, local browser time, and ISO 8601 dates, or turn calendar dates into epoch time.',
+    detailedDescription: 'Bidirectional Unix timestamp converter with a live epoch clock. Auto-detects 10-digit seconds vs. 13-digit milliseconds to display Coordinated Universal Time (UTC), Local Browser Time, ISO 8601 output, and Relative Elapsed Time, or converts selected calendar dates back to Unix seconds and milliseconds.',
     metaTitle: 'Unix Timestamp and Date Converter | Tooleora',
     metaDescription: 'Convert Unix timestamps in seconds or milliseconds into UTC, local browser time, and ISO 8601 dates, or turn calendar dates into epoch time.',
     icon: 'Clock',
     isPopular: true,
     badge: 'Developer',
+    usageGuide: 'Inspect the live **Current Unix Epoch Time** clock or use **Convert Timestamp to Date** to decode 10-digit **Seconds** or 13-digit **Milliseconds** (`> 11` digits) into **Coordinated Universal Time (UTC)**, **Local Browser Time**, **ISO 8601 Extended Format**, and **Relative Elapsed Time**. On the right, use **Convert Date to Timestamp** to convert any local calendar date and minute into Unix seconds and milliseconds. Remember that a Unix timestamp counts elapsed seconds since `1970-01-01 00:00:00 UTC` and carries no embedded timezone—if a decoded local time looks shifted, verify whether the input was in seconds or milliseconds and confirm your device’s timezone setting. Pair with [Date Difference Calculator](/tools/date-difference-calculator) or [JSON Formatter](/tools/json-formatter).',
+    howToUse: [
+      {
+        step: 1,
+        title: 'Copy Current Live Epoch Time',
+        description: 'Copy live Unix Epoch Seconds or Milliseconds from the top clock banner if needed.',
+      },
+      {
+        step: 2,
+        title: 'Enter a Unix Timestamp (Seconds or ms)',
+        description: 'Paste a 10-digit seconds or 13-digit milliseconds timestamp, or pick a built-in preset.',
+      },
+      {
+        step: 3,
+        title: 'Compare UTC, Local & ISO 8601',
+        description: 'Inspect UTC vs. Local Browser Time and confirm whether the input unit is seconds or milliseconds.',
+      },
+      {
+        step: 4,
+        title: 'Convert a Calendar Date to Epoch',
+        description: 'Choose a local date and time on the right to copy matching Seconds and Milliseconds.',
+      },
+    ],
+    visualExample: {
+      title: 'Worked Example: Decoding Unix Timestamp 1700000000 (Seconds)',
+      caption: '1,700,000,000 seconds after January 1, 1970 UTC maps to November 14, 2023 at 22:13:20 UTC.',
+      inputLabel: 'Timestamp Input',
+      inputValue: '1700000000 (10-Digit Seconds)  |  1700000000000 (13-Digit ms)',
+      inputDetail: 'Built-in "1,700,000,000 (Nov 2023)" preset in Convert Timestamp to Date.',
+      processLabel: 'Unit Detection & UTC Conversion',
+      processDetail: 'Values ≤ 99,999,999,999 convert as seconds (× 1,000); larger values convert as milliseconds.',
+      outputLabel: 'Decoded UTC Date & ISO',
+      outputValue: 'Tue, 14 Nov 2023 22:13:20 GMT  |  2023-11-14T22:13:20.000Z',
+      outputDetail: 'Local Browser Time adjusts automatically to your device timezone offset.',
+      metrics: [
+        { label: 'Example Epoch', value: '1700000000', subtext: '10-digit seconds preset' },
+        { label: 'UTC Output', value: 'Nov 14, 2023 22:13:20', subtext: 'Coordinated Universal Time' },
+        { label: 'ISO 8601', value: '2023-11-14T22:13:20Z', subtext: 'Standard machine timestamp' },
+        { label: 'Milliseconds', value: '1700000000000', subtext: 'JavaScript Date.now() scale' },
+      ],
+    },
     relatedSlugs: ['date-difference-calculator', 'json-formatter', 'uuid-generator', 'age-calculator'],
   },
+
   // 61. TEXT CLEANER
   {
     id: 'text-cleaner',
@@ -571,13 +2353,56 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     slug: 'text-cleaner',
     category: 'utility',
     description: 'Clean copied text in your browser by removing extra spaces, trimming lines, deleting blank lines, or stripping HTML tags and non-ASCII.',
+    detailedDescription: 'Clean raw text copied from PDFs, emails, or web pages in your browser. Enable any mix of six filters—Remove Multiple Spaces, Trim Line Start & End, Remove Empty Lines, Strip HTML Tags (<tag>), Convert into Single Line, and Strip Non-ASCII & Emojis—and copy the cleaned output.',
     metaTitle: 'Clean Extra Spaces and Formatting from Text | Tooleora',
     metaDescription: 'Clean copied text in your browser by removing extra spaces, trimming lines, deleting blank lines, or stripping HTML tags and non-ASCII.',
     icon: 'Sparkles',
     badge: 'Utility',
+    usageGuide: 'Paste copied text into **Original Text** and toggle the cleanup filters needed for your draft: **Remove Multiple Spaces**, **Trim Line Start & End**, **Remove Empty Lines**, **Strip HTML Tags (`<tag>`)**, **Convert into Single Line**, and **Strip Non-ASCII & Emojis**. Review **Cleaned Text** before copying—especially if removing HTML tags or flattening paragraphs into a single line, because stripping tags is a visual text-formatting step rather than full security sanitization, and single-line joining removes intentional paragraph breaks. Pair with [Remove Duplicate Lines](/tools/remove-duplicate-lines) and [Text Case Converter](/tools/text-case-converter).',
+    howToUse: [
+      {
+        step: 1,
+        title: 'Paste Messy Text Into Original Text',
+        description: 'Paste text copied from PDFs, emails, or rich-text pages into the left input box.',
+      },
+      {
+        step: 2,
+        title: 'Select Cleanup Checkboxes',
+        description: 'Toggle space collapsing, line trimming, blank-line deletion, HTML tag stripping, single-line join, or non-ASCII removal.',
+      },
+      {
+        step: 3,
+        title: 'Inspect Cleaned Text Before Copying',
+        description: 'Check the right output box and Saved chars badge to make sure paragraph breaks and formatting match what you expect.',
+      },
+      {
+        step: 4,
+        title: 'Copy Cleaned Text',
+        description: 'Click Copy Cleaned Text to export your tidied plain text.',
+      },
+    ],
+    visualExample: {
+      title: 'Worked Example: Collapsing Extra Spaces in "Order     confirmation"',
+      caption: 'Repeated internal spaces and outer line padding clean up cleanly into readable single-spaced plain text.',
+      inputLabel: 'Original Input With Extra Spaces',
+      inputValue: '"Order     confirmation"',
+      inputDetail: 'Contains multiple consecutive internal spaces between words.',
+      processLabel: 'Remove Multiple Spaces + Trim',
+      processDetail: 'Collapses consecutive horizontal spaces [ \\t]+ into a single space while trimming line edges.',
+      outputLabel: 'Cleaned Plain Text Output',
+      outputValue: '"Order confirmation"',
+      outputDetail: 'Optional Strip HTML Tags removes markup visually; Convert into Single Line joins lines with a space.',
+      metrics: [
+        { label: 'Whitespace Rule', value: 'Single Space', subtext: 'Collapses [ \\t]+ gaps' },
+        { label: 'Line Rules', value: 'Trim & Remove Blank', subtext: 'Keeps line lists compact' },
+        { label: 'Markup Notice', value: 'Visual Cleanup Only', subtext: 'Not full security sanitization' },
+        { label: 'ASCII Filter', value: 'Strip Non-ASCII', subtext: 'Optional emoji/symbol cleanup' },
+      ],
+    },
     relatedSlugs: ['remove-duplicate-lines', 'text-case-converter', 'word-counter', 'character-counter', 'sentence-counter'],
   },
-  // 62. RANDOM STRING & TOKEN GENERATOR
+
+  // 62. RANDOM STRING GENERATOR
   {
     id: 'random-string-generator',
     name: 'Random String & Token Generator',
@@ -585,12 +2410,55 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     slug: 'random-string-generator',
     category: 'utility',
     description: 'Generate random alphanumeric or symbol strings in your browser. Adjust length from 4 to 128 characters and create batches up to 25 strings.',
+    detailedDescription: 'Generate random alphanumeric or symbol strings in your browser using Web Crypto randomness. Set String Length from 4 to 128 characters, adjust Quantity from 1 to 25 strings per batch, choose uppercase, lowercase, digits, or symbol pools, and copy individual strings or Copy All.',
     metaTitle: 'Random String and Token Generator | Tooleora',
     metaDescription: 'Generate random alphanumeric or symbol strings in your browser. Adjust length from 4 to 128 characters and create batches up to 25 strings.',
     icon: 'Key',
     badge: 'Developer',
+    usageGuide: 'Adjust **String Length** (`4–128` characters) and **Quantity** (`1–25` strings), toggle **A-Z (Uppercase)**, **a-z (Lowercase)**, **0-9 (Numbers)**, and **Symbols (!@#$%)**, and click **Generate**. Leave **Symbols** unchecked when generating tokens for filenames, URLs, or form fields that restrict punctuation. Note that each generated string is drawn independently via Web Crypto—short strings in batches do not check one another for duplicates—and results are not stored automatically once the page closes. For standard 36-character v4 IDs or credential passwords, see [UUID Generator](/tools/uuid-generator) and [Password Generator](/tools/password-generator).',
+    howToUse: [
+      {
+        step: 1,
+        title: 'Adjust String Length (4–128 Chars)',
+        description: 'Set the length slider between 4 and 128 characters (default 32).',
+      },
+      {
+        step: 2,
+        title: 'Choose Quantity (1–25 Strings)',
+        description: 'Set how many strings to generate in one batch (from 1 up to 25).',
+      },
+      {
+        step: 3,
+        title: 'Pick Character Pools',
+        description: 'Enable A-Z, a-z, 0-9, and optionally Symbols (!@#$%) depending on filename or token rules.',
+      },
+      {
+        step: 4,
+        title: 'Generate & Copy Output',
+        description: 'Click Generate and copy individual lines or the full batch before navigating away.',
+      },
+    ],
+    visualExample: {
+      title: 'Default Batch Configuration: 5 Alphanumeric Strings (32 Chars Each)',
+      caption: 'Keeping Symbols unchecked avoids punctuation characters that often break filenames or URL query segments.',
+      inputLabel: 'Default Controls',
+      inputValue: 'Length: 32 · Quantity: 5 · Pools: A-Z + a-z + 0-9',
+      inputDetail: '62-character alphanumeric pool (Symbols checkbox optional).',
+      processLabel: 'Independent Batch Sampling',
+      processDetail: 'crypto.getRandomValues samples characters per string independently without saving a server record.',
+      outputLabel: 'Batch Output',
+      outputValue: '5 Independent Alphanumeric Strings',
+      outputDetail: 'Short custom batches can theoretically repeat; save needed tokens before closing tab.',
+      metrics: [
+        { label: 'Length Range', value: '4 to 128 Chars', subtext: 'Default: 32 characters' },
+        { label: 'Batch Quantity', value: '1 to 25 Strings', subtext: 'Default: 5 per batch' },
+        { label: 'URL/File Friendly', value: 'Alphanumeric Pool', subtext: 'Omit Symbols for safe slugs' },
+        { label: 'Uniqueness Note', value: 'Independent Draws', subtext: 'Use longer strings for uniqueness' },
+      ],
+    },
     relatedSlugs: ['password-generator', 'uuid-generator', 'random-number-generator', 'base64-encoder-decoder'],
   },
+
   // 63. IMAGE DPI & PRINT DIMENSION CHECKER
   {
     id: 'image-dpi-checker',
@@ -599,11 +2467,53 @@ export const ADDITIONAL_TOOLS: ToolItem[] = [
     slug: 'image-dpi-checker',
     category: 'image',
     description: 'Check pixel resolution, megapixels, aspect ratio, file size, and calculated physical print sizes in inches and cm at 300, 150, and 72 DPI.',
+    detailedDescription: 'Measure what physical print dimensions an image can support at 300 DPI (High Quality), 150 DPI (Good Quality), and 72 DPI (Screen Display). Inspects pixel width and height, total megapixels, aspect ratio, and file size locally and computes physical inches and centimeters via Pixels ÷ DPI without reading or editing embedded DPI headers.',
     metaTitle: 'Image DPI & Print Size Calculator | Tooleora',
     metaDescription: 'Check pixel resolution, megapixels, aspect ratio, file size, and calculated physical print dimensions in inches and cm at 300, 150, and 72 DPI.',
     icon: 'Scaling',
     isPopular: true,
     badge: 'Photo',
+    usageGuide: 'Select an image file to inspect its pixel Resolution (`Width × Height`), Megapixels (`MP`), Aspect Ratio, and File Size alongside calculated physical print sizes in inches (`"`) and centimeters (`cm`) at 300 DPI, 150 DPI, and 72 DPI (`Print Inches = Pixels ÷ DPI`). Note: this tool calculates print sizes from pixel dimensions and does not read or rewrite embedded file DPI metadata.',
+    howToUse: [
+      {
+        step: 1,
+        title: 'Select an Image File',
+        description: 'Drop any JPG, PNG, WebP, GIF, BMP, or SVG image into the resolution checker.',
+      },
+      {
+        step: 2,
+        title: 'Read Resolution, Megapixels & Aspect Ratio',
+        description: 'Inspect the four metric cards showing exact W × H pixels, Megapixels (MP), Aspect Ratio, and File Size.',
+      },
+      {
+        step: 3,
+        title: 'Review 300, 150 & 72 DPI Print Sizes',
+        description: 'Check the Physical Print Dimensions by DPI table for exact print sizes in inches (`"`) and centimeters (`cm`).',
+      },
+      {
+        step: 4,
+        title: 'Check Another Image',
+        description: 'Click Check another image to compare resolution and physical print dimensions for additional photos.',
+      },
+    ],
+    visualExample: {
+      title: 'Calculating Physical Print Dimensions at 300, 150, and 72 DPI (3000 × 2400 px)',
+      caption: 'Physical print size is determined by dividing pixel width and height by the print density (`Inches = Pixels ÷ DPI`, cm = Inches × 2.54).',
+      inputLabel: 'Inspected Photo',
+      inputValue: 'studio-portrait.jpg (3000 × 2400 px)',
+      inputDetail: '7.20 MP · Aspect Ratio: 5:4 · Evaluated in local browser memory.',
+      processLabel: 'Pixels ÷ DPI Calculation',
+      processDetail: '300 DPI: 3000÷300 = 10.0" · 150 DPI: 3000÷150 = 20.0" · 72 DPI: 3000÷72 = 41.7".',
+      outputLabel: 'Print Dimension Table',
+      outputValue: '300 DPI: 10.0" × 8.0" (25.4 × 20.3 cm)',
+      outputDetail: '150 DPI: 20.0" × 16.0" (50.8 × 40.6 cm) · 72 DPI: 41.7" × 33.3" (105.8 × 84.7 cm).',
+      metrics: [
+        { label: 'Resolution & MP', value: '3000 × 2400 px', subtext: '7.20 MP (5:4 ratio)' },
+        { label: '300 DPI (High Qual.)', value: '10.0" × 8.0"', subtext: '25.4 × 20.3 cm print' },
+        { label: '150 DPI (Posters)', value: '20.0" × 16.0"', subtext: '50.8 × 40.6 cm print' },
+        { label: '72 DPI (Screen)', value: '41.7" × 33.3"', subtext: '105.8 × 84.7 cm display' },
+      ],
+    },
     relatedSlugs: ['image-metadata-viewer', 'image-resizer', 'passport-photo-resizer', 'aspect-ratio-calculator'],
   },
 ];

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { FileText, RefreshCw, AlertCircle, Info, Copy, Check } from 'lucide-react';
+import { FileText, RefreshCw, ShieldCheck, AlertCircle, Info, Copy, Check } from 'lucide-react';
 import { ImageDropzone } from './ImageDropzone';
 import { formatBytes, validateImageFile } from '../../../utils/fileHelpers';
 import { loadImageFromFile } from '../../../utils/imageCompression';
@@ -201,6 +201,11 @@ export function ImageMetadataViewer() {
             </div>
           </div>
         </div>
+      </div>
+
+      <div className="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-slate-500">
+        <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+        <span>Inspected locally in your browser memory without server file uploads.</span>
       </div>
     </div>
   );

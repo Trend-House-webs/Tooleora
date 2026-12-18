@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Copy, Check, Clock, Calendar } from 'lucide-react';
+import { Copy, Check, Clock, Calendar, Info } from 'lucide-react';
 
 function parseDateTimeLocalParts(value: string): Date | null {
   const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(value);
@@ -289,6 +289,17 @@ export function TimestampConverter() {
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Reference Card */}
+      <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-2xs text-slate-600 space-y-1">
+        <div className="font-semibold text-slate-800 flex items-center gap-1">
+          <Info className="w-3.5 h-3.5 text-blue-600" />
+          <span>Seconds vs. Milliseconds in Software Development</span>
+        </div>
+        <p>
+          Standard Unix systems, Linux kernel calls, and backend languages (Python, PHP, Go, C) store timestamps in 10-digit <strong>seconds</strong>. Web browsers, JavaScript (<code className="font-mono">Date.now()</code>), and Java use 13-digit <strong>milliseconds</strong>. If your timestamp has 10 digits, multiply by 1,000 for JavaScript; if it has 13 digits, divide by 1,000 for Unix APIs.
+        </p>
       </div>
     </div>
   );

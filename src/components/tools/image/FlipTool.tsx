@@ -4,6 +4,7 @@ import {
   FlipVertical,
   Download,
   RefreshCw,
+  ShieldCheck,
   AlertCircle,
   Trash2,
   Plus,
@@ -536,6 +537,12 @@ export function FlipTool() {
                 </div>
               </div>
             )}
+
+            {/* Privacy Guarantee */}
+            <div className="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-slate-500">
+              <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+              <span>All flipping and transformations run locally in your browser memory. No images are uploaded to external servers.</span>
+            </div>
           </>
         )}
       </div>

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { RefreshCw, AlertCircle, CheckCircle2, XCircle } from 'lucide-react';
+import { RefreshCw, ShieldCheck, AlertCircle, CheckCircle2, XCircle } from 'lucide-react';
 import { ImageDropzone } from './ImageDropzone';
 import { formatBytes, validateImageFile } from '../../../utils/fileHelpers';
 import { loadImageFromFile } from '../../../utils/imageCompression';
@@ -211,6 +211,11 @@ export function TransparentBgChecker() {
           alt="Transparency inspection"
           className="max-h-[400px] max-w-full object-contain rounded shadow-sm"
         />
+      </div>
+
+      <div className="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-slate-500">
+        <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+        <span>Alpha channel tested client-side without transmitting pixels to any server.</span>
       </div>
     </div>
   );

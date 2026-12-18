@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Copy, Check, RefreshCw } from 'lucide-react';
+import { Copy, Check, RefreshCw, ShieldCheck } from 'lucide-react';
 
 export function PasswordGen() {
   const [length, setLength] = useState<number>(16);
@@ -224,6 +224,11 @@ export function PasswordGen() {
             />
             <span>Avoid Ambiguous Characters (e.g. 1, l, I, 0, O)</span>
           </label>
+        </div>
+
+        <div className="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-slate-500">
+          <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+          <span>Generated locally with the browser Web Crypto API (window.crypto) without transmitting inputs or passwords to a server.</span>
         </div>
       </div>
     </div>

@@ -3,16 +3,16 @@ import { Copy, Check, Download, AlertCircle, CheckCircle2, Sparkles } from 'luci
 import { downloadBlob } from '../../../utils/fileHelpers';
 
 const SAMPLE_JSON = `{
-  "name": "Example Project",
-  "version": "1.0.0",
-  "tags": [
-    "utilities",
-    "formatting",
-    "json"
+  "platform": "Tooleora",
+  "tagline": "Everyday tools, made simple.",
+  "features": [
+    "Client-Side Execution",
+    "No Accounts",
+    "Lightning Fast"
   ],
-  "settings": {
-    "indent": 2,
-    "valid": true
+  "stats": {
+    "toolsAvailable": 63,
+    "clientSideProcessing": true
   }
 }`;
 

@@ -191,11 +191,23 @@ const categoryPages: PageMetadata[] = CATEGORIES.map((cat) => {
   };
 });
 
-const getToolFeatureList = (tool: (typeof TOOLS)[number]): string[] => [
-  `Browser-based ${tool.name} interface`,
-  'Direct calculation and local download support',
-  'No account or software installation required',
-];
+const getToolFeatureList = (tool: (typeof TOOLS)[number]): string[] => {
+  const derived: string[] = [
+    ...(tool.features || []),
+    ...(tool.howToUse ? tool.howToUse.map((s) => s.title) : []),
+    ...(tool.methodologySection ? tool.methodologySection.items.map((i) => i.title) : []),
+  ].filter(Boolean);
+  const unique = Array.from(new Set(derived));
+  if (unique.length >= 3) {
+    return unique.slice(0, 5);
+  }
+  return [
+    ...unique,
+    `Browser-local ${tool.name} execution`,
+    'No server file uploads and no account required',
+    'Direct calculation and local download support',
+  ].slice(0, 5);
+};
 
 const toolPages: PageMetadata[] = TOOLS.map((tool) => {
   const getCategoryDetails = () => {
@@ -220,7 +232,7 @@ const toolPages: PageMetadata[] = TOOLS.map((tool) => {
       '@type': ['WebApplication', 'SoftwareApplication'],
       name: tool.name,
       url: `${SITE_URL}/tools/${tool.slug}`,
-      description: tool.metaDescription || tool.description,
+      description: tool.detailedDescription || tool.description,
       applicationCategory:
         tool.category === 'image'
           ? 'MultimediaApplication'

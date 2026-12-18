@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { RotateCw, RotateCcw, Download, RefreshCw, AlertCircle } from 'lucide-react';
+import { RotateCw, RotateCcw, Download, RefreshCw, ShieldCheck, AlertCircle } from 'lucide-react';
 import { ImageDropzone } from './ImageDropzone';
 import { validateImageFile, downloadBlob, formatBytes } from '../../../utils/fileHelpers';
 import { loadImageFromFile } from '../../../utils/imageCompression';
@@ -184,6 +184,11 @@ export function RotateTool() {
         >
           Reset Angle
         </button>
+      </div>
+
+      <div className="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-slate-500">
+        <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+        <span>Your files are processed in your browser and are not uploaded to our server.</span>
       </div>
     </div>
   );

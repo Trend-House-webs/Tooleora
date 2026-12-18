@@ -347,6 +347,10 @@ export function QrCodeGenerator() {
               {copied ? 'Copied to Clipboard' : 'Copy Image'}
             </button>
           </div>
+
+          <p className="text-[11px] text-slate-400 mt-3">
+            Generated locally in your browser • Never expires
+          </p>
         </div>
       </div>
     </div>
