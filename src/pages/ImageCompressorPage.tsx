@@ -49,6 +49,13 @@ const DEMO_PRESETS: DemoPreset[] = [
 
 const SAMPLE_IMAGE_URL = '/assets/sample-alpine-lake.jpg';
 const SAMPLE_ORIGINAL_BYTES = 1086930;
+const SAMPLE_FULL_WEBP_Q75_BYTES = 190810;
+const SAMPLE_PREVIEW_SRC = '/assets/previews/alpine-lake-original-preview-640.webp';
+const SAMPLE_PREVIEW_SRCSET =
+  '/assets/previews/alpine-lake-original-preview-480.webp 480w, /assets/previews/alpine-lake-original-preview-640.webp 640w, /assets/previews/alpine-lake-original-preview-960.webp 960w';
+const SAMPLE_COMPRESSED_PREVIEW_SRC = '/assets/previews/alpine-lake-compressed-q75-640.webp';
+const SAMPLE_COMPRESSED_PREVIEW_SRCSET =
+  '/assets/previews/alpine-lake-compressed-q75-480.webp 480w, /assets/previews/alpine-lake-compressed-q75-640.webp 640w, /assets/previews/alpine-lake-compressed-q75-960.webp 960w';
 
 export function ImageCompressorPage({
   tool,
@@ -340,49 +347,57 @@ export function ImageCompressorPage({
 
           {/* 3-Column Comparison Showcase */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-            <div className="lg:col-span-4 rounded-2xl bg-[#F7F9FC] border border-[#E5E7EB] p-3.5 space-y-2.5 flex flex-col justify-between">
+            <figure className="lg:col-span-4 rounded-2xl bg-[#F7F9FC] border border-[#E5E7EB] p-3.5 space-y-2.5 flex flex-col justify-between">
               <div className="flex items-center justify-between text-xs font-bold text-[#111111]">
                 <span>Original Image</span>
                 <span className="font-mono text-[#374151] tabular-nums">
                   {formatBytes(SAMPLE_ORIGINAL_BYTES)}
                 </span>
               </div>
-              <div className="relative rounded-xl overflow-hidden aspect-[16/10] bg-slate-200">
+              <div className="relative rounded-xl overflow-hidden aspect-[16/9] bg-slate-200">
                 <img
-                  src={SAMPLE_IMAGE_URL}
-                  alt="Original 1.04 MB sample alpine lake photograph"
+                  src={SAMPLE_PREVIEW_SRC}
+                  srcSet={SAMPLE_PREVIEW_SRCSET}
+                  sizes="(max-width: 1024px) 100vw, 33vw"
+                  alt="Display preview of the original 1.04 MB alpine lake JPEG photograph"
                   loading="lazy"
                   decoding="async"
-                  width={1376}
-                  height={768}
+                  width={640}
+                  height={357}
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="text-[11px] text-[#374151] flex justify-between font-mono tabular-nums">
-                <span>1376 × 768 px</span>
+              <figcaption className="text-[11px] text-[#374151] flex justify-between font-mono tabular-nums">
+                <span>1376 × 768 px fixture</span>
                 <span>Source JPEG</span>
-              </div>
-            </div>
+              </figcaption>
+            </figure>
 
-            <div className="lg:col-span-4 rounded-2xl bg-[#F7F9FC] border border-[#0866FF]/40 p-3.5 space-y-2.5 flex flex-col justify-between">
+            <figure className="lg:col-span-4 rounded-2xl bg-[#F7F9FC] border border-[#0866FF]/40 p-3.5 space-y-2.5 flex flex-col justify-between">
               <div className="flex items-center justify-between text-xs font-bold text-[#111111]">
-                <span>Compressed Output</span>
+                <span>{demoPreviewUrl ? 'Live Browser Output' : 'WebP Preview (Q75)'}</span>
                 <span className="font-mono text-[#0866FF] tabular-nums">
                   {demoLoading
                     ? 'Measuring...'
                     : demoResult
                     ? formatBytes(demoResult.outputSize)
-                    : 'Click preset to test'}
+                    : `${formatBytes(SAMPLE_FULL_WEBP_Q75_BYTES)} (ref)`}
                 </span>
               </div>
-              <div className="relative rounded-xl overflow-hidden aspect-[16/10] bg-slate-200">
+              <div className="relative rounded-xl overflow-hidden aspect-[16/9] bg-slate-200">
                 <img
-                  src={demoPreviewUrl || SAMPLE_IMAGE_URL}
-                  alt="Browser-compressed alpine lake photograph"
+                  src={demoPreviewUrl || SAMPLE_COMPRESSED_PREVIEW_SRC}
+                  srcSet={demoPreviewUrl ? undefined : SAMPLE_COMPRESSED_PREVIEW_SRCSET}
+                  sizes={demoPreviewUrl ? undefined : '(max-width: 1024px) 100vw, 33vw'}
+                  alt={
+                    demoPreviewUrl
+                      ? 'Live browser-compressed alpine lake photograph output'
+                      : 'Alpine lake photograph re-encoded as quality 75 WebP preview'
+                  }
                   loading="lazy"
                   decoding="async"
-                  width={1376}
-                  height={768}
+                  width={640}
+                  height={357}
                   className="w-full h-full object-cover"
                 />
                 {demoLoading && (
@@ -392,17 +407,21 @@ export function ImageCompressorPage({
                   </div>
                 )}
               </div>
-              <div className="text-[11px] text-[#374151] flex justify-between font-mono tabular-nums">
-                <span>{demoResult ? `${demoResult.width} × ${demoResult.height} px` : '1376 × 768 px'}</span>
-                <span>{selectedDemoPreset.format === 'image/webp' ? 'WebP' : 'JPEG'} · {selectedDemoPreset.quality}%</span>
-              </div>
-            </div>
+              <figcaption className="text-[11px] text-[#374151] flex justify-between font-mono tabular-nums">
+                <span>{demoResult ? `${demoResult.width} × ${demoResult.height} px` : '1376 × 768 px ref'}</span>
+                <span>
+                  {demoResult
+                    ? `${selectedDemoPreset.format === 'image/webp' ? 'WebP' : 'JPEG'} · ${selectedDemoPreset.quality}%`
+                    : 'WebP · Q75'}
+                </span>
+              </figcaption>
+            </figure>
 
             <div className="lg:col-span-4 rounded-2xl bg-emerald-50/70 border border-[#16A34A]/40 p-5 flex flex-col justify-between space-y-4">
               <div>
                 <div className="flex items-center gap-2 text-xs font-bold text-[#16A34A] uppercase tracking-wider">
                   <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
-                  <span>Measured Result</span>
+                  <span>{demoResult ? 'Live Browser Result' : 'Measured Reference Output'}</span>
                 </div>
                 <div className="mt-2 text-2xl sm:text-3xl font-extrabold text-[#111111] font-mono tabular-nums">
                   {demoError
@@ -413,12 +432,14 @@ export function ImageCompressorPage({
                     ? demoResult.savingsPercent > 0
                       ? `${demoResult.savingsPercent}% Smaller`
                       : 'Original Kept'
-                    : 'Ready to Run'}
+                    : '82.4% Smaller'}
                 </div>
                 <p className="text-xs text-[#374151] mt-1 leading-relaxed">
                   {demoError
                     ? 'Upload an image in the workspace above to measure compression savings on your own files.'
-                    : `${selectedDemoPreset.caption}. Exact pixel dimensions (1376 × 768 px) stay unchanged.`}
+                    : demoResult
+                    ? `${selectedDemoPreset.caption}. Exact pixel dimensions (1376 × 768 px) stay unchanged.`
+                    : 'Measured full-resolution WebP Q75 output vs. the 1.04 MB JPEG fixture (JPEG Q75: 231.3 KB). Click a preset to run the live browser test.'}
                 </p>
               </div>
 
@@ -432,7 +453,7 @@ export function ImageCompressorPage({
                 <div>
                   <dt className="text-[11px] text-[#374151]">Output Weight</dt>
                   <dd className="font-mono font-bold text-[#0866FF] tabular-nums">
-                    {demoResult ? formatBytes(demoResult.outputSize) : 'On click'}
+                    {demoResult ? formatBytes(demoResult.outputSize) : formatBytes(SAMPLE_FULL_WEBP_Q75_BYTES)}
                   </dd>
                 </div>
               </dl>
@@ -623,6 +644,21 @@ export function ImageCompressorPage({
               </p>
             </Link>
           </div>
+
+          <figure className="pt-2">
+            <img
+              src="/images/diagrams/image-format-comparison-jpg-png-webp.svg"
+              alt="Comparison diagram of JPG, PNG, and WebP compression, transparency, and recommended use cases"
+              loading="lazy"
+              decoding="async"
+              width={960}
+              height={280}
+              className="w-full h-auto rounded-2xl border border-[#E5E7EB] bg-[#F5F8FF]"
+            />
+            <figcaption className="mt-2 text-xs text-[#374151] text-center">
+              JPG fits standard photos without transparency, PNG preserves sharp UI text and alpha channels, and WebP provides smaller files for modern web delivery.
+            </figcaption>
+          </figure>
         </section>
 
         {/* Frequently Asked Questions (<details> semantic HTML) */}

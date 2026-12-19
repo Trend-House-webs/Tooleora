@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 250" width="960" height="250" fill="none" role="img" aria-labelledby="t-mp d-mp">
+  <title id="t-mp">Merge PDF combining two documents in order into one PDF file</title>
+  <desc id="d-mp">Diagram showing Document A with pages 1 to 2 and Document B with pages 3 to 4 combined sequentially into a single 4-page merged PDF file.</desc>
+  <rect width="960" height="250" rx="20" fill="#F5F8FF" stroke="#DBEAFE" stroke-width="2" />
+  <g transform="translate(28, 30)">
+    <rect width="230" height="190" rx="14" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.5" />
+    <text x="115" y="28" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#0866FF">DOCUMENT A (2 PAGES)</text>
+    <rect x="30" y="48" width="76" height="106" rx="8" fill="#EFF5FF" stroke="#0866FF" stroke-width="1.5" />
+    <text x="68" y="106" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#0866FF">A1</text>
+    <rect x="124" y="48" width="76" height="106" rx="8" fill="#EFF5FF" stroke="#0866FF" stroke-width="1.5" />
+    <text x="162" y="106" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#0866FF">A2</text>
+    <text x="115" y="176" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#374151">report-intro.pdf</text>
+  </g>
+  <text x="278" y="133" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" font-weight="700" fill="#0866FF">+</text>
+  <g transform="translate(298, 30)">
+    <rect width="230" height="190" rx="14" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.5" />
+    <text x="115" y="28" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#1D4ED8">DOCUMENT B (2 PAGES)</text>
+    <rect x="30" y="48" width="76" height="106" rx="8" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5" />
+    <text x="68" y="106" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#4F46E5">B1</text>
+    <rect x="124" y="48" width="76" height="106" rx="8" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5" />
+    <text x="162" y="106" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#4F46E5">B2</text>
+    <text x="115" y="176" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#374151">appendix.pdf</text>
+  </g>
+  <g transform="translate(546, 118)">
+    <path d="M0 8 H28 M20 1 L29 8 L20 15" stroke="#16A34A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <g transform="translate(592, 30)">
+    <rect width="340" height="190" rx="14" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.5" />
+    <text x="170" y="28" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#16A34A">MERGED OUTPUT (4 PAGES IN ORDER)</text>
+    <rect x="20" y="52" width="66" height="98" rx="7" fill="#EFF5FF" stroke="#0866FF" stroke-width="1.5" />
+    <text x="53" y="96" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0866FF">A1</text>
+    <text x="53" y="138" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#374151">p.1</text>
+    <rect x="98" y="52" width="66" height="98" rx="7" fill="#EFF5FF" stroke="#0866FF" stroke-width="1.5" />
+    <text x="131" y="96" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0866FF">A2</text>
+    <text x="131" y="138" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#374151">p.2</text>
+    <rect x="176" y="52" width="66" height="98" rx="7" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5" />
+    <text x="209" y="96" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#4F46E5">B1</text>
+    <text x="209" y="138" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#374151">p.3</text>
+    <rect x="254" y="52" width="66" height="98" rx="7" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5" />
+    <text x="287" y="96" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#4F46E5">B2</text>
+    <text x="287" y="138" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#374151">p.4</text>
+    <text x="170" y="176" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#111111">combined.pdf — original page structure preserved</text>
+  </g>
+</svg>

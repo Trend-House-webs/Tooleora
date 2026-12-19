@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.tooleora.online/</loc>
     <changefreq>daily</changefreq>
@@ -45,36 +46,72 @@
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.tooleora.online/assets/previews/alpine-lake-original-preview-640.webp</image:loc>
+      <image:title>Display preview of the original 1.04 MB alpine lake JPEG photograph</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tooleora.online/assets/previews/alpine-lake-compressed-q75-640.webp</image:loc>
+      <image:title>Quality 75 WebP compressed preview of the same alpine lake photograph</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.tooleora.online/guides/jpg-vs-png-vs-webp</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.tooleora.online/images/diagrams/image-format-comparison-jpg-png-webp.svg</image:loc>
+      <image:title>Side-by-side comparison chart of JPG, PNG, and WebP compression types, alpha transparency support, and best use cases</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.tooleora.online/guides/how-to-resize-an-image-without-losing-quality</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.tooleora.online/assets/previews/botanical-cafe-resized-480.webp</image:loc>
+      <image:title>Botanical cafe photograph resized proportionally from 960 by 717 to 480 by 358 pixels keeping the full scene</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tooleora.online/assets/previews/botanical-cafe-crop-1x1-480.webp</image:loc>
+      <image:title>Botanical cafe photograph cropped to a 1:1 square ratio removing side edges</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.tooleora.online/guides/how-to-convert-images-to-pdf</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.tooleora.online/images/pdf/jpg-to-pdf-layout.svg</image:loc>
+      <image:title>Diagram showing ordered JPG source images arranged onto fitted A4 or Letter PDF pages</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.tooleora.online/guides/how-to-calculate-gpa-and-cgpa</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.tooleora.online/images/diagrams/gpa-credit-weighted-example.svg</image:loc>
+      <image:title>Visual breakdown of semester GPA calculation: Mathematics 12.0 plus English 9.0 plus Computing 14.8 divided by 10 credits equals 3.58</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tooleora.online/images/diagrams/cgpa-credit-weighted-example.svg</image:loc>
+      <image:title>Two-semester credit-weighted CGPA example: 48.0 plus 68.4 quality points divided by 33 credits equals approximately 3.53</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.tooleora.online/guides/json-formatting-and-base64-encoding-guide</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.tooleora.online/images/diagrams/json-base64-encoding-flow.svg</image:loc>
+      <image:title>Diagram contrasting JSON syntax formatting, Base64 UTF-8 text encoding, and URL percent-encoding</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.tooleora.online/category/image-tools</loc>
@@ -105,86 +142,202 @@
     <loc>https://www.tooleora.online/tools/image-compressor</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.tooleora.online/assets/previews/alpine-lake-original-preview-640.webp</image:loc>
+      <image:title>Display preview of the original 1.04 MB alpine lake JPEG photograph</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tooleora.online/assets/previews/alpine-lake-compressed-q75-640.webp</image:loc>
+      <image:title>Alpine lake photograph re-encoded as quality 75 WebP preview</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tooleora.online/images/diagrams/image-format-comparison-jpg-png-webp.svg</image:loc>
+      <image:title>Comparison diagram of JPG, PNG, and WebP compression, transparency, and recommended use cases</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.tooleora.online/tools/image-resizer</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.tooleora.online/assets/previews/botanical-cafe-original-640.webp</image:loc>
+      <image:title>Original 960 by 717 pixel botanical cafe photo preview</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tooleora.online/assets/previews/botanical-cafe-resized-480.webp</image:loc>
+      <image:title>Botanical cafe photo actually resized to 480 by 358 pixels in WebP format</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.tooleora.online/tools/jpg-to-png</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.tooleora.online/assets/previews/product-watch-jpg-sample.jpg</image:loc>
+      <image:title>Source watch photograph in JPEG format</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tooleora.online/assets/previews/product-watch-png-lossless.png</image:loc>
+      <image:title>Lossless PNG output encoded from the watch JPEG photograph</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.tooleora.online/tools/png-to-jpg</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.tooleora.online/assets/previews/transparent-badge-source.png</image:loc>
+      <image:title>Original transparent 32-bit RGBA PNG badge over checkerboard</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tooleora.online/assets/previews/transparent-badge-to-jpg-white.jpg</image:loc>
+      <image:title>Converted JPEG badge flattened onto a solid white background with no transparency</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.tooleora.online/tools/jpg-to-webp</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.tooleora.online/assets/previews/product-watch-jpg-sample.jpg</image:loc>
+      <image:title>Source watch photograph in JPEG format</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tooleora.online/assets/previews/product-watch-webp-q75.webp</image:loc>
+      <image:title>Quality 75 WebP watch photograph encoded from JPEG source</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.tooleora.online/tools/png-to-webp</loc>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://www.tooleora.online/assets/previews/transparent-badge-source.png</image:loc>
+      <image:title>Original transparent 32-bit RGBA PNG badge over checkerboard</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tooleora.online/assets/previews/transparent-badge-to-webp-alpha.webp</image:loc>
+      <image:title>Converted lossless WebP badge preserving full alpha transparency</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.tooleora.online/tools/webp-to-jpg</loc>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://www.tooleora.online/assets/previews/product-watch-webp-q75.webp</image:loc>
+      <image:title>Source watch photograph in WebP format</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tooleora.online/assets/previews/product-watch-jpg-sample.jpg</image:loc>
+      <image:title>Universal JPEG watch image for legacy upload portals and editors</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.tooleora.online/tools/webp-to-png</loc>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://www.tooleora.online/assets/previews/transparent-badge-to-webp-alpha.webp</image:loc>
+      <image:title>Source lossless alpha WebP badge over checkerboard</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tooleora.online/assets/previews/transparent-badge-webp-to-png.png</image:loc>
+      <image:title>Converted RGBA PNG badge preserving full alpha transparency</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.tooleora.online/tools/image-to-pdf</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.tooleora.online/images/pdf/jpg-to-pdf-layout.svg</image:loc>
+      <image:title>Image to PDF diagram placing ordered image files onto fitted multi-page PDF sheets</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.tooleora.online/tools/crop-image</loc>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://www.tooleora.online/assets/previews/botanical-cafe-original-640.webp</image:loc>
+      <image:title>Original uncropped 4:3 botanical cafe photograph</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tooleora.online/assets/previews/botanical-cafe-crop-16x9-640.webp</image:loc>
+      <image:title>Actual 16:9 center-cropped botanical cafe photograph</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.tooleora.online/tools/rotate-flip-image</loc>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://www.tooleora.online/assets/previews/architectural-facade-original-480.webp</image:loc>
+      <image:title>Original unmodified architectural facade photograph</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tooleora.online/assets/previews/architectural-facade-rotate-90-flip-h-480.webp</image:loc>
+      <image:title>Architectural facade photograph rotated 90 degrees clockwise and mirrored horizontally</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.tooleora.online/tools/add-watermark</loc>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://www.tooleora.online/assets/previews/wildlife-heron-watermarked-640.webp</image:loc>
+      <image:title>Wildlife heron photograph with a baked-in bottom-right Studio Proof watermark</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.tooleora.online/tools/social-media-resizer</loc>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://www.tooleora.online/assets/previews/botanical-cafe-original-640.webp</image:loc>
+      <image:title>Original uncropped 4:3 botanical cafe photograph</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tooleora.online/assets/previews/botanical-cafe-crop-16x9-640.webp</image:loc>
+      <image:title>Actual 16:9 center-cropped botanical cafe photograph</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.tooleora.online/tools/percentage-calculator</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.tooleora.online/images/percentage-calculator/percentage-calculator-modes.svg</image:loc>
+      <image:title>Diagram comparing the three percentage calculation modes: X% of Y, X is what % of Y, and Percentage Change from X to Y</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.tooleora.online/tools/age-calculator</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.tooleora.online/images/diagrams/age-calculator-calendar-breakdown.svg</image:loc>
+      <image:title>Age calculator timeline breaking elapsed age into completed years, full months, and remaining calendar days</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.tooleora.online/tools/gpa-calculator</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.tooleora.online/images/diagrams/gpa-credit-weighted-example.svg</image:loc>
+      <image:title>Credit-weighted Semester GPA worked example calculating 35.8 quality points divided by 10 credits equals 3.58 GPA</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.tooleora.online/tools/word-counter</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.tooleora.online/images/word-counter/how-word-counting-works.svg</image:loc>
+      <image:title>Diagram illustrating how Tooleora Word Counter tokenizes words, contractions, hyphenated compounds, characters, and sentences</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.tooleora.online/tools/character-counter</loc>
@@ -205,61 +358,133 @@
     <loc>https://www.tooleora.online/tools/qr-code-generator</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.tooleora.online/images/qr-code-generator/sample-tooleora-qr.png</image:loc>
+      <image:title>Scannable sample PNG QR code encoding https://www.tooleora.online/</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.tooleora.online/tools/rotate-image</loc>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://www.tooleora.online/assets/previews/architectural-facade-original-480.webp</image:loc>
+      <image:title>Original unmodified architectural facade photograph</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tooleora.online/assets/previews/architectural-facade-rotated-90-480.webp</image:loc>
+      <image:title>Architectural facade photograph actually rotated 90 degrees clockwise</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.tooleora.online/tools/flip-image</loc>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://www.tooleora.online/assets/previews/architectural-facade-original-480.webp</image:loc>
+      <image:title>Original unmodified architectural facade photograph</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tooleora.online/assets/previews/architectural-facade-flipped-h-480.webp</image:loc>
+      <image:title>Architectural facade photograph actually mirrored horizontally</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.tooleora.online/tools/image-metadata-viewer</loc>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://www.tooleora.online/assets/previews/coastal-arch-original-640.webp</image:loc>
+      <image:title>Inspect Dimensions, Megapixels, Aspect Ratio &amp; File Properties</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.tooleora.online/tools/passport-photo-resizer</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.tooleora.online/assets/previews/studio-portrait-framing-320.webp</image:loc>
+      <image:title>Sample front-facing portrait illustrating centered passport photo framing</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.tooleora.online/tools/photo-size-reducer</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.tooleora.online/assets/previews/coastal-arch-original-640.webp</image:loc>
+      <image:title>Display preview of the original 1.05 MB coastal arch photograph</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tooleora.online/assets/previews/coastal-arch-under-50kb.jpg</image:loc>
+      <image:title>Coastal arch photograph compressed to 43.8 KB JPEG for strict under-50 KB upload limits</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.tooleora.online/tools/bmp-to-jpg</loc>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://www.tooleora.online/assets/previews/product-watch-bmp-sample.bmp</image:loc>
+      <image:title>Uncompressed 24-bit BMP bitmap watch sample</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tooleora.online/assets/previews/product-watch-bmp-to-jpg.jpg</image:loc>
+      <image:title>Compact JPEG watch image encoded from the 42.2 KB BMP bitmap</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.tooleora.online/tools/transparent-background-checker</loc>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://www.tooleora.online/assets/previews/transparent-badge-source.png</image:loc>
+      <image:title>Sample 32-bit RGBA transparent PNG badge displayed over an interactive backdrop test surface</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.tooleora.online/tools/aspect-ratio-calculator</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.tooleora.online/assets/previews/botanical-cafe-original-640.webp</image:loc>
+      <image:title>Original uncropped 4:3 botanical cafe photograph</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tooleora.online/assets/previews/botanical-cafe-crop-16x9-640.webp</image:loc>
+      <image:title>Actual 16:9 center-cropped botanical cafe photograph</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tooleora.online/images/diagrams/aspect-ratio-comparison.svg</image:loc>
+      <image:title>Proportional visual guide comparing 16:9, 4:3, 1:1, 4:5, and 9:16 aspect ratios</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.tooleora.online/tools/jpg-to-pdf</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.tooleora.online/images/pdf/jpg-to-pdf-layout.svg</image:loc>
+      <image:title>JPG to PDF diagram showing three ordered JPEG photos fitted proportionally onto A4 or Letter PDF pages</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.tooleora.online/tools/png-to-pdf</loc>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://www.tooleora.online/images/pdf/png-to-pdf-layout.svg</image:loc>
+      <image:title>PNG to PDF diagram showing a screenshot and transparent PNG graphic placed onto white PDF pages</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.tooleora.online/tools/pdf-metadata-viewer</loc>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://www.tooleora.online/images/pdf/pdf-metadata-viewer-fields.svg</image:loc>
+      <image:title>PDF Metadata Viewer diagram illustrating Title, Author, Keywords, Creator, Producer, and date fields</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.tooleora.online/tools/percentage-increase-calculator</loc>
@@ -280,6 +505,10 @@
     <loc>https://www.tooleora.online/tools/date-difference-calculator</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.tooleora.online/images/diagrams/date-difference-timeline.svg</image:loc>
+      <image:title>Date difference timeline comparing 9 elapsed days exclusive versus 10 total dates inclusive from March 1 to March 10</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.tooleora.online/tools/reading-time-calculator</loc>
@@ -310,16 +539,28 @@
     <loc>https://www.tooleora.online/tools/base64-encoder-decoder</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.tooleora.online/images/diagrams/json-base64-encoding-flow.svg</image:loc>
+      <image:title>Workflow comparing JSON formatting, Base64 UTF-8 encoding of Hello! to SGVsbG8h, and URL percent-encoding</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.tooleora.online/tools/url-encoder-decoder</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.tooleora.online/images/diagrams/json-base64-encoding-flow.svg</image:loc>
+      <image:title>Developer encoding reference showing JSON formatting, Base64 encoding, and URL percent-encoding of spaces and ampersands</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.tooleora.online/tools/json-formatter</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.tooleora.online/images/diagrams/json-base64-encoding-flow.svg</image:loc>
+      <image:title>Diagram distinguishing JSON syntax formatting, Base64 text encoding, and URL percent-encoding</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.tooleora.online/tools/color-converter</loc>
@@ -340,26 +581,46 @@
     <loc>https://www.tooleora.online/tools/merge-pdf</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.tooleora.online/images/pdf/merge-pdf-page-order.svg</image:loc>
+      <image:title>Merge PDF diagram combining Document A pages 1 to 2 and Document B pages 1 to 2 into a 4-page PDF in sequence</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.tooleora.online/tools/split-pdf</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.tooleora.online/images/pdf/split-pdf-page-ranges.svg</image:loc>
+      <image:title>Split PDF diagram dividing a 6-page document into page ranges 1 to 2, 3 to 4, and 5 to 6</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.tooleora.online/tools/rotate-pdf</loc>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://www.tooleora.online/images/pdf/rotate-pdf-orientation.svg</image:loc>
+      <image:title>Rotate PDF orientation diagram comparing 0, 90 clockwise, 180 inverted, and 270 degree counter-clockwise page boxes</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.tooleora.online/tools/pdf-page-counter</loc>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://www.tooleora.online/images/pdf/pdf-page-counter-overview.svg</image:loc>
+      <image:title>PDF Page Counter diagram reading PDF page tree count, orientation mix, and MediaBox dimensions</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.tooleora.online/tools/cgpa-calculator</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.tooleora.online/images/diagrams/cgpa-credit-weighted-example.svg</image:loc>
+      <image:title>Two-semester credit-weighted CGPA diagram calculating 116.4 quality points divided by 33 credits equals approximately 3.53</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.tooleora.online/tools/grade-calculator</loc>
@@ -370,6 +631,10 @@
     <loc>https://www.tooleora.online/tools/fraction-calculator</loc>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://www.tooleora.online/images/diagrams/fraction-ratio-visual.svg</image:loc>
+      <image:title>Fraction addition bar model converting 3/4 to 15/20 and 2/5 to 8/20 for a sum of 23/20</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.tooleora.online/tools/ratio-calculator</loc>
@@ -415,5 +680,9 @@
     <loc>https://www.tooleora.online/tools/image-dpi-checker</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.tooleora.online/images/diagrams/image-dpi-print-relationship.svg</image:loc>
+      <image:title>Diagram showing how 2400 by 1800 pixels print at 8 by 6 inches (300 PPI), 16 by 12 inches (150 PPI), and 33.3 by 25 inches (72 PPI)</image:title>
+    </image:image>
   </url>
 </urlset>

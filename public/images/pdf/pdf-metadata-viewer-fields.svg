@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 250" width="960" height="250" fill="none" role="img" aria-labelledby="t-pm d-pm">
+  <title id="t-pm">PDF Metadata Viewer showing embedded document information dictionary fields</title>
+  <desc id="d-pm">Illustration of standard PDF metadata fields read inside the browser: Title, Author, Subject, Creator application, PDF Producer, CreationDate, and ModDate.</desc>
+  <rect width="960" height="250" rx="20" fill="#F5F8FF" stroke="#DBEAFE" stroke-width="2" />
+  <g transform="translate(30, 28)">
+    <rect width="900" height="194" rx="14" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.5" />
+    <text x="24" y="32" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#0866FF">EMBEDDED PDF INFO DICTIONARY (/Info)</text>
+    <text x="876" y="32" text-anchor="end" font-family="system-ui, sans-serif" font-size="11" fill="#374151">Read-only inspection inside your browser</text>
+    <line x1="24" y1="44" x2="876" y2="44" stroke="#E5E7EB" />
+    <g transform="translate(24, 58)">
+      <rect width="272" height="54" rx="8" fill="#F7F9FC" stroke="#E5E7EB" />
+      <text x="14" y="21" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#0866FF">Title &amp; Subject</text>
+      <text x="14" y="40" font-family="system-ui, sans-serif" font-size="12" fill="#111111">Annual Report 2026 — Finance</text>
+    </g>
+    <g transform="translate(314, 58)">
+      <rect width="272" height="54" rx="8" fill="#F7F9FC" stroke="#E5E7EB" />
+      <text x="14" y="21" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#0866FF">Author</text>
+      <text x="14" y="40" font-family="system-ui, sans-serif" font-size="12" fill="#111111">Example Document Owner</text>
+    </g>
+    <g transform="translate(604, 58)">
+      <rect width="272" height="54" rx="8" fill="#F7F9FC" stroke="#E5E7EB" />
+      <text x="14" y="21" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#0866FF">Keywords</text>
+      <text x="14" y="40" font-family="system-ui, sans-serif" font-size="12" fill="#111111">summary, charts, archive</text>
+    </g>
+    <g transform="translate(24, 124)">
+      <rect width="272" height="54" rx="8" fill="#EFF5FF" stroke="#BFDBFE" />
+      <text x="14" y="21" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#1D4ED8">Creator &amp; Producer</text>
+      <text x="14" y="40" font-family="system-ui, sans-serif" font-size="12" fill="#111111">Source app &amp; PDF export engine</text>
+    </g>
+    <g transform="translate(314, 124)">
+      <rect width="272" height="54" rx="8" fill="#EFF5FF" stroke="#BFDBFE" />
+      <text x="14" y="21" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#1D4ED8">Created &amp; Modified Dates</text>
+      <text x="14" y="40" font-family="ui-monospace, monospace" font-size="11.5" fill="#111111">CreationDate / ModDate</text>
+    </g>
+    <g transform="translate(604, 124)">
+      <rect width="272" height="54" rx="8" fill="#ECFDF5" stroke="#A7F3D0" />
+      <text x="14" y="21" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#16A34A">Structural Stats</text>
+      <text x="14" y="40" font-family="system-ui, sans-serif" font-size="12" fill="#111111">Page count, file bytes &amp; version</text>
+    </g>
+  </g>
+</svg>

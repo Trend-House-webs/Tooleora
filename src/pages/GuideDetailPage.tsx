@@ -27,6 +27,195 @@ interface GuideDetailPageProps {
   guide: GuideItem;
 }
 
+function renderGuideSectionFigure(guideSlug: string, sectionId: string) {
+  if (guideSlug === 'how-to-compress-images-online' && sectionId === 'understand-what-compression-changes') {
+    return (
+      <figure className="mt-6 rounded-2xl bg-[#F7F9FC] border border-[#E5E7EB] p-4 space-y-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div className="space-y-1.5">
+            <div className="flex justify-between text-[11px] font-bold text-[#374151]">
+              <span>Original JPEG Fixture</span>
+              <span className="font-mono">1,086,930 B (1376 × 768)</span>
+            </div>
+            <img
+              src="/assets/previews/alpine-lake-original-preview-640.webp"
+              srcSet="/assets/previews/alpine-lake-original-preview-480.webp 480w, /assets/previews/alpine-lake-original-preview-640.webp 640w, /assets/previews/alpine-lake-original-preview-960.webp 960w"
+              sizes="(max-width: 640px) 100vw, 45vw"
+              alt="Display preview of the original 1.04 MB alpine lake JPEG photograph"
+              loading="lazy"
+              decoding="async"
+              width={640}
+              height={357}
+              className="w-full h-auto rounded-xl border border-[#E5E7EB]"
+            />
+          </div>
+          <div className="space-y-1.5">
+            <div className="flex justify-between text-[11px] font-bold text-[#16A34A]">
+              <span>WebP Quality 75 Output</span>
+              <span className="font-mono">190,810 B (−82.4%)</span>
+            </div>
+            <img
+              src="/assets/previews/alpine-lake-compressed-q75-640.webp"
+              srcSet="/assets/previews/alpine-lake-compressed-q75-480.webp 480w, /assets/previews/alpine-lake-compressed-q75-640.webp 640w, /assets/previews/alpine-lake-compressed-q75-960.webp 960w"
+              sizes="(max-width: 640px) 100vw, 45vw"
+              alt="Quality 75 WebP compressed preview of the same alpine lake photograph"
+              loading="lazy"
+              decoding="async"
+              width={640}
+              height={357}
+              className="w-full h-auto rounded-xl border border-[#16A34A]/40"
+            />
+          </div>
+        </div>
+        <figcaption className="text-xs text-[#374151] text-center">
+          Measured full-resolution comparison: the original 1,086,930 B JPEG drops to 236,843 B as Q75 JPEG (−78.2%) or 190,810 B as Q75 WebP (−82.4%) at identical 1376 × 768 dimensions.
+        </figcaption>
+      </figure>
+    );
+  }
+
+  if (guideSlug === 'jpg-vs-png-vs-webp' && sectionId === 'compare-the-formats') {
+    return (
+      <figure className="mt-6 rounded-2xl bg-[#F7F9FC] border border-[#E5E7EB] p-3.5 sm:p-4 space-y-2">
+        <img
+          src="/images/diagrams/image-format-comparison-jpg-png-webp.svg"
+          alt="Side-by-side comparison chart of JPG, PNG, and WebP compression types, alpha transparency support, and best use cases"
+          loading="lazy"
+          decoding="async"
+          width={960}
+          height={280}
+          className="w-full h-auto rounded-xl border border-[#E5E7EB] bg-[#F5F8FF]"
+        />
+        <figcaption className="text-xs text-[#374151] text-center">
+          Quick reference summarizing compression, transparency support, and ideal format fit across JPG, PNG, and WebP.
+        </figcaption>
+      </figure>
+    );
+  }
+
+  if (guideSlug === 'how-to-resize-an-image-without-losing-quality' && sectionId === 'resizing-vs-cropping') {
+    return (
+      <figure className="mt-6 rounded-2xl bg-[#F7F9FC] border border-[#E5E7EB] p-4 space-y-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-center">
+          <div className="space-y-1.5">
+            <div className="flex justify-between text-[11px] font-bold text-[#0866FF]">
+              <span>Resized (Keeps Full Scene)</span>
+              <span className="font-mono">480 × 358 px (4:3)</span>
+            </div>
+            <img
+              src="/assets/previews/botanical-cafe-resized-480.webp"
+              alt="Botanical cafe photograph resized proportionally from 960 by 717 to 480 by 358 pixels keeping the full scene"
+              loading="lazy"
+              decoding="async"
+              width={480}
+              height={358}
+              className="w-full h-auto rounded-xl border border-[#0866FF]/40"
+            />
+          </div>
+          <div className="space-y-1.5">
+            <div className="flex justify-between text-[11px] font-bold text-[#4F46E5]">
+              <span>Cropped (Changes Ratio)</span>
+              <span className="font-mono">480 × 480 px (1:1)</span>
+            </div>
+            <div className="flex justify-center bg-white rounded-xl border border-[#E5E7EB] p-2">
+              <img
+                src="/assets/previews/botanical-cafe-crop-1x1-480.webp"
+                alt="Botanical cafe photograph cropped to a 1:1 square ratio removing side edges"
+                loading="lazy"
+                decoding="async"
+                width={480}
+                height={480}
+                className="max-h-56 w-auto rounded-lg"
+              />
+            </div>
+          </div>
+        </div>
+        <figcaption className="text-xs text-[#374151] text-center">
+          Resizing shrinks the whole frame proportionally; cropping trims outer edges to hit a different aspect ratio such as 1:1 square.
+        </figcaption>
+      </figure>
+    );
+  }
+
+  if (guideSlug === 'how-to-convert-images-to-pdf' && sectionId === 'organize-source-images') {
+    return (
+      <figure className="mt-6 rounded-2xl bg-[#F7F9FC] border border-[#E5E7EB] p-3.5 sm:p-4 space-y-2">
+        <img
+          src="/images/pdf/jpg-to-pdf-layout.svg"
+          alt="Diagram showing ordered JPG source images arranged onto fitted A4 or Letter PDF pages"
+          loading="lazy"
+          decoding="async"
+          width={960}
+          height={250}
+          className="w-full h-auto rounded-xl border border-[#E5E7EB] bg-[#F5F8FF]"
+        />
+        <figcaption className="text-xs text-[#374151] text-center">
+          Arrange pages in final reading order before converting so every photo lands proportionally on its intended PDF sheet.
+        </figcaption>
+      </figure>
+    );
+  }
+
+  if (guideSlug === 'how-to-calculate-gpa-and-cgpa' && sectionId === 'calculate-semester-gpa') {
+    return (
+      <figure className="mt-6 rounded-2xl bg-[#F7F9FC] border border-[#E5E7EB] p-3.5 sm:p-4 space-y-2">
+        <img
+          src="/images/diagrams/gpa-credit-weighted-example.svg"
+          alt="Visual breakdown of semester GPA calculation: Mathematics 12.0 plus English 9.0 plus Computing 14.8 divided by 10 credits equals 3.58"
+          loading="lazy"
+          decoding="async"
+          width={960}
+          height={270}
+          className="w-full h-auto rounded-xl border border-[#E5E7EB] bg-[#F5F8FF]"
+        />
+        <figcaption className="text-xs text-[#374151] text-center">
+          Visual walkthrough of the credit-weighted table above: 35.8 total quality points ÷ 10 credits = 3.58 GPA.
+        </figcaption>
+      </figure>
+    );
+  }
+
+  if (guideSlug === 'how-to-calculate-gpa-and-cgpa' && sectionId === 'calculate-cgpa-across-semesters') {
+    return (
+      <figure className="mt-6 rounded-2xl bg-[#F7F9FC] border border-[#E5E7EB] p-3.5 sm:p-4 space-y-2">
+        <img
+          src="/images/diagrams/cgpa-credit-weighted-example.svg"
+          alt="Two-semester credit-weighted CGPA example: 48.0 plus 68.4 quality points divided by 33 credits equals approximately 3.53"
+          loading="lazy"
+          decoding="async"
+          width={960}
+          height={250}
+          className="w-full h-auto rounded-xl border border-[#E5E7EB] bg-[#F5F8FF]"
+        />
+        <figcaption className="text-xs text-[#374151] text-center">
+          Weighting each term by its credit hours yields ≈ 3.53 CGPA rather than a simple unweighted average of 3.50.
+        </figcaption>
+      </figure>
+    );
+  }
+
+  if (guideSlug === 'json-formatting-and-base64-encoding-guide' && sectionId === 'what-base64-encoding-does') {
+    return (
+      <figure className="mt-6 rounded-2xl bg-[#F7F9FC] border border-[#E5E7EB] p-3.5 sm:p-4 space-y-2">
+        <img
+          src="/images/diagrams/json-base64-encoding-flow.svg"
+          alt="Diagram contrasting JSON syntax formatting, Base64 UTF-8 text encoding, and URL percent-encoding"
+          loading="lazy"
+          decoding="async"
+          width={960}
+          height={250}
+          className="w-full h-auto rounded-xl border border-[#E5E7EB] bg-[#F5F8FF]"
+        />
+        <figcaption className="text-xs text-[#374151] text-center">
+          Choose the right transform for your task: format JSON for readability, Base64 for ASCII-safe bytes, or URL-encode reserved query characters.
+        </figcaption>
+      </figure>
+    );
+  }
+
+  return null;
+}
+
 export function GuideDetailPage({ guide }: GuideDetailPageProps) {
   const articleSchema = {
     '@context': 'https://schema.org',
@@ -405,6 +594,9 @@ export function GuideDetailPage({ guide }: GuideDetailPageProps) {
                 </div>
               </div>
             )}
+
+            {/* Original Educational Visual Comparison / Diagram */}
+            {renderGuideSectionFigure(guide.slug, section.id)}
           </section>
         ))}
 

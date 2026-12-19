@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 220" width="960" height="220" fill="none" role="img" aria-labelledby="t-dd d-dd">
+  <title id="t-dd">Calendar date difference timeline showing exclusive versus inclusive day counts</title>
+  <desc id="d-dd">Timeline from March 1 to March 10 showing 9 days exclusive and 10 days when both start and end dates are counted inclusively.</desc>
+  <rect width="960" height="220" rx="20" fill="#F5F8FF" stroke="#DBEAFE" stroke-width="2" />
+  <text x="480" y="34" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#111111">Exclusive vs. Inclusive Day Count Example (Mar 1 to Mar 10)</text>
+  <g transform="translate(60, 62)">
+    <line x1="20" y1="34" x2="820" y2="34" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round" />
+    <line x1="20" y1="34" x2="820" y2="34" stroke="#0866FF" stroke-width="6" stroke-linecap="round" />
+    <circle cx="20" cy="34" r="10" fill="#0866FF" />
+    <circle cx="820" cy="34" r="10" fill="#16A34A" />
+    <text x="20" y="66" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#111111">Start: Mar 1</text>
+    <text x="820" y="66" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#111111">End: Mar 10</text>
+    <rect x="80" y="84" width="320" height="50" rx="10" fill="#FFFFFF" stroke="#BFDBFE" />
+    <text x="240" y="106" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#0866FF">Standard (Exclude End Day): 9 days</text>
+    <text x="240" y="124" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#374151">10 − 1 = 9 elapsed calendar days</text>
+    <rect x="440" y="84" width="320" height="50" rx="10" fill="#ECFDF5" stroke="#A7F3D0" />
+    <text x="600" y="106" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#16A34A">Inclusive (Include End Day): 10 days</text>
+    <text x="600" y="124" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#374151">(10 − 1) + 1 = 10 total dates</text>
+  </g>
+</svg>

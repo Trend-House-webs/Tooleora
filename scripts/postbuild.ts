@@ -33,7 +33,7 @@ import { ImageCompressorPage } from '../src/pages/ImageCompressorPage.tsx';
 import { getSyncToolWorkspace } from '../src/utils/toolWorkspaceSsr.tsx';
 import { TOOLS, CATEGORIES } from '../src/data/tools.ts';
 import { GUIDES } from '../src/data/guides.ts';
-import { SITE_URL, SITE_DESCRIPTION, OG_IMAGES, getCategoryOgImage, BRAND_SAME_AS, FOUNDER_PERSON_SCHEMA } from '../src/config/site.ts';
+import { SITE_URL, SITE_DESCRIPTION, OG_IMAGES, getCategoryOgImage, getOgImageAlt, BRAND_SAME_AS, FOUNDER_PERSON_SCHEMA } from '../src/config/site.ts';
 
 interface PageMetadata {
   path: string;
@@ -41,6 +41,7 @@ interface PageMetadata {
   description: string;
   ogType?: 'website' | 'article';
   ogImage?: string;
+  ogImageAlt?: string;
   noindex?: boolean;
   schema?: Record<string, any> | Array<Record<string, any>>;
   priority?: string;
@@ -410,11 +411,23 @@ function customizeHtml(html: string, page: PageMetadata, bodyContent?: string): 
     `<meta property="og:description" content="${escapeHtml(page.description)}" />`
   );
 
-  // Replace og:image
+  // Replace og:image & og:image:alt
+  const ogImageAltText = page.ogImageAlt || getOgImageAlt(ogImageUrl);
   updated = updated.replace(
     /<meta property="og:image" content=".*?" \/>/,
     `<meta property="og:image" content="${ogImageUrl}" />`
   );
+  if (updated.includes('property="og:image:alt"')) {
+    updated = updated.replace(
+      /<meta property="og:image:alt" content=".*?" \/>/,
+      `<meta property="og:image:alt" content="${escapeHtml(ogImageAltText)}" />`
+    );
+  } else {
+    updated = updated.replace(
+      /<meta property="og:image:height" content=".*?" \/>/,
+      `$&\n    <meta property="og:image:alt" content="${escapeHtml(ogImageAltText)}" />`
+    );
+  }
 
   // Replace twitter:card
   updated = updated.replace(
@@ -434,11 +447,22 @@ function customizeHtml(html: string, page: PageMetadata, bodyContent?: string): 
     `<meta name="twitter:description" content="${escapeHtml(page.description)}" />`
   );
 
-  // Replace twitter:image
+  // Replace twitter:image & twitter:image:alt
   updated = updated.replace(
     /<meta name="twitter:image" content=".*?" \/>/,
     `<meta name="twitter:image" content="${ogImageUrl}" />`
   );
+  if (updated.includes('name="twitter:image:alt"')) {
+    updated = updated.replace(
+      /<meta name="twitter:image:alt" content=".*?" \/>/,
+      `<meta name="twitter:image:alt" content="${escapeHtml(ogImageAltText)}" />`
+    );
+  } else {
+    updated = updated.replace(
+      /<meta name="twitter:image" content=".*?" \/>/,
+      `$&\n    <meta name="twitter:image:alt" content="${escapeHtml(ogImageAltText)}" />`
+    );
+  }
 
   // Inject or replace JSON-LD Schema
   const existingSchemaRegex = /<script id="seo-structured-data" type="application\/ld\+json">[\s\S]*?<\/script>/;
@@ -599,27 +623,95 @@ try {
 const notFoundHtml = customizeHtml(baseHtml, notFoundPage, notFoundBody);
 fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml);
 
-// Generate valid XML Sitemap directly from the registry (emit <lastmod> only where an explicit date exists)
-const sitemapUrls: Array<{ loc: string; lastmod?: string; changefreq: string; priority: string }> = [
-  { loc: `${SITE_URL}/`, changefreq: 'daily', priority: '1.0' },
-  ...allPages.map((p) => ({
-    loc: `${SITE_URL}/${p.path}`,
-    lastmod: p.lastmod,
-    changefreq: p.changefreq || 'weekly',
-    priority: p.priority || '0.7',
-  })),
+function decodeHtmlEntities(str: string): string {
+  return str
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&#x27;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>');
+}
+
+function escapeXml(str: string): string {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+function extractSitemapImagesFromHtml(html: string): Array<{ loc: string; title?: string }> {
+  const seen = new Set<string>();
+  const images: Array<{ loc: string; title?: string }> = [];
+  const imgRegex = /<img\b([^>]*)>/gi;
+  let match: RegExpExecArray | null;
+  while ((match = imgRegex.exec(html)) !== null) {
+    const attrs = match[1];
+    const srcMatch = attrs.match(/\bsrc="([^"]+)"/i);
+    if (!srcMatch) continue;
+    const rawSrc = decodeHtmlEntities(srcMatch[1]).trim();
+    // Skip non-local, data, blob, favicon, logo, and ad URLs
+    if (!rawSrc.startsWith('/') || rawSrc.startsWith('//')) continue;
+    if (/^\/(favicon|apple-touch-icon|brand\/)/i.test(rawSrc)) continue;
+    // Skip empty alt (decorative images)
+    const altMatch = attrs.match(/\balt="([^"]*)"/i);
+    const altText = altMatch ? decodeHtmlEntities(altMatch[1]).trim() : '';
+    if (!altText) continue;
+    // Verify image file exists on disk in dist/
+    const diskPath = path.join(distDir, rawSrc.replace(/^\/+/, ''));
+    if (!fs.existsSync(diskPath) || !fs.statSync(diskPath).isFile()) continue;
+    const absUrl = `${SITE_URL}${rawSrc}`;
+    if (seen.has(absUrl)) continue;
+    seen.add(absUrl);
+    images.push({ loc: absUrl, title: altText.slice(0, 140) });
+  }
+  return images;
+}
+
+// Generate valid XML Sitemap with Google Image Sitemap extension directly from rendered dist/ HTML
+const homepageImages = extractSitemapImagesFromHtml(homepageHtml);
+const sitemapUrls: Array<{
+  loc: string;
+  lastmod?: string;
+  changefreq: string;
+  priority: string;
+  images: Array<{ loc: string; title?: string }>;
+}> = [
+  { loc: `${SITE_URL}/`, changefreq: 'daily', priority: '1.0', images: homepageImages },
+  ...allPages.map((p) => {
+    const htmlFile = path.join(distDir, p.path, 'index.html');
+    const htmlContent = fs.existsSync(htmlFile) ? fs.readFileSync(htmlFile, 'utf8') : '';
+    return {
+      loc: `${SITE_URL}/${p.path}`,
+      lastmod: p.lastmod,
+      changefreq: p.changefreq || 'weekly',
+      priority: p.priority || '0.7',
+      images: extractSitemapImagesFromHtml(htmlContent),
+    };
+  }),
 ];
 
+const totalSitemapImages = sitemapUrls.reduce((acc, u) => acc + u.images.length, 0);
+
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${sitemapUrls
-  .map(
-    (u) => `  <url>
+  .map((u) => {
+    const imageNodes = u.images
+      .map(
+        (img) => `\n    <image:image>
+      <image:loc>${escapeXml(img.loc)}</image:loc>${img.title ? `\n      <image:title>${escapeXml(img.title)}</image:title>` : ''}
+    </image:image>`
+      )
+      .join('');
+    return `  <url>
     <loc>${u.loc}</loc>${u.lastmod ? `\n    <lastmod>${u.lastmod}</lastmod>` : ''}
     <changefreq>${u.changefreq}</changefreq>
-    <priority>${u.priority}</priority>
-  </url>`
-  )
+    <priority>${u.priority}</priority>${imageNodes}
+  </url>`;
+  })
   .join('\n')}
 </urlset>
 `;
@@ -638,4 +730,4 @@ if (fs.existsSync(path.join(publicDir, 'llms.txt'))) {
 }
 
 console.log(`Generated static routes: ${generatedCount} pages + 404.html in dist.`);
-console.log(`Generated sitemap.xml with ${sitemapUrls.length} verified production URLs in public/ and dist/.`);
+console.log(`Generated sitemap.xml with ${sitemapUrls.length} verified production URLs and ${totalSitemapImages} image entries in public/ and dist/.`);

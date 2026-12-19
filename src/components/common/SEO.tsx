@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { getCanonicalUrl, DEFAULT_OG_IMAGE, OG_IMAGES, getCategoryOgImage } from '../../config/site';
+import { getCanonicalUrl, DEFAULT_OG_IMAGE, OG_IMAGES, getCategoryOgImage, getOgImageAlt } from '../../config/site';
 
 export interface SEOProps {
   title: string;
@@ -7,6 +7,7 @@ export interface SEOProps {
   canonicalPath: string;
   ogType?: 'website' | 'article';
   ogImage?: string;
+  ogImageAlt?: string;
   noindex?: boolean;
   schema?: Record<string, any> | Array<Record<string, any>>;
 }
@@ -47,6 +48,7 @@ export function SEO({
   canonicalPath,
   ogType = 'website',
   ogImage,
+  ogImageAlt,
   noindex = false,
   schema,
 }: SEOProps) {
@@ -80,6 +82,7 @@ export function SEO({
 
     const canonicalUrl = getCanonicalUrl(canonicalPath);
     const socialImage = ogImage || resolveDefaultOgImage(canonicalPath);
+    const socialImageAlt = ogImageAlt || getOgImageAlt(socialImage);
 
     // 2. Primary Meta & Canonical Tags
     setMeta('name', 'description', description);
@@ -101,12 +104,14 @@ export function SEO({
     setMeta('property', 'og:image', socialImage);
     setMeta('property', 'og:image:width', '1200');
     setMeta('property', 'og:image:height', '630');
+    setMeta('property', 'og:image:alt', socialImageAlt);
 
     // 4. Twitter Card Tags
     setMeta('name', 'twitter:card', 'summary_large_image');
     setMeta('name', 'twitter:title', title);
     setMeta('name', 'twitter:description', description);
     setMeta('name', 'twitter:image', socialImage);
+    setMeta('name', 'twitter:image:alt', socialImageAlt);
 
     // 5. Schema.org Structured Data
     let scriptTag = document.getElementById('seo-structured-data') as HTMLScriptElement | null;
@@ -127,7 +132,7 @@ export function SEO({
         setMeta('name', 'robots', 'index, follow');
       }
     };
-  }, [title, description, canonicalPath, ogType, ogImage, noindex, serializedSchema]);
+  }, [title, description, canonicalPath, ogType, ogImage, ogImageAlt, noindex, serializedSchema]);
 
   return null;
 }

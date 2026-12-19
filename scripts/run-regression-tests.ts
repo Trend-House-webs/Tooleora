@@ -870,9 +870,10 @@ const imgCompAdIdx = imgCompHtml.indexOf('class="adsbygoogle"');
 const imgCompFaqIdx = imgCompHtml.indexOf('id="tool-faq-heading"');
 assert(
   'Redesign Verification',
-  'Image Compressor landing page renders real sample demonstration, <details> FAQs, and AdSense below FAQs',
+  'Image Compressor landing page renders lightweight WebP preview, real Q75 output, <details> FAQs, and AdSense below FAQs',
   imgCompHtml.includes('Real Compression Demonstration') &&
-    imgCompHtml.includes('/assets/sample-alpine-lake.jpg') &&
+    imgCompHtml.includes('/assets/previews/alpine-lake-original-preview-640.webp') &&
+    imgCompHtml.includes('/assets/previews/alpine-lake-compressed-q75-640.webp') &&
     imgCompHtml.includes('<details') &&
     imgCompFaqIdx !== -1 &&
     imgCompAdIdx > imgCompFaqIdx
@@ -1110,6 +1111,141 @@ assert(
   'Hydration Determinism',
   'SSR output is byte-for-byte identical across TZ=UTC, TZ=America/New_York, and TZ=Asia/Tokyo on all time/random/storage-sensitive routes',
   tzDeterministic
+);
+
+// -------------------------------------------------------------
+// Suite 14: Image SEO, Asset Integrity, OG Alt & Image Sitemap
+// -------------------------------------------------------------
+const orphanDeleted =
+  !fs.existsSync(path.join('public', 'assets', 'aistudio', 'ImageZip_Online_Image_Compressor_Landing_Page_628f0c69.png')) &&
+  !fs.existsSync(path.join(distDir, 'assets', 'aistudio', 'ImageZip_Online_Image_Compressor_Landing_Page_628f0c69.png'));
+assert(
+  'Image SEO',
+  'Unreferenced 1.74 MB orphan ImageZip PNG is removed from public/ and dist/',
+  orphanDeleted
+);
+
+// Check all 82 routes for og:image:alt, twitter:image:alt, and valid <img> tags + existing src/srcset files
+const allDistHtmlFiles: string[] = [];
+function collectHtml(dir: string) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) collectHtml(full);
+    else if (entry.name === 'index.html') allDistHtmlFiles.push(full);
+  }
+}
+collectHtml(distDir);
+
+const missingOgAltRoutes: string[] = [];
+const invalidImgIssues: string[] = [];
+const checkedAssets = new Set<string>();
+const magicMismatch: string[] = [];
+
+function checkAssetMagic(webPath: string) {
+  if (checkedAssets.has(webPath)) return;
+  checkedAssets.add(webPath);
+  const full = path.join(distDir, webPath.replace(/^\/+/, ''));
+  if (!fs.existsSync(full)) {
+    invalidImgIssues.push(`MISSING:${webPath}`);
+    return;
+  }
+  const buf = fs.readFileSync(full);
+  const ext = path.extname(webPath).toLowerCase();
+  if (ext === '.jpg' || ext === '.jpeg') {
+    if (!(buf[0] === 0xff && buf[1] === 0xd8)) magicMismatch.push(webPath);
+  } else if (ext === '.png') {
+    if (!(buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47)) magicMismatch.push(webPath);
+  } else if (ext === '.webp') {
+    if (!(buf.subarray(0, 4).toString('ascii') === 'RIFF' && buf.subarray(8, 12).toString('ascii') === 'WEBP')) magicMismatch.push(webPath);
+  } else if (ext === '.bmp') {
+    if (!(buf[0] === 0x42 && buf[1] === 0x4d)) magicMismatch.push(webPath);
+  } else if (ext === '.svg') {
+    if (!buf.toString('utf8').includes('<svg')) magicMismatch.push(webPath);
+  }
+}
+
+let verifiedImgCount = 0;
+let verifiedSrcsetCount = 0;
+for (const file of allDistHtmlFiles) {
+  const html = fs.readFileSync(file, 'utf8');
+  if (!/property="og:image:alt" content="[^"]+"/i.test(html) || !/name="twitter:image:alt" content="[^"]+"/i.test(html)) {
+    missingOgAltRoutes.push(file);
+  }
+  const imgs = [...html.matchAll(/<img\b([^>]*)>/gi)];
+  for (const m of imgs) {
+    verifiedImgCount++;
+    const attrs = m[1];
+    const src = (attrs.match(/\bsrc="([^"]*)"/i) || [])[1] || '';
+    const alt = attrs.match(/\balt="([^"]*)"/i);
+    const w = (attrs.match(/\bwidth="([^"]*)"/i) || [])[1] || '';
+    const h = (attrs.match(/\bheight="([^"]*)"/i) || [])[1] || '';
+    const loading = (attrs.match(/\bloading="([^"]*)"/i) || [])[1] || '';
+    const decoding = (attrs.match(/\bdecoding="([^"]*)"/i) || [])[1] || '';
+    if (!src.startsWith('/')) invalidImgIssues.push(`BAD_SRC:${file}:${src}`);
+    else checkAssetMagic(src);
+    if (!alt || alt[1].trim().length === 0) invalidImgIssues.push(`EMPTY_ALT:${file}:${src}`);
+    if (!w || !h) invalidImgIssues.push(`NO_WH:${file}:${src}`);
+    if (loading !== 'lazy') invalidImgIssues.push(`NOT_LAZY:${file}:${src}`);
+    if (decoding !== 'async') invalidImgIssues.push(`NO_ASYNC:${file}:${src}`);
+    const srcsetMatch = attrs.match(/\bsrcSet="([^"]+)"|\bsrcset="([^"]+)"/i);
+    if (srcsetMatch) {
+      verifiedSrcsetCount++;
+      const list = (srcsetMatch[1] || srcsetMatch[2]).split(',');
+      for (const candidate of list) {
+        const u = candidate.trim().split(/\s+/)[0];
+        if (u.startsWith('/')) checkAssetMagic(u);
+      }
+    }
+  }
+}
+
+assert(
+  'Image SEO',
+  'All 82 routes include og:image:alt and twitter:image:alt metadata',
+  allDistHtmlFiles.length === 82 && missingOgAltRoutes.length === 0,
+  `Missing: ${missingOgAltRoutes.slice(0, 5).join(', ')}`
+);
+
+assert(
+  'Image SEO',
+  'All prerendered <img> tags have valid local assets, matching file magic bytes, alt, width/height, lazy loading, and async decoding',
+  verifiedImgCount >= 45 && verifiedSrcsetCount >= 8 && invalidImgIssues.length === 0 && magicMismatch.length === 0,
+  `imgs=${verifiedImgCount}, srcset=${verifiedSrcsetCount}, issues=${invalidImgIssues.slice(0, 5).join(',')}, magic=${magicMismatch.join(',')}`
+);
+
+// Verify truthful before/after image pairings & real transformed assets
+const flipHtml = fs.readFileSync(path.join(distDir, 'tools', 'flip-image', 'index.html'), 'utf8');
+const rotateHtml = fs.readFileSync(path.join(distDir, 'tools', 'rotate-image', 'index.html'), 'utf8');
+const reducerHtml = fs.readFileSync(path.join(distDir, 'tools', 'photo-size-reducer', 'index.html'), 'utf8');
+const pngToWebpHtml = fs.readFileSync(path.join(distDir, 'tools', 'png-to-webp', 'index.html'), 'utf8');
+const bmpToJpgHtml = fs.readFileSync(path.join(distDir, 'tools', 'bmp-to-jpg', 'index.html'), 'utf8');
+assert(
+  'Image SEO',
+  'Flip, Rotate, Size Reducer (<50 KB), PNG->WebP (alpha), and BMP->JPG render distinct real output images',
+  flipHtml.includes('architectural-facade-flipped-h-480.webp') &&
+    rotateHtml.includes('architectural-facade-rotated-90-480.webp') &&
+    reducerHtml.includes('coastal-arch-under-50kb.jpg') &&
+    fs.statSync(path.join(distDir, 'assets', 'previews', 'coastal-arch-under-50kb.jpg')).size <= 50000 &&
+    pngToWebpHtml.includes('transparent-badge-to-webp-alpha.webp') &&
+    bmpToJpgHtml.includes('product-watch-bmp-to-jpg.jpg')
+);
+
+// Verify Google-compatible Image Sitemap entries exist and resolve to real files in dist/
+const imageSitemapXml = fs.readFileSync(path.join(distDir, 'sitemap.xml'), 'utf8');
+const imgLocs = [...imageSitemapXml.matchAll(/<image:loc>(https:\/\/www\.tooleora\.online\/[^<]+)<\/image:loc>/g)].map((m) => m[1]);
+const brokenImgLocs = imgLocs.filter((loc) => {
+  const rel = loc.replace('https://www.tooleora.online/', '');
+  return !fs.existsSync(path.join(distDir, rel));
+});
+const hasDuplicateExcluded = imgLocs.some((loc) => /favicon|apple-touch-icon|\/brand\//i.test(loc));
+assert(
+  'Image SEO',
+  'sitemap.xml includes xmlns:image and valid absolute image:loc URLs matching real dist/ content images',
+  imageSitemapXml.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"') &&
+    imgLocs.length >= 30 &&
+    brokenImgLocs.length === 0 &&
+    !hasDuplicateExcluded,
+  `imgLocs=${imgLocs.length}, broken=${brokenImgLocs.join(',')}`
 );
 
 // -------------------------------------------------------------
