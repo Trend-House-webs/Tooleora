@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Copy, Check, Plus, Trash2, AlertCircle } from 'lucide-react';
+import { Copy, Check, GraduationCap, Plus, Trash2 } from 'lucide-react';
 
 interface SubjectEntry {
   id: string;
@@ -27,22 +27,18 @@ export function MarksPercentageCalc() {
   const [copied, setCopied] = useState<boolean>(false);
 
   // Single calculation
-  const sObtained = parseFloat(obtainedMarks);
-  const sTotal = parseFloat(maxMarks);
-  const isSingleValid = !isNaN(sObtained) && !isNaN(sTotal) && sObtained >= 0 && sTotal > 0;
-  const singlePct = isSingleValid ? (sObtained / sTotal) * 100 : 0;
+  const sObtained = parseFloat(obtainedMarks) || 0;
+  const sTotal = parseFloat(maxMarks) || 1;
+  const singlePct = sTotal > 0 ? (sObtained / sTotal) * 100 : 0;
 
   // Multi calculation
-  const multiObtained = subjects.reduce((sum, s) => sum + (isNaN(s.obtained) ? 0 : s.obtained), 0);
-  const multiTotal = subjects.reduce((sum, s) => sum + (isNaN(s.total) ? 0 : s.total), 0);
-  const hasInvalidSubject = subjects.some((s) => isNaN(s.obtained) || isNaN(s.total) || s.obtained < 0 || s.total <= 0);
-  const isMultiValid = !hasInvalidSubject && multiTotal > 0;
-  const multiPct = isMultiValid ? (multiObtained / multiTotal) * 100 : 0;
+  const multiObtained = subjects.reduce((sum, s) => sum + (Number(s.obtained) || 0), 0);
+  const multiTotal = subjects.reduce((sum, s) => sum + (Number(s.total) || 0), 0);
+  const multiPct = multiTotal > 0 ? (multiObtained / multiTotal) * 100 : 0;
 
-  const isCurrentValid = mode === 'single' ? isSingleValid : isMultiValid;
   const currentPct = mode === 'single' ? singlePct : multiPct;
-  const currentObtained = mode === 'single' ? (isNaN(sObtained) ? 0 : sObtained) : multiObtained;
-  const currentTotal = mode === 'single' ? (isNaN(sTotal) ? 0 : sTotal) : multiTotal;
+  const currentObtained = mode === 'single' ? sObtained : multiObtained;
+  const currentTotal = mode === 'single' ? sTotal : multiTotal;
 
   // Determine letter grade
   const getGradeInfo = (pct: number) => {
@@ -73,14 +69,9 @@ export function MarksPercentageCalc() {
   };
 
   const handleCopy = () => {
-    if (!isCurrentValid) return;
-    navigator.clipboard
-      .writeText(`${currentPct.toFixed(2)}% (Grade ${gradeInfo.grade})`)
-      .then(() => {
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-      })
-      .catch(() => {});
+    navigator.clipboard.writeText(`${currentPct.toFixed(2)}% (Grade ${gradeInfo.grade})`);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
   };
 
   return (
@@ -161,24 +152,16 @@ export function MarksPercentageCalc() {
                   />
                   <input
                     type="number"
-                    min="0"
-                    value={Number.isNaN(sub.obtained) ? '' : sub.obtained}
-                    onChange={(e) => {
-                      const val = e.target.value === '' ? NaN : parseFloat(e.target.value);
-                      updateSubject(sub.id, 'obtained', val);
-                    }}
+                    value={sub.obtained}
+                    onChange={(e) => updateSubject(sub.id, 'obtained', parseFloat(e.target.value) || 0)}
                     placeholder="Marks"
                     className="w-20 px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-mono text-center"
                   />
                   <span className="text-slate-400 text-xs">/</span>
                   <input
                     type="number"
-                    min="1"
-                    value={Number.isNaN(sub.total) ? '' : sub.total}
-                    onChange={(e) => {
-                      const val = e.target.value === '' ? NaN : parseFloat(e.target.value);
-                      updateSubject(sub.id, 'total', val);
-                    }}
+                    value={sub.total}
+                    onChange={(e) => updateSubject(sub.id, 'total', parseFloat(e.target.value) || 100)}
                     placeholder="Total"
                     className="w-20 px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-mono text-center"
                   />
@@ -197,51 +180,39 @@ export function MarksPercentageCalc() {
           </div>
         )}
 
-        {/* Validation Warning */}
-        {!isCurrentValid && (
-          <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 shrink-0 text-amber-600" />
-            <span>
-              Maximum total marks must be greater than 0 and obtained marks cannot be negative.
-            </span>
-          </div>
-        )}
-
         {/* Results Banner */}
-        {isCurrentValid && (
-          <div className="p-6 bg-slate-50 rounded-2xl border border-slate-200 text-center space-y-3">
-            <span className="text-xs font-medium text-slate-500 uppercase tracking-wider">Exam Marks Percentage</span>
-            <div className="text-4xl sm:text-5xl font-extrabold font-mono text-blue-600">
-              {isFinite(currentPct) ? currentPct.toFixed(2) : '0'}%
+        <div className="p-6 bg-slate-50 rounded-2xl border border-slate-200 text-center space-y-3">
+          <span className="text-xs font-medium text-slate-500 uppercase tracking-wider">Exam Marks Percentage</span>
+          <div className="text-4xl sm:text-5xl font-extrabold font-mono text-blue-600">
+            {isFinite(currentPct) ? currentPct.toFixed(2) : '0'}%
+          </div>
+
+          <div className="grid grid-cols-2 gap-2 max-w-sm mx-auto pt-2 text-xs">
+            <div className="p-2.5 bg-white rounded-lg border border-slate-200">
+              <span className="text-slate-500 block">Assigned Grade</span>
+              <strong className="text-slate-900 font-semibold">{gradeInfo.grade}</strong>
             </div>
-
-            <div className="grid grid-cols-2 gap-2 max-w-sm mx-auto pt-2 text-xs">
-              <div className="p-2.5 bg-white rounded-lg border border-slate-200">
-                <span className="text-slate-500 block">Assigned Grade</span>
-                <strong className="text-slate-900 font-semibold">{gradeInfo.grade}</strong>
-              </div>
-              <div className="p-2.5 bg-white rounded-lg border border-slate-200">
-                <span className="text-slate-500 block">Status</span>
-                <strong className="text-emerald-700 font-semibold">{gradeInfo.status}</strong>
-              </div>
-            </div>
-
-            <p className="text-xs text-slate-500 pt-1">
-              Total Scored: <strong className="font-mono text-slate-800">{currentObtained}</strong> out of <strong className="font-mono text-slate-800">{currentTotal}</strong> marks
-            </p>
-
-            <div className="mt-4 pt-4 border-t border-slate-200/80 flex items-center justify-center gap-3">
-              <button
-                type="button"
-                onClick={handleCopy}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-50 shadow-2xs cursor-pointer"
-              >
-                {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-                {copied ? 'Copied' : 'Copy Result'}
-              </button>
+            <div className="p-2.5 bg-white rounded-lg border border-slate-200">
+              <span className="text-slate-500 block">Status</span>
+              <strong className="text-emerald-700 font-semibold">{gradeInfo.status}</strong>
             </div>
           </div>
-        )}
+
+          <p className="text-xs text-slate-500 pt-1">
+            Total Scored: <strong className="font-mono text-slate-800">{currentObtained}</strong> out of <strong className="font-mono text-slate-800">{currentTotal}</strong> marks
+          </p>
+
+          <div className="mt-4 pt-4 border-t border-slate-200/80 flex items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={handleCopy}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-50 shadow-2xs cursor-pointer"
+            >
+              {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+              {copied ? 'Copied' : 'Copy Result'}
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   );

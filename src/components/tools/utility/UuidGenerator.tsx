@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Copy, Check, RefreshCw } from 'lucide-react';
+import React, { useState } from 'react';
+import { Copy, Check, RefreshCw, Key, ShieldCheck } from 'lucide-react';
 
 function generateRandomUuid(): string {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
@@ -25,19 +25,16 @@ export function UuidGenerator() {
   const [quantity, setQuantity] = useState<number>(5);
   const [uppercase, setUppercase] = useState<boolean>(false);
   const [includeHyphens, setIncludeHyphens] = useState<boolean>(true);
-  const [uuids, setUuids] = useState<string[]>([]);
+  const [uuids, setUuids] = useState<string[]>(() => {
+    return Array.from({ length: 5 }, () => generateRandomUuid());
+  });
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
   const [copiedAll, setCopiedAll] = useState<boolean>(false);
 
-  useEffect(() => {
-    const initial = Array.from({ length: 5 }, () => generateRandomUuid());
-    setUuids(initial);
-  }, []);
-
-  const regenerate = (withHyphens = includeHyphens) => {
+  const regenerate = () => {
     const list = Array.from({ length: quantity }, () => {
       let u = generateRandomUuid();
-      if (!withHyphens) u = u.replace(/-/g, '');
+      if (!includeHyphens) u = u.replace(/-/g, '');
       return uppercase ? u.toUpperCase() : u.toLowerCase();
     });
     setUuids(list);
@@ -50,41 +47,33 @@ export function UuidGenerator() {
 
   const handleHyphenChange = (val: boolean) => {
     setIncludeHyphens(val);
-    regenerate(val);
+    regenerate();
   };
 
   const copySingle = (uuid: string, idx: number) => {
-    navigator.clipboard
-      .writeText(uuid)
-      .then(() => {
-        setCopiedIndex(idx);
-        setTimeout(() => setCopiedIndex(null), 1500);
-      })
-      .catch(() => {});
+    navigator.clipboard.writeText(uuid);
+    setCopiedIndex(idx);
+    setTimeout(() => setCopiedIndex(null), 1500);
   };
 
   const copyAll = () => {
-    navigator.clipboard
-      .writeText(uuids.join('\n'))
-      .then(() => {
-        setCopiedAll(true);
-        setTimeout(() => setCopiedAll(false), 2000);
-      })
-      .catch(() => {});
+    navigator.clipboard.writeText(uuids.join('\n'));
+    setCopiedAll(true);
+    setTimeout(() => setCopiedAll(false), 2000);
   };
 
   return (
     <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs">
       <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
         <div>
-          <p className="text-lg font-bold text-slate-900">UUID / GUID Generator (Version 4)</p>
+          <h2 className="text-xl font-bold text-slate-900">UUID / GUID Generator (Version 4)</h2>
           <p className="text-sm text-slate-500 mt-1">
             Generate cryptographically secure RFC 4122 compliant version 4 UUIDs instantly in your browser.
           </p>
         </div>
 
         <button
-          onClick={() => regenerate()}
+          onClick={regenerate}
           className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
         >
           <RefreshCw className="w-3.5 h-3.5" /> Generate New
@@ -155,32 +144,31 @@ export function UuidGenerator() {
         </div>
 
         <div className="divide-y divide-slate-100 max-h-80 overflow-y-auto">
-          {uuids.length === 0 ? (
-            <div className="px-4 py-6 text-center text-xs text-slate-500 font-mono">
-              Generating RFC 4122 v4 UUIDs...
-            </div>
-          ) : (
-            uuids.map((uuid, idx) => (
-              <div
-                key={idx}
-                className="flex items-center justify-between px-4 py-3 hover:bg-slate-50/70 font-mono text-xs sm:text-sm text-slate-800"
+          {uuids.map((uuid, idx) => (
+            <div
+              key={idx}
+              className="flex items-center justify-between px-4 py-3 hover:bg-slate-50/70 font-mono text-xs sm:text-sm text-slate-800"
+            >
+              <span className="truncate pr-4">{uuid}</span>
+              <button
+                onClick={() => copySingle(uuid, idx)}
+                className="p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 cursor-pointer shrink-0 transition-colors"
+                title="Copy UUID"
               >
-                <span className="truncate pr-4">{uuid}</span>
-                <button
-                  onClick={() => copySingle(uuid, idx)}
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 cursor-pointer shrink-0 transition-colors"
-                  title="Copy UUID"
-                >
-                  {copiedIndex === idx ? (
-                    <Check className="w-4 h-4 text-emerald-600" />
-                  ) : (
-                    <Copy className="w-4 h-4" />
-                  )}
-                </button>
-              </div>
-            ))
-          )}
+                {copiedIndex === idx ? (
+                  <Check className="w-4 h-4 text-emerald-600" />
+                ) : (
+                  <Copy className="w-4 h-4" />
+                )}
+              </button>
+            </div>
+          ))}
         </div>
+      </div>
+
+      <div className="flex items-center gap-2 text-xs text-slate-500">
+        <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+        <span>Generated client-side with Cryptographically Secure Pseudo-Random Number Generation (CSPRNG).</span>
       </div>
     </div>
   );

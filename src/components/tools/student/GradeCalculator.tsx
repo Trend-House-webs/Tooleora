@@ -40,11 +40,8 @@ export function GradeCalculator() {
       prev.map((r) => {
         if (r.id !== id) return r;
         if (field === 'name') return { ...r, name: String(val) };
-        const raw = String(val).trim();
-        if (raw === '') return { ...r, [field]: 0 };
-        const num = Number(raw);
-        if (isNaN(num)) return r;
-        return { ...r, [field]: Math.max(0, field === 'weight' ? Math.min(100, num) : Math.min(200, num)) };
+        const num = Number(val);
+        return { ...r, [field]: isNaN(num) ? 0 : num };
       })
     );
   };
@@ -93,15 +90,14 @@ export function GradeCalculator() {
 
   // Calculation for final exam target
   // NeededScore = (Target - Current * (1 - Weight)) / Weight
-  const isFinalWeightValid = !isNaN(finalWeightInput) && finalWeightInput > 0 && finalWeightInput <= 100;
-  const fwClamped = isFinalWeightValid ? finalWeightInput : 25;
+  const fwClamped = Math.max(1, Math.min(100, finalWeightInput));
   const currentWeightFrac = (100 - fwClamped) / 100;
   const finalWeightFrac = fwClamped / 100;
-  const neededScore = isFinalWeightValid ? (targetGradeInput - currentGradeInput * currentWeightFrac) / finalWeightFrac : NaN;
+  const neededScore = (targetGradeInput - currentGradeInput * currentWeightFrac) / finalWeightFrac;
 
   // Calculation for predicted final grade from expected exam score
-  const predictedGrade = isFinalWeightValid ? currentGradeInput * currentWeightFrac + expectedExamScore * finalWeightFrac : NaN;
-  const predictedLetter = getLetterGrade(isNaN(predictedGrade) ? 0 : predictedGrade);
+  const predictedGrade = currentGradeInput * currentWeightFrac + expectedExamScore * finalWeightFrac;
+  const predictedLetter = getLetterGrade(predictedGrade);
 
   // What-If exam scores matrix: 50%, 60%, 70%, 80%, 90%, 100%
   const whatIfScores = [50, 60, 70, 80, 90, 100];
@@ -115,11 +111,11 @@ export function GradeCalculator() {
   });
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-8 shadow-xs min-w-0 max-w-full overflow-hidden">
+    <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs">
       {/* Top Banner and Navigation */}
       <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
         <div>
-          <p className="text-lg font-bold text-slate-900">Weighted Grade & Final Exam Calculator</p>
+          <h2 className="text-xl font-bold text-slate-900">Weighted Grade & Final Exam Calculator</h2>
           <p className="text-sm text-slate-500 mt-1">
             Calculate your weighted class grade, find required final exam scores, or predict outcomes with what-if simulations.
           </p>
@@ -231,7 +227,7 @@ export function GradeCalculator() {
                           step="0.1"
                           min="0"
                           max="150"
-                          value={row.grade}
+                          value={row.grade || ''}
                           onChange={(e) => updateRow(row.id, 'grade', e.target.value)}
                           className="w-24 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-mono font-semibold text-slate-800 focus:outline-hidden focus:border-blue-500 bg-white"
                         />
@@ -242,7 +238,7 @@ export function GradeCalculator() {
                           step="1"
                           min="0"
                           max="100"
-                          value={row.weight}
+                          value={row.weight || ''}
                           onChange={(e) => updateRow(row.id, 'weight', e.target.value)}
                           className="w-20 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-mono font-semibold text-slate-800 focus:outline-hidden focus:border-blue-500 bg-white"
                         />
@@ -314,10 +310,10 @@ export function GradeCalculator() {
           {/* Section 1: Target Needed Score */}
           <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-6">
             <div className="flex items-center justify-between flex-wrap gap-2">
-              <p className="text-sm font-bold text-slate-800 uppercase tracking-wide flex items-center gap-1.5">
+              <h3 className="text-sm font-bold text-slate-800 uppercase tracking-wide flex items-center gap-1.5">
                 <Target className="w-4 h-4 text-blue-600" />
                 Mode A: Calculate Required Final Exam Score
-              </p>
+              </h3>
               <span className="text-2xs text-slate-500">Formula: Needed = [Target − Current × (1 − Weight)] ÷ Weight</span>
             </div>
 
@@ -383,24 +379,14 @@ export function GradeCalculator() {
                   min="1"
                   max="100"
                   value={finalWeightInput}
-                  onChange={(e) => {
-                    const v = Number(e.target.value);
-                    setFinalWeightInput(isNaN(v) ? 0 : v);
-                  }}
+                  onChange={(e) => setFinalWeightInput(Number(e.target.value))}
                   className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-base font-bold text-slate-800 focus:outline-hidden focus:border-blue-500 bg-white"
                 />
-                <p className="text-2xs text-slate-500 mt-1">Syllabus percentage for final exam (1–100%)</p>
+                <p className="text-2xs text-slate-500 mt-1">Syllabus percentage for final exam</p>
               </div>
             </div>
 
-            {!isFinalWeightValid ? (
-              <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-center gap-2">
-                <AlertTriangle className="w-4 h-4 shrink-0 text-amber-600" />
-                <span>
-                  <strong>Invalid Exam Weight:</strong> Enter a final exam weight between 1% and 100% to compute the required score.
-                </span>
-              </div>
-            ) : (
+            {/* Target Result Box with Clear Warning States */}
             <div
               className={`p-6 rounded-2xl border ${
                 neededScore > 100
@@ -454,15 +440,14 @@ export function GradeCalculator() {
                 </div>
               </div>
             </div>
-            )}
           </div>
 
           {/* Section 2: Predict Final Grade from Expected Exam Score */}
           <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
-            <p className="text-sm font-bold text-slate-800 uppercase tracking-wide flex items-center gap-1.5">
+            <h3 className="text-sm font-bold text-slate-800 uppercase tracking-wide flex items-center gap-1.5">
               <TrendingUp className="w-4 h-4 text-blue-600" />
               Mode B: Predict Final Grade from Expected Exam Score
-            </p>
+            </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
               <div>
@@ -488,7 +473,7 @@ export function GradeCalculator() {
                   Predicted Final Course Grade
                 </span>
                 <div className="text-3xl sm:text-4xl font-extrabold text-blue-600 font-mono mt-1">
-                  {isFinalWeightValid ? `${predictedGrade.toFixed(2)}%` : '—'}
+                  {predictedGrade.toFixed(2)}%
                 </div>
                 <div className="flex items-center justify-center gap-2 mt-1">
                   <span className={`text-xs font-bold px-2 py-0.5 rounded border ${predictedLetter.color}`}>
@@ -501,9 +486,9 @@ export function GradeCalculator() {
 
           {/* Section 3: What-If Comparison Matrix */}
           <div className="p-6 rounded-2xl bg-white border border-slate-200 space-y-3">
-            <p className="text-sm font-bold text-slate-800 uppercase tracking-wide">
+            <h3 className="text-sm font-bold text-slate-800 uppercase tracking-wide">
               What-If Exam Score Comparison Matrix
-            </p>
+            </h3>
             <p className="text-xs text-slate-500">
               See what your overall final course grade will be depending on how well you perform on the upcoming final exam:
             </p>

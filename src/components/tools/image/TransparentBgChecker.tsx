@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { RefreshCw, AlertCircle, CheckCircle2, XCircle } from 'lucide-react';
+import { RefreshCw, ShieldCheck, AlertCircle, CheckCircle2, XCircle } from 'lucide-react';
 import { ImageDropzone } from './ImageDropzone';
 import { formatBytes, validateImageFile } from '../../../utils/fileHelpers';
 import { loadImageFromFile } from '../../../utils/imageCompression';
@@ -100,7 +100,7 @@ export function TransparentBgChecker() {
     <div className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-xs space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-100">
         <div>
-          <p className="text-base font-semibold text-slate-900 truncate max-w-sm">{file.name}</p>
+          <h2 className="text-base font-semibold text-slate-900 truncate max-w-sm">{file.name}</h2>
           <p className="text-xs text-slate-500 mt-0.5">{formatBytes(file.size)}</p>
         </div>
         <button
@@ -128,9 +128,9 @@ export function TransparentBgChecker() {
             <XCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
           )}
           <div>
-            <p className="font-bold text-sm">
+            <h3 className="font-bold text-sm">
               {hasAlpha ? 'Real Transparent Background Detected!' : 'No Transparency Detected (Solid Background)'}
-            </p>
+            </h3>
             <p className="text-xs mt-0.5 leading-relaxed">
               {hasAlpha
                 ? `Approximately ${alphaStats?.percentage}% of sample pixels contain genuine alpha channel transparency.`
@@ -213,6 +213,10 @@ export function TransparentBgChecker() {
         />
       </div>
 
+      <div className="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-slate-500">
+        <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+        <span>Alpha channel tested client-side without transmitting pixels to any server.</span>
+      </div>
     </div>
   );
 }

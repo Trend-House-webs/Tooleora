@@ -53,52 +53,26 @@ export function AdSenseBanner({
       }
     };
 
-    const mutationObserver = new MutationObserver(checkAdStatus);
-    mutationObserver.observe(insEl, { attributes: true, attributeFilter: ['data-ad-status'] });
+    const observer = new MutationObserver(checkAdStatus);
+    observer.observe(insEl, { attributes: true, attributeFilter: ['data-ad-status'] });
 
-    let resizeObserver: ResizeObserver | null = null;
-
-    const tryPushAd = (): boolean => {
-      if (isPushedRef.current || !insEl.isConnected) return true;
-      if (insEl.getAttribute('data-adsbygoogle-status')) {
-        isPushedRef.current = true;
-        return true;
-      }
-      // Require visible layout and non-zero width before calling adsbygoogle.push({})
-      if (insEl.offsetParent === null) return false;
-      const rect = insEl.getBoundingClientRect();
-      if (rect.width <= 0) return false;
-
+    // Avoid duplicate initialization on the same element instance
+    if (!isPushedRef.current) {
       try {
         (window.adsbygoogle = window.adsbygoogle || []).push({});
         isPushedRef.current = true;
-        return true;
       } catch (err) {
-        if (import.meta.env?.DEV) {
+        // In React SPAs, duplicate push or adblocker blocking may throw a TagError.
+        // Suppress gracefully so app execution and user experience never breaks.
+        if (process.env.NODE_ENV !== 'production') {
           console.warn('AdSense push notice:', err);
         }
-        return true;
       }
-    };
-
-    if (!tryPushAd() && typeof ResizeObserver !== 'undefined') {
-      resizeObserver = new ResizeObserver(() => {
-        if (tryPushAd() && resizeObserver) {
-          resizeObserver.disconnect();
-          resizeObserver = null;
-        }
-      });
-      resizeObserver.observe(insEl);
     }
 
     checkAdStatus();
-    return () => {
-      mutationObserver.disconnect();
-      if (resizeObserver) {
-        resizeObserver.disconnect();
-      }
-    };
-  }, [adReady, slot, client]);
+    return () => observer.disconnect();
+  }, [adReady]);
 
   // If AdSense is disabled or credentials are not configured, do not render
   if (!adReady) {
@@ -118,7 +92,7 @@ export function AdSenseBanner({
       <div className="w-full max-w-5xl mx-auto">
         {isAdFilled && (
           <div className="flex items-center justify-center gap-2 mb-1.5 select-none">
-            <span className="text-[10px] font-semibold tracking-wider uppercase text-[#374151]">
+            <span className="text-[10px] font-semibold tracking-wider uppercase text-slate-600">
               {label}
             </span>
           </div>
@@ -127,7 +101,7 @@ export function AdSenseBanner({
         <div
           className={`min-h-[100px] md:min-h-[250px] w-full flex items-center justify-center rounded-xl p-2 sm:p-3 overflow-hidden text-center transition-colors ${
             isAdFilled
-              ? 'bg-[#F7F9FC] border border-[#E5E7EB]'
+              ? 'bg-slate-50/70 border border-slate-200/60'
               : 'bg-transparent border border-transparent'
           }`}
         >

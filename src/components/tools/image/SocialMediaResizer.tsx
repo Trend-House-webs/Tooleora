@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Download, RefreshCw, Share2, Sliders, AlertCircle } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Download, RefreshCw, Share2, ShieldCheck, Sliders, AlertCircle } from 'lucide-react';
 import { ImageDropzone } from './ImageDropzone';
 import { validateImageFile, downloadBlob, formatBytes } from '../../../utils/fileHelpers';
 
@@ -33,21 +33,11 @@ export function SocialMediaResizer() {
   const [mode, setMode] = useState<'cover' | 'contain'>('cover');
   const [padColor, setPadColor] = useState<string>('#ffffff');
   const [renderedUrl, setRenderedUrl] = useState<string>('');
-  const previewUrlRef = useRef<string>('');
-  const renderedUrlRef = useRef<string>('');
-
-  useEffect(() => {
-    previewUrlRef.current = previewUrl;
-  }, [previewUrl]);
-
-  useEffect(() => {
-    renderedUrlRef.current = renderedUrl;
-  }, [renderedUrl]);
 
   useEffect(() => {
     return () => {
-      if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
-      if (renderedUrlRef.current) URL.revokeObjectURL(renderedUrlRef.current);
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      if (renderedUrl) URL.revokeObjectURL(renderedUrl);
     };
   }, []);
 
@@ -59,8 +49,8 @@ export function SocialMediaResizer() {
       return;
     }
 
-    if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
-    if (renderedUrlRef.current) URL.revokeObjectURL(renderedUrlRef.current);
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    if (renderedUrl) URL.revokeObjectURL(renderedUrl);
 
     setFile(selectedFile);
     setPreviewUrl(URL.createObjectURL(selectedFile));
@@ -120,7 +110,7 @@ export function SocialMediaResizer() {
 
       canvas.toBlob((blob) => {
         if (blob) {
-          if (renderedUrlRef.current) URL.revokeObjectURL(renderedUrlRef.current);
+          if (renderedUrl) URL.revokeObjectURL(renderedUrl);
           setRenderedUrl(URL.createObjectURL(blob));
         }
       }, 'image/jpeg', 0.92);
@@ -165,9 +155,9 @@ export function SocialMediaResizer() {
     <div className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-xs space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-100">
         <div>
-          <p className="text-base font-semibold text-slate-900 truncate max-w-sm">
+          <h3 className="text-base font-semibold text-slate-900 truncate max-w-sm">
             {file.name}
-          </p>
+          </h3>
           <p className="text-xs text-slate-500 mt-0.5">
             Target Canvas: {activeWidth} × {activeHeight} px
           </p>
@@ -205,10 +195,7 @@ export function SocialMediaResizer() {
                     min="50"
                     max="5000"
                     value={customWidth}
-                    onChange={(e) => {
-                      const val = Number(e.target.value);
-                      if (!isNaN(val)) setCustomWidth(Math.min(5000, Math.max(50, Math.round(val))));
-                    }}
+                    onChange={(e) => setCustomWidth(Math.max(50, Number(e.target.value)))}
                     className="w-full px-2 py-1 text-xs border border-slate-300 rounded font-mono"
                   />
                 </div>
@@ -219,10 +206,7 @@ export function SocialMediaResizer() {
                     min="50"
                     max="5000"
                     value={customHeight}
-                    onChange={(e) => {
-                      const val = Number(e.target.value);
-                      if (!isNaN(val)) setCustomHeight(Math.min(5000, Math.max(50, Math.round(val))));
-                    }}
+                    onChange={(e) => setCustomHeight(Math.max(50, Number(e.target.value)))}
                     className="w-full px-2 py-1 text-xs border border-slate-300 rounded font-mono"
                   />
                 </div>
@@ -340,6 +324,10 @@ export function SocialMediaResizer() {
         </div>
       </div>
 
+      <div className="p-3 bg-slate-50 border border-slate-200/80 rounded-xl flex items-center justify-center gap-2 text-xs text-slate-600 text-center">
+        <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+        <span>Your files are processed in your browser and are not uploaded to our server.</span>
+      </div>
     </div>
   );
 }

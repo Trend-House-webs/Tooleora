@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Download, RefreshCw, Crop as CropIcon, AlertCircle } from 'lucide-react';
+import { Download, RefreshCw, ShieldCheck, Crop as CropIcon, AlertCircle } from 'lucide-react';
 import { ImageDropzone } from './ImageDropzone';
 import { validateImageFile, downloadBlob, formatBytes } from '../../../utils/fileHelpers';
 
@@ -17,21 +17,14 @@ export function CropImage() {
   const [aspectPreset, setAspectPreset] = useState<string>('free');
 
   const [croppedUrl, setCroppedUrl] = useState<string>('');
-  const previewUrlRef = useRef<string>('');
-  const croppedUrlRef = useRef<string>('');
-
-  useEffect(() => {
-    previewUrlRef.current = previewUrl;
-  }, [previewUrl]);
-
-  useEffect(() => {
-    croppedUrlRef.current = croppedUrl;
-  }, [croppedUrl]);
+  const [isDragging, setIsDragging] = useState<boolean>(false);
+  const dragStartRef = useRef<{ startX: number; startY: number; initCropX: number; initCropY: number } | null>(null);
+  const previewContainerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     return () => {
-      if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
-      if (croppedUrlRef.current) URL.revokeObjectURL(croppedUrlRef.current);
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      if (croppedUrl) URL.revokeObjectURL(croppedUrl);
     };
   }, []);
 
@@ -127,7 +120,7 @@ export function CropImage() {
 
         canvas.toBlob((blob) => {
           if (blob) {
-            if (croppedUrlRef.current) URL.revokeObjectURL(croppedUrlRef.current);
+            if (croppedUrl) URL.revokeObjectURL(croppedUrl);
             setCroppedUrl(URL.createObjectURL(blob));
           }
         }, 'image/png');
@@ -180,9 +173,9 @@ export function CropImage() {
     <div className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-xs space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-100">
         <div>
-          <p className="text-base font-semibold text-slate-900 truncate max-w-sm">
+          <h3 className="text-base font-semibold text-slate-900 truncate max-w-sm">
             {file.name}
-          </p>
+          </h3>
           <p className="text-xs text-slate-500 mt-0.5">
             Original: {naturalWidth} × {naturalHeight} px · Cropped: {cropW} × {cropH} px
           </p>
@@ -233,17 +226,10 @@ export function CropImage() {
                 <label className="block text-[11px] text-slate-500 mb-1">Crop Width (px)</label>
                 <input
                   type="number"
-                  min={Math.min(10, naturalWidth || 1)}
+                  min="10"
                   max={naturalWidth}
                   value={cropW}
-                  onChange={(e) => {
-                    const parsed = Number(e.target.value);
-                    if (isNaN(parsed)) return;
-                    const minW = Math.min(10, naturalWidth || 1);
-                    const nextW = Math.min(naturalWidth, Math.max(minW, Math.round(parsed)));
-                    setCropW(nextW);
-                    setCropX((prev) => Math.max(0, Math.min(prev, naturalWidth - nextW)));
-                  }}
+                  onChange={(e) => setCropW(Math.min(naturalWidth, Math.max(10, Number(e.target.value))))}
                   className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded text-xs font-mono"
                 />
               </div>
@@ -251,17 +237,10 @@ export function CropImage() {
                 <label className="block text-[11px] text-slate-500 mb-1">Crop Height (px)</label>
                 <input
                   type="number"
-                  min={Math.min(10, naturalHeight || 1)}
+                  min="10"
                   max={naturalHeight}
                   value={cropH}
-                  onChange={(e) => {
-                    const parsed = Number(e.target.value);
-                    if (isNaN(parsed)) return;
-                    const minH = Math.min(10, naturalHeight || 1);
-                    const nextH = Math.min(naturalHeight, Math.max(minH, Math.round(parsed)));
-                    setCropH(nextH);
-                    setCropY((prev) => Math.max(0, Math.min(prev, naturalHeight - nextH)));
-                  }}
+                  onChange={(e) => setCropH(Math.min(naturalHeight, Math.max(10, Number(e.target.value))))}
                   className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded text-xs font-mono"
                 />
               </div>
@@ -275,11 +254,7 @@ export function CropImage() {
                   min="0"
                   max={Math.max(0, naturalWidth - cropW)}
                   value={cropX}
-                  onChange={(e) => {
-                    const parsed = Number(e.target.value);
-                    if (isNaN(parsed)) return;
-                    setCropX(Math.max(0, Math.min(naturalWidth - cropW, Math.round(parsed))));
-                  }}
+                  onChange={(e) => setCropX(Math.max(0, Math.min(naturalWidth - cropW, Number(e.target.value))))}
                   className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded text-xs font-mono"
                 />
               </div>
@@ -290,11 +265,7 @@ export function CropImage() {
                   min="0"
                   max={Math.max(0, naturalHeight - cropH)}
                   value={cropY}
-                  onChange={(e) => {
-                    const parsed = Number(e.target.value);
-                    if (isNaN(parsed)) return;
-                    setCropY(Math.max(0, Math.min(naturalHeight - cropH, Math.round(parsed))));
-                  }}
+                  onChange={(e) => setCropY(Math.max(0, Math.min(naturalHeight - cropH, Number(e.target.value))))}
                   className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded text-xs font-mono"
                 />
               </div>
@@ -337,6 +308,10 @@ export function CropImage() {
         </div>
       </div>
 
+      <div className="p-3 bg-slate-50 border border-slate-200/80 rounded-xl flex items-center justify-center gap-2 text-xs text-slate-600 text-center">
+        <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+        <span>Your files are processed in your browser and are not uploaded to our server.</span>
+      </div>
     </div>
   );
 }

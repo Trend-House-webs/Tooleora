@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Download, RefreshCw, AlertCircle } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Download, RefreshCw, ShieldCheck, AlertCircle } from 'lucide-react';
 import { ImageDropzone } from './ImageDropzone';
 import { formatBytes, validateImageFile, downloadBlob } from '../../../utils/fileHelpers';
 
@@ -27,21 +27,11 @@ export function FormatConverter({
   const [isConverting, setIsConverting] = useState<boolean>(false);
   const [bgColor, setBgColor] = useState<string>('#ffffff');
   const [quality, setQuality] = useState<number>(90);
-  const previewUrlRef = useRef<string>('');
-  const convertedUrlRef = useRef<string>('');
-
-  useEffect(() => {
-    previewUrlRef.current = previewUrl;
-  }, [previewUrl]);
-
-  useEffect(() => {
-    convertedUrlRef.current = convertedUrl;
-  }, [convertedUrl]);
 
   useEffect(() => {
     return () => {
-      if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
-      if (convertedUrlRef.current) URL.revokeObjectURL(convertedUrlRef.current);
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      if (convertedUrl) URL.revokeObjectURL(convertedUrl);
     };
   }, []);
 
@@ -53,8 +43,8 @@ export function FormatConverter({
       return;
     }
 
-    if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
-    if (convertedUrlRef.current) URL.revokeObjectURL(convertedUrlRef.current);
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    if (convertedUrl) URL.revokeObjectURL(convertedUrl);
 
     setFile(selectedFile);
     setOriginalSize(selectedFile.size);
@@ -79,7 +69,7 @@ export function FormatConverter({
 
       // If target is JPEG and source may have transparent pixels, fill background color
       if (targetMime === 'image/jpeg') {
-        ctx.fillStyle = /^#[0-9a-fA-F]{3,6}$/.test(bgColor) ? bgColor : '#ffffff';
+        ctx.fillStyle = bgColor;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
       }
 
@@ -88,7 +78,7 @@ export function FormatConverter({
       canvas.toBlob(
         (blob) => {
           if (blob) {
-            if (convertedUrlRef.current) URL.revokeObjectURL(convertedUrlRef.current);
+            if (convertedUrl) URL.revokeObjectURL(convertedUrl);
             setConvertedSize(blob.size);
             setConvertedUrl(URL.createObjectURL(blob));
           }
@@ -141,9 +131,9 @@ export function FormatConverter({
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-100">
         <div>
-          <p className="text-base font-semibold text-slate-900 truncate max-w-sm">
+          <h3 className="text-base font-semibold text-slate-900 truncate max-w-sm">
             {file.name}
-          </p>
+          </h3>
           <p className="text-xs text-slate-500 mt-0.5">
             Converting {sourceFormatName} → {targetFormatName} · Original: {formatBytes(originalSize)}
           </p>
@@ -184,7 +174,7 @@ export function FormatConverter({
               <div className="flex items-center gap-2">
                 <input
                   type="color"
-                  value={/^#[0-9a-fA-F]{6}$/.test(bgColor) ? bgColor : '#ffffff'}
+                  value={bgColor}
                   onChange={(e) => setBgColor(e.target.value)}
                   className="w-9 h-9 p-0.5 border border-slate-300 rounded cursor-pointer"
                 />
@@ -262,6 +252,10 @@ export function FormatConverter({
         </div>
       </div>
 
+      <div className="p-3 bg-slate-50 border border-slate-200/80 rounded-xl flex items-center justify-center gap-2 text-xs text-slate-600 text-center">
+        <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+        <span>Your files are processed in your browser and are not uploaded to our server.</span>
+      </div>
     </div>
   );
 }

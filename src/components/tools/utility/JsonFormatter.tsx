@@ -1,18 +1,18 @@
 import React, { useState } from 'react';
-import { Copy, Check, Download, AlertCircle, CheckCircle2, Sparkles } from 'lucide-react';
+import { Copy, Check, Download, AlertCircle, CheckCircle2, Code2, Sparkles } from 'lucide-react';
 import { downloadBlob } from '../../../utils/fileHelpers';
 
 const SAMPLE_JSON = `{
-  "name": "Example Project",
-  "version": "1.0.0",
-  "tags": [
-    "utilities",
-    "formatting",
-    "json"
+  "platform": "Tooleora",
+  "tagline": "Everyday tools, made simple.",
+  "features": [
+    "Client-Side Execution",
+    "No Accounts",
+    "Lightning Fast"
   ],
-  "settings": {
-    "indent": 2,
-    "valid": true
+  "stats": {
+    "toolsAvailable": 40,
+    "privacyCompliant": true
   }
 }`;
 
@@ -23,10 +23,6 @@ export function JsonFormatter() {
   const [copied, setCopied] = useState<boolean>(false);
 
   const formatJson = (spaces: number) => {
-    if (!inputVal.trim()) {
-      setValidationError(null);
-      return;
-    }
     try {
       const parsed = JSON.parse(inputVal);
       setValidationError(null);
@@ -37,10 +33,6 @@ export function JsonFormatter() {
   };
 
   const minifyJson = () => {
-    if (!inputVal.trim()) {
-      setValidationError(null);
-      return;
-    }
     try {
       const parsed = JSON.parse(inputVal);
       setValidationError(null);
@@ -50,19 +42,22 @@ export function JsonFormatter() {
     }
   };
 
+  const validateJson = () => {
+    try {
+      JSON.parse(inputVal);
+      setValidationError(null);
+    } catch (err: any) {
+      setValidationError(err?.message || 'Invalid JSON syntax.');
+    }
+  };
+
   const handleCopy = () => {
-    if (!inputVal) return;
-    navigator.clipboard
-      .writeText(inputVal)
-      .then(() => {
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-      })
-      .catch(() => {});
+    navigator.clipboard.writeText(inputVal);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
   };
 
   const handleDownload = () => {
-    if (!inputVal.trim()) return;
     downloadBlob(new Blob([inputVal], { type: 'application/json' }), 'formatted.json');
   };
 
@@ -167,7 +162,7 @@ export function JsonFormatter() {
             }
           }}
           placeholder="Paste or write JSON here to format and validate..."
-          className="w-full p-4 bg-[#F7F9FC] text-[#111111] font-mono text-xs sm:text-sm rounded-2xl border border-[#E5E7EB] focus:bg-[#FFFFFF] focus:outline-hidden focus:ring-2 focus:ring-[#0866FF] leading-relaxed selection:bg-[#0866FF] selection:text-white"
+          className="w-full p-4 bg-slate-900 text-emerald-400 font-mono text-xs sm:text-sm rounded-2xl border border-slate-800 focus:outline-hidden focus:ring-2 focus:ring-blue-500 leading-relaxed selection:bg-blue-600 selection:text-white"
           spellCheck={false}
         />
       </div>

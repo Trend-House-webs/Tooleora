@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Download, Trash2, ArrowUp, ArrowDown, Plus, AlertCircle } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Download, Trash2, ArrowUp, ArrowDown, Plus, ShieldCheck, AlertCircle } from 'lucide-react';
 import { ImageDropzone } from './ImageDropzone';
 import { validateImageFile, formatBytes, downloadBlob } from '../../../utils/fileHelpers';
 import { createImagesPdf } from '../../../utils/pdfGenerator';
@@ -17,15 +17,10 @@ export function ImageToPdf() {
   const [pageSize, setPageSize] = useState<'a4' | 'letter'>('a4');
   const [isGenerating, setIsGenerating] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
-  const imagesRef = useRef<ImageItem[]>([]);
-
-  useEffect(() => {
-    imagesRef.current = images;
-  }, [images]);
 
   useEffect(() => {
     return () => {
-      imagesRef.current.forEach((img) => URL.revokeObjectURL(img.previewUrl));
+      images.forEach((img) => URL.revokeObjectURL(img.previewUrl));
     };
   }, []);
 
@@ -108,9 +103,9 @@ export function ImageToPdf() {
     <div className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-xs space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-100">
         <div>
-          <p className="text-base font-semibold text-slate-900">
+          <h3 className="text-base font-semibold text-slate-900">
             {images.length} Image{images.length > 1 ? 's' : ''} in Document
-          </p>
+          </h3>
           <p className="text-xs text-slate-500 mt-0.5">
             Drag, reorder, or adjust margins before compiling your PDF.
           </p>
@@ -127,7 +122,6 @@ export function ImageToPdf() {
               className="hidden"
               onChange={(e) => {
                 if (e.target.files) handleAddFiles(Array.from(e.target.files));
-                e.target.value = '';
               }}
             />
           </label>
@@ -316,6 +310,10 @@ export function ImageToPdf() {
         </div>
       </div>
 
+      <div className="p-3 bg-slate-50 border border-slate-200/80 rounded-xl flex items-center justify-center gap-2 text-xs text-slate-600 text-center">
+        <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+        <span>Your files are processed in your browser and are not uploaded to our server.</span>
+      </div>
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Copy, Check, AlertCircle } from 'lucide-react';
+import { RotateCcw, Copy, Check, ArrowRightLeft, Equal } from 'lucide-react';
 
 function gcd(a: number, b: number): number {
   a = Math.abs(a);
@@ -10,16 +10,6 @@ function gcd(a: number, b: number): number {
     a = t;
   }
   return a;
-}
-
-function scaleDecimalsToIntegers(x: number, y: number): [number, number] {
-  const decLen = (val: number) => {
-    const str = String(val);
-    const idx = str.indexOf('.');
-    return idx === -1 ? 0 : Math.min(6, str.length - idx - 1);
-  };
-  const factor = Math.pow(10, Math.max(decLen(x), decLen(y)));
-  return [Math.round(x * factor), Math.round(y * factor)];
 }
 
 export function RatioCalculator() {
@@ -38,60 +28,43 @@ export function RatioCalculator() {
   const [copied, setCopied] = useState<boolean>(false);
 
   // Compute solved value
-  const numA = parseFloat(a);
-  const numB = parseFloat(b);
-  const numC = parseFloat(c);
-  const numD = parseFloat(d);
-
   let solvedVal = 0;
-  let solveError: string | null = null;
+  const numA = parseFloat(a) || 0;
+  const numB = parseFloat(b) || 0;
+  const numC = parseFloat(c) || 0;
+  const numD = parseFloat(d) || 0;
 
-  if (targetVar === 'D') {
-    if (isNaN(numA) || isNaN(numB) || isNaN(numC)) solveError = 'Enter numeric values for A, B, and C.';
-    else if (numA === 0) solveError = 'A cannot be 0 when solving for D (division by zero).';
-    else solvedVal = Number(((numB * numC) / numA).toFixed(10));
-  } else if (targetVar === 'C') {
-    if (isNaN(numA) || isNaN(numB) || isNaN(numD)) solveError = 'Enter numeric values for A, B, and D.';
-    else if (numB === 0) solveError = 'B cannot be 0 when solving for C (division by zero).';
-    else solvedVal = Number(((numA * numD) / numB).toFixed(10));
-  } else if (targetVar === 'B') {
-    if (isNaN(numA) || isNaN(numC) || isNaN(numD)) solveError = 'Enter numeric values for A, C, and D.';
-    else if (numC === 0) solveError = 'C cannot be 0 when solving for B (division by zero).';
-    else solvedVal = Number(((numA * numD) / numC).toFixed(10));
-  } else {
-    if (isNaN(numB) || isNaN(numC) || isNaN(numD)) solveError = 'Enter numeric values for B, C, and D.';
-    else if (numD === 0) solveError = 'D cannot be 0 when solving for A (division by zero).';
-    else solvedVal = Number(((numB * numC) / numD).toFixed(10));
+  if (targetVar === 'D' && numA !== 0) {
+    solvedVal = (numB * numC) / numA;
+  } else if (targetVar === 'C' && numB !== 0) {
+    solvedVal = (numA * numD) / numB;
+  } else if (targetVar === 'B' && numC !== 0) {
+    solvedVal = (numA * numD) / numC;
+  } else if (targetVar === 'A' && numD !== 0) {
+    solvedVal = (numB * numC) / numD;
   }
 
-  // Compute simplified ratio cleanly (supporting decimal terms)
-  const validSimplify = Number.isFinite(simpX) && Number.isFinite(simpY);
-  const [scaledX, scaledY] = validSimplify ? scaleDecimalsToIntegers(simpX, simpY) : [0, 0];
-  const g = gcd(scaledX, scaledY) || 1;
-  const simplifiedX = validSimplify ? scaledX / g : 0;
-  const simplifiedY = validSimplify ? scaledY / g : 0;
-  const decimalRatio = validSimplify && simpY !== 0 ? (simpX / simpY).toFixed(3) : null;
+  // Compute simplified ratio
+  const g = gcd(Math.round(simpX), Math.round(simpY)) || 1;
+  const simplifiedX = simpX / g;
+  const simplifiedY = simpY / g;
+  const decimalRatio = simpY !== 0 ? (simpX / simpY).toFixed(3) : '0';
 
   const copyResult = () => {
-    if (activeTab === 'solve' && solveError) return;
     const text =
       activeTab === 'solve'
-        ? `${targetVar} = ${Number.isInteger(solvedVal) ? solvedVal : solvedVal.toFixed(2)}`
-        : `${simpX}:${simpY} = ${simplifiedX}:${simplifiedY}${decimalRatio ? ` (${decimalRatio}:1)` : ''}`;
-    navigator.clipboard
-      .writeText(text)
-      .then(() => {
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-      })
-      .catch(() => {});
+        ? `${targetVar} = ${solvedVal}`
+        : `${simpX}:${simpY} = ${simplifiedX}:${simplifiedY} (${decimalRatio}:1)`;
+    navigator.clipboard.writeText(text);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
   };
 
   return (
     <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs">
       <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
         <div>
-          <p className="text-lg font-bold text-slate-900">Ratio & Proportion Calculator</p>
+          <h2 className="text-xl font-bold text-slate-900">Ratio & Proportion Calculator</h2>
           <p className="text-sm text-slate-500 mt-1">
             Solve for unknown values in proportions (A : B = C : D) or simplify ratios to their lowest terms.
           </p>
@@ -220,34 +193,27 @@ export function RatioCalculator() {
           </div>
 
           {/* Solved Output Banner */}
-          {solveError ? (
-            <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 shrink-0 text-amber-600" />
-              <span>{solveError}</span>
-            </div>
-          ) : (
-            <div className="p-6 rounded-2xl bg-gradient-to-br from-blue-50/60 to-indigo-50/40 border border-blue-200 flex flex-wrap items-center justify-between gap-4">
-              <div>
-                <span className="text-xs font-semibold text-blue-700 uppercase tracking-wide">
-                  Solution ({targetVar})
-                </span>
-                <div className="text-4xl sm:text-5xl font-extrabold text-blue-900 mt-1">
-                  {targetVar} = {Number.isInteger(solvedVal) ? solvedVal : solvedVal.toFixed(2)}
-                </div>
-                <p className="text-xs text-blue-700/80 mt-1">
-                  Cross multiplication: {targetVar === 'D' ? `D = (B × C) ÷ A` : targetVar === 'C' ? `C = (A × D) ÷ B` : targetVar === 'B' ? `B = (A × D) ÷ C` : `A = (B × C) ÷ D`}
-                </p>
+          <div className="p-6 rounded-2xl bg-gradient-to-br from-blue-50/60 to-indigo-50/40 border border-blue-200 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span className="text-xs font-semibold text-blue-700 uppercase tracking-wide">
+                Solution ({targetVar})
+              </span>
+              <div className="text-4xl sm:text-5xl font-extrabold text-blue-900 mt-1">
+                {targetVar} = {Number.isInteger(solvedVal) ? solvedVal : solvedVal.toFixed(2)}
               </div>
-
-              <button
-                onClick={copyResult}
-                className="text-xs font-semibold px-4 py-2 rounded-xl bg-white border border-blue-200 text-blue-700 hover:bg-blue-50 flex items-center gap-1.5 cursor-pointer shadow-2xs"
-              >
-                {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-                {copied ? 'Copied' : 'Copy Solution'}
-              </button>
+              <p className="text-xs text-blue-700/80 mt-1">
+                Cross multiplication: {targetVar === 'D' ? `D = (B × C) ÷ A` : targetVar === 'C' ? `C = (A × D) ÷ B` : targetVar === 'B' ? `B = (A × D) ÷ C` : `A = (B × C) ÷ D`}
+              </p>
             </div>
-          )}
+
+            <button
+              onClick={copyResult}
+              className="text-xs font-semibold px-4 py-2 rounded-xl bg-white border border-blue-200 text-blue-700 hover:bg-blue-50 flex items-center gap-1.5 cursor-pointer shadow-2xs"
+            >
+              {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+              {copied ? 'Copied' : 'Copy Solution'}
+            </button>
+          </div>
         </div>
       ) : (
         /* Simplify Tab */
@@ -287,9 +253,7 @@ export function RatioCalculator() {
                 {simplifiedX} : {simplifiedY}
               </div>
               <p className="text-xs text-blue-700/80 mt-1">
-                {decimalRatio
-                  ? `Normalized & reduced (GCF: ${g}). Decimal: ${decimalRatio} : 1.`
-                  : 'Second term is 0 (decimal ratio undefined).'}
+                Both terms divided by greatest common factor ({g}). Decimal: {decimalRatio} : 1.
               </p>
             </div>
 

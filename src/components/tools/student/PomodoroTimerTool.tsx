@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Play, Pause, RotateCcw, Volume2, VolumeX, CheckCircle2 } from 'lucide-react';
+import { Play, Pause, RotateCcw, Volume2, VolumeX, ShieldCheck, CheckCircle2 } from 'lucide-react';
 
 export function PomodoroTimerTool() {
   const [phase, setPhase] = useState<'work' | 'shortBreak' | 'longBreak'>('work');
@@ -34,9 +34,6 @@ export function PomodoroTimerTool() {
       gain.connect(ctx.destination);
       osc.start(ctx.currentTime);
       osc.stop(ctx.currentTime + 0.6);
-      setTimeout(() => {
-        ctx.close().catch(() => {});
-      }, 800);
     } catch (e) {
       // Audio autoplay restrictions
     }

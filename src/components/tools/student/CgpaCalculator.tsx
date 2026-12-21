@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Plus, Trash2, RotateCcw, Copy, Check, Award, AlertTriangle } from 'lucide-react';
+import { Plus, Trash2, RotateCcw, Copy, Check, Calculator, Award } from 'lucide-react';
 
 interface SemesterRow {
   id: string;
@@ -37,23 +37,9 @@ export function CgpaCalculator() {
       prev.map((row) => {
         if (row.id !== id) return row;
         if (field === 'name') return { ...row, name: String(value) };
-        const rawStr = String(value).trim();
-        if (rawStr === '') return { ...row, [field]: 0 };
-        const num = Number(rawStr);
-        if (isNaN(num)) return row;
-        if (field === 'gpa') return { ...row, gpa: Math.max(0, Math.min(scale, num)) };
-        return { ...row, credits: Math.max(0, Math.min(60, num)) };
+        const num = Number(value);
+        return { ...row, [field]: isNaN(num) ? 0 : num };
       })
-    );
-  };
-
-  const handleScaleChange = (nextScale: 4 | 5 | 10) => {
-    setScale(nextScale);
-    setSemesters((prev) =>
-      prev.map((row) => ({
-        ...row,
-        gpa: Math.min(nextScale, Math.max(0, row.gpa)),
-      }))
     );
   };
 
@@ -104,8 +90,6 @@ export function CgpaCalculator() {
 
   const standing = getAcademicStanding(calculatedCgpa, scale);
 
-  const hasOutOfBoundsGpa = semesters.some((s) => s.gpa > scale || s.gpa < 0 || s.credits < 0);
-
   const copySummary = () => {
     const lines = [
       `Tooleora CGPA Report (${scale}.0 Scale)`,
@@ -118,20 +102,16 @@ export function CgpaCalculator() {
       ...semesters.map((s) => `• ${s.name}: GPA ${s.gpa.toFixed(2)} (${s.credits} credits)`),
     ].join('\n');
 
-    navigator.clipboard
-      .writeText(lines)
-      .then(() => {
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-      })
-      .catch(() => {});
+    navigator.clipboard.writeText(lines);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-8 shadow-xs min-w-0 max-w-full overflow-hidden">
+    <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs">
       <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
         <div>
-          <p className="text-lg font-bold text-slate-900">Cumulative GPA (CGPA) Calculator</p>
+          <h2 className="text-xl font-bold text-slate-900">Cumulative GPA (CGPA) Calculator</h2>
           <p className="text-sm text-slate-500 mt-1">
             Calculate your cumulative grade point average across all college or university semesters.
           </p>
@@ -144,7 +124,7 @@ export function CgpaCalculator() {
             <button
               key={s}
               type="button"
-              onClick={() => handleScaleChange(s)}
+              onClick={() => setScale(s)}
               className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
                 scale === s ? 'bg-white text-blue-600 shadow-2xs font-bold' : 'hover:text-slate-900'
               }`}
@@ -168,13 +148,6 @@ export function CgpaCalculator() {
           >
             Clear &amp; Start Blank
           </button>
-        </div>
-      )}
-
-      {hasOutOfBoundsGpa && (
-        <div className="mb-4 flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800">
-          <AlertTriangle className="w-4 h-4 shrink-0 text-rose-600" />
-          <span>Semester GPA values should stay between 0 and {scale}.0.</span>
         </div>
       )}
 
@@ -240,9 +213,9 @@ export function CgpaCalculator() {
       {/* Semesters Table */}
       <div className="mb-6">
         <div className="flex items-center justify-between mb-3 px-1">
-          <p className="text-sm font-bold text-slate-800 uppercase tracking-wide">
+          <h3 className="text-sm font-bold text-slate-800 uppercase tracking-wide">
             Semester Breakdown
-          </p>
+          </h3>
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -288,7 +261,7 @@ export function CgpaCalculator() {
                       step="0.01"
                       min="0"
                       max={scale}
-                      value={sem.gpa}
+                      value={sem.gpa || ''}
                       onChange={(e) => updateSemester(sem.id, 'gpa', e.target.value)}
                       className="w-24 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-mono font-semibold text-slate-800 focus:outline-hidden focus:border-blue-500"
                     />
@@ -297,9 +270,9 @@ export function CgpaCalculator() {
                     <input
                       type="number"
                       step="0.5"
-                      min="0"
-                      max="60"
-                      value={sem.credits}
+                      min="1"
+                      max="40"
+                      value={sem.credits || ''}
                       onChange={(e) => updateSemester(sem.id, 'credits', e.target.value)}
                       className="w-20 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-mono font-semibold text-slate-800 focus:outline-hidden focus:border-blue-500"
                     />

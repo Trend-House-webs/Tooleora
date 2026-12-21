@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { FileText, RefreshCw, AlertCircle, Info, Copy, Check } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { FileText, RefreshCw, ShieldCheck, AlertCircle, Info, Copy, Check } from 'lucide-react';
 import { ImageDropzone } from './ImageDropzone';
 import { formatBytes, validateImageFile } from '../../../utils/fileHelpers';
 import { loadImageFromFile } from '../../../utils/imageCompression';
@@ -24,17 +24,12 @@ export function ImageMetadataViewer() {
   const [metadata, setMetadata] = useState<MetadataInfo | null>(null);
   const [copied, setCopied] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
-  const previewUrlRef = useRef<string>('');
-
-  useEffect(() => {
-    previewUrlRef.current = previewUrl;
-  }, [previewUrl]);
 
   useEffect(() => {
     return () => {
-      if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
     };
-  }, []);
+  }, [previewUrl]);
 
   const handleSelectFile = async (selectedFile: File) => {
     setError(null);
@@ -55,8 +50,8 @@ export function ImageMetadataViewer() {
 
       // Calculate simplified aspect ratio
       const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
-      const divisor = gcd(w, h) || 1;
-      const ratioStr = w > 0 && h > 0 ? `${w / divisor}:${h / divisor}` : 'N/A';
+      const divisor = gcd(w, h);
+      const ratioStr = `${w / divisor}:${h / divisor}`;
 
       const orientation: 'Landscape' | 'Portrait' | 'Square' =
         w > h ? 'Landscape' : h > w ? 'Portrait' : 'Square';
@@ -94,13 +89,9 @@ export function ImageMetadataViewer() {
       `Last Modified: ${metadata.lastModified}`,
     ].join('\n');
 
-    navigator.clipboard
-      .writeText(summary)
-      .then(() => {
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-      })
-      .catch(() => {});
+    navigator.clipboard.writeText(summary);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
   };
 
   const handleReset = () => {
@@ -134,7 +125,7 @@ export function ImageMetadataViewer() {
     <div className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-xs space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-100">
         <div>
-          <p className="text-base font-semibold text-slate-900 truncate max-w-sm">{metadata.name}</p>
+          <h2 className="text-base font-semibold text-slate-900 truncate max-w-sm">{metadata.name}</h2>
           <p className="text-xs text-slate-500 mt-0.5">{metadata.sizeFormatted} · {metadata.mimeType}</p>
         </div>
         <div className="flex items-center gap-2">
@@ -169,7 +160,7 @@ export function ImageMetadataViewer() {
 
         {/* Detailed Properties Table */}
         <div className="space-y-3">
-          <p className="text-xs font-bold text-slate-900 uppercase tracking-wider">File & Visual Properties</p>
+          <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">File & Visual Properties</h3>
           <div className="divide-y divide-slate-100 border border-slate-200/90 rounded-xl overflow-hidden bg-slate-50/50 text-xs">
             <div className="flex justify-between p-3 bg-white">
               <span className="text-slate-500">Dimensions</span>
@@ -203,6 +194,10 @@ export function ImageMetadataViewer() {
         </div>
       </div>
 
+      <div className="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-slate-500">
+        <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+        <span>Inspected locally in your browser memory without server file uploads.</span>
+      </div>
     </div>
   );
 }

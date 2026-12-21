@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Plus, Trash2, RefreshCw, HelpCircle, ChevronDown, ChevronUp, AlertCircle } from 'lucide-react';
+import { Plus, Trash2, RefreshCw, Calculator, HelpCircle, ChevronDown, ChevronUp } from 'lucide-react';
 
 interface Course {
   id: string;
@@ -76,39 +76,38 @@ const DEFAULT_COURSES: Course[] = [
 
 export function GpaCalculator() {
   const [scaleKey, setScaleKey] = useState<GradingScaleType>('standard4');
-  const [courses, setCourses] = useState<Course[]>(DEFAULT_COURSES);
+  const [courses, setCourses] = useState<Course[]>(() => {
+    try {
+      if (typeof window !== 'undefined' && window.localStorage) {
+        const saved = window.localStorage.getItem('toolora_gpa_courses');
+        if (saved) return JSON.parse(saved);
+      }
+    } catch (e) {
+      // ignore
+    }
+    return DEFAULT_COURSES;
+  });
+
   const [priorCredits, setPriorCredits] = useState<string>('30');
   const [priorGpa, setPriorGpa] = useState<string>('3.50');
   const [showExplanation, setShowExplanation] = useState<boolean>(false);
-  const [isSampleData, setIsSampleData] = useState<boolean>(true);
-  const hasLoadedStorageRef = React.useRef<boolean>(false);
+  const [isSampleData, setIsSampleData] = useState<boolean>(() => {
+    try {
+      if (typeof window !== 'undefined' && window.localStorage) {
+        return !window.localStorage.getItem('toolora_gpa_courses');
+      }
+    } catch {
+      // ignore
+    }
+    return true;
+  });
 
   const currentScale = SCALES[scaleKey];
 
   useEffect(() => {
     try {
-      if (typeof window !== 'undefined' && window.localStorage) {
-        const saved = window.localStorage.getItem('toolora_gpa_courses');
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            setCourses(parsed);
-            setIsSampleData(false);
-          }
-        }
-      }
-    } catch {
-      // ignore storage errors
-    } finally {
-      hasLoadedStorageRef.current = true;
-    }
-  }, []);
-
-  useEffect(() => {
-    if (!hasLoadedStorageRef.current) return;
-    try {
       localStorage.setItem('toolora_gpa_courses', JSON.stringify(courses));
-    } catch {
+    } catch (e) {
       // ignore
     }
   }, [courses]);
@@ -131,29 +130,22 @@ export function GpaCalculator() {
 
   const updateCourse = (id: string, field: keyof Course, value: any) => {
     setIsSampleData(false);
-    const sanitized =
-      field === 'credits' ? Math.max(0, Math.min(24, Number(value) || 0)) : value;
     setCourses(
-      courses.map((c) => (c.id === id ? { ...c, [field]: sanitized } : c))
+      courses.map((c) => (c.id === id ? { ...c, [field]: value } : c))
     );
   };
 
   // Semester GPA Calculation
-  const totalCredits = courses.reduce((sum, c) => sum + Math.max(0, Number(c.credits) || 0), 0);
+  const totalCredits = courses.reduce((sum, c) => sum + (Number(c.credits) || 0), 0);
   const totalPoints = courses.reduce((sum, c) => {
     const pts = currentScale.points[c.grade] ?? 0;
-    return sum + pts * Math.max(0, Number(c.credits) || 0);
+    return sum + pts * (Number(c.credits) || 0);
   }, 0);
   const semesterGpa = totalCredits > 0 ? totalPoints / totalCredits : 0;
 
   // Cumulative CGPA Calculation
-  const rawPriorCredits = parseFloat(priorCredits);
-  const rawPriorGpa = parseFloat(priorGpa);
-  const priorOutOfRange =
-    (!isNaN(rawPriorCredits) && rawPriorCredits < 0) ||
-    (!isNaN(rawPriorGpa) && (rawPriorGpa < 0 || rawPriorGpa > currentScale.max));
-  const numPriorCredits = Math.max(0, isNaN(rawPriorCredits) ? 0 : rawPriorCredits);
-  const numPriorGpa = Math.max(0, Math.min(currentScale.max, isNaN(rawPriorGpa) ? 0 : rawPriorGpa));
+  const numPriorCredits = parseFloat(priorCredits) || 0;
+  const numPriorGpa = parseFloat(priorGpa) || 0;
   const priorTotalPoints = numPriorCredits * numPriorGpa;
   const overallCredits = numPriorCredits + totalCredits;
   const cumulativeGpa =
@@ -271,7 +263,7 @@ export function GpaCalculator() {
       {/* Courses List */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <p className="text-sm font-semibold text-slate-900">Current Semester Courses</p>
+          <h3 className="text-sm font-semibold text-slate-900">Current Semester Courses</h3>
           <div className="flex items-center gap-2">
             <button
               type="button"
@@ -372,9 +364,9 @@ export function GpaCalculator() {
 
       {/* Cumulative CGPA Controls */}
       <div className="pt-6 border-t border-slate-200">
-        <p className="text-xs font-semibold text-slate-700 uppercase tracking-wider mb-3">
+        <h4 className="text-xs font-semibold text-slate-700 uppercase tracking-wider mb-3">
           Prior Academic History (Optional for Cumulative CGPA)
-        </p>
+        </h4>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-md">
           <div>
             <label className="block text-xs text-slate-500 mb-1">Prior Total Credits Completed</label>
@@ -387,7 +379,7 @@ export function GpaCalculator() {
             />
           </div>
           <div>
-            <label className="block text-xs text-slate-500 mb-1">Prior Cumulative GPA (0–{currentScale.max})</label>
+            <label className="block text-xs text-slate-500 mb-1">Prior Cumulative GPA</label>
             <input
               type="number"
               min="0"
@@ -399,13 +391,6 @@ export function GpaCalculator() {
             />
           </div>
         </div>
-
-        {priorOutOfRange && (
-          <div className="mt-3 p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-center gap-2 max-w-md">
-            <AlertCircle className="w-3.5 h-3.5 shrink-0 text-amber-600" />
-            <span>Prior values were clamped to non-negative credits and 0–{currentScale.max} GPA scale limits.</span>
-          </div>
-        )}
 
         <p className="text-2xs text-slate-500 mt-4 leading-relaxed bg-slate-50 p-3 rounded-lg border border-slate-200">
           * Note: College grading policies, plus/minus values, and honors weights differ across universities. This tool implements the standard credit-weighted formula: <code className="font-mono text-slate-800 font-semibold">Semester GPA = ∑(Credits × Grade Points) ÷ Total Credits</code>. Consult your university syllabus or registrar for institution-specific plus/minus variations.

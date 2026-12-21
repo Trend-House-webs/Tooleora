@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { Copy, Check, AlertCircle } from 'lucide-react';
+import { Copy, Check, Type, AlertCircle } from 'lucide-react';
 
 export function CharacterCounter() {
-  const [text, setText] = useState<string>('Type or paste text here to measure characters, words, lines, and UTF-8 byte size.');
+  const [text, setText] = useState<string>('Simple, fast, free tools for everyday tasks. Designed to run completely client-side in your modern web browser.');
   const [copied, setCopied] = useState<boolean>(false);
   const [customLimit, setCustomLimit] = useState<string>('280');
   const [enableLimit, setEnableLimit] = useState<boolean>(true);
@@ -18,13 +18,9 @@ export function CharacterCounter() {
   const isOverLimit = enableLimit && maxLimitNum > 0 && charCount > maxLimitNum;
 
   const handleCopy = () => {
-    navigator.clipboard
-      .writeText(text)
-      .then(() => {
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-      })
-      .catch(() => {});
+    navigator.clipboard.writeText(text);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
   };
 
   const toUppercase = () => setText(text.toUpperCase());
@@ -32,7 +28,7 @@ export function CharacterCounter() {
   const toTitleCase = () => {
     setText(
       text.replace(
-        /[A-Za-z0-9]+(?:'[A-Za-z0-9]+)*/g,
+        /\w\S*/g,
         (w) => w.charAt(0).toUpperCase() + w.substring(1).toLowerCase()
       )
     );

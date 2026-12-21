@@ -27,17 +27,6 @@ function gcd(a: number, b: number): number {
   return a || 1;
 }
 
-function scaleToIntegers(n: number, d: number): { num: number; den: number } {
-  if (Number.isInteger(n) && Number.isInteger(d)) return { num: n, den: d };
-  const decCount = (x: number) => {
-    const str = String(x);
-    const idx = str.indexOf('.');
-    return idx === -1 ? 0 : Math.min(6, str.length - idx - 1);
-  };
-  const factor = Math.pow(10, Math.max(decCount(n), decCount(d)));
-  return { num: Math.round(n * factor), den: Math.round(d * factor) };
-}
-
 export function FractionCalculator() {
   const [activeTab, setActiveTab] = useState<'arithmetic' | 'simplify' | 'compare'>('arithmetic');
 
@@ -61,13 +50,9 @@ export function FractionCalculator() {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
   const copyText = (text: string, key: string) => {
-    navigator.clipboard
-      .writeText(text)
-      .then(() => {
-        setCopiedKey(key);
-        setTimeout(() => setCopiedKey(null), 2000);
-      })
-      .catch(() => {});
+    navigator.clipboard.writeText(text);
+    setCopiedKey(key);
+    setTimeout(() => setCopiedKey(null), 2000);
   };
 
   // -------------------------------------------------------------
@@ -117,9 +102,6 @@ export function FractionCalculator() {
   // Prevent -0 in JavaScript display
   if (rawNum === 0) rawNum = 0;
 
-  const scaledArith = scaleToIntegers(rawNum, rawDen);
-  rawNum = scaledArith.num;
-  rawDen = scaledArith.den;
   const arithDivisor = gcd(rawNum, rawDen);
   const simpNum = rawNum / arithDivisor;
   const simpDen = rawDen / arithDivisor;
@@ -148,9 +130,6 @@ export function FractionCalculator() {
   }
   if (singleNum === 0) singleNum = 0;
 
-  const scaledSingle = scaleToIntegers(singleNum, singleDen);
-  singleNum = scaledSingle.num;
-  singleDen = scaledSingle.den;
   const singleGcd = !isSimpZeroDen ? gcd(singleNum, singleDen) : 1;
   const reducedSingleNum = !isSimpZeroDen ? singleNum / singleGcd : singleNum;
   const reducedSingleDen = !isSimpZeroDen ? singleDen / singleGcd : 1;
@@ -210,7 +189,7 @@ export function FractionCalculator() {
         {/* Header and Mode Navigation */}
       <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
         <div>
-          <p className="text-lg font-bold text-slate-900">Fraction Calculator with Steps</p>
+          <h2 className="text-xl font-bold text-slate-900">Fraction Calculator with Steps</h2>
           <p className="text-sm text-slate-500 mt-1">
             Add, subtract, multiply, divide, simplify, and compare fractions with step-by-step solutions.
           </p>
@@ -487,9 +466,9 @@ export function FractionCalculator() {
 
               {/* Step by Step Explanation */}
               <div className="p-5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm space-y-2.5">
-                <p className="font-bold text-slate-800 uppercase tracking-wide text-xs flex items-center gap-1.5">
+                <h4 className="font-bold text-slate-800 uppercase tracking-wide text-xs flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5 text-blue-600" /> Step-by-Step Mathematical Working
-                </p>
+                </h4>
                 <p className="text-slate-700 leading-relaxed font-mono bg-white p-3 rounded-lg border border-slate-200">
                   {stepText}
                 </p>
@@ -676,9 +655,9 @@ export function FractionCalculator() {
 
               {/* Step by step reduction */}
               <div className="p-5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm space-y-2">
-                <p className="font-bold text-slate-800 uppercase tracking-wide text-xs">
+                <h4 className="font-bold text-slate-800 uppercase tracking-wide text-xs">
                   How This Fraction Was Simplified Step-by-Step
-                </p>
+                </h4>
                 <div className="font-mono text-xs bg-white p-3 rounded-lg border border-slate-200 space-y-1 text-slate-800">
                   <p>1. Find GCD: The Greatest Common Divisor of {Math.abs(singleNum)} and {Math.abs(singleDen)} is <strong>{singleGcd}</strong>.</p>
                   <p>2. Divide numerator: {singleNum} ÷ {singleGcd} = <strong>{reducedSingleNum}</strong>.</p>
@@ -817,9 +796,9 @@ export function FractionCalculator() {
 
               {/* Comparison Step Breakdown */}
               <div className="p-5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm space-y-3">
-                <p className="font-bold text-slate-800 uppercase tracking-wide text-xs">
+                <h4 className="font-bold text-slate-800 uppercase tracking-wide text-xs">
                   Two Ways to Verify This Comparison
-                </p>
+                </h4>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {/* Method 1: Cross Multiplication */}

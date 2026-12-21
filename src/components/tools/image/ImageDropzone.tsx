@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { UploadCloud, AlertCircle } from 'lucide-react';
+import { UploadCloud, AlertCircle, ShieldCheck } from 'lucide-react';
 import { validateImageFile } from '../../../utils/fileHelpers';
 
 interface ImageDropzoneProps {
@@ -91,7 +91,6 @@ export function ImageDropzone({
         }
       }
     }
-    e.target.value = '';
   };
 
   return (
@@ -101,10 +100,10 @@ export function ImageDropzone({
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onClick={() => inputRef.current?.click()}
-        className={`group relative border-2 border-dashed rounded-2xl p-8 sm:p-12 text-center transition-all cursor-pointer bg-[#FFFFFF] ${
+        className={`group relative border-2 border-dashed rounded-2xl p-8 sm:p-12 text-center transition-all cursor-pointer bg-white ${
           isDragOver
-            ? 'border-[#0866FF] bg-[#EFF5FF] scale-[1.005]'
-            : 'border-[#CBD5E1] hover:border-[#0866FF] hover:bg-[#F7F9FC]'
+            ? 'border-blue-600 bg-blue-50/50 scale-[1.005]'
+            : 'border-slate-300 hover:border-blue-500 hover:bg-blue-50/20'
         }`}
       >
         <input
@@ -116,23 +115,23 @@ export function ImageDropzone({
           className="hidden"
         />
 
-        <div className="flex flex-col items-center justify-center space-y-3.5">
-          <div className="w-15 h-15 rounded-2xl bg-[#0866FF] text-white flex items-center justify-center shadow-[0_8px_20px_rgba(8,102,255,0.22)] group-hover:scale-105 transition-transform duration-200">
+        <div className="flex flex-col items-center justify-center space-y-3">
+          <div className="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-colors duration-200 shadow-xs">
             <UploadCloud className="w-7 h-7" />
           </div>
 
           <div>
-            <p className="text-base sm:text-lg font-bold text-[#111111] group-hover:text-[#0866FF] transition-colors">
+            <h4 className="text-base font-semibold text-slate-900 group-hover:text-blue-600 transition-colors">
               {title}
-            </p>
-            <p className="text-xs sm:text-sm text-[#374151] mt-1 max-w-md mx-auto">
+            </h4>
+            <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-sm">
               {subtitle}
             </p>
           </div>
 
           <button
             type="button"
-            className="mt-1 inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-bold text-white bg-[#0866FF] group-hover:bg-[#0654D4] rounded-xl transition-colors pointer-events-none shadow-xs"
+            className="mt-2 inline-flex items-center justify-center px-4 py-2 text-xs font-semibold text-blue-600 bg-blue-50 rounded-lg group-hover:bg-blue-600 group-hover:text-white transition-colors pointer-events-none"
           >
             Choose File{multiple ? 's' : ''}
           </button>
@@ -140,11 +139,17 @@ export function ImageDropzone({
       </div>
 
       {errorMessage && (
-        <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl text-xs text-rose-700 flex items-center gap-2">
-          <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+        <div className="p-3 bg-red-50 border border-red-200 rounded-xl text-xs text-red-700 flex items-center gap-2">
+          <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
           <span>{errorMessage}</span>
         </div>
       )}
+
+      {/* Explicit Privacy Banner */}
+      <div className="p-3 bg-slate-100/70 border border-slate-200/80 rounded-xl flex items-center justify-center gap-2 text-xs text-slate-600 text-center">
+        <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+        <span>Your files are processed in your browser and are not uploaded to our server.</span>
+      </div>
     </div>
   );
 }

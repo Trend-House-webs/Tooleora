@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Copy, Check, RefreshCw } from 'lucide-react';
+import { Copy, Check, RefreshCw, ShieldCheck } from 'lucide-react';
 
 export function RandomStringGenerator() {
   const [length, setLength] = useState<number>(32);
@@ -8,37 +8,35 @@ export function RandomStringGenerator() {
   const [useLower, setUseLower] = useState<boolean>(true);
   const [useNumbers, setUseNumbers] = useState<boolean>(true);
   const [useSpecial, setUseSpecial] = useState<boolean>(false);
+  const [customCharset, setCustomCharset] = useState<string>('');
+  const [useCustom, setUseCustom] = useState<boolean>(false);
   const [strings, setStrings] = useState<string[]>([]);
   const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
   const [copiedAll, setCopiedAll] = useState<boolean>(false);
 
-  const noCharsetSelected = !useUpper && !useLower && !useNumbers && !useSpecial;
-
   const generateStrings = () => {
     let charset = '';
-    if (useUpper) charset += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-    if (useLower) charset += 'abcdefghijklmnopqrstuvwxyz';
-    if (useNumbers) charset += '0123456789';
-    if (useSpecial) charset += '!@#$%^&*()_+-=[]{}|;:,.<>?';
+    if (useCustom && customCharset) {
+      charset = customCharset;
+    } else {
+      if (useUpper) charset += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      if (useLower) charset += 'abcdefghijklmnopqrstuvwxyz';
+      if (useNumbers) charset += '0123456789';
+      if (useSpecial) charset += '!@#$%^&*()_+-=[]{}|;:,.<>?';
+    }
 
     if (!charset) {
       charset = 'abcdefghijklmnopqrstuvwxyz0123456789';
     }
 
     const results: string[] = [];
-    const buf = new Uint32Array(1);
-    const maxUint32 = 0x100000000;
-    const limit = maxUint32 - (maxUint32 % charset.length);
+    const array = new Uint32Array(length);
 
     for (let c = 0; c < count; c++) {
+      crypto.getRandomValues(array);
       let str = '';
       for (let i = 0; i < length; i++) {
-        let rand: number;
-        do {
-          crypto.getRandomValues(buf);
-          rand = buf[0];
-        } while (rand >= limit);
-        str += charset[rand % charset.length];
+        str += charset[array[i] % charset.length];
       }
       results.push(str);
     }
@@ -52,30 +50,22 @@ export function RandomStringGenerator() {
   }, []);
 
   const copySingle = (str: string, idx: number) => {
-    navigator.clipboard
-      .writeText(str)
-      .then(() => {
-        setCopiedIdx(idx);
-        setTimeout(() => setCopiedIdx(null), 1500);
-      })
-      .catch(() => {});
+    navigator.clipboard.writeText(str);
+    setCopiedIdx(idx);
+    setTimeout(() => setCopiedIdx(null), 1500);
   };
 
   const copyAll = () => {
-    navigator.clipboard
-      .writeText(strings.join('\n'))
-      .then(() => {
-        setCopiedAll(true);
-        setTimeout(() => setCopiedAll(false), 2000);
-      })
-      .catch(() => {});
+    navigator.clipboard.writeText(strings.join('\n'));
+    setCopiedAll(true);
+    setTimeout(() => setCopiedAll(false), 2000);
   };
 
   return (
     <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs">
       <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
         <div>
-          <p className="text-lg font-bold text-slate-900">Random String & Token Generator</p>
+          <h2 className="text-xl font-bold text-slate-900">Random String & Token Generator</h2>
           <p className="text-sm text-slate-500 mt-1">
             Generate cryptographically secure random alphanumeric strings, API tokens, and secret keys.
           </p>
@@ -128,6 +118,7 @@ export function RandomStringGenerator() {
             <input
               type="checkbox"
               checked={useUpper}
+              disabled={useCustom}
               onChange={(e) => setUseUpper(e.target.checked)}
               className="rounded text-blue-600 focus:ring-blue-500"
             />
@@ -137,6 +128,7 @@ export function RandomStringGenerator() {
             <input
               type="checkbox"
               checked={useLower}
+              disabled={useCustom}
               onChange={(e) => setUseLower(e.target.checked)}
               className="rounded text-blue-600 focus:ring-blue-500"
             />
@@ -146,6 +138,7 @@ export function RandomStringGenerator() {
             <input
               type="checkbox"
               checked={useNumbers}
+              disabled={useCustom}
               onChange={(e) => setUseNumbers(e.target.checked)}
               className="rounded text-blue-600 focus:ring-blue-500"
             />
@@ -155,17 +148,13 @@ export function RandomStringGenerator() {
             <input
               type="checkbox"
               checked={useSpecial}
+              disabled={useCustom}
               onChange={(e) => setUseSpecial(e.target.checked)}
               className="rounded text-blue-600 focus:ring-blue-500"
             />
             <span>Symbols (!@#$%)</span>
           </label>
         </div>
-        {noCharsetSelected && (
-          <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
-            No character sets selected — defaulting to lowercase alphanumeric (a–z, 0–9).
-          </p>
-        )}
       </div>
 
       {/* Output strings */}
@@ -202,6 +191,11 @@ export function RandomStringGenerator() {
             </div>
           ))}
         </div>
+      </div>
+
+      <div className="flex items-center gap-2 text-xs text-slate-500">
+        <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+        <span>Generated client-side with Cryptographically Secure Pseudo-Random Number Generation (CSPRNG).</span>
       </div>
     </div>
   );

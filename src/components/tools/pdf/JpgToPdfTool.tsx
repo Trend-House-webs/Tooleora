@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Download, Trash2, ArrowUp, ArrowDown, AlertCircle } from 'lucide-react';
+import React, { useState } from 'react';
+import { Download, Trash2, ArrowUp, ArrowDown, Plus, ShieldCheck, AlertCircle } from 'lucide-react';
 import { ImageDropzone } from '../image/ImageDropzone';
 import { validateImageFile, formatBytes, downloadBlob } from '../../../utils/fileHelpers';
 import { createImagesPdf } from '../../../utils/pdfGenerator';
@@ -19,17 +19,6 @@ export function JpgToPdfTool() {
   const [margin, setMargin] = useState<number>(10);
   const [isGenerating, setIsGenerating] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
-  const imagesRef = useRef<UploadedJpg[]>([]);
-
-  useEffect(() => {
-    imagesRef.current = images;
-  }, [images]);
-
-  useEffect(() => {
-    return () => {
-      imagesRef.current.forEach((img) => URL.revokeObjectURL(img.previewUrl));
-    };
-  }, []);
 
   const handleSelectFiles = (file: File) => {
     setError(null);
@@ -98,9 +87,9 @@ export function JpgToPdfTool() {
     <div className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-xs space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-100">
         <div>
-          <p className="text-base font-semibold text-slate-900">
+          <h2 className="text-base font-semibold text-slate-900">
             Convert JPG Photos to High-Quality PDF
-          </p>
+          </h2>
           <p className="text-xs text-slate-500 mt-0.5">
             {images.length} {images.length === 1 ? 'image' : 'images'} queued · Client-side PDF 1.4 compilation
           </p>
@@ -134,9 +123,9 @@ export function JpgToPdfTool() {
       {/* Document Layout Options */}
       {images.length > 0 && (
         <div className="p-4 bg-slate-50 rounded-xl border border-slate-200/80 space-y-4">
-          <p className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+          <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
             Page Layout Settings
-          </p>
+          </h3>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
             <div>
               <label htmlFor="jpg-page-size" className="block font-semibold text-slate-700 mb-1">Standard Page Size</label>
@@ -248,6 +237,10 @@ export function JpgToPdfTool() {
         </div>
       )}
 
+      <div className="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-slate-500">
+        <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+        <span>Client-side processing: your photos are compiled directly in browser memory without server uploads.</span>
+      </div>
     </div>
   );
 }

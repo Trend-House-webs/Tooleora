@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState } from 'react';
 import { Download, Trash2, ArrowUp, ArrowDown, AlertCircle } from 'lucide-react';
 import { ImageDropzone } from '../image/ImageDropzone';
 import { validateImageFile, formatBytes, downloadBlob } from '../../../utils/fileHelpers';
@@ -19,17 +19,6 @@ export function PngToPdfTool() {
   const [margin, setMargin] = useState<number>(10);
   const [isGenerating, setIsGenerating] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
-  const imagesRef = useRef<UploadedPng[]>([]);
-
-  useEffect(() => {
-    imagesRef.current = images;
-  }, [images]);
-
-  useEffect(() => {
-    return () => {
-      imagesRef.current.forEach((img) => URL.revokeObjectURL(img.previewUrl));
-    };
-  }, []);
 
   const handleSelectFiles = (file: File) => {
     setError(null);
@@ -98,9 +87,9 @@ export function PngToPdfTool() {
     <div className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-xs space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-100">
         <div>
-          <p className="text-base font-semibold text-slate-900">
+          <h2 className="text-base font-semibold text-slate-900">
             Convert PNG Images to Clean PDF
-          </p>
+          </h2>
           <p className="text-xs text-slate-500 mt-0.5">
             Automatic white background backing to preserve transparent illustrations and diagrams cleanly.
           </p>
@@ -134,9 +123,9 @@ export function PngToPdfTool() {
       {/* Document Layout Options */}
       {images.length > 0 && (
         <div className="p-4 bg-slate-50 rounded-xl border border-slate-200/80 space-y-4">
-          <p className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+          <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
             Page Layout Settings
-          </p>
+          </h3>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
             <div>
               <label htmlFor="png-page-size" className="block font-semibold text-slate-700 mb-1">Standard Page Size</label>

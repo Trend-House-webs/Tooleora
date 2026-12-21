@@ -257,7 +257,7 @@ export function UnitConverter() {
         {/* Big Conversion Formula Statement */}
         <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 text-center">
           <p className="text-sm font-medium text-slate-700">
-            {fromValue || '0'} {cat.units[fromUnit]?.name} ={' '}
+            {fromValue} {cat.units[fromUnit]?.name} ={' '}
             <span className="font-bold text-blue-600 font-mono">{resultStr}</span>{' '}
             {cat.units[toUnit]?.name}
           </p>

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Download, Trash2, ArrowUp, ArrowDown, Plus, AlertCircle, FileText, CheckCircle2 } from 'lucide-react';
+import { Download, Trash2, ArrowUp, ArrowDown, Plus, ShieldCheck, AlertCircle, FileText, CheckCircle2 } from 'lucide-react';
 import { formatBytes, validatePdfFile } from '../../../utils/fileHelpers';
 
 interface PdfFileItem {
@@ -127,7 +127,7 @@ export function MergePdfTool() {
   return (
     <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs">
       <div className="mb-6">
-        <p className="text-lg font-bold text-slate-900">Merge PDF Files</p>
+        <h2 className="text-xl font-bold text-slate-900">Merge PDF Files</h2>
         <p className="text-sm text-slate-500 mt-1">
           Combine multiple PDF documents into one single file directly in your browser. Reorder files before merging.
         </p>
@@ -139,10 +139,7 @@ export function MergePdfTool() {
           type="file"
           accept="application/pdf"
           multiple
-          onChange={(e) => {
-            handleFileSelect(e.target.files);
-            e.target.value = '';
-          }}
+          onChange={(e) => handleFileSelect(e.target.files)}
           className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
         />
         <div className="flex flex-col items-center">
@@ -243,7 +240,11 @@ export function MergePdfTool() {
       )}
 
       {/* Action Bar */}
-      <div className="flex flex-col sm:flex-row items-center justify-end gap-4 pt-4 border-t border-slate-200">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-slate-200">
+        <div className="flex items-center gap-2 text-xs text-slate-500">
+          <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+          <span>Documents are processed directly in your browser without server uploads.</span>
+        </div>
 
         <button
           onClick={handleMerge}

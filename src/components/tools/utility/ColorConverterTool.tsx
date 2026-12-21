@@ -1,21 +1,20 @@
 import React, { useState } from 'react';
-import { AlertCircle } from 'lucide-react';
+import { Copy, Check, Palette, RefreshCw } from 'lucide-react';
 
 export function ColorConverterTool() {
   const [hex, setHex] = useState<string>('#2563EB');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
   // Parse HEX to RGB
-  const parseHex = (h: string) => {
+  const hexToRgb = (h: string) => {
     let clean = h.replace('#', '').trim();
-    if (!/^[0-9a-fA-F]{3}$|^[0-9a-fA-F]{6}$/.test(clean)) return null;
     if (clean.length === 3) {
       clean = clean.split('').map((c) => c + c).join('');
     }
+    if (clean.length !== 6) return null;
     const num = parseInt(clean, 16);
     if (isNaN(num)) return null;
     return {
-      normalizedHex: `#${clean.toUpperCase()}`,
       r: (num >> 16) & 255,
       g: (num >> 8) & 255,
       b: num & 255,
@@ -50,24 +49,20 @@ export function ColorConverterTool() {
     };
   };
 
-  const parsed = parseHex(hex);
-  const isValidHex = parsed !== null;
-  const rgb = parsed ? { r: parsed.r, g: parsed.g, b: parsed.b } : { r: 37, g: 99, b: 235 };
+  const rgb = hexToRgb(hex) || { r: 37, g: 99, b: 235 };
   const hsl = rgbToHsl(rgb.r, rgb.g, rgb.b);
 
-  const hexFormatted = parsed ? parsed.normalizedHex : '#2563EB';
+  const hexFormatted = hex.startsWith('#') ? hex.toUpperCase() : `#${hex.toUpperCase()}`;
   const rgbFormatted = `rgb(${rgb.r}, ${rgb.g}, ${rgb.b})`;
   const hslFormatted = `hsl(${hsl.h}, ${hsl.s}%, ${hsl.l}%)`;
-  const cssVarValue = `--brand-color: ${hexFormatted};`;
+  const cmykC = (1 - rgb.r / 255 - (1 - Math.max(rgb.r, rgb.g, rgb.b) / 255)) / (Math.max(rgb.r, rgb.g, rgb.b) / 255) || 0;
+  const cmykK = 1 - Math.max(rgb.r, rgb.g, rgb.b) / 255;
+  const cmykFormatted = `cmyk(${Math.round(Math.max(0, cmykC) * 100)}%, ${Math.round(cmykK * 100)}%)`;
 
   const handleCopy = (text: string, key: string) => {
-    navigator.clipboard
-      .writeText(text)
-      .then(() => {
-        setCopiedKey(key);
-        setTimeout(() => setCopiedKey(null), 2000);
-      })
-      .catch(() => {});
+    navigator.clipboard.writeText(text);
+    setCopiedKey(key);
+    setTimeout(() => setCopiedKey(null), 2000);
   };
 
   // Relative luminance for contrast
@@ -87,32 +82,24 @@ export function ColorConverterTool() {
         </div>
 
         {/* Color Picker input */}
-        <div className="space-y-2">
-          <div className="flex items-center gap-3 p-3 bg-slate-50 border border-slate-200 rounded-xl">
+        <div className="flex items-center gap-3 p-3 bg-slate-50 border border-slate-200 rounded-xl">
+          <input
+            type="color"
+            value={hexFormatted}
+            onChange={(e) => setHex(e.target.value.toUpperCase())}
+            className="w-10 h-10 rounded-lg cursor-pointer border border-slate-300 p-0"
+          />
+          <div className="flex-1">
+            <label htmlFor="hex-code" className="block text-[11px] font-semibold text-slate-500 uppercase">HEX Code</label>
             <input
-              type="color"
-              value={hexFormatted}
-              onChange={(e) => setHex(e.target.value.toUpperCase())}
-              className="w-10 h-10 rounded-lg cursor-pointer border border-slate-300 p-0"
+              id="hex-code"
+              type="text"
+              value={hex}
+              onChange={(e) => setHex(e.target.value)}
+              placeholder="#2563EB"
+              className="w-full bg-transparent font-mono text-sm font-bold text-slate-900 focus:outline-hidden"
             />
-            <div className="flex-1">
-              <label htmlFor="hex-code" className="block text-[11px] font-semibold text-slate-500 uppercase">HEX Code</label>
-              <input
-                id="hex-code"
-                type="text"
-                value={hex}
-                onChange={(e) => setHex(e.target.value)}
-                placeholder="#2563EB"
-                className="w-full bg-transparent font-mono text-sm font-bold text-slate-900 focus:outline-hidden"
-              />
-            </div>
           </div>
-          {!isValidHex && (
-            <div className="p-2.5 bg-amber-50 border border-amber-200 text-amber-900 text-xs rounded-xl flex items-center gap-2">
-              <AlertCircle className="w-3.5 h-3.5 shrink-0 text-amber-600" />
-              <span>Enter a valid 3- or 6-digit HEX code (e.g. #2563EB or #25E).</span>
-            </div>
-          )}
         </div>
 
         {/* Color Formats Table */}
@@ -162,11 +149,11 @@ export function ColorConverterTool() {
           <div className="flex items-center justify-between p-3.5 bg-slate-50/50">
             <div>
               <span className="text-slate-500 block">CSS Variable Format</span>
-              <strong className="font-mono text-xs text-slate-700">{cssVarValue}</strong>
+              <strong className="font-mono text-xs text-slate-700">--brand-color: {hexFormatted};</strong>
             </div>
             <button
               type="button"
-              onClick={() => handleCopy(cssVarValue, 'css')}
+              onClick={() => handleCopy(`--color: ${hexFormatted};`, 'css')}
               className="px-2.5 py-1 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 rounded-md font-medium cursor-pointer"
             >
               {copiedKey === 'css' ? 'Copied' : 'Copy'}

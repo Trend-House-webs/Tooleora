@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FileText, RefreshCw, AlertCircle, Copy, Check } from 'lucide-react';
+import { FileText, RefreshCw, ShieldCheck, AlertCircle, Copy, Check } from 'lucide-react';
 import { formatBytes, validatePdfFile } from '../../../utils/fileHelpers';
 
 interface PdfInfo {
@@ -27,7 +27,6 @@ export function PdfMetadataViewer() {
 
   const handleSelectFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = e.target.files?.[0];
-    e.target.value = '';
     if (!selectedFile) return;
 
     const val = validatePdfFile(selectedFile, 100);
@@ -131,13 +130,9 @@ export function PdfMetadataViewer() {
       .filter(Boolean)
       .join('\n');
 
-    navigator.clipboard
-      .writeText(summary)
-      .then(() => {
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-      })
-      .catch(() => {});
+    navigator.clipboard.writeText(summary);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
   };
 
   const handleReset = () => {
@@ -157,11 +152,11 @@ export function PdfMetadataViewer() {
         )}
         <div className="border-2 border-dashed border-slate-300 hover:border-blue-500 rounded-2xl p-8 sm:p-12 text-center transition-colors bg-white">
           <FileText className="w-10 h-10 text-slate-400 mx-auto mb-3" />
-          <p className="text-base font-semibold text-slate-900">
+          <h3 className="text-base font-semibold text-slate-900">
             {isLoading ? 'Reading PDF metadata locally...' : 'Select PDF document to inspect'}
-          </p>
+          </h3>
           <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
-            Inspect document title, author, subject, creator, producer, timestamps, PDF version, and encryption status up to 100 MB client-side.
+            Inspect document title, author, producer, creation dates, PDF version, encryption status, and exact page count up to 100 MB client-side.
           </p>
           <label className="mt-4 inline-flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-xl cursor-pointer transition-colors shadow-xs">
             {isLoading ? 'Inspecting...' : 'Browse PDF File'}
@@ -176,7 +171,7 @@ export function PdfMetadataViewer() {
     <div className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-xs space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-100">
         <div>
-          <p className="text-base font-semibold text-slate-900 truncate max-w-sm">{pdfInfo.name}</p>
+          <h2 className="text-base font-semibold text-slate-900 truncate max-w-sm">{pdfInfo.name}</h2>
           <p className="text-xs text-slate-500 mt-0.5">{pdfInfo.sizeFormatted} · {pdfInfo.pdfVersion}</p>
         </div>
         <div className="flex items-center gap-2">
@@ -202,12 +197,16 @@ export function PdfMetadataViewer() {
       {/* Metrics Row */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div className="p-4 bg-blue-50/70 border border-blue-200/60 rounded-xl text-center">
-          <span className="text-[11px] font-semibold text-blue-700 uppercase">PDF Standard</span>
-          <p className="text-xl font-extrabold font-mono text-blue-700 mt-2">{pdfInfo.pdfVersion}</p>
+          <span className="text-[11px] font-semibold text-blue-700 uppercase">Page Count</span>
+          <p className="text-3xl font-extrabold font-mono text-blue-600 mt-1">{pdfInfo.pageCount}</p>
+        </div>
+        <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl text-center">
+          <span className="text-[11px] font-semibold text-slate-500 uppercase">Standard Version</span>
+          <p className="text-lg font-bold font-mono text-slate-800 mt-2">{pdfInfo.pdfVersion}</p>
         </div>
         <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl text-center">
           <span className="text-[11px] font-semibold text-slate-500 uppercase">Encryption</span>
-          <p className="text-sm font-bold text-slate-800 mt-2.5">
+          <p className="text-xs font-bold text-slate-800 mt-3">
             {pdfInfo.isEncrypted ? 'Encrypted' : 'Unencrypted'}
           </p>
         </div>
@@ -215,15 +214,11 @@ export function PdfMetadataViewer() {
           <span className="text-[11px] font-semibold text-slate-500 uppercase">File Size</span>
           <p className="text-base font-bold font-mono text-slate-800 mt-2.5">{pdfInfo.sizeFormatted}</p>
         </div>
-        <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl text-center">
-          <span className="text-[11px] font-semibold text-slate-500 uppercase">Pages</span>
-          <p className="text-xl font-bold font-mono text-slate-800 mt-2">{pdfInfo.pageCount}</p>
-        </div>
       </div>
 
       {/* Metadata Table */}
       <div className="space-y-3">
-        <p className="text-xs font-bold text-slate-900 uppercase tracking-wider">Internal Metadata Attributes</p>
+        <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">Internal Metadata Attributes</h3>
         <div className="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden text-xs">
           <div className="flex justify-between gap-4 p-3 bg-white">
             <span className="text-slate-500 shrink-0">File Name</span>
@@ -270,6 +265,11 @@ export function PdfMetadataViewer() {
             </div>
           )}
         </div>
+      </div>
+
+      <div className="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-slate-500">
+        <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+        <span>Inspected locally in your browser memory without server file uploads.</span>
       </div>
     </div>
   );

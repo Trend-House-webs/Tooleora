@@ -7,7 +7,7 @@ export const SITE_URL = 'https://www.tooleora.online';
 export const SITE_NAME = 'Tooleora';
 export const SITE_TAGLINE = 'Everyday tools, made simple.';
 export const SITE_DESCRIPTION =
-  'Use 63 free online tools to compress images, combine PDFs, calculate grades and edit text. Process files in your browser without creating an account.';
+  'Free online tools for everyday tasks: compress and resize images, merge and split PDFs, calculate GPA and percentages, and format text in your browser.';
 
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
 
@@ -19,32 +19,6 @@ export const OG_IMAGES = {
   utility: `${SITE_URL}/og-utility-tools.png`,
   guides: `${SITE_URL}/og-guides.png`,
 } as const;
-
-export const OG_IMAGE_ALTS: Record<keyof typeof OG_IMAGES, string> = {
-  default: 'Tooleora — 63 free browser-based image, PDF, student, and everyday utility tools',
-  image: 'Tooleora Image Tools — Compress, resize, crop, rotate, and convert photos in your browser',
-  pdf: 'Tooleora PDF Tools — Merge, split, rotate, inspect, and convert images to PDF in your browser',
-  student: 'Tooleora Student Tools — Free GPA, CGPA, grade, fraction, and academic calculators',
-  utility: 'Tooleora Utility Tools — Word counter, JSON formatter, Base64, QR code, and text utilities',
-  guides: 'Tooleora Guides — Practical tutorials for image compression, PDFs, GPA math, and web encoding',
-};
-
-export function getOgImageAlt(imageUrl?: string): string {
-  switch (imageUrl) {
-    case OG_IMAGES.image:
-      return OG_IMAGE_ALTS.image;
-    case OG_IMAGES.pdf:
-      return OG_IMAGE_ALTS.pdf;
-    case OG_IMAGES.student:
-      return OG_IMAGE_ALTS.student;
-    case OG_IMAGES.utility:
-      return OG_IMAGE_ALTS.utility;
-    case OG_IMAGES.guides:
-      return OG_IMAGE_ALTS.guides;
-    default:
-      return OG_IMAGE_ALTS.default;
-  }
-}
 
 export function getCategoryOgImage(categoryOrSlug?: string): string {
   switch (categoryOrSlug) {

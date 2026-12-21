@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Download, RefreshCw, AlertCircle } from 'lucide-react';
+import React, { useState } from 'react';
+import { Download, RefreshCw, ShieldCheck, AlertCircle } from 'lucide-react';
 import { ImageDropzone } from './ImageDropzone';
 import { validateImageFile, downloadBlob, formatBytes } from '../../../utils/fileHelpers';
 import { loadImageFromFile } from '../../../utils/imageCompression';
@@ -8,33 +8,22 @@ export function BmpToJpgTool() {
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string>('');
   const [convertedUrl, setConvertedUrl] = useState<string>('');
-  const [quality] = useState<number>(90);
+  const [quality, setQuality] = useState<number>(90);
   const [convertedSize, setConvertedSize] = useState<number>(0);
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
-  const previewUrlRef = useRef<string>('');
-  const convertedUrlRef = useRef<string>('');
-
-  useEffect(() => {
-    previewUrlRef.current = previewUrl;
-  }, [previewUrl]);
-
-  useEffect(() => {
-    convertedUrlRef.current = convertedUrl;
-  }, [convertedUrl]);
-
-  useEffect(() => {
+  React.useEffect(() => {
     return () => {
-      if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
-      if (convertedUrlRef.current) URL.revokeObjectURL(convertedUrlRef.current);
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      if (convertedUrl) URL.revokeObjectURL(convertedUrl);
     };
-  }, []);
+  }, [previewUrl, convertedUrl]);
 
   const handleSelectFile = (selectedFile: File) => {
     setError(null);
-    if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
-    if (convertedUrlRef.current) URL.revokeObjectURL(convertedUrlRef.current);
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    if (convertedUrl) URL.revokeObjectURL(convertedUrl);
 
     setFile(selectedFile);
     setPreviewUrl(URL.createObjectURL(selectedFile));
@@ -62,7 +51,7 @@ export function BmpToJpgTool() {
         (blob) => {
           setIsProcessing(false);
           if (blob) {
-            if (convertedUrlRef.current) URL.revokeObjectURL(convertedUrlRef.current);
+            if (convertedUrl) URL.revokeObjectURL(convertedUrl);
             setConvertedUrl(URL.createObjectURL(blob));
             setConvertedSize(blob.size);
           } else {
@@ -116,7 +105,7 @@ export function BmpToJpgTool() {
     <div className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-xs space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-100">
         <div>
-          <p className="text-base font-semibold text-slate-900 truncate max-w-sm">{file.name}</p>
+          <h2 className="text-base font-semibold text-slate-900 truncate max-w-sm">{file.name}</h2>
           <p className="text-xs text-slate-500 mt-0.5">Original BMP size: {formatBytes(file.size)}</p>
         </div>
         <button
@@ -170,6 +159,10 @@ export function BmpToJpgTool() {
         </button>
       </div>
 
+      <div className="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-slate-500">
+        <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+        <span>Your files are processed in your browser and are not uploaded to our server.</span>
+      </div>
     </div>
   );
 }

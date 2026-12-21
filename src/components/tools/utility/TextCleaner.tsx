@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Copy, Check, RotateCcw } from 'lucide-react';
+import { Copy, Check, RotateCcw, Sparkles, Sliders } from 'lucide-react';
 
 export function TextCleaner() {
   const [inputText, setInputText] = useState<string>(
@@ -45,20 +45,16 @@ export function TextCleaner() {
   }
 
   const copyCleaned = () => {
-    navigator.clipboard
-      .writeText(cleaned)
-      .then(() => {
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-      })
-      .catch(() => {});
+    navigator.clipboard.writeText(cleaned);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
   };
 
   return (
     <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs">
       <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
         <div>
-          <p className="text-lg font-bold text-slate-900">Text Cleaner & Whitespace Remover</p>
+          <h2 className="text-xl font-bold text-slate-900">Text Cleaner & Whitespace Remover</h2>
           <p className="text-sm text-slate-500 mt-1">
             Remove redundant spaces, strip HTML tags, eliminate empty lines, and format messy text.
           </p>

@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Download, Copy, Check, RotateCcw } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Download, Copy, Check, QrCode as QrIcon, RefreshCw, Trash2 } from 'lucide-react';
 import { downloadBlob } from '../../../utils/fileHelpers';
 import { SITE_URL } from '../../../config/site';
 
@@ -19,8 +19,6 @@ export function QrCodeGenerator() {
   const [qrDataUrl, setQrDataUrl] = useState<string>('');
   const [copied, setCopied] = useState<boolean>(false);
 
-  const escapeWifiField = (val: string) => val.replace(/([\\;,:"])/g, '\\$1');
-
   const getPayload = (): string => {
     switch (qrType) {
       case 'url':
@@ -29,7 +27,7 @@ export function QrCodeGenerator() {
       case 'text':
         return textVal;
       case 'wifi':
-        return `WIFI:T:${wifiType};S:${escapeWifiField(wifiSsid)};P:${wifiType === 'nopass' ? '' : escapeWifiField(wifiPass)};;`;
+        return `WIFI:T:${wifiType};S:${wifiSsid};P:${wifiPass};;`;
       case 'email':
         return `mailto:${emailTo}?subject=${encodeURIComponent(emailSubject)}`;
       case 'phone':
@@ -96,14 +94,10 @@ export function QrCodeGenerator() {
       ]);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
-    } catch {
-      navigator.clipboard
-        .writeText(getPayload())
-        .then(() => {
-          setCopied(true);
-          setTimeout(() => setCopied(false), 2000);
-        })
-        .catch(() => {});
+    } catch (e) {
+      navigator.clipboard.writeText(getPayload());
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
     }
   };
 
@@ -279,7 +273,7 @@ export function QrCodeGenerator() {
 
           {/* Color Settings */}
           <div className="pt-4 border-t border-slate-200">
-            <p className="text-xs font-semibold text-slate-700 mb-2">QR Code Colors</p>
+            <h4 className="text-xs font-semibold text-slate-700 mb-2">QR Code Colors</h4>
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <label className="block text-[11px] text-slate-500 mb-1">Foreground Color</label>
@@ -354,5 +348,25 @@ export function QrCodeGenerator() {
         </div>
       </div>
     </div>
+  );
+}
+
+function RotateCcw(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      {...props}
+    >
+      <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+      <path d="M3 3v5h5" />
+    </svg>
   );
 }

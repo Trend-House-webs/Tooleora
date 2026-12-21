@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ImageDropzone } from './ImageDropzone';
 import { formatBytes, validateImageFile } from '../../../utils/fileHelpers';
-import { Printer, CheckCircle2, AlertCircle, RefreshCw } from 'lucide-react';
+import { ShieldCheck, Printer, CheckCircle2, AlertCircle, RefreshCw } from 'lucide-react';
 
 interface DpiResult {
   fileName: string;
@@ -14,6 +14,7 @@ interface DpiResult {
   print72: { inches: string; cm: string };
   print150: { inches: string; cm: string };
   print300: { inches: string; cm: string };
+  imageUrl: string;
 }
 
 export function ImageDpiChecker() {
@@ -28,9 +29,8 @@ export function ImageDpiChecker() {
       return;
     }
 
-    let url = '';
     try {
-      url = URL.createObjectURL(file);
+      const url = URL.createObjectURL(file);
       const img = new Image();
       img.src = url;
       await new Promise((resolve, reject) => {
@@ -40,15 +40,11 @@ export function ImageDpiChecker() {
 
       const width = img.naturalWidth;
       const height = img.naturalHeight;
-      if (!width || !height) {
-        setErrorMsg('Could not read intrinsic pixel dimensions from this image.');
-        return;
-      }
       const mp = ((width * height) / 1000000).toFixed(2);
 
       // Simple GCD for aspect ratio
       const calcGcd = (a: number, b: number): number => (b === 0 ? a : calcGcd(b, a % b));
-      const g = calcGcd(width, height) || 1;
+      const g = calcGcd(width, height);
       const aspect = `${width / g}:${height / g}`;
 
       // Calculate print sizes
@@ -74,18 +70,17 @@ export function ImageDpiChecker() {
         print72: formatPrint(72),
         print150: formatPrint(150),
         print300: formatPrint(300),
+        imageUrl: url,
       });
     } catch {
       setErrorMsg('Failed to read image dimensions.');
-    } finally {
-      if (url) URL.revokeObjectURL(url);
     }
   };
 
   return (
     <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs">
       <div className="mb-6">
-        <p className="text-xl font-bold text-slate-900">Image DPI & Print Dimension Checker</p>
+        <h2 className="text-xl font-bold text-slate-900">Image DPI & Print Dimension Checker</h2>
         <p className="text-sm text-slate-500 mt-1">
           Inspect exact pixel dimensions, megapixels, and calculated physical print sizes at 300, 150, and 72 DPI.
         </p>
@@ -179,6 +174,10 @@ export function ImageDpiChecker() {
         </div>
       )}
 
+      <div className="flex items-center gap-2 pt-4 border-t border-slate-200 text-xs text-slate-500">
+        <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+        <span>Client-Side Processing. Image files are analyzed in local browser memory without server uploads.</span>
+      </div>
     </div>
   );
 }

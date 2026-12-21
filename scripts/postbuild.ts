@@ -14,14 +14,14 @@ if (!fs.existsSync(distDir)) {
 
 let baseHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
 
-// Preserve external hashed /assets/*.css link so browsers cache styles across all 82 routes without 81 KB HTML duplication per page
+// Inline the built main CSS stylesheet into <head> to eliminate render-blocking CSS network requests
 const cssLinkRegex = /<link\s+[^>]*rel="stylesheet"[^>]*href="\/?(assets\/[^"]+\.css)"[^>]*>/i;
 const cssMatch = baseHtml.match(cssLinkRegex);
 if (cssMatch && cssMatch[1]) {
   const cssFullPath = path.join(distDir, cssMatch[1]);
   if (fs.existsSync(cssFullPath)) {
-    const cssSize = fs.statSync(cssFullPath).size;
-    console.log(`Using external immutable stylesheet /${cssMatch[1]} (${(cssSize / 1024).toFixed(1)} KB uncompressed).`);
+    const cssContent = fs.readFileSync(cssFullPath, 'utf8');
+    baseHtml = baseHtml.replace(cssMatch[0], () => `<style id="inlined-main-css">${cssContent}</style>`);
   }
 }
 
@@ -29,11 +29,9 @@ import React from 'react';
 import { renderToString } from 'react-dom/server';
 import App from '../src/App.tsx';
 import { ToolPageWrapper } from '../src/pages/ToolPageWrapper.tsx';
-import { ImageCompressorPage } from '../src/pages/ImageCompressorPage.tsx';
-import { getSyncToolWorkspace } from '../src/utils/toolWorkspaceSsr.tsx';
 import { TOOLS, CATEGORIES } from '../src/data/tools.ts';
 import { GUIDES } from '../src/data/guides.ts';
-import { SITE_URL, SITE_DESCRIPTION, OG_IMAGES, getCategoryOgImage, getOgImageAlt, BRAND_SAME_AS, FOUNDER_PERSON_SCHEMA } from '../src/config/site.ts';
+import { SITE_URL, OG_IMAGES, getCategoryOgImage, BRAND_SAME_AS, FOUNDER_PERSON_SCHEMA } from '../src/config/site.ts';
 
 interface PageMetadata {
   path: string;
@@ -41,7 +39,6 @@ interface PageMetadata {
   description: string;
   ogType?: 'website' | 'article';
   ogImage?: string;
-  ogImageAlt?: string;
   noindex?: boolean;
   schema?: Record<string, any> | Array<Record<string, any>>;
   priority?: string;
@@ -52,11 +49,12 @@ interface PageMetadata {
 const staticPages: PageMetadata[] = [
   {
     path: 'tools',
-    title: 'All Online Tools — Browse the Directory | Tooleora',
-    description: 'Find the right Tooleora utility by browsing image editors, PDF tools, academic calculators, text utilities, and developer tools in one directory.',
+    title: `Free Online Tools Directory — All ${TOOLS.length} Browser Utilities | Tooleora`,
+    description: `Browse the complete Tooleora directory of ${TOOLS.length} free online tools. Search and filter image editors, PDF utilities, student calculators, and developer tools.`,
     ogImage: OG_IMAGES.default,
     priority: '0.9',
     changefreq: 'daily',
+    lastmod: '2026-12-07',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -68,11 +66,12 @@ const staticPages: PageMetadata[] = [
   },
   {
     path: 'about',
-    title: 'About Tooleora — Practical Browser-Based Tools',
-    description: 'Learn why Abdullah Tunio created Tooleora, how its browser-based utilities work, and the approach behind its everyday digital tools.',
+    title: 'About Tooleora — Our Mission and Privacy-First Approach',
+    description: 'Learn about Tooleora: a suite of fast, free, client-side utility tools for images, math, and everyday tasks with in-browser processing.',
     ogImage: OG_IMAGES.default,
     priority: '0.6',
     changefreq: 'monthly',
+    lastmod: '2026-12-06',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -84,27 +83,29 @@ const staticPages: PageMetadata[] = [
   },
   {
     path: 'contact',
-    title: 'Contact Tooleora — Feedback and Tool Support',
-    description: 'Contact Tooleora to report a tool issue, suggest an improvement, or ask a question about the platform and its browser-based utilities.',
+    title: 'Contact & Feedback — Tooleora',
+    description: `Contact the Tooleora team to suggest new client-side browser utilities, report technical bugs, or share feedback on our ${TOOLS.length} free online tools.`,
     ogImage: OG_IMAGES.default,
     priority: '0.5',
     changefreq: 'monthly',
+    lastmod: '2026-12-05',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-        { '@type': 'ListItem', position: 2, name: 'Contact Tooleora', item: `${SITE_URL}/contact` },
+        { '@type': 'ListItem', position: 2, name: 'Contact & Feedback', item: `${SITE_URL}/contact` },
       ],
     },
   },
   {
     path: 'privacy',
-    title: 'Privacy Policy | Tooleora',
-    description: "Understand Tooleora's browser-based processing, local storage, hosting requests, third-party resources, advertising, and contact form data handling.",
+    title: 'Privacy Policy — Tooleora',
+    description: 'Read the Tooleora Privacy Policy, including client-side tool processing, browser storage, hosting logs, web fonts, advertising, and feedback submissions.',
     ogImage: OG_IMAGES.default,
     priority: '0.4',
     changefreq: 'monthly',
+    lastmod: '2026-12-01',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -116,11 +117,12 @@ const staticPages: PageMetadata[] = [
   },
   {
     path: 'terms',
-    title: 'Terms of Service | Tooleora',
-    description: "Read the conditions governing use of Tooleora's online tools, user responsibilities, permitted use, service availability, and result verification.",
+    title: 'Terms of Service — Tooleora',
+    description: `Read the Tooleora Terms of Service covering usage permissions, intellectual property, and conditions governing our ${TOOLS.length} free client-side browser tools.`,
     ogImage: OG_IMAGES.default,
     priority: '0.4',
     changefreq: 'monthly',
+    lastmod: '2026-12-01',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -132,11 +134,12 @@ const staticPages: PageMetadata[] = [
   },
   {
     path: 'disclaimer',
-    title: 'Website Disclaimer & Tool Limitations | Tooleora',
-    description: "Understand the limitations of Tooleora's utilities, calculation estimates, image transformations, file conversions, and general informational content.",
+    title: 'Tooleora Website Disclaimer & Tool Limitations',
+    description: 'Read the official Tooleora disclaimer covering tool limitations, calculation accuracy, client-side browser processing, and general usage conditions.',
     ogImage: OG_IMAGES.default,
     priority: '0.4',
     changefreq: 'monthly',
+    lastmod: '2026-12-01',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -162,7 +165,7 @@ const categoryPages: PageMetadata[] = CATEGORIES.map((cat) => {
     ogImage: getCategoryOgImage(cat.slug),
     priority: '0.85',
     changefreq: 'weekly',
-    lastmod: cat.lastModified,
+    lastmod: cat.lastModified || '2026-12-07',
     schema: [
       {
         '@context': 'https://schema.org',
@@ -192,11 +195,23 @@ const categoryPages: PageMetadata[] = CATEGORIES.map((cat) => {
   };
 });
 
-const getToolFeatureList = (tool: (typeof TOOLS)[number]): string[] => [
-  `Browser-based ${tool.name} interface`,
-  'Direct calculation and local download support',
-  'No account or software installation required',
-];
+const getToolFeatureList = (tool: (typeof TOOLS)[number]): string[] => {
+  const derived: string[] = [
+    ...(tool.features || []),
+    ...(tool.howToUse ? tool.howToUse.map((s) => s.title) : []),
+    ...(tool.methodologySection ? tool.methodologySection.items.map((i) => i.title) : []),
+  ].filter(Boolean);
+  const unique = Array.from(new Set(derived));
+  if (unique.length >= 3) {
+    return unique.slice(0, 5);
+  }
+  return [
+    ...unique,
+    `Client-side ${tool.name} execution in your browser`,
+    'Zero server file uploads and no account required',
+    'Instant calculation and local download support',
+  ].slice(0, 5);
+};
 
 const toolPages: PageMetadata[] = TOOLS.map((tool) => {
   const getCategoryDetails = () => {
@@ -221,7 +236,7 @@ const toolPages: PageMetadata[] = TOOLS.map((tool) => {
       '@type': ['WebApplication', 'SoftwareApplication'],
       name: tool.name,
       url: `${SITE_URL}/tools/${tool.slug}`,
-      description: tool.metaDescription || tool.description,
+      description: tool.detailedDescription || tool.description,
       applicationCategory:
         tool.category === 'image'
           ? 'MultimediaApplication'
@@ -258,6 +273,15 @@ const toolPages: PageMetadata[] = TOOLS.map((tool) => {
     },
   ];
 
+  const defaultCategoryLastmod =
+    tool.category === 'image'
+      ? '2026-12-02'
+      : tool.category === 'pdf'
+      ? '2026-12-03'
+      : tool.category === 'student'
+      ? '2026-12-04'
+      : '2026-12-05';
+
   return {
     path: `tools/${tool.slug}`,
     title: tool.metaTitle || `${tool.name} | Tooleora`,
@@ -265,25 +289,26 @@ const toolPages: PageMetadata[] = TOOLS.map((tool) => {
     ogImage: getCategoryOgImage(tool.category),
     priority: tool.isPopular || tool.isFeatured ? '0.8' : '0.75',
     changefreq: 'weekly',
-    lastmod: tool.lastModified,
+    lastmod: tool.lastModified || defaultCategoryLastmod,
     schema: schemas,
   };
 });
 
 const guidesHubPage: PageMetadata = {
   path: 'guides',
-  title: 'Practical Tool Tutorials & Guides | Tooleora',
-  description: 'Learn how image compression, file formats, PDF conversion, academic calculations, JSON formatting, and other everyday digital tasks work.',
+  title: 'Online Tool Guides — Free Browser Utility Tutorials | Tooleora',
+  description: 'Explore step-by-step online tool guides: learn how to compress and resize images, compare JPG/PNG/WebP, convert photos to PDF, and calculate GPA or JSON.',
   ogType: 'website',
   ogImage: OG_IMAGES.guides,
   priority: '0.85',
   changefreq: 'weekly',
+  lastmod: '2026-12-05',
   schema: [
     {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
-      name: 'Practical Tool Tutorials & Guides | Tooleora',
-      description: 'Learn how image compression, file formats, PDF conversion, academic calculations, JSON formatting, and other everyday digital tasks work.',
+      name: 'Online Tool Guides — Free Browser Utility Tutorials | Tooleora',
+      description: 'Explore step-by-step online tool guides: learn how to compress and resize images, compare JPG/PNG/WebP, convert photos to PDF, and calculate GPA or JSON.',
       url: `${SITE_URL}/guides`,
     },
     {
@@ -305,7 +330,7 @@ const guidePages: PageMetadata[] = GUIDES.map((guide) => ({
   ogImage: OG_IMAGES.guides,
   priority: '0.8',
   changefreq: 'monthly',
-  lastmod: guide.dateModified,
+  lastmod: guide.dateModified || '2026-11-28',
   schema: [
     {
       '@context': 'https://schema.org',
@@ -411,23 +436,11 @@ function customizeHtml(html: string, page: PageMetadata, bodyContent?: string): 
     `<meta property="og:description" content="${escapeHtml(page.description)}" />`
   );
 
-  // Replace og:image & og:image:alt
-  const ogImageAltText = page.ogImageAlt || getOgImageAlt(ogImageUrl);
+  // Replace og:image
   updated = updated.replace(
     /<meta property="og:image" content=".*?" \/>/,
     `<meta property="og:image" content="${ogImageUrl}" />`
   );
-  if (updated.includes('property="og:image:alt"')) {
-    updated = updated.replace(
-      /<meta property="og:image:alt" content=".*?" \/>/,
-      `<meta property="og:image:alt" content="${escapeHtml(ogImageAltText)}" />`
-    );
-  } else {
-    updated = updated.replace(
-      /<meta property="og:image:height" content=".*?" \/>/,
-      `$&\n    <meta property="og:image:alt" content="${escapeHtml(ogImageAltText)}" />`
-    );
-  }
 
   // Replace twitter:card
   updated = updated.replace(
@@ -447,22 +460,11 @@ function customizeHtml(html: string, page: PageMetadata, bodyContent?: string): 
     `<meta name="twitter:description" content="${escapeHtml(page.description)}" />`
   );
 
-  // Replace twitter:image & twitter:image:alt
+  // Replace twitter:image
   updated = updated.replace(
     /<meta name="twitter:image" content=".*?" \/>/,
     `<meta name="twitter:image" content="${ogImageUrl}" />`
   );
-  if (updated.includes('name="twitter:image:alt"')) {
-    updated = updated.replace(
-      /<meta name="twitter:image:alt" content=".*?" \/>/,
-      `<meta name="twitter:image:alt" content="${escapeHtml(ogImageAltText)}" />`
-    );
-  } else {
-    updated = updated.replace(
-      /<meta name="twitter:image" content=".*?" \/>/,
-      `$&\n    <meta name="twitter:image:alt" content="${escapeHtml(ogImageAltText)}" />`
-    );
-  }
 
   // Inject or replace JSON-LD Schema
   const existingSchemaRegex = /<script id="seo-structured-data" type="application\/ld\+json">[\s\S]*?<\/script>/;
@@ -521,16 +523,11 @@ for (const page of allPages) {
   fs.mkdirSync(targetDir, { recursive: true });
 
   let prerenderedBody = '';
-  const isToolRoute = page.path.startsWith('tools/');
-  const toolSlug = isToolRoute ? page.path.replace('tools/', '') : undefined;
   try {
     prerenderedBody = renderToString(
       React.createElement(App, {
         initialPath: `/${page.path}`,
-        ToolPageComponent: isToolRoute ? ToolPageWrapper : undefined,
-        initialToolSlug: toolSlug,
-        InitialToolWorkspace: toolSlug ? getSyncToolWorkspace(toolSlug) : undefined,
-        InitialCompressorPage: toolSlug === 'image-compressor' ? ImageCompressorPage : undefined,
+        ToolPageComponent: ToolPageWrapper,
       })
     );
   } catch (err: any) {
@@ -550,7 +547,7 @@ const homepageSchemas = [
     '@id': `${SITE_URL}/#website`,
     name: 'Tooleora',
     url: `${SITE_URL}/`,
-    description: SITE_DESCRIPTION,
+    description: 'Everyday tools, made simple. Fast, free tools for images, files, calculations and everyday tasks.',
     publisher: {
       '@id': `${SITE_URL}/#organization`,
     },
@@ -577,7 +574,7 @@ const homepageSchemas = [
       caption: 'Tooleora',
     },
     image: `${SITE_URL}/og-image.png`,
-    description: `Tooleora provides ${TOOLS.length} free browser-based utilities for images, PDFs, academic calculations, and developer workflows.`,
+    description: `Tooleora provides ${TOOLS.length} fast, free client-side browser utilities for images, PDFs, academic calculations, and developer workflows.`,
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer support',
@@ -623,95 +620,28 @@ try {
 const notFoundHtml = customizeHtml(baseHtml, notFoundPage, notFoundBody);
 fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml);
 
-function decodeHtmlEntities(str: string): string {
-  return str
-    .replace(/&amp;/g, '&')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&#x27;/g, "'")
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>');
-}
-
-function escapeXml(str: string): string {
-  return str
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&apos;');
-}
-
-function extractSitemapImagesFromHtml(html: string): Array<{ loc: string; title?: string }> {
-  const seen = new Set<string>();
-  const images: Array<{ loc: string; title?: string }> = [];
-  const imgRegex = /<img\b([^>]*)>/gi;
-  let match: RegExpExecArray | null;
-  while ((match = imgRegex.exec(html)) !== null) {
-    const attrs = match[1];
-    const srcMatch = attrs.match(/\bsrc="([^"]+)"/i);
-    if (!srcMatch) continue;
-    const rawSrc = decodeHtmlEntities(srcMatch[1]).trim();
-    // Skip non-local, data, blob, favicon, logo, and ad URLs
-    if (!rawSrc.startsWith('/') || rawSrc.startsWith('//')) continue;
-    if (/^\/(favicon|apple-touch-icon|brand\/)/i.test(rawSrc)) continue;
-    // Skip empty alt (decorative images)
-    const altMatch = attrs.match(/\balt="([^"]*)"/i);
-    const altText = altMatch ? decodeHtmlEntities(altMatch[1]).trim() : '';
-    if (!altText) continue;
-    // Verify image file exists on disk in dist/
-    const diskPath = path.join(distDir, rawSrc.replace(/^\/+/, ''));
-    if (!fs.existsSync(diskPath) || !fs.statSync(diskPath).isFile()) continue;
-    const absUrl = `${SITE_URL}${rawSrc}`;
-    if (seen.has(absUrl)) continue;
-    seen.add(absUrl);
-    images.push({ loc: absUrl, title: altText.slice(0, 140) });
-  }
-  return images;
-}
-
-// Generate valid XML Sitemap with Google Image Sitemap extension directly from rendered dist/ HTML
-const homepageImages = extractSitemapImagesFromHtml(homepageHtml);
-const sitemapUrls: Array<{
-  loc: string;
-  lastmod?: string;
-  changefreq: string;
-  priority: string;
-  images: Array<{ loc: string; title?: string }>;
-}> = [
-  { loc: `${SITE_URL}/`, changefreq: 'daily', priority: '1.0', images: homepageImages },
-  ...allPages.map((p) => {
-    const htmlFile = path.join(distDir, p.path, 'index.html');
-    const htmlContent = fs.existsSync(htmlFile) ? fs.readFileSync(htmlFile, 'utf8') : '';
-    return {
-      loc: `${SITE_URL}/${p.path}`,
-      lastmod: p.lastmod,
-      changefreq: p.changefreq || 'weekly',
-      priority: p.priority || '0.7',
-      images: extractSitemapImagesFromHtml(htmlContent),
-    };
-  }),
+// Generate valid XML Sitemap directly from the registry
+const sitemapUrls: Array<{ loc: string; lastmod: string; changefreq: string; priority: string }> = [
+  { loc: `${SITE_URL}/`, lastmod: '2026-12-07', changefreq: 'daily', priority: '1.0' },
+  ...allPages.map((p) => ({
+    loc: `${SITE_URL}/${p.path}`,
+    lastmod: p.lastmod || '2026-12-05',
+    changefreq: p.changefreq || 'weekly',
+    priority: p.priority || '0.7',
+  })),
 ];
 
-const totalSitemapImages = sitemapUrls.reduce((acc, u) => acc + u.images.length, 0);
-
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${sitemapUrls
-  .map((u) => {
-    const imageNodes = u.images
-      .map(
-        (img) => `\n    <image:image>
-      <image:loc>${escapeXml(img.loc)}</image:loc>${img.title ? `\n      <image:title>${escapeXml(img.title)}</image:title>` : ''}
-    </image:image>`
-      )
-      .join('');
-    return `  <url>
-    <loc>${u.loc}</loc>${u.lastmod ? `\n    <lastmod>${u.lastmod}</lastmod>` : ''}
+  .map(
+    (u) => `  <url>
+    <loc>${u.loc}</loc>
+    <lastmod>${u.lastmod}</lastmod>
     <changefreq>${u.changefreq}</changefreq>
-    <priority>${u.priority}</priority>${imageNodes}
-  </url>`;
-  })
+    <priority>${u.priority}</priority>
+  </url>`
+  )
   .join('\n')}
 </urlset>
 `;
@@ -730,4 +660,4 @@ if (fs.existsSync(path.join(publicDir, 'llms.txt'))) {
 }
 
 console.log(`Generated static routes: ${generatedCount} pages + 404.html in dist.`);
-console.log(`Generated sitemap.xml with ${sitemapUrls.length} verified production URLs and ${totalSitemapImages} image entries in public/ and dist/.`);
+console.log(`Generated sitemap.xml with ${sitemapUrls.length} verified production URLs in public/ and dist/.`);

@@ -10,29 +10,12 @@ export function RandomNumberGen() {
   const [results, setResults] = useState<number[]>([42]);
   const [copied, setCopied] = useState<boolean>(false);
 
-  const [error, setError] = useState<string | null>(null);
-
   const generate = () => {
-    const parsedMin = Number(min);
-    const parsedMax = Number(max);
-    if (!Number.isFinite(parsedMin) || !Number.isFinite(parsedMax)) {
-      setError('Please enter valid numeric minimum and maximum bounds.');
-      return;
-    }
-
-    const intA = Math.trunc(parsedMin);
-    const intB = Math.trunc(parsedMax);
-    const minVal = Math.min(intA, intB);
-    const maxVal = Math.max(intA, intB);
+    const minVal = Math.min(min, max);
+    const maxVal = Math.max(min, max);
     const range = maxVal - minVal + 1;
 
-    if (!Number.isSafeInteger(range) || range <= 0) {
-      setError('Selected range is too large for safe integer generation.');
-      return;
-    }
-    setError(null);
-
-    let targetCount = Math.max(1, Math.min(500, Math.trunc(Number.isFinite(count) ? count : 1)));
+    let targetCount = Math.max(1, Math.min(1000, count));
     if (!allowDuplicates && targetCount > range) {
       targetCount = range;
     }
@@ -41,21 +24,9 @@ export function RandomNumberGen() {
     const used = new Set<number>();
 
     const getRandomInt = () => {
-      if (range <= 0x100000000) {
-        const buf = new Uint32Array(1);
-        const maxUint32 = 0x100000000;
-        const limit = maxUint32 - (maxUint32 % range);
-        let rand: number;
-        do {
-          window.crypto.getRandomValues(buf);
-          rand = buf[0];
-        } while (rand >= limit);
-        return minVal + (rand % range);
-      }
-      const pair = new Uint32Array(2);
-      window.crypto.getRandomValues(pair);
-      const fraction = (pair[0] * 0x100000 + (pair[1] >>> 12)) / 0x20000000000000;
-      return minVal + Math.floor(fraction * range);
+      const buf = new Uint32Array(1);
+      window.crypto.getRandomValues(buf);
+      return minVal + (buf[0] % range);
     };
 
     while (picked.length < targetCount) {
@@ -73,13 +44,9 @@ export function RandomNumberGen() {
   };
 
   const handleCopy = () => {
-    navigator.clipboard
-      .writeText(results.join(', '))
-      .then(() => {
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-      })
-      .catch(() => {});
+    navigator.clipboard.writeText(results.join(', '));
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
   };
 
   return (
@@ -102,12 +69,6 @@ export function RandomNumberGen() {
                   {n}
                 </span>
               ))}
-            </div>
-          )}
-
-          {error && (
-            <div className="p-3 bg-rose-50 border border-rose-200 text-rose-700 text-xs rounded-xl">
-              {error}
             </div>
           )}
 

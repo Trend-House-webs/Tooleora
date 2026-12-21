@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { Copy, Check } from 'lucide-react';
+import { Copy, Check, Type, Sparkles } from 'lucide-react';
 
 export function TextCaseConverter() {
-  const [text, setText] = useState<string>('Sample text ready for uppercase, lowercase, title case, or sentence case formatting.');
+  const [text, setText] = useState<string>('Tooleora provides fast, free, client-side everyday utilities.');
   const [copied, setCopied] = useState<boolean>(false);
 
   const toUppercase = () => setText(text.toUpperCase());
@@ -10,10 +10,7 @@ export function TextCaseConverter() {
 
   const toTitleCase = () => {
     setText(
-      text.replace(
-        /[A-Za-z0-9]+(?:'[A-Za-z0-9]+)*/g,
-        (w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()
-      )
+      text.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase())
     );
   };
 
@@ -24,7 +21,7 @@ export function TextCaseConverter() {
   };
 
   const toCamelCase = () => {
-    const words = text.replace(/[^a-zA-Z0-9 ]/g, ' ').trim().split(/\s+/).filter(Boolean);
+    const words = text.replace(/[^a-zA-Z0-9 ]/g, ' ').trim().split(/\s+/);
     if (words.length === 0) return;
     const camel = words[0].toLowerCase() + words.slice(1).map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join('');
     setText(camel);
@@ -49,20 +46,15 @@ export function TextCaseConverter() {
   };
 
   const toPascalCase = () => {
-    const words = text.replace(/[^a-zA-Z0-9 ]/g, ' ').trim().split(/\s+/).filter(Boolean);
-    if (words.length === 0) return;
+    const words = text.replace(/[^a-zA-Z0-9 ]/g, ' ').trim().split(/\s+/);
     const pascal = words.map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join('');
     setText(pascal);
   };
 
   const handleCopy = () => {
-    navigator.clipboard
-      .writeText(text)
-      .then(() => {
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-      })
-      .catch(() => {});
+    navigator.clipboard.writeText(text);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
   };
 
   return (

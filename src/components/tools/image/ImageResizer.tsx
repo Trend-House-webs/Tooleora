@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Download, RefreshCw, Lock, Unlock, AlertCircle } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Download, RefreshCw, Lock, Unlock, ShieldCheck, AlertCircle } from 'lucide-react';
 import { ImageDropzone } from './ImageDropzone';
 import { validateImageFile, downloadBlob, formatBytes } from '../../../utils/fileHelpers';
 
@@ -16,21 +16,11 @@ export function ImageResizer() {
   const [resizedUrl, setResizedUrl] = useState<string>('');
   const [resizedSize, setResizedSize] = useState<number>(0);
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
-  const previewUrlRef = useRef<string>('');
-  const resizedUrlRef = useRef<string>('');
-
-  useEffect(() => {
-    previewUrlRef.current = previewUrl;
-  }, [previewUrl]);
-
-  useEffect(() => {
-    resizedUrlRef.current = resizedUrl;
-  }, [resizedUrl]);
 
   useEffect(() => {
     return () => {
-      if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
-      if (resizedUrlRef.current) URL.revokeObjectURL(resizedUrlRef.current);
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      if (resizedUrl) URL.revokeObjectURL(resizedUrl);
     };
   }, []);
 
@@ -42,8 +32,8 @@ export function ImageResizer() {
       return;
     }
 
-    if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
-    if (resizedUrlRef.current) URL.revokeObjectURL(resizedUrlRef.current);
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    if (resizedUrl) URL.revokeObjectURL(resizedUrl);
 
     setFile(selectedFile);
     const objectUrl = URL.createObjectURL(selectedFile);
@@ -59,35 +49,29 @@ export function ImageResizer() {
     img.src = objectUrl;
   };
 
-  const clampDim = (n: number) => Math.max(0, Math.min(10000, Math.round(n)));
-
   const handleWidthChange = (val: number) => {
-    if (isNaN(val)) return;
-    const clampedW = clampDim(val);
-    setWidth(clampedW);
-    if (lockRatio && clampedW > 0 && originalWidth > 0 && originalHeight > 0) {
-      setHeight(Math.max(1, Math.min(10000, Math.round((clampedW / originalWidth) * originalHeight))));
+    setWidth(val);
+    if (lockRatio && originalWidth > 0 && originalHeight > 0) {
+      setHeight(Math.max(1, Math.round((val / originalWidth) * originalHeight)));
     }
   };
 
   const handleHeightChange = (val: number) => {
-    if (isNaN(val)) return;
-    const clampedH = clampDim(val);
-    setHeight(clampedH);
-    if (lockRatio && clampedH > 0 && originalWidth > 0 && originalHeight > 0) {
-      setWidth(Math.max(1, Math.min(10000, Math.round((clampedH / originalHeight) * originalWidth))));
+    setHeight(val);
+    if (lockRatio && originalWidth > 0 && originalHeight > 0) {
+      setWidth(Math.max(1, Math.round((val / originalHeight) * originalWidth)));
     }
   };
 
   const handleScalePercent = (percent: number) => {
     if (originalWidth > 0 && originalHeight > 0) {
-      setWidth(Math.max(1, Math.min(10000, Math.round((originalWidth * percent) / 100))));
-      setHeight(Math.max(1, Math.min(10000, Math.round((originalHeight * percent) / 100))));
+      setWidth(Math.max(1, Math.round((originalWidth * percent) / 100)));
+      setHeight(Math.max(1, Math.round((originalHeight * percent) / 100)));
     }
   };
 
   useEffect(() => {
-    if (!previewUrl || width <= 0 || height <= 0 || width > 10000 || height > 10000) return;
+    if (!previewUrl || width <= 0 || height <= 0) return;
 
     const timer = setTimeout(() => {
       setIsProcessing(true);
@@ -108,7 +92,7 @@ export function ImageResizer() {
         canvas.toBlob(
           (blob) => {
             if (blob) {
-              if (resizedUrlRef.current) URL.revokeObjectURL(resizedUrlRef.current);
+              if (resizedUrl) URL.revokeObjectURL(resizedUrl);
               setResizedSize(blob.size);
               setResizedUrl(URL.createObjectURL(blob));
             }
@@ -162,9 +146,9 @@ export function ImageResizer() {
     <div className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-xs space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-100">
         <div>
-          <p className="text-base font-semibold text-slate-900 truncate max-w-sm">
+          <h3 className="text-base font-semibold text-slate-900 truncate max-w-sm">
             {file.name}
-          </p>
+          </h3>
           <p className="text-xs text-slate-500 mt-0.5">
             Original: {originalWidth} × {originalHeight} px · {formatBytes(file.size)}
           </p>
@@ -291,6 +275,10 @@ export function ImageResizer() {
         </div>
       </div>
 
+      <div className="p-3 bg-slate-50 border border-slate-200/80 rounded-xl flex items-center justify-center gap-2 text-xs text-slate-600 text-center">
+        <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+        <span>Your files are processed in your browser and are not uploaded to our server.</span>
+      </div>
     </div>
   );
 }

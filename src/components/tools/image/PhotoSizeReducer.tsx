@@ -1,9 +1,8 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Download, RefreshCw, AlertCircle, Sliders, CheckCircle2 } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Download, RefreshCw, ShieldCheck, AlertCircle, Sliders, CheckCircle2 } from 'lucide-react';
 import { ImageDropzone } from './ImageDropzone';
 import { validateImageFile, downloadBlob, formatBytes } from '../../../utils/fileHelpers';
 import { loadImageFromFile } from '../../../utils/imageCompression';
-import { Link } from '../../../context/RouterContext';
 
 interface CompressionOutcome {
   blob: Blob;
@@ -19,32 +18,20 @@ export function PhotoSizeReducer() {
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string>('');
   const [targetKb, setTargetKb] = useState<number>(100);
-  const [customKbInput, setCustomKbInput] = useState<string>('100');
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
   const [outcome, setOutcome] = useState<CompressionOutcome | null>(null);
   const [processedUrl, setProcessedUrl] = useState<string>('');
   const [error, setError] = useState<string | null>(null);
 
-  const previewUrlRef = useRef<string>('');
-  const processedUrlRef = useRef<string>('');
-
   // Supported preset thresholds (KB)
   const presets = [20, 50, 100, 200, 500];
 
   useEffect(() => {
-    previewUrlRef.current = previewUrl;
-  }, [previewUrl]);
-
-  useEffect(() => {
-    processedUrlRef.current = processedUrl;
-  }, [processedUrl]);
-
-  useEffect(() => {
     return () => {
-      if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
-      if (processedUrlRef.current) URL.revokeObjectURL(processedUrlRef.current);
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      if (processedUrl) URL.revokeObjectURL(processedUrl);
     };
-  }, []);
+  }, [previewUrl, processedUrl]);
 
   const handleSelectFile = (selectedFile: File) => {
     setError(null);
@@ -53,8 +40,8 @@ export function PhotoSizeReducer() {
       setError(val.error || 'Invalid image file.');
       return;
     }
-    if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
-    if (processedUrlRef.current) URL.revokeObjectURL(processedUrlRef.current);
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    if (processedUrl) URL.revokeObjectURL(processedUrl);
 
     setFile(selectedFile);
     setPreviewUrl(URL.createObjectURL(selectedFile));
@@ -172,7 +159,7 @@ export function PhotoSizeReducer() {
       const finalSize = finalBlob.size;
       const isGenuinelyUnderTarget = finalSize <= maxBytes;
 
-      if (processedUrlRef.current) URL.revokeObjectURL(processedUrlRef.current);
+      if (processedUrl) URL.revokeObjectURL(processedUrl);
       const newUrl = URL.createObjectURL(finalBlob);
       setProcessedUrl(newUrl);
 
@@ -193,12 +180,9 @@ export function PhotoSizeReducer() {
     }
   };
 
-  const handleTargetChange = (kb: number, syncInput = true) => {
-    const validKb = Math.max(5, Math.min(10000, Math.round(kb)));
+  const handleTargetChange = (kb: number) => {
+    const validKb = Math.max(5, Math.min(10000, kb));
     setTargetKb(validKb);
-    if (syncInput) {
-      setCustomKbInput(String(validKb));
-    }
     if (file) {
       reduceToTargetKb(file, validKb);
     }
@@ -250,7 +234,7 @@ export function PhotoSizeReducer() {
             {/* Header / Active File Summary */}
             <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-100">
               <div className="min-w-0">
-                <p className="text-base font-semibold text-slate-900 truncate max-w-sm">{file.name}</p>
+                <h2 className="text-base font-semibold text-slate-900 truncate max-w-sm">{file.name}</h2>
                 <p className="text-xs text-slate-500 mt-0.5">
                   Original file size: <span className="font-mono font-medium text-slate-700">{formatBytes(file.size)}</span>
                 </p>
@@ -306,22 +290,10 @@ export function PhotoSizeReducer() {
                     type="number"
                     min="5"
                     max="10000"
-                    value={customKbInput}
+                    value={targetKb}
                     onChange={(e) => {
-                      const raw = e.target.value;
-                      setCustomKbInput(raw);
-                      const val = Number(raw);
-                      if (raw.trim() !== '' && !isNaN(val) && val >= 5 && val <= 10000) {
-                        handleTargetChange(val, false);
-                      }
-                    }}
-                    onBlur={() => {
-                      const val = Number(customKbInput);
-                      if (!customKbInput.trim() || isNaN(val)) {
-                        setCustomKbInput(String(targetKb));
-                      } else {
-                        handleTargetChange(val, true);
-                      }
+                      const val = Number(e.target.value);
+                      if (!isNaN(val) && val > 0) handleTargetChange(val);
                     }}
                     className="w-20 px-2 py-1 bg-white border border-slate-300 rounded-lg text-xs font-mono text-center focus:ring-2 focus:ring-blue-500 focus:outline-hidden"
                   />
@@ -366,7 +338,7 @@ export function PhotoSizeReducer() {
                     <div className="flex items-start gap-2.5">
                       <AlertCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
                       <div>
-                        <p className="text-sm font-semibold text-amber-950">Target Size Not Fully Achieved</p>
+                        <h3 className="text-sm font-semibold text-amber-950">Target Size Not Fully Achieved</h3>
                         <p className="text-xs text-amber-900 mt-0.5 leading-relaxed">
                           The compressed output is <span className="font-mono font-bold">{formatBytes(outcome.size)}</span>, which exceeds your requested ceiling of <span className="font-mono font-bold">≤ {targetKb} KB ({formatBytes(targetKb * 1024)})</span>. Compressing this image further would render text or facial features illegible.
                         </p>
@@ -404,16 +376,16 @@ export function PhotoSizeReducer() {
                         </li>
                         <li>
                           Use{' '}
-                          <Link to="/tools/crop-image" className="text-blue-600 font-semibold underline hover:text-blue-800">
+                          <a href="/tools/crop-image" className="text-blue-600 font-semibold underline hover:text-blue-800">
                             Crop Image
-                          </Link>{' '}
+                          </a>{' '}
                           to trim out empty background margins around your subject before compressing.
                         </li>
                         <li>
                           Use{' '}
-                          <Link to="/tools/image-resizer" className="text-blue-600 font-semibold underline hover:text-blue-800">
+                          <a href="/tools/image-resizer" className="text-blue-600 font-semibold underline hover:text-blue-800">
                             Image Resizer
-                          </Link>{' '}
+                          </a>{' '}
                           to reduce image dimensions (e.g., to 600×600 px) before setting a strict KB target.
                         </li>
                       </ul>
@@ -467,6 +439,11 @@ export function PhotoSizeReducer() {
               </button>
             </div>
 
+            {/* Privacy note */}
+            <div className="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-slate-500">
+              <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+              <span>Reduced locally in your browser memory. No photos are uploaded to external servers.</span>
+            </div>
           </>
         )}
       </div>

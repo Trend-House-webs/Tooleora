@@ -11,18 +11,14 @@ export function PercentageIncreaseCalc() {
 
   const isValid = !isNaN(v1) && !isNaN(v2);
   const isZeroInitial = isValid && v1 === 0;
-  const difference = isValid ? Number((v2 - v1).toFixed(10)) : 0;
+  const difference = isValid ? v2 - v1 : 0;
   const percentIncrease = isValid && v1 !== 0 ? (difference / Math.abs(v1)) * 100 : 0;
   const multiplier = isValid && v1 !== 0 ? (v2 / v1).toFixed(3) : '0';
 
   const handleCopy = (text: string, key: string) => {
-    navigator.clipboard
-      .writeText(text)
-      .then(() => {
-        setCopiedKey(key);
-        setTimeout(() => setCopiedKey(null), 2000);
-      })
-      .catch(() => {});
+    navigator.clipboard.writeText(text);
+    setCopiedKey(key);
+    setTimeout(() => setCopiedKey(null), 2000);
   };
 
   const handleReset = () => {
@@ -123,7 +119,7 @@ export function PercentageIncreaseCalc() {
             <p className="text-xs text-slate-600 pt-1">
               Net absolute change:{' '}
               <strong className="font-mono text-slate-800">
-                {difference >= 0 ? `+${difference.toLocaleString('en-US')}` : difference.toLocaleString('en-US')}
+                {difference >= 0 ? `+${difference.toLocaleString()}` : difference.toLocaleString()}
               </strong>{' '}
               · Growth factor:{' '}
               <strong className="font-mono text-slate-800">{multiplier}×</strong>
