@@ -8,8 +8,13 @@ async function bootstrap() {
   let ToolPageComponent: ToolPageComponentType | undefined;
 
   if (path.startsWith('/tools/')) {
-    const mod = await import('./pages/ToolPageWrapper');
-    ToolPageComponent = mod.ToolPageWrapper;
+    const slug = path.replace('/tools/', '');
+    const [wrapperMod, loaderMod] = await Promise.all([
+      import('./pages/ToolPageWrapper'),
+      import('./components/tools/lazyToolWorkspaces'),
+    ]);
+    await loaderMod.preloadToolWorkspace(slug);
+    ToolPageComponent = wrapperMod.ToolPageWrapper;
   }
 
   const appElement = <App initialPath={path} ToolPageComponent={ToolPageComponent} />;

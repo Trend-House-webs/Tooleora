@@ -134,7 +134,7 @@ export function SEO({
       if (noindex) {
         const robotsEl = document.querySelector('meta[name="robots"]');
         if (robotsEl) {
-          robotsEl.remove();
+          robotsEl.setAttribute('content', 'index, follow');
         }
       }
     };

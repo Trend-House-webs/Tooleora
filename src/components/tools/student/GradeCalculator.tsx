@@ -111,22 +111,22 @@ export function GradeCalculator() {
   });
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs">
+    <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-xs min-w-0">
       {/* Top Banner and Navigation */}
-      <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-        <div>
-          <h2 className="text-xl font-bold text-slate-900">Weighted Grade & Final Exam Calculator</h2>
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div className="min-w-0">
+          <h2 className="text-lg sm:text-xl font-bold text-slate-900">Weighted Grade &amp; Final Exam Calculator</h2>
           <p className="text-sm text-slate-500 mt-1">
             Calculate your weighted class grade, find required final exam scores, or predict outcomes with what-if simulations.
           </p>
         </div>
 
         {/* Tab selection */}
-        <div className="flex p-1 bg-slate-100 rounded-xl text-xs font-semibold text-slate-600">
+        <div className="flex flex-wrap gap-1 p-1 bg-slate-100 rounded-xl text-xs font-semibold text-slate-600 max-w-full">
           <button
             type="button"
             onClick={() => setActiveTab('currentGrade')}
-            className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+            className={`min-h-[38px] px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
               activeTab === 'currentGrade' ? 'bg-white text-blue-600 shadow-2xs font-bold' : 'hover:text-slate-900'
             }`}
           >
@@ -135,11 +135,11 @@ export function GradeCalculator() {
           <button
             type="button"
             onClick={() => setActiveTab('finalGrade')}
-            className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+            className={`min-h-[38px] px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
               activeTab === 'finalGrade' ? 'bg-white text-blue-600 shadow-2xs font-bold' : 'hover:text-slate-900'
             }`}
           >
-            Final Exam Target & Predictor
+            Final Exam Target &amp; Predictor
           </button>
         </div>
       </div>
@@ -494,7 +494,7 @@ export function GradeCalculator() {
             </p>
 
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
+              <table className="w-full min-w-[460px] text-left text-xs">
                 <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold uppercase">
                   <tr>
                     <th className="px-3 py-2">If you score on Final</th>

@@ -364,8 +364,7 @@ export function HomePage({ onOpenSearchModal }: HomePageProps) {
 
           {/* Category Tabs */}
           <div
-            className="flex items-center gap-1.5 p-1.5 bg-white border border-[#E5EAF2] rounded-2xl shadow-2xs overflow-x-auto max-w-full"
-            style={{ WebkitOverflowScrolling: 'touch', scrollbarWidth: 'none' }}
+            className="flex items-center gap-1.5 p-1.5 bg-white border border-[#E5EAF2] rounded-2xl shadow-2xs overflow-x-auto max-w-full [scrollbar-width:none] [-webkit-overflow-scrolling:touch]"
             role="tablist"
             aria-label="Filter tools by category"
           >

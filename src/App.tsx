@@ -16,7 +16,10 @@ import { ArrowLeft, Search } from 'lucide-react';
 import { SEO } from './components/common/SEO';
 import type { ToolItem } from './types';
 
-export type ToolPageComponentType = React.ComponentType<{ tool: ToolItem }>;
+export type ToolPageComponentType = React.ComponentType<{
+  tool: ToolItem;
+  renderWorkspaceSync?: (slug: string) => React.ReactNode;
+}>;
 
 function RedirectToPath({ to }: { to: string }) {
   const { navigate } = useRouter();

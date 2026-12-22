@@ -2,17 +2,22 @@ import React, { useState, useEffect } from 'react';
 import { Copy, Check, Clock, Calendar, RefreshCw, Info, Sparkles } from 'lucide-react';
 
 export function TimestampConverter() {
-  const [currentSec, setCurrentSec] = useState<number>(() => Math.floor(Date.now() / 1000));
-  const [inputTimestamp, setInputTimestamp] = useState<string>(() => Math.floor(Date.now() / 1000).toString());
-  const [inputDate, setInputDate] = useState<string>(() => {
-    const d = new Date();
-    d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
-    return d.toISOString().slice(0, 16);
-  });
+  const [mounted, setMounted] = useState<boolean>(false);
+  const [currentSec, setCurrentSec] = useState<number>(0);
+  const [inputTimestamp, setInputTimestamp] = useState<string>('1700000000');
+  const [inputDate, setInputDate] = useState<string>('2023-11-14T22:13');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
-  // Live ticking clock
+  // Initialize live clock & local datetime strictly on client mount to prevent hydration mismatches
   useEffect(() => {
+    const nowSec = Math.floor(Date.now() / 1000);
+    const d = new Date();
+    d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+    setMounted(true);
+    setCurrentSec(nowSec);
+    setInputTimestamp(nowSec.toString());
+    setInputDate(d.toISOString().slice(0, 16));
+
     const timer = setInterval(() => {
       setCurrentSec(Math.floor(Date.now() / 1000));
     }, 1000);
@@ -26,14 +31,15 @@ export function TimestampConverter() {
   const parsedDate = new Date(isMs ? tsNum : tsNum * 1000);
   const isValidDate = !isNaN(parsedDate.getTime()) && tsNum > 0;
 
-  // Convert Date picker to timestamp
-  const dateObj = new Date(inputDate);
+  // Convert Date picker to timestamp (deterministic UTC fallback before mount)
+  const dateObj = inputDate ? (mounted ? new Date(inputDate) : new Date(`${inputDate}:00Z`)) : new Date(NaN);
   const calculatedSec = !isNaN(dateObj.getTime()) ? Math.floor(dateObj.getTime() / 1000) : 0;
   const calculatedMs = !isNaN(dateObj.getTime()) ? dateObj.getTime() : 0;
 
-  // Relative time helper
+  // Relative time helper (only invoked when mounted)
   const getRelativeTime = (d: Date) => {
-    const diffSec = Math.round((d.getTime() - Date.now()) / 1000);
+    if (!mounted || !currentSec) return '—';
+    const diffSec = Math.round(d.getTime() / 1000 - currentSec);
     const rtf = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
     if (Math.abs(diffSec) < 60) return rtf.format(diffSec, 'second');
     const diffMin = Math.round(diffSec / 60);
@@ -68,25 +74,27 @@ export function TimestampConverter() {
           <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
             <Clock className="w-3.5 h-3.5 text-emerald-400 animate-pulse" /> Current Unix Epoch Time
           </span>
-          <div className="text-3xl sm:text-4xl font-extrabold font-mono text-emerald-400 mt-1">
-            {currentSec}
+          <div className="text-3xl sm:text-4xl font-extrabold font-mono text-emerald-400 mt-1 tabular-nums">
+            {mounted ? currentSec : '—'}
           </div>
           <p className="text-2xs text-slate-400 mt-0.5">Elapsed seconds since Jan 01 1970 00:00:00 (UTC)</p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
+            disabled={!mounted}
             onClick={() => copyVal(currentSec.toString(), 'live')}
-            className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-white font-semibold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             {copiedKey === 'live' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
             {copiedKey === 'live' ? 'Copied' : 'Copy Epoch Seconds'}
           </button>
           <button
             type="button"
+            disabled={!mounted}
             onClick={() => copyVal(Date.now().toString(), 'live-ms')}
-            className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white font-semibold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-slate-300 hover:text-white font-semibold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             {copiedKey === 'live-ms' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
             {copiedKey === 'live-ms' ? 'Copied' : 'Copy Milliseconds'}
@@ -134,8 +142,8 @@ export function TimestampConverter() {
             {/* Quick preset buttons */}
             <div className="flex flex-wrap gap-1.5 mt-2">
               {[
-                { label: 'Now (Seconds)', val: currentSec.toString() },
-                { label: 'Now (Milliseconds)', val: Date.now().toString() },
+                { label: 'Now (Seconds)', val: mounted ? currentSec.toString() : '1700000000' },
+                { label: 'Now (Milliseconds)', val: mounted ? (currentSec * 1000).toString() : '1700000000000' },
                 { label: '1,700,000,000 (Nov 2023)', val: '1700000000' },
                 { label: 'Year 2030 (1893456000)', val: '1893456000' },
               ].map((p) => (
@@ -168,15 +176,16 @@ export function TimestampConverter() {
                 </button>
               </div>
 
-              <div className="p-3 bg-white flex items-center justify-between">
-                <div>
+              <div className="p-3 bg-white flex items-center justify-between gap-2 min-w-0">
+                <div className="min-w-0">
                   <span className="text-slate-500 font-medium block text-2xs">Local Browser Time</span>
-                  <span className="font-mono text-slate-900 font-bold">{parsedDate.toString()}</span>
+                  <span className="font-mono text-slate-900 font-bold break-words">{mounted ? parsedDate.toString() : '—'}</span>
                 </div>
                 <button
                   type="button"
+                  disabled={!mounted}
                   onClick={() => copyVal(parsedDate.toString(), 'local')}
-                  className="text-xs font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1 cursor-pointer"
+                  className="text-xs font-semibold text-blue-600 hover:text-blue-800 disabled:opacity-50 flex items-center gap-1 cursor-pointer shrink-0"
                 >
                   {copiedKey === 'local' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                   {copiedKey === 'local' ? 'Copied' : 'Copy'}

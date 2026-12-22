@@ -14,7 +14,14 @@ export default defineConfig(() => {
     build: {
       modulePreload: {
         resolveDependencies(_filename, deps) {
-          return deps.filter((dep) => !dep.includes('tools-'));
+          return deps.filter(
+            (dep) =>
+              !dep.includes('vendor-pdf') &&
+              !dep.includes('vendor-zip') &&
+              !dep.includes('vendor-qrcode') &&
+              !dep.includes('vendor-upng') &&
+              !dep.includes('tools-')
+          );
         },
       },
       rollupOptions: {
@@ -57,18 +64,6 @@ export default defineConfig(() => {
             }
             if (id.includes('/src/data/')) {
               return 'app-data';
-            }
-            if (id.includes('/src/components/tools/image/')) {
-              return 'tools-image';
-            }
-            if (id.includes('/src/components/tools/pdf/')) {
-              return 'tools-pdf';
-            }
-            if (id.includes('/src/components/tools/student/')) {
-              return 'tools-student';
-            }
-            if (id.includes('/src/components/tools/utility/')) {
-              return 'tools-utility';
             }
           },
         },

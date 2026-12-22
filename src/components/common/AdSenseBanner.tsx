@@ -84,10 +84,9 @@ export function AdSenseBanner({
       className={
         isAdUnfilled
           ? 'hidden'
-          : `my-8 sm:my-10 min-h-[124px] md:min-h-[274px] flex flex-col items-center justify-center overflow-hidden ${className}`
+          : `my-8 sm:my-10 min-h-[124px] md:min-h-[274px] flex flex-col items-center justify-center overflow-hidden [contain:layout_paint] ${className}`
       }
       aria-label={label}
-      style={isAdUnfilled ? { display: 'none' } : { contain: 'layout paint' }}
     >
       <div className="w-full max-w-5xl mx-auto">
         {isAdFilled && (

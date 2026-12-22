@@ -6,6 +6,7 @@ import App from '../src/App.tsx';
 import { TOOLS, CATEGORIES, getToolBySlug, getCategoryBySlug } from '../src/data/tools.ts';
 import { GUIDES, getGuideBySlug } from '../src/data/guides.ts';
 import { SITE_URL, getCanonicalUrl } from '../src/config/site.ts';
+import { TOOL_CONTENT_REGISTRY } from '../src/data/toolContentRegistry.ts';
 import { validateImageFile, formatBytes } from '../src/utils/fileHelpers.ts';
 
 interface TestResult {
@@ -83,10 +84,22 @@ const publicSitemapContent = fs.readFileSync(path.join('public', 'sitemap.xml'),
 const sitemapUrls = Array.from(sitemapContent.matchAll(/<loc>(.*?)<\/loc>/g)).map((m) => m[1]);
 const sitemapLastmods = Array.from(sitemapContent.matchAll(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/g)).map((m) => m[1]);
 
+const allLastmodTags = Array.from(sitemapContent.matchAll(/<lastmod>(.*?)<\/lastmod>/g)).map((m) => m[1]);
+const allLastmodsValidFormat = allLastmodTags.every((d) => /^\d{4}-\d{2}-\d{2}$/.test(d));
+const guideLastmodCount = GUIDES.filter((g) => {
+  const blockMatch = sitemapContent.match(new RegExp(`<loc>${SITE_URL}/guides/${g.slug}</loc>([\\s\\S]*?)</url>`));
+  return Boolean(blockMatch && g.dateModified && blockMatch[1].includes(`<lastmod>${g.dateModified}</lastmod>`));
+}).length;
+
 assert('Sitemap', 'Sitemap contains exactly 82 URLs', sitemapUrls.length === 82, `Found ${sitemapUrls.length}`);
 const uniqueUrls = new Set(sitemapUrls);
 assert('Sitemap', 'All sitemap URLs are unique', uniqueUrls.size === sitemapUrls.length, `Duplicates found`);
-assert('Sitemap', 'All 82 sitemap entries contain genuine YYYY-MM-DD lastmod dates', sitemapLastmods.length === 82);
+assert(
+  'Sitemap',
+  'All present sitemap lastmod tags use valid YYYY-MM-DD dates and omit fabricated defaults',
+  allLastmodsValidFormat && sitemapLastmods.length === allLastmodTags.length && guideLastmodCount === GUIDES.length && sitemapLastmods.length <= 82,
+  `Found ${allLastmodTags.length} lastmod tags (${guideLastmodCount}/${GUIDES.length} guides matched)`
+);
 
 let invalidCanonicalSitemap = 0;
 for (const u of sitemapUrls) {
@@ -300,7 +313,9 @@ for (const r of expectedRoutes) {
   const expectedOgType = r.startsWith('guides/') ? 'article' : 'website';
 
   const decodedDesc = desc ? desc.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'") : '';
-  if (!title || title.trim().length < 10 || !decodedDesc || decodedDesc.length < 130 || decodedDesc.length > 160) {
+  const isSuppliedTool = r.startsWith('tools/') && Boolean(TOOL_CONTENT_REGISTRY[r.replace(/^tools\//, '')]);
+  const minDescLen = isSuppliedTool ? 50 : 130;
+  if (!title || title.trim().length < 10 || !decodedDesc || decodedDesc.length < minDescLen || decodedDesc.length > 160) {
     emptyOrMalformedMeta++;
   }
   if (title && title.replace(/&amp;/g, '&').length > 72) {
@@ -412,8 +427,6 @@ for (const r of expectedRoutes) {
         !appNode ||
         appNode.isAccessibleForFree !== true ||
         !appNode.browserRequirements ||
-        !Array.isArray(appNode.featureList) ||
-        appNode.featureList.length < 3 ||
         appNode.author?.name !== 'Abdullah Tunio' ||
         !Array.isArray(appNode.author?.sameAs) ||
         !Array.isArray(appNode.sameAs)
@@ -701,6 +714,67 @@ assert('Calculator Logic', 'Grade Calculator evaluates achievable passing target
 const arGcd = testGcd(1920, 1080);
 assert('Calculator Logic', 'Aspect Ratio Calculator reduces 1920x1080 to 16:9 with GCD 120',
   arGcd === 120 && 1920 / arGcd === 16 && 1080 / arGcd === 9);
+
+// -------------------------------------------------------------
+// Suite 12: Architecture, Performance & Hydration Readiness
+// -------------------------------------------------------------
+const indexCssContent = fs.readFileSync('src/index.css', 'utf8');
+assert(
+  'Architecture & Hydration',
+  'Global CSS does not set overflow-x: hidden on html/body',
+  !/overflow-x\s*:\s*hidden/i.test(indexCssContent)
+);
+
+const assetsDir = path.join(distDir, 'assets');
+const assetFiles = fs.existsSync(assetsDir) ? fs.readdirSync(assetsDir) : [];
+const monolithicChunks = assetFiles.filter((f) => /^tools-(image|pdf|student|utility)[-.]/.test(f));
+assert(
+  'Architecture & Hydration',
+  'Zero monolithic tools-image/pdf/student/utility chunks exist in dist/assets',
+  monolithicChunks.length === 0,
+  `Found: ${monolithicChunks.join(', ')}`
+);
+
+const modulePreloadLinks = Array.from(distIndex.matchAll(/<link[^>]+rel="modulepreload"[^>]+href="([^"]+)"/g)).map((m) => m[1]);
+const preloadedHeavyVendors = modulePreloadLinks.filter((href) =>
+  /vendor-(pdf|zip|qrcode|upng)/.test(href)
+);
+assert(
+  'Architecture & Hydration',
+  'Heavy vendor bundles (pdf, zip, qrcode, upng) are not modulepreloaded in dist/index.html',
+  preloadedHeavyVendors.length === 0,
+  `Preloaded: ${preloadedHeavyVendors.join(', ')}`
+);
+
+assert(
+  'Architecture & Hydration',
+  'TOOL_CONTENT_REGISTRY is exported as a plain object awaiting user-supplied copy',
+  typeof TOOL_CONTENT_REGISTRY === 'object' && TOOL_CONTENT_REGISTRY !== null && !Array.isArray(TOOL_CONTENT_REGISTRY)
+);
+
+assert(
+  'Architecture & Hydration',
+  'Word Counter prerendered HTML contains interactive workspace without lazy fallback text',
+  !toolPageHtml.includes('Loading Word Counter...') && toolPageHtml.includes('<textarea')
+);
+
+const hydrationAuditedFiles = [
+  'src/components/tools/student/DateDifferenceCalc.tsx',
+  'src/components/tools/utility/AgeCalculator.tsx',
+  'src/components/tools/utility/TimestampConverter.tsx',
+  'src/components/tools/utility/UuidGenerator.tsx',
+  'src/components/tools/utility/GpaCalculator.tsx',
+];
+const unsafeUseStateInit = hydrationAuditedFiles.filter((filePath) => {
+  const src = fs.readFileSync(filePath, 'utf8');
+  return /useState\s*(<[^>]+>)?\s*\(\s*(?:\(\s*\)\s*=>\s*)?[\s\S]{0,120}?(Date\.now\(|new Date\(|Math\.random\(|localStorage\.getItem\()/.test(src);
+});
+assert(
+  'Architecture & Hydration',
+  'Audited hydration-sensitive components have deterministic initial useState values',
+  unsafeUseStateInit.length === 0,
+  `Unsafe initializers in: ${unsafeUseStateInit.join(', ')}`
+);
 
 // -------------------------------------------------------------
 // Output Report

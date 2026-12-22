@@ -21,7 +21,6 @@
 
 @layer base {
   html {
-    overflow-x: hidden;
     text-size-adjust: 100%;
     -webkit-text-size-adjust: 100%;
   }
@@ -30,7 +29,6 @@
     font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     color: #1e293b;
     background-color: #f5f8ff;
-    overflow-x: hidden;
     min-height: 100vh;
   }
   

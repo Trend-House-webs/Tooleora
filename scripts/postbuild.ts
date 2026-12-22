@@ -29,8 +29,10 @@ import React from 'react';
 import { renderToString } from 'react-dom/server';
 import App from '../src/App.tsx';
 import { ToolPageWrapper } from '../src/pages/ToolPageWrapper.tsx';
+import { renderToolWorkspaceSync } from '../src/components/tools/ssrToolWorkspaces.tsx';
 import { TOOLS, CATEGORIES } from '../src/data/tools.ts';
 import { GUIDES } from '../src/data/guides.ts';
+import { buildToolSchemas, getToolPageMeta } from '../src/data/toolContentRegistry.ts';
 import { SITE_URL, OG_IMAGES, getCategoryOgImage, BRAND_SAME_AS, FOUNDER_PERSON_SCHEMA } from '../src/config/site.ts';
 
 interface PageMetadata {
@@ -46,6 +48,12 @@ interface PageMetadata {
   lastmod?: string;
 }
 
+const SsrToolPage: React.FC<{ tool: (typeof TOOLS)[number] }> = ({ tool }) =>
+  React.createElement(ToolPageWrapper, {
+    tool,
+    renderWorkspaceSync: renderToolWorkspaceSync,
+  });
+
 const staticPages: PageMetadata[] = [
   {
     path: 'tools',
@@ -54,7 +62,6 @@ const staticPages: PageMetadata[] = [
     ogImage: OG_IMAGES.default,
     priority: '0.9',
     changefreq: 'daily',
-    lastmod: '2026-12-07',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -71,7 +78,6 @@ const staticPages: PageMetadata[] = [
     ogImage: OG_IMAGES.default,
     priority: '0.6',
     changefreq: 'monthly',
-    lastmod: '2026-12-06',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -88,7 +94,6 @@ const staticPages: PageMetadata[] = [
     ogImage: OG_IMAGES.default,
     priority: '0.5',
     changefreq: 'monthly',
-    lastmod: '2026-12-05',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -105,7 +110,6 @@ const staticPages: PageMetadata[] = [
     ogImage: OG_IMAGES.default,
     priority: '0.4',
     changefreq: 'monthly',
-    lastmod: '2026-12-01',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -122,7 +126,6 @@ const staticPages: PageMetadata[] = [
     ogImage: OG_IMAGES.default,
     priority: '0.4',
     changefreq: 'monthly',
-    lastmod: '2026-12-01',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -139,7 +142,6 @@ const staticPages: PageMetadata[] = [
     ogImage: OG_IMAGES.default,
     priority: '0.4',
     changefreq: 'monthly',
-    lastmod: '2026-12-01',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -165,7 +167,7 @@ const categoryPages: PageMetadata[] = CATEGORIES.map((cat) => {
     ogImage: getCategoryOgImage(cat.slug),
     priority: '0.85',
     changefreq: 'weekly',
-    lastmod: cat.lastModified || '2026-12-07',
+    lastmod: cat.lastModified || undefined,
     schema: [
       {
         '@context': 'https://schema.org',
@@ -195,101 +197,18 @@ const categoryPages: PageMetadata[] = CATEGORIES.map((cat) => {
   };
 });
 
-const getToolFeatureList = (tool: (typeof TOOLS)[number]): string[] => {
-  const derived: string[] = [
-    ...(tool.features || []),
-    ...(tool.howToUse ? tool.howToUse.map((s) => s.title) : []),
-    ...(tool.methodologySection ? tool.methodologySection.items.map((i) => i.title) : []),
-  ].filter(Boolean);
-  const unique = Array.from(new Set(derived));
-  if (unique.length >= 3) {
-    return unique.slice(0, 5);
-  }
-  return [
-    ...unique,
-    `Client-side ${tool.name} execution in your browser`,
-    'Zero server file uploads and no account required',
-    'Instant calculation and local download support',
-  ].slice(0, 5);
-};
-
 const toolPages: PageMetadata[] = TOOLS.map((tool) => {
-  const getCategoryDetails = () => {
-    switch (tool.category) {
-      case 'image':
-        return { name: 'Image Tools', href: '/category/image-tools' };
-      case 'pdf':
-        return { name: 'PDF Tools', href: '/category/pdf-tools' };
-      case 'student':
-        return { name: 'Student & Academic Tools', href: '/category/student-tools' };
-      case 'utility':
-        return { name: 'Daily & Text Utilities', href: '/category/utility-tools' };
-      default:
-        return { name: 'Productivity Hub', href: '/category/student-utility' };
-    }
-  };
-  const { name: categoryName, href: categoryHref } = getCategoryDetails();
-
-  const schemas: any[] = [
-    {
-      '@context': 'https://schema.org',
-      '@type': ['WebApplication', 'SoftwareApplication'],
-      name: tool.name,
-      url: `${SITE_URL}/tools/${tool.slug}`,
-      description: tool.detailedDescription || tool.description,
-      applicationCategory:
-        tool.category === 'image'
-          ? 'MultimediaApplication'
-          : tool.category === 'student'
-          ? 'EducationalApplication'
-          : 'UtilitiesApplication',
-      operatingSystem: 'Web Browser',
-      isAccessibleForFree: true,
-      browserRequirements: 'Requires JavaScript. Requires HTML5.',
-      featureList: getToolFeatureList(tool),
-      author: FOUNDER_PERSON_SCHEMA,
-      publisher: {
-        '@type': 'Organization',
-        '@id': `${SITE_URL}/#organization`,
-        name: 'Tooleora',
-        url: `${SITE_URL}/`,
-        sameAs: [...BRAND_SAME_AS],
-      },
-      sameAs: [...BRAND_SAME_AS],
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'USD',
-      },
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-        { '@type': 'ListItem', position: 2, name: categoryName, item: `${SITE_URL}${categoryHref}` },
-        { '@type': 'ListItem', position: 3, name: tool.name, item: `${SITE_URL}/tools/${tool.slug}` },
-      ],
-    },
-  ];
-
-  const defaultCategoryLastmod =
-    tool.category === 'image'
-      ? '2026-12-02'
-      : tool.category === 'pdf'
-      ? '2026-12-03'
-      : tool.category === 'student'
-      ? '2026-12-04'
-      : '2026-12-05';
+  const meta = getToolPageMeta(tool);
+  const schemas = buildToolSchemas(tool, meta);
 
   return {
     path: `tools/${tool.slug}`,
-    title: tool.metaTitle || `${tool.name} | Tooleora`,
-    description: tool.metaDescription || tool.description,
+    title: meta.seoTitle,
+    description: meta.metaDescription,
     ogImage: getCategoryOgImage(tool.category),
     priority: tool.isPopular || tool.isFeatured ? '0.8' : '0.75',
     changefreq: 'weekly',
-    lastmod: tool.lastModified || defaultCategoryLastmod,
+    lastmod: meta.lastModified,
     schema: schemas,
   };
 });
@@ -302,7 +221,6 @@ const guidesHubPage: PageMetadata = {
   ogImage: OG_IMAGES.guides,
   priority: '0.85',
   changefreq: 'weekly',
-  lastmod: '2026-12-05',
   schema: [
     {
       '@context': 'https://schema.org',
@@ -330,7 +248,7 @@ const guidePages: PageMetadata[] = GUIDES.map((guide) => ({
   ogImage: OG_IMAGES.guides,
   priority: '0.8',
   changefreq: 'monthly',
-  lastmod: guide.dateModified || '2026-11-28',
+  lastmod: guide.dateModified || undefined,
   schema: [
     {
       '@context': 'https://schema.org',
@@ -397,76 +315,52 @@ function customizeHtml(html: string, page: PageMetadata, bodyContent?: string): 
   const canonicalUrl = `${SITE_URL}/${page.path}`;
   const ogImageUrl = page.ogImage || OG_IMAGES.default;
 
-  // Replace Title
   updated = updated.replace(/<title>.*?<\/title>/, `<title>${escapeHtml(page.title)}</title>`);
-
-  // Replace Description
   updated = updated.replace(
     /<meta name="description" content=".*?" \/>/,
     `<meta name="description" content="${escapeHtml(page.description)}" />`
   );
-
-  // Replace Canonical
   updated = updated.replace(
     /<link rel="canonical" href=".*?" \/>/,
     `<link rel="canonical" href="${canonicalUrl}" />`
   );
-
-  // Replace og:type
   updated = updated.replace(
     /<meta property="og:type" content=".*?" \/>/,
     `<meta property="og:type" content="${page.ogType || 'website'}" />`
   );
-
-  // Replace og:url
   updated = updated.replace(
     /<meta property="og:url" content=".*?" \/>/,
     `<meta property="og:url" content="${canonicalUrl}" />`
   );
-
-  // Replace og:title
   updated = updated.replace(
     /<meta property="og:title" content=".*?" \/>/,
     `<meta property="og:title" content="${escapeHtml(page.title)}" />`
   );
-
-  // Replace og:description
   updated = updated.replace(
     /<meta property="og:description" content=".*?" \/>/,
     `<meta property="og:description" content="${escapeHtml(page.description)}" />`
   );
-
-  // Replace og:image
   updated = updated.replace(
     /<meta property="og:image" content=".*?" \/>/,
     `<meta property="og:image" content="${ogImageUrl}" />`
   );
-
-  // Replace twitter:card
   updated = updated.replace(
     /<meta name="twitter:card" content=".*?" \/>/,
     `<meta name="twitter:card" content="summary_large_image" />`
   );
-
-  // Replace twitter:title
   updated = updated.replace(
     /<meta name="twitter:title" content=".*?" \/>/,
     `<meta name="twitter:title" content="${escapeHtml(page.title)}" />`
   );
-
-  // Replace twitter:description
   updated = updated.replace(
     /<meta name="twitter:description" content=".*?" \/>/,
     `<meta name="twitter:description" content="${escapeHtml(page.description)}" />`
   );
-
-  // Replace twitter:image
   updated = updated.replace(
     /<meta name="twitter:image" content=".*?" \/>/,
     `<meta name="twitter:image" content="${ogImageUrl}" />`
   );
 
-  // Inject or replace JSON-LD Schema
   const existingSchemaRegex = /<script id="seo-structured-data" type="application\/ld\+json">[\s\S]*?<\/script>/;
   if (page.schema) {
     const jsonLd = serializeSchema(page.schema);
@@ -500,7 +394,6 @@ function customizeHtml(html: string, page: PageMetadata, bodyContent?: string): 
     }
   }
 
-  // Inject prerendered semantic body content into <div id="root">
   if (bodyContent) {
     updated = updated.replace('<div id="root"></div>', () => `<div id="root">${bodyContent}</div>`);
   }
@@ -527,7 +420,7 @@ for (const page of allPages) {
     prerenderedBody = renderToString(
       React.createElement(App, {
         initialPath: `/${page.path}`,
-        ToolPageComponent: ToolPageWrapper,
+        ToolPageComponent: SsrToolPage,
       })
     );
   } catch (err: any) {
@@ -620,12 +513,12 @@ try {
 const notFoundHtml = customizeHtml(baseHtml, notFoundPage, notFoundBody);
 fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml);
 
-// Generate valid XML Sitemap directly from the registry
-const sitemapUrls: Array<{ loc: string; lastmod: string; changefreq: string; priority: string }> = [
-  { loc: `${SITE_URL}/`, lastmod: '2026-12-07', changefreq: 'daily', priority: '1.0' },
+// Generate valid XML Sitemap: emit <lastmod> only when a real explicit modification date is set
+const sitemapUrls: Array<{ loc: string; lastmod?: string; changefreq: string; priority: string }> = [
+  { loc: `${SITE_URL}/`, changefreq: 'daily', priority: '1.0' },
   ...allPages.map((p) => ({
     loc: `${SITE_URL}/${p.path}`,
-    lastmod: p.lastmod || '2026-12-05',
+    lastmod: p.lastmod,
     changefreq: p.changefreq || 'weekly',
     priority: p.priority || '0.7',
   })),
@@ -636,8 +529,7 @@ const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 ${sitemapUrls
   .map(
     (u) => `  <url>
-    <loc>${u.loc}</loc>
-    <lastmod>${u.lastmod}</lastmod>
+    <loc>${u.loc}</loc>${u.lastmod ? `\n    <lastmod>${u.lastmod}</lastmod>` : ''}
     <changefreq>${u.changefreq}</changefreq>
     <priority>${u.priority}</priority>
   </url>`

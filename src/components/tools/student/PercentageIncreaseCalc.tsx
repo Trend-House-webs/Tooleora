@@ -119,7 +119,7 @@ export function PercentageIncreaseCalc() {
             <p className="text-xs text-slate-600 pt-1">
               Net absolute change:{' '}
               <strong className="font-mono text-slate-800">
-                {difference >= 0 ? `+${difference.toLocaleString()}` : difference.toLocaleString()}
+                {difference >= 0 ? `+${difference.toLocaleString('en-US')}` : difference.toLocaleString('en-US')}
               </strong>{' '}
               · Growth factor:{' '}
               <strong className="font-mono text-slate-800">{multiplier}×</strong>

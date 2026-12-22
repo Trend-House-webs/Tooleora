@@ -134,10 +134,9 @@ export function TooloraLogo({
       />
       <div className="flex flex-col justify-center">
         <span
-          className={`font-extrabold tracking-[-0.035em] leading-none ${textSizes[size]} ${
+          className={`font-extrabold tracking-[-0.035em] leading-none font-sans ${textSizes[size]} ${
             variant === 'light' ? 'text-white' : 'text-slate-900'
           }`}
-          style={{ fontFamily: "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" }}
         >
           Tooleora
         </span>
